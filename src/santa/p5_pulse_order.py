@@ -182,7 +182,8 @@ class _State:
 def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
           budget: int = 1000, score_budget: int = 300, beam: int = 3,
           child_score_budget: int = 100, child_budget: int = 300,
-          comp_budget: int = 150, comp_score_budget: int = 50, lazy: bool = True,
+          comp_budget: int = 150, comp_score_budget: int = 50, lazy: bool = False,
+          force1: bool = True,
           base: Program | None = None, stats: dict | None = None) -> Program:
     """P5 target-order pulse. Returns a program never longer than v2's.
 
@@ -194,7 +195,7 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
     deadline = t0 + time_limit
     st = stats if stats is not None else {}
     for key in ("pops", "children", "completions", "improvements", "prune_bound",
-                "prune_rollback", "prune_comp", "deadline"):
+                "prune_rollback", "forced", "deadline"):
         st.setdefault(key, 0)
     if base is None:
         base = v2_solve(puzzle, budget=budget, score_budget=score_budget, beam=beam)
@@ -204,6 +205,7 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
     limit = puzzle.value_limit
 
     labels: dict[frozenset, int] = {}  # remaining set -> best g (rollback)
+    s_in: list = [None]
     Q: list = []
     tick = 0
 
@@ -261,9 +263,27 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
         labels[key] = g
         return True
 
+    def forced(m: Machine) -> Machine:
+        """Take every target that is one step away (v2 would take it next
+        anyway): no branching and no depth consumed on such moves."""
+        if not force1:
+            return m
+        while m.remaining:
+            P = Planner(m.values, limit, budget=0, beam=beam).P
+            t = next((t for t in sorted(m.remaining) if t in P), None)
+            if t is None:
+                break
+            if m is s_in[0]:  # never mutate a state that is still queued
+                m = clone_machine(m)
+            m.emit_tree(P[t])
+            st["forced"] += 1
+        return m
+
     def dfs(m: Machine, depth: int, left: int):
         if time.time() > deadline:
             raise _Deadline
+        s_in[0] = m
+        m = forced(m)
         if not m.remaining:
             if len(m.program) < UB:  # a full order found inside the DFS
                 complete(m)
