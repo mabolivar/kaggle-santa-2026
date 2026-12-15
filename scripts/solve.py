@@ -62,6 +62,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--puzzles", default="data/puzzles.csv")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--start", type=int, default=0, help="first puzzle index (for chunked runs)")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--policies", default=",".join(POLICIES),
                     help="comma-separated policy names (default: all registered)")
@@ -74,7 +75,8 @@ def main():
     unknown = [n for n in a.policies.split(",") if n not in POLICIES]
     if unknown:
         sys.exit(f"unknown policies {unknown}; registered: {list(POLICIES)}")
-    puzzles = load_puzzles(a.puzzles)[: a.limit]
+    puzzles = load_puzzles(a.puzzles)[a.start:]
+    puzzles = puzzles[: a.limit]
     t0 = time.time()
     with Pool(a.workers) as pool:
         names = a.policies.split(",")
