@@ -64,6 +64,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 1 | 2026-12-15 | v1 greedy + mixed-radix, budget 1000, beam 3 | 52,620 (9.95×) | **253,519** (9.43×) | **253,519** (ref 59926318) | 0 failures; 141 s on 4 cores |
 | 2 | 2026-12-15 | portfolio {v1, v2 cheapest-next}, best per puzzle | 49,996 (9.45×) | **239,799** (8.92×) | **239,799** (ref 59927524) | v2 wins 147/200 practice puzzles |
 | 3 | 2026-12-15 | portfolio {v1, v2, P6, P3, P5} ([pulse_strategies.md](pulse_strategies.md)) | 50-puzzle subset: P5 11,889, P3 12,178, P6 12,256 (v2 12,364) | **230,996** (8.59×) | **230,996** (ref 59930907) | scored-set wins: P5 493, v2 168, P6 154, P3 140, v1 45; 3,017 s on 3 workers |
+| 4 | 2026-12-15 | v3 + P4 `p4_hub_share` run alone, shorter program kept | – | **230,777** (8.58×) | **230,777** (ref 59931207) | P4 alone: 238,306; shorter than v3 on 256 puzzles. 3 P4 timeouts (scored_0279/0647/0982 overran the 30 s hard limit despite the 4 s internal deadline; v3 kept) |
 
 ## 5. Observations / error analysis
 
@@ -122,5 +123,5 @@ Designs: [`pulse_strategies.md`](pulse_strategies.md). Single-policy results on 
 1. ~~Get the v1 public score~~ Done: 253,519 on Kaggle, matching the local verifier exactly.
 2. ~~Policy portfolio + cheapest-next~~ Done (iteration 2).
 3. ~~Pulse-inspired policies P3–P7~~ Done (iteration 3); P5 is the strongest.
-4. Give P5 a larger time limit, and use P3's exact tables for P5's child pricing.
+4. Fix P4's internal deadline (3 puzzles overran 30 s). Give P5 a larger time limit, and use P3's exact tables for P5's child pricing.
 5. A new construction for independent and mixed targets (shared radix or digit tables). These families are 14× and 11× the lower bound and dominate the remaining gap.
