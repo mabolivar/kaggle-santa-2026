@@ -21,7 +21,9 @@ capacity; a witness never needs more than 3 temporaries):
     P x P    v = x op y,   x, y in P
     diamond  v = y op x,   y = x op c, x in P, c in S or c = x
   (`_brute_force_check` in this module's __main__ compares against an
-  exhaustive enumeration on small instances.)
+  exhaustive enumeration on small instances; additionally 9000 random legal
+  3-instruction programs from real 48-value mid-solve states were all priced
+  <= 3.)
 * level 4: GRAMMAR-RESTRICTED search, but since level 3 is exact, any witness
   found at level 4 has exact cost 4. Shapes tested:
     chain2   v <- u <- w, u in B1(v), w in B1(u), w in F2   (B2(v) meet F2)
@@ -29,6 +31,10 @@ capacity; a witness never needs more than 3 temporaries):
     self-op  v = y+y / y*y with y of exact cost 3
     radix    v = a*q + r, v = a*(q+1) - s, a in S, c(q)+c(r) <= 2
   "Not found at level 4" therefore only means "> 4 inside this grammar".
+  F2 membership comes either from an exact per-table F2 array or, in `solve`,
+  from `F2Cache`, an incrementally grown superset; every F2 hit is confirmed
+  exactly with two_step. With the cache, all distinct candidate hits are tried
+  (no cap); the exact array path caps at 64 distinct values.
 * K is capped at 4 (B1/B2 met against F0..F2 reaches no further).
 
 `lb(v)`: returns the exact cost when known; otherwise the *admissible* bound
@@ -36,14 +42,19 @@ capacity; a witness never needs more than 3 temporaries):
 `admissible=False` it returns K+1 for "not found up to K", which is only a
 lower bound inside the level-4 grammar.
 
-`solve(puzzle, K, time_limit)`: v2-style cheapest-next loop. Each round the
+`solve(puzzle, K, time_limit)`: v2 (`cheapest_next.solve`) is run first so a
+valid result always exists. Then a v2-style cheapest-next loop: each round the
 remaining targets are priced level by level by the table; the first level that
-contains a target decides the round, ties broken by how many other targets'
-backward sets B1 u B2 contain the candidate value (then smaller value). If no
-target costs <= K, the round falls back to v2 pricing (Planner beam). After the
-internal deadline the remaining targets are finished with v1 logic. The result
-is compared with v2 (`cheapest_next.solve`) and the shorter valid program is
-returned.
+contains a target decides the round. Among several hits at level >= 2 the tie
+is broken by how many other targets' backward sets B1 u B2 (B1 incl. radix
+arcs) contain the candidate value, then smaller value; level-1 hits are taken
+in increasing order. If no target costs <= K, the round falls back to v2
+pricing (Planner beam). Adaptive skip: after 3 consecutive rounds in which
+levels >= 3 were probed without a hit, they are probed only every 3rd round
+(the independent family almost never hits). Deadlines (wall clock): table
+rounds until 0.80*time_limit, plain v2 rounds until 0.95*time_limit, v1 logic
+afterwards. Output therefore depends on machine load. The shorter of P3 and v2
+is returned, both verified with check_program.
 """
 from __future__ import annotations
 
@@ -219,12 +230,11 @@ class BudgetTable:
     """Level tables C_k for register value set S (see module docstring)."""
 
     def __init__(self, S, limit: int, K: int = 4, planner: Planner | None = None,
-                 deadline: float | None = None, f2cache: "F2Cache | None" = None):
+                 f2cache: "F2Cache | None" = None):
         self.S = set(S)
         self.limit = int(limit)
         self.K = max(0, min(int(K), 4))
         self.pl = planner if planner is not None else Planner(self.S, limit, budget=1)
-        self.deadline = deadline
         self.S_arr = np.array(sorted(self.S), dtype=np.int64)
         self.P_arr = np.array(sorted(self.pl.P), dtype=np.int64)
         self._F2 = None
@@ -559,8 +569,10 @@ def _p3_raw(puzzle: Puzzle, K: int, deadline: float, hard_deadline: float, stats
             if hits:
                 level = k
                 break
-        if top >= 3:
-            miss = 0 if (hits and level >= 3) else miss + 1
+        if top < 3:
+            stats["skipped"] = stats.get("skipped", 0) + 1
+        elif not hits or level >= 3:  # levels >= 3 were actually probed
+            miss = 0 if hits else miss + 1
         if hits:
             if len(hits) > 1 and level >= 2:
                 tab.set_targets(rem)
@@ -575,7 +587,8 @@ def _p3_raw(puzzle: Puzzle, K: int, deadline: float, hard_deadline: float, stats
             stats[f"L{level}"] = stats.get(f"L{level}", 0) + 1
             m.emit_tree(best[1])
             continue
-        stats["fallback"] = stats.get("fallback", 0) + 1
+        if top >= 3:
+            stats["fallback"] = stats.get("fallback", 0) + 1
         _v2_round(m, pl, S, limit, budget, beam)
     stats["t_levels34"] = round(t34, 3)
     if f2c is not None:
@@ -583,23 +596,31 @@ def _p3_raw(puzzle: Puzzle, K: int, deadline: float, hard_deadline: float, stats
     return m.program
 
 
-def solve(puzzle: Puzzle, K: int = 4, time_limit: float = 4.0, *, stats: dict | None = None) -> Program:
-    """P3 with internal deadline; returns min(P3, v2) by length (both verified)."""
+def solve(puzzle: Puzzle, K: int = 4, time_limit: float = 4.0, *, adaptive: bool = True,
+          compare_v2: bool = True, stats: dict | None = None) -> Program:
+    """P3 with internal deadline; returns min(P3, v2) by length (both verified).
+
+    compare_v2=False skips the internal v2 run (use it inside the portfolio,
+    which already runs v2 and keeps the shortest program).
+    """
     t0 = time.perf_counter()
     if stats is None:
         stats = {}
-    try:  # v2 can raise RecursionError ("search depth cap") on odd inputs
-        base = v2_solve(puzzle, budget=1000, score_budget=300, beam=3)
-        check_program(puzzle, base)
-        stats["v2"] = len(base)
-    except RecursionError as e:
-        stats["v2_crash"] = f"{type(e).__name__}: {e}"[:200]
-        base = None
+    base = None
+    if compare_v2:
+        try:  # v2 can raise RecursionError ("search depth cap") on odd inputs
+            base = v2_solve(puzzle, budget=1000, score_budget=300, beam=3)
+            check_program(puzzle, base)
+            stats["v2"] = len(base)
+        except RecursionError as e:
+            stats["v2_crash"] = f"{type(e).__name__}: {e}"[:200]
+            base = None
     t_v2 = time.perf_counter() - t0
     # table phase until 80% of the limit, then v2 rounds, v1 after 95%
     raw = None
     try:
-        raw = _p3_raw(puzzle, K, t0 + 0.80 * time_limit, t0 + 0.95 * time_limit, stats)
+        raw = _p3_raw(puzzle, K, t0 + 0.80 * time_limit, t0 + 0.95 * time_limit, stats,
+                      skip_after=3 if adaptive else 10**9)
         check_program(puzzle, raw)
         stats["raw"] = len(raw)
     except Exception as e:  # noqa: BLE001

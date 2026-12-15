@@ -11,6 +11,7 @@ from typing import Callable
 
 from .io import Program, Puzzle
 from .cheapest_next import solve as cheapest_next
+from .p3_backward_budget import solve as p3_backward_budget
 from .p6_pulse_target import solve as p6_pulse_target
 from .solver import solve as greedy_radix
 
@@ -22,4 +23,5 @@ POLICIES: dict[str, Policy] = {
     # v2 already runs in the portfolio, so P6 skips its own internal v2 comparison
     "p6_pulse_target": lambda p: p6_pulse_target(p, time_limit=3.0, node_budget=1000, max_c0=8,
                                                  compare_v2=False),
+    "p3_backward_budget": lambda p: p3_backward_budget(p, K=4, time_limit=4.0, compare_v2=False),
 }
