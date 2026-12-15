@@ -65,6 +65,13 @@ current registers (path dependent). The search follows [WCR14]:
   rule in M1 (move t's instruction to the front of any optimal completion);
   in M0 it needs one free or dead register at that moment, which holds
   whenever fewer than 48 values are live (peak liveness in v4 is 26).
+  Measured (50-puzzle subset, 8 s, table_K=3, one process, interleaved):
+  old label + plain bound 11711, superset 11716, values 11725 (v2 12364;
+  noise +-30-60). Sound rules double search volume (pops 372 -> 706,
+  completions 907 -> 1876), nearly all on shared puzzles, where the extra
+  bound fires (939 prunes) and dominance prunes 953 states (all equal
+  value sets; superset adds none). Default: superset + lb_extra (sound,
+  score-neutral).
 * Path completion ([WCR14] §3.2): every queued state is completed with the v2
   cheapest-next loop (``complete_from``) on a clone, using a cheap budget and
   lazy re-pricing. If g + len(completion) < UB the incumbent is updated. The
