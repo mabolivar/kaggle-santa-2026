@@ -14,6 +14,7 @@ from .backward_demand import solve_best as backward_demand
 from .bd_mitm import solve as bd_mitm, SEARCH_CONFIGS
 from .cheapest_next import solve as cheapest_next
 from .mitm_oracle import solve as mitm_oracle
+from .mitm_fast import solve as mitm_fast
 from .p3_backward_budget import solve as p3_backward_budget
 from .pair_oracle import learned_v2
 from .p4_hub_share import solve as p4_hub_share
@@ -42,4 +43,5 @@ POLICIES: dict[str, Policy] = {
     "mitm_8s": lambda p: mitm_oracle(p, time_limit=8.0),       # F0-F2 only, ~4 s/puzzle
     "bd_search": lambda p: bd_mitm(p, configs=SEARCH_CONFIGS, time_limit=60.0),  # 13 backward-demand configs, ~1 s/puzzle
     "mitm_f3": lambda p: mitm_oracle(p, time_limit=150.0),     # with F3, ~37 s/puzzle, ~1.1 GB
+    "mitm_fast": lambda p: mitm_fast(p, time_limit=30.0, rebuilds=2),  # numba F3 + 2 pool rebuilds, ~6.6 s/puzzle
 }

@@ -7,7 +7,7 @@ See [`report/REPORT.md`](report/REPORT.md) for the problem summary, method and r
 ## Quick start
 
 ```bash
-pip install "kaggle>=1.8.0" pandas
+pip install "kaggle>=1.8.0" pandas numpy numba
 # Kaggle API token: https://www.kaggle.com/settings -> API Tokens
 #   export KAGGLE_API_TOKEN=KGAT_...   (or save it to ~/.kaggle/access_token)
 kaggle competitions download santa-2026 -p data && unzip -o data/santa-2026.zip -d data

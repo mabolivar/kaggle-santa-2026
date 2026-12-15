@@ -615,13 +615,15 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, pool_size: int = 40, first_po
         if (L > min_limit and len(S) >= first_pool and len(rem) >= min_remaining and since >= 1
                 and due and cheapest > 2 and now + 1.2 * epoch_s + 0.05 < end_oracle):
             pool = _pick_pool(m, pool_size)
+            pset = set(pool)
             sm = StarMatcher(pool, L, **matcher_kw)
             sm.stats = mstats
             bounds = {}
             for t in rem:
                 o = ocache.get(t)
                 c = pc[t][0]
-                if o is not None and o[0] < c and _leaves(o[1]) <= m.where.keys():
+                # an older plan only counts if it survives the new pin set
+                if o is not None and o[0] < c and _leaves(o[1]) <= pset:
                     c = o[0]
                 bounds[t] = c
             res = sm.match_all(rem, bounds=bounds, deadline=end_oracle, collect_hubs=hub_stats)
