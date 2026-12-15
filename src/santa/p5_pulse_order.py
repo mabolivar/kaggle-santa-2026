@@ -16,15 +16,55 @@ current registers (path dependent). The search follows [WCR14]:
 * Children: the top-``k`` remaining targets by price from a small-budget
   Planner (v2's pricer; v2's full-budget replan when the price is > 2); the
   plan is emitted on a clone.
-* Bound pruning ([CSP13] §3.3): g + |remaining| >= UB -> prune. Admissible:
-  every remaining target needs >= 1 instruction.
-* Rollback ([ESP16] §4.3, adapted): all targets must be visited, so "skip v_k"
-  becomes "swap the last two". Implemented as a label per set of remaining
-  targets holding the best g seen: a state whose (..., tk, tj) prefix costs
-  >= an already generated (..., tj, tk) prefix (same remaining set) is pruned.
-  This generalises the two-node swap to any permutation with the same
-  remaining set. It is heuristic here (register contents differ between the
-  two orders), unlike in the paper.
+* Bound pruning ([CSP13] §3.3): prune when g + |remaining| + extra >= UB.
+  ``lb_extra=True`` (default) adds extra = d - 1, where d is a proven lower
+  bound on min_t cost(t | current register values) over the remaining
+  targets. Admissible (report/exactness_analysis.md §3.6, §4.3): an
+  instruction writes one value, so the first instruction that produces ANY
+  remaining target is at step >= d, and every other remaining target needs
+  its own later instruction; hence length >= (d - 1) + |remaining|. Per-target
+  extras are NOT summed (one intermediate can serve many targets). d comes
+  only from exact facts already computed: d >= 2 after ``forced`` (no target
+  in P, Planner.P is the exact one-step set); d >= 3 when the cheapest
+  Planner price is >= 3 (``two_step`` is an exact cost-2 test); d = 3 when a
+  price is 3 (cost <= 2 refuted, so 3 is exact); d >= 4 only when the P3
+  BudgetTable has refuted level 3 (exact) for EVERY remaining target
+  (``lb`` capped at 4, level 4 is grammar-restricted and never trusted).
+  Pushed states carry the extra known at push time (1 after forced).
+  With UB 4-8x above g + |remaining|, expect it to fire rarely.
+* Dominance (``dominance``):
+  - "superset" (default, sound): state A dominates B if g(A) <= g(B),
+    values(A) ⊇ values(B) (distinct values held in registers) and
+    remaining(A) ⊆ remaining(B) (A covered every target B covered; the
+    covered set is part of the key because built targets can be evicted).
+    Proof, directly in M0 (48 registers), not only in the never-forget
+    model M1: take an optimal completion Q of B. Q reads only values that
+    are live at B, all present at A. Extra values held by A that Q never
+    reads are dead, i.e. free registers, so the live values of Q's value
+    sequence started from A are exactly those started from B (<= 48 at every
+    step), and the intervals that start at time 0 can take any distinct
+    registers, so linear-scan allocation replays Q from A in the same length.
+    Every target Q builds for B is either built by Q from A or already
+    covered by A. So opt(A) <= g(A) + |Q| <= opt(B): pruning B never removes
+    the optimum of the (full, M0) completion space.
+  - "values": the same test with equality only (transposition table keyed
+    on (values, remaining); catches reorderings of independent plans).
+  - "remaining": the old label (one best g per remaining-target set). Unsound:
+    two prefixes with the same remaining set hold different intermediates,
+    so the pruned one may have the better completion. Kept for comparison;
+    ``stats["shadow_rollback"]`` counts how often it would have fired in the
+    sound modes.
+  - "off": no dominance.
+  Caveats: (i) soundness is about the optimum, not about this heuristic
+  search: arcs are a top-k beam and completions are v2-style greedy, and
+  the LRU clock / register positions of A and B differ, so the greedy
+  completion of the pruned B could still have been shorter than A's.
+  (ii) the check is on states as emitted (before ``forced``), and the pop
+  check uses strict dominance so a queued state never prunes itself.
+  (iii) ``forced`` (take every one-step target now) is a sound dominance
+  rule in M1 (move t's instruction to the front of any optimal completion);
+  in M0 it needs one free or dead register at that moment, which holds
+  whenever fewer than 48 values are live (peak liveness in v4 is 26).
 * Path completion ([WCR14] §3.2): every queued state is completed with the v2
   cheapest-next loop (``complete_from``) on a clone, using a cheap budget and
   lazy re-pricing. If g + len(completion) < UB the incumbent is updated. The
@@ -218,11 +258,12 @@ def complete_from(m: Machine, budget: int = 150, score_budget: int = 50, beam: i
 
 
 class _State:
-    __slots__ = ("m", "depth")
+    __slots__ = ("m", "depth", "extra")
 
-    def __init__(self, m: Machine, depth: int):
+    def __init__(self, m: Machine, depth: int, extra: int = 0):
         self.m = m
         self.depth = depth
+        self.extra = extra
 
 
 def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
@@ -230,7 +271,7 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
           child_score_budget: int = 100, child_budget: int = 300,
           comp_budget: int = 150, comp_score_budget: int = 50, lazy: bool = False,
           force1: bool = True, table_K: int = 3, table_skip: bool = True,
-          comp_table: int = 0,
+          comp_table: int = 0, dominance: str = "superset", lb_extra: bool = True,
           base: Program | None = None, stats: dict | None = None) -> Program:
     """P5 target-order pulse. Returns a program never longer than v2's.
 
@@ -243,7 +284,8 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
     st = stats if stats is not None else {}
     for key in ("pops", "children", "completions", "improvements", "prune_bound",
                 "prune_rollback", "forced", "deadline", "tab_probes", "tab_hits",
-                "tab_emits", "tab_skipped"):
+                "tab_emits", "tab_skipped", "prune_bound_extra", "prune_dom",
+                "prune_dom_pop", "shadow_rollback", "extra1", "extra2", "extra3"):
         st.setdefault(key, 0)
     st.setdefault("trace", [])
     if base is None:
@@ -254,7 +296,11 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
     limit = puzzle.value_limit
 
     f2c = F2Cache(limit) if max(table_K, comp_table) >= 4 else None
-    labels: dict[frozenset, int] = {}  # remaining set -> best g (rollback)
+    if dominance not in ("superset", "values", "remaining", "off"):
+        raise ValueError(f"unknown dominance {dominance!r}")
+    labels: dict[frozenset, int] = {}  # remaining set -> best g (old label / shadow)
+    tt: dict[tuple, int] = {}  # (values, remaining) -> best g ("values")
+    dom: list = []  # [(g, values, remaining)] of accepted states ("superset")
     s_in: list = [None]
     Q: list = []
     tick = 0
@@ -283,7 +329,9 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
         nonlocal tick
         psi = complete(m)
         tick += 1
-        heapq.heappush(Q, (psi, -depth, tick, _State(m, depth)))
+        # after forced no remaining target is one step away: d >= 2
+        extra = 1 if (lb_extra and force1 and m.remaining) else 0
+        heapq.heappush(Q, (psi, -depth, tick, _State(m, depth, extra)))
 
     tab_state = {"miss": 0, "calls": 0}
 
@@ -299,14 +347,14 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
         """
         prices = [(c, t, n, c <= 3) for c, t, n in prices]
         if table_K < 3 or len(prices) == 0:
-            return prices
+            return prices, None
         kk = min(k, len(prices)) - 1
         if prices[kk][0] < 4:
-            return prices
+            return prices, None
         tab_state["calls"] += 1
         if table_skip and tab_state["miss"] >= 3 and tab_state["calls"] % 3:
             st["tab_skipped"] += 1
-            return prices
+            return prices, None
         S = pricer.S
         tab = BudgetTable(S, limit, table_K, planner=pricer, f2cache=f2c)
         hit = False
@@ -335,7 +383,20 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
             new.sort(key=lambda x: (x[0], x[1]))
             prices = new
         tab_state["miss"] = 0 if hit else tab_state["miss"] + 1
-        return prices
+        return prices, tab
+
+    def min_cost_lb(prices: list, tab) -> int:
+        """Proven lower bound d on min over remaining t of the exact cost.
+
+        Planner prices <= 3 are exact (P and two_step are exact tests), so a
+        minimum price <= 3 is the exact minimum; otherwise d >= 3, and d >= 4
+        only if the table has exactly refuted level 3 for every target."""
+        c0 = prices[0][0]
+        if c0 <= 3:
+            return c0
+        if tab is not None and all(tab.lb(t) >= 4 for _, t, _, _ in prices):
+            return 4
+        return 3
 
     def children(m: Machine):
         """Top-k next targets by price, each emitted on a clone."""
@@ -346,7 +407,15 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
             node = pricer.plan(t)
             prices.append((tree_cost(node), t, node))
         prices.sort(key=lambda x: (x[0], x[1]))
-        prices = table_prices(m, pricer, prices)
+        prices, tab = table_prices(m, pricer, prices)
+        if lb_extra and prices:
+            extra = min_cost_lb(prices, tab) - 1
+            if extra > 0:
+                st[f"extra{min(extra, 3)}"] += 1
+            g = len(m.program)
+            if g + len(m.remaining) + extra >= UB:
+                st["prune_bound_extra"] += 1
+                return out
         for c, t, node, exact in prices[:k]:
             if t not in m.remaining:
                 continue
@@ -362,17 +431,46 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
             out.append(ch)
         return out
 
+    def dominated(g: int, vals: frozenset, rem: frozenset, strict: bool) -> bool:
+        """Is (g, vals, rem) dominated by an accepted state (see docstring)?
+        strict=True ignores an identical entry (the state itself)."""
+        if dominance == "values":
+            old = tt.get((vals, rem))
+            return old is not None and (old < g if strict else old <= g)
+        for g2, v2, r2 in dom:
+            if g2 <= g and r2 <= rem and v2 >= vals:
+                if strict and g2 == g and r2 == rem and v2 == vals:
+                    continue
+                return True
+        return False
+
     def ok(m: Machine) -> bool:
         g = len(m.program)
         if g + len(m.remaining) >= UB:
             st["prune_bound"] += 1
             return False
-        key = frozenset(m.remaining)
-        old = labels.get(key)
+        rem = frozenset(m.remaining)
+        old = labels.get(rem)
+        if dominance == "remaining":
+            if old is not None and g >= old:
+                st["prune_rollback"] += 1
+                return False
+            labels[rem] = g
+            return True
         if old is not None and g >= old:
-            st["prune_rollback"] += 1
+            st["shadow_rollback"] += 1
+        if old is None or g < old:
+            labels[rem] = g
+        if dominance == "off":
+            return True
+        vals = frozenset(m.where)
+        if dominated(g, vals, rem, strict=False):
+            st["prune_dom"] += 1
             return False
-        labels[key] = g
+        if dominance == "values":
+            tt[(vals, rem)] = g
+        else:
+            dom.append((g, vals, rem))
         return True
 
     def forced(m: Machine) -> Machine:
@@ -417,11 +515,20 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
         while Q:
             psi, _, _, s = heapq.heappop(Q)
             m = s.m
-            if len(m.program) + len(m.remaining) >= UB:
+            g = len(m.program)
+            if g + len(m.remaining) >= UB:
                 st["prune_bound"] += 1
                 continue
-            if labels.get(frozenset(m.remaining), 1 << 60) < len(m.program):
-                st["prune_rollback"] += 1  # a cheaper same-set prefix appeared
+            if g + len(m.remaining) + s.extra >= UB:
+                st["prune_bound_extra"] += 1
+                continue
+            if dominance == "remaining":
+                if labels.get(frozenset(m.remaining), 1 << 60) < g:
+                    st["prune_rollback"] += 1  # a cheaper same-set prefix appeared
+                    continue
+            elif dominance != "off" and dominated(
+                    g, frozenset(m.where), frozenset(m.remaining), strict=True):
+                st["prune_dom_pop"] += 1  # a dominating state appeared later
                 continue
             st["pops"] += 1
             dfs(m, s.depth, delta)
