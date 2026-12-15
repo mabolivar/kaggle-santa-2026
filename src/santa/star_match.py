@@ -48,20 +48,30 @@ Policy
 `solve(puzzle, time_limit)` is the v2 cheapest-next loop of mitm_oracle.solve
 with the StarMatcher as second pricer and periodic re-matching from the
 current register values (the build is cheap, so the pool is refreshed).
+
+Measured (every 4th practice puzzle, 50 puzzles, all verified; v2 = 12,364):
+time_limit=8: 9,930 and 9,880 (two runs) at 5.2 s/puzzle; time_limit=24: 9,596
+at 16.5 s/puzzle; peak RSS 0.37 GB. Held-out P[1::4]: 13,368 -> 10,463 at 8 s.
+With `residual=False` (exact matches only) the gain is small: 3,013 -> 2,898
+on 13 puzzles against 2,469 for the full method.
 """
 from __future__ import annotations
 
 import math
+import os
 import time
 
 import numpy as np
-from numba import njit
 
-from .cheapest_next import tree_cost
-from .io import Program, Puzzle
-from .mitm_oracle import PoolMachine, _emit_safe, _leaves
-from .p3_backward_budget import _build, _bwd, _isin, replay
-from .solver import Planner
+# keep numba's cache files out of the repository (same directory as mitm_fast)
+os.environ.setdefault("NUMBA_CACHE_DIR", os.path.join(os.path.expanduser("~"), ".cache", "santa_numba"))
+from numba import njit  # noqa: E402
+
+from .cheapest_next import tree_cost  # noqa: E402
+from .io import Program, Puzzle  # noqa: E402
+from .mitm_oracle import PoolMachine, _emit_safe, _leaves  # noqa: E402
+from .p3_backward_budget import _build, _bwd, _isin, replay  # noqa: E402
+from .solver import Planner  # noqa: E402
 
 _INF = 10**9
 _BIG = np.iinfo(np.int64).max
@@ -216,7 +226,7 @@ def _bits(v: np.ndarray) -> np.ndarray:
 class StarMatcher:
     def __init__(self, pool, limit: int, *, passes: int = 3, qcap: int = 60_000,
                  roots: int = 12, f1_roots: int = 2, bpi: float = 4.5, deep0: bool = True,
-                 small_passes: int = 3):
+                 small_passes: int = 3, residual: bool = True):
         """passes: F3 stream passes; qcap: backward values probed per pass;
         roots: residual entries kept per target and pass; f1_roots: how many of
         them also get the F1-operand star; bpi: bits removed per instruction
@@ -226,6 +236,7 @@ class StarMatcher:
         self.L = L = int(limit)
         self.passes, self.qcap, self.nroots, self.f1_roots, self.bpi = passes, qcap, roots, f1_roots, bpi
         self.deep0 = deep0
+        self.residual = residual  # False: stars + exact F0..F3 matches only (one pass)
         self.small_passes = small_passes  # passes while |F2| <= 20,000 (stream is cheap)
         self.pl = Planner(self.pool, L, budget=1)
         self.S = S = np.array(sorted(self.pool), dtype=np.int64)
@@ -292,16 +303,18 @@ class StarMatcher:
         self.e_par = np.full(nt, -1, dtype=np.int64)
         self.e_code = np.full(nt, -1, dtype=np.int64)
         self.e_op = np.zeros(nt, dtype=np.int64)
+        self.e_rm = np.zeros(nt, dtype=np.int8)  # residual move: 0 no, 1/2/3 = nearest F1/F2/F3
         self.best = np.full(nt, _INF, dtype=np.int64)  # best total cost per target
         if bounds is not None:
             for k, t in enumerate(self.T):
                 self.best[k] = min(_INF, int(bounds.get(t, _INF)))
         self.best_e = np.full(nt, -1, dtype=np.int64)
         self.best_lv = np.full(nt, -1, dtype=np.int64)
-        self._hub: list = []  # (matched forward value, target) pairs
+        self.kinds: dict = {}  # target -> kind of the returned plan
+        self._hub: list = []  # (matched forward value, target, forward level)
         self._anc: list = []  # (F3 residual anchor, target) pairs
 
-    def _add(self, val, tgt, bc, par, code, op, extra_lv=None):
+    def _add(self, val, tgt, bc, par, code, op, extra_lv=None, rm=0):
         """Append entries that can still improve their target; test them
         against F0..F2 (or use the given level). Returns their indices."""
         keep = bc < self.best[tgt]
@@ -318,6 +331,7 @@ class StarMatcher:
         self.e_par = np.concatenate([self.e_par, par])
         self.e_code = np.concatenate([self.e_code, code])
         self.e_op = np.concatenate([self.e_op, op])
+        self.e_rm = np.concatenate([self.e_rm, np.full(len(val), rm, np.int8)])
         lv = self.flevel(val)
         if extra_lv is not None:
             lv = np.minimum(lv, extra_lv)
@@ -332,7 +346,7 @@ class StarMatcher:
         tg = self.e_tgt[idx]
         tot = self.e_bc[idx] + lv
         if self.collect_hubs:
-            self._hub.append(np.stack([self.e_val[idx], tg], axis=1))
+            self._hub.append(np.stack([self.e_val[idx], tg, lv], axis=1))
         order = np.lexsort((tot, tg))
         tg_s = tg[order]
         firsts = np.flatnonzero(np.r_[True, tg_s[1:] != tg_s[:-1]])
@@ -401,13 +415,13 @@ class StarMatcher:
             m = p > 0
             x = A[p[m] - 1]
             out.append(self._add(v[m] - x, self.e_tgt[idx[m]], self.e_bc[idx[m]] + lvl + 1, idx[m],
-                                 np.zeros(int(m.sum()), np.int64), x))
+                                 np.zeros(int(m.sum()), np.int64), x, rm=lvl))
             m = p < len(A)
             x = A[p[m]]
             mm = x > v[m]
             im = idx[m][mm]
             out.append(self._add(x[mm] - v[m][mm], self.e_tgt[im], self.e_bc[im] + lvl + 1, im,
-                                 np.full(len(im), 2, np.int64), x[mm]))
+                                 np.full(len(im), 2, np.int64), x[mm], rm=lvl))
         return np.concatenate(out) if out else np.arange(0)
 
     def _stream(self, idx, deadline):
@@ -462,15 +476,17 @@ class StarMatcher:
         if ex.any():
             self._matches(idx[ex], np.full(int(ex.sum()), 3, np.int64))
         res = []
+        if not self.residual:
+            st["stream_s"] = st.get("stream_s", 0.0) + time.perf_counter() - ts
+            return idx, np.arange(0)
         for code, g in ((0, lg), (2, hg)):  # v = x + r (x below), v = x - r (x above)
             m = (g[pos] != _BIG) & (g[pos] > 0)
             if not m.any():
                 continue
             im, r = idx[m], g[pos[m]]
             x = v[m] - r if code == 0 else v[m] + r
-            res.append(self._add(r, self.e_tgt[im], self.e_bc[im] + 4, im, np.full(len(im), code, np.int64), x))
-            if self.collect_hubs:
-                self._anc.append(np.stack([x, self.e_tgt[im]], axis=1))
+            res.append(self._add(r, self.e_tgt[im], self.e_bc[im] + 4, im, np.full(len(im), code, np.int64), x,
+                                 rm=3))
         st["stream_s"] = st.get("stream_s", 0.0) + time.perf_counter() - ts
         return idx, (np.concatenate(res) if res else np.arange(0))
 
@@ -509,15 +525,21 @@ class StarMatcher:
         if self.deep0 and not late():
             front = cat([front, self._expand(e1[self.e_bc[e1] == 1])])
         st["round0_s"] = st.get("round0_s", 0.0) + time.perf_counter() - t0
+        st["round0_bc"] = np.bincount(self.e_bc, minlength=4)[:4].tolist()
         for p in range(self.passes if len(self.F2) > 20_000 else self.small_passes):
             if late() or len(front) == 0:
                 break
             q, res = self._stream(front, deadline)
             if len(q) == 0:
                 break
+            if not self.residual:
+                break
             cand = cat([res, self._near_stored(q)])
             cand = cand[self.e_bc[cand] < self.best[self.e_tgt[cand]]]
             roots = self._top(cand, self.nroots)
+            if collect_hubs:  # F3 anchors of the residual entries that were kept
+                k3 = roots[self.e_rm[roots] == 3]
+                self._anc.append(np.stack([self.e_op[k3], self.e_tgt[k3]], axis=1))
             if late():
                 break
             e1 = self._expand(roots, f1_idx=self._top(roots, self.f1_roots))
@@ -525,9 +547,13 @@ class StarMatcher:
         st["entries"] = st.get("entries", 0) + len(self.e_val)
         if collect_hubs:
             # forward values met by the backward stars of 1 / >= 2 distinct targets
-            for name, parts in (("match", self._hub), ("anchor", self._anc)):
-                if parts:
-                    pairs = np.unique(np.concatenate(parts), axis=0)
+            groups = [("anchor", np.concatenate(self._anc)[:, :2])] if self._anc else []
+            if self._hub:
+                h = np.concatenate(self._hub)
+                groups += [(f"matchF{l}", h[h[:, 2] == l][:, :2]) for l in range(4)]
+            for name, pairs in groups:
+                if len(pairs):
+                    pairs = np.unique(pairs, axis=0)
                     _, cnt = np.unique(pairs[:, 0], return_counts=True)
                     st[name + "_vals"] = st.get(name + "_vals", 0) + len(cnt)
                     st[name + "_hubs"] = st.get(name + "_hubs", 0) + int((cnt >= 2).sum())
@@ -546,6 +572,16 @@ class StarMatcher:
                 out[t] = (c, node)
                 lv = st.setdefault("levels", {})
                 lv[c] = lv.get(c, 0) + 1
+                # kind: forward level of the match + residual moves on the path
+                e, rms = int(self.best_e[k]), []
+                while e >= 0:
+                    if self.e_rm[e]:
+                        rms.append(int(self.e_rm[e]))
+                    e = int(self.e_par[e])
+                kind = f"F{int(self.best_lv[k])}" + ("" if not rms else "+res" + "".join(str(r) for r in sorted(rms)))
+                kd = st.setdefault("kinds", {})
+                kd[kind] = kd.get(kind, 0) + 1
+                self.kinds[t] = kind
         st["match_s"] = st.get("match_s", 0.0) + time.perf_counter() - t0
         return out
 
@@ -591,6 +627,7 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, pool_size: int = 40, first_po
         one = puzzle.starting_values[0]
         m.emit("+", one, one, set())
     ocache: dict[int, tuple] = {}  # t -> (cost, node), leaves checked at use
+    okind: dict[int, str] = {}
     since = 10**9  # targets emitted since the last epoch
     epoch_s = 0.0
     mstats: dict = {}
@@ -630,6 +667,7 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, pool_size: int = 40, first_po
                 bounds[t] = c
             res = sm.match_all(rem, bounds=bounds, deadline=end_oracle, collect_hubs=hub_stats)
             ocache.update(res)
+            okind.update(sm.kinds)
             m.keep = set(pool)
             since = 0
             epoch_s = time.perf_counter() - now
@@ -658,6 +696,9 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, pool_size: int = 40, first_po
         stats[src] = stats.get(src, 0) + 1
         h = stats.setdefault("cost_" + src, {})
         h[tree_cost(n)] = h.get(tree_cost(n), 0) + 1
+        if src == "star":
+            h = stats.setdefault("kind_star", {})
+            h[okind[t]] = h.get(okind[t], 0) + 1
         m = _emit_safe(m, n, stats)
         since += 1
         if m.keep:
