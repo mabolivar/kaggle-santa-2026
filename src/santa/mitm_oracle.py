@@ -24,7 +24,9 @@ which is exact for cost <= 3 and covers every shape used to build F1..F3.
     (all four operations, both operand orders);
   * if nothing is found below the bound, residual recursion: for the values
     x of F1..F3 nearest to t, t = x + r or x - r with r = |t - x| priced the
-    same way (depth `depth`).
+    same way. Iterative deepening in `plan`: one residual level first; a
+    second (`depth=2`, `deep_cands` nearest values) for targets above
+    `deep_bits` bits or when the first gave nothing below `deep_if`.
 `plan(t)` turns the best description into an expression node
 (op, left, right, value) whose leaves are pool values, checks it with
 `replay` and returns (tree_cost, node).
@@ -41,6 +43,13 @@ since the pool is fixed). Each round every target is priced by the Planner
 from the live register set and the cheaper of the two plans is emitted.
 Deadlines: oracle pricing stops at `oracle_frac * time_limit` (unpriced
 targets use the Planner only); plain v1 rounds after `time_limit`.
+Levels: F3 is built only when time_limit >= 30 (its build takes 7-30 s);
+otherwise the oracle uses F0..F2. There is no internal v2 guard: the
+portfolio keeps min(policy, v2).
+
+Measured (every 4th practice puzzle, 50 puzzles, all verified; v2 = 12,364):
+time_limit=150 (F3): 10,002 at 37 s/puzzle, peak RSS 1.1 GB;
+time_limit=8 (F2 only): 11,367 at 3.9 s/puzzle.
 """
 from __future__ import annotations
 
