@@ -33,6 +33,7 @@ from .solver import Machine, Planner
 # --------------------------------------------------------------------------- #
 # Features and the learned cost model
 # --------------------------------------------------------------------------- #
+DIVK = 48
 FEATURES = ("one", "rel", "rel2", "near", "div", "logS", "lbase")
 
 
@@ -43,9 +44,9 @@ def features(m: int, Sl: list, logbase: float) -> list:
     k = bisect.bisect_left(Sl, m)
     d = min(abs(m - Sl[k]) if k < len(Sl) else m, abs(m - Sl[k - 1]) if k else m)
     near = math.log2(d + 1) / max(1.0, lm)          # 0 = next to a value in S, 1 = far
-    div = 0.0                                        # largest S divisor, in bits of m
-    for s in reversed(Sl):
-        if 2 <= s < m and m % s == 0:
+    div = 0.0                  # largest divisor among the DIVK largest S values < m, in bits of m
+    for s in reversed(Sl[max(0, k - DIVK):k]):
+        if s >= 2 and m % s == 0:
             div = math.log2(s) / lm
             break
     return [1.0, rel, rel * rel, near, div, math.log2(len(Sl)), logbase / 64.0]
@@ -134,6 +135,7 @@ class FastPlanner(Planner):
             self.logbase = math.log2(max(3, max(S)))
         self.model = model
         self._hc: dict = {}
+        self._logS = math.log2(len(self.Sl))
 
     def h(self, m: int) -> float:
         if self.model is None:
@@ -144,8 +146,27 @@ class FastPlanner(Planner):
             return 1.0
         v = self._hc.get(m)
         if v is None:
-            v = max(2.0, self.model.predict_f(features(m, self.Sl, self.logbase)))
+            v = max(2.0, self._fast(m))
             self._hc[m] = v
+        return v
+
+    def _fast(self, m: int) -> float:
+        """features() . w, computing only the features with a non-zero weight."""
+        w = self.model.w
+        lm = math.log2(m + 1)
+        rel = lm / self.logbase
+        v = w[0] + w[1] * rel + w[2] * rel * rel + w[5] * self._logS + w[6] * self.logbase / 64.0
+        Sl = self.Sl
+        if w[3]:
+            k = bisect.bisect_left(Sl, m)
+            d = min(abs(m - Sl[k]) if k < len(Sl) else m, abs(m - Sl[k - 1]) if k else m)
+            v += w[3] * math.log2(d + 1) / max(1.0, lm)
+        if w[4]:
+            k = bisect.bisect_left(Sl, m)
+            for s in reversed(Sl[max(0, k - DIVK):k]):
+                if s >= 2 and m % s == 0:
+                    v += w[4] * math.log2(s) / lm
+                    break
         return v
 
 
