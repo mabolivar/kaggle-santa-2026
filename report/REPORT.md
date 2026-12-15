@@ -61,7 +61,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | Iter | Date | Policy | Practice score (LB ratio) | Scored total | Kaggle LB | Notes |
 |---|---|---|---:|---:|---:|---|
 | 0 | 2026-12-15 | sample_submission | – | 1,490,379 | – | provided baseline |
-| 1 | 2026-12-15 | v1 greedy + mixed-radix, budget 1000, beam 3 | 52,620 (9.95×) | **253,519** (9.43×) | pending (account identity verification) | 0 failures; 141 s on 4 cores |
+| 1 | 2026-12-15 | v1 greedy + mixed-radix, budget 1000, beam 3 | 52,620 (9.95×) | **253,519** (9.43×) | **253,519** (ref 59926318) | 0 failures; 141 s on 4 cores |
 
 ## 5. Observations / error analysis
 
@@ -86,5 +86,5 @@ v1 on the practice set (score / lower bound, budget 1000):
 - About 40% of targets in the shared, multiplicative and mixed families are exact multiples of another target or starting value (advisor's analysis).
 
 ## 6. Next steps
-1. Get the v1 public score once the account is identity-verified.
+1. ~~Get the v1 public score~~ Done: 253,519 on Kaggle, matching the local verifier exactly.
 2. Add the policy portfolio plus a second policy (cheapest-next ordering), and keep the best program per puzzle.
