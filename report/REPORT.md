@@ -62,7 +62,7 @@ register range, defined sources, positivity, exact division and the value limit.
 |---|---|---|---:|---:|---:|---|
 | 0 | 2026-12-15 | sample_submission | – | 1,490,379 | – | provided baseline |
 | 1 | 2026-12-15 | v1 greedy + mixed-radix, budget 1000, beam 3 | 52,620 (9.95×) | **253,519** (9.43×) | **253,519** (ref 59926318) | 0 failures; 141 s on 4 cores |
-| 2 | 2026-12-15 | portfolio {v1, v2 cheapest-next}, best per puzzle | 49,996 (9.45×) | **239,799** (8.92×) | not submitted | v2 wins 147/200 practice puzzles |
+| 2 | 2026-12-15 | portfolio {v1, v2 cheapest-next}, best per puzzle | 49,996 (9.45×) | **239,799** (8.92×) | **239,799** (ref 59927524) | v2 wins 147/200 practice puzzles |
 
 ## 5. Observations / error analysis
 
