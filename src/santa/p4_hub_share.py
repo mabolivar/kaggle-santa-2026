@@ -10,21 +10,28 @@ targets are priced by the v2 beam Planner anyway) a hub search runs before the
 target is built:
 
 1. Screen (numpy). For every remaining target t, the backward sets w.r.t. the
-   current register values S: B1(t) (+ radix q, r, q+1, a-r), B2(t) = B1(B1(t))
-   and the P-predecessors {u : t = x op u, x in P}. Values that occur for >= 2
-   different targets are candidates, plus target-pair values gcd(ti, tj),
-   |ti - tj|, ti // tj, ti % tj. Screen score = sum over the tagged targets of
-   (price[t] - tag step) - (1 if u in P else 2).
-2. Confirm the best `n_confirm` candidates exactly: build the one-step set of
-   S u {u} incrementally (Planner P + all u op a) and compute the exact cost
-   <= 2 of every tagged target with `Planner.two_step` (optionally the exact
-   level 3 of the P3 table, `level3=True`). Planner.plan tries S, P and
-   two_step first, so this is the same estimator as the beam price for those
-   levels. gain(u) = sum_t max(0, price[t] - steps_t(u)) - price(u), where
-   price(u) is the tree_cost of the witness that is actually emitted (P3 table
-   cost <= K, else the beam plan).
+   current register values S: B1(t) (step 1), radix q/r/q+1/a-r whose partner
+   is in S, B2(t) = B1(B1(t)) and the P-predecessors {u : t = x op u, x in P}
+   (step 2). Per value u: gross = sum over tagged targets of (price[t] - step),
+   minus an estimated hub cost (1 if u in P, 2 if in the F2 cache, else 3).
+   The best `n_confirm` values, plus up to `n_confirm` target-pair values
+   (gcd(ti, tj) > max S, tj - ti, tj // ti, tj % ti; ranked by how many targets
+   they divide or are near), go to confirmation. `single=True` also admits
+   values tagged by one target only (a hub then acts as a meet-in-the-middle
+   plan for that target; its value stays in S for later targets).
+2. Confirm exactly. price(u) = cost of the witness that would be emitted: P3
+   table levels <= min(max_hub_cost, K), else the beam plan (only if
+   max_hub_cost > K); rejected if > `max_hub_cost`. steps_t(u): exact cost <= 2
+   of t from S u {u} (one-step set built incrementally, `Planner.two_step`;
+   optional exact level 3 with `level3=True`). Planner.plan tries S, P and
+   two_step first, so this matches the beam price estimator at those levels.
+   Gain = alt - (price(u) + sum_t steps_t(u)), where alt is the hub-free
+   alternative for the same dependents: build one dependent t* (beam price),
+   then each other dependent from S u {t*} (cost <= 2 if possible, else its
+   beam price), minimised over t*. Without `alt`, two close targets look like a
+   big hub gain (measured: hubs then made results worse).
 3. If the best gain >= `min_gain`, the hub is emitted instead of a target and
-   pinned (persistent pin set, never evicted by LRU while pinned). The targets
+   pinned (persistent pin set, skipped by LRU while pinned). The targets
    with positive saving are its dependents; the pin is released when all of
    them are built or after `pin_rounds` rounds. At most `max_pins` pins live at
    once (48 registers), at most `max_hubs` hubs per puzzle.
@@ -34,8 +41,8 @@ only every 3rd fallback round. The hub phase has its own time budget
 (`hub_frac * time_limit`). Deadlines as in P3 (table rounds until 0.80, v2
 rounds until 0.95, v1 logic afterwards), all measured from one t0.
 
-The gain double-counts (building t1 can make t2 cheap without the hub, and two
-hubs can serve the same targets); prices are recomputed every round.
+Prices are recomputed every round, so two hubs serving the same targets are
+not double-counted across rounds.
 """
 from __future__ import annotations
 
@@ -309,7 +316,7 @@ def _prices(m, pl, rem):
 def _p4_raw(puzzle: Puzzle, K: int, t0: float, time_limit: float, stats: dict, *,
             budget: int = 1000, score_budget: int = 300, beam: int = 3,
             skip_after: int = 3, skip_every: int = 3,
-            min_gain: int = 1, n_confirm: int = 6, level3: bool = False, max_hub_cost: int = 3,
+            min_gain: int = 1, n_confirm: int = 12, level3: bool = False, max_hub_cost: int = 6,
             single: bool = True,
             max_hubs: int = 10, max_pins: int = 8, pin_rounds: int = 12,
             hub_frac: float = 0.25, hub_skip_after: int = 3, hub_skip_every: int = 3) -> Program:
