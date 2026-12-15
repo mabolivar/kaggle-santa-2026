@@ -122,3 +122,24 @@ def plan_virtual(puzzle: Puzzle, policy, R: int = 128, info: dict | None = None)
     prog = policy(vp)
     defs, pos = lift(vp, prog)
     return squeeze(puzzle, defs, pos, info)
+
+
+def solve_virtual(puzzle: Puzzle, policy, R: int = 128) -> Program:
+    """Robust wrapper: plan with R registers, squeeze into puzzle.registers.
+
+    Always returns a program that passes `check_program` on the real puzzle: if the
+    virtual plan fails or cannot be squeezed, the policy's own program on the real
+    puzzle is returned instead (which the caller verifies as usual)."""
+    try:
+        prog = plan_virtual(puzzle, policy, R)
+        if prog is not None:
+            check_program(puzzle, prog)
+            return prog
+    except (Exception, RecursionError):   # noqa: BLE001  (a timeout is a BaseException and passes)
+        pass
+    return policy(puzzle)
+
+
+def vr(policy, R: int = 128):
+    """`Puzzle -> Program` policy: `policy` planned with R virtual registers."""
+    return lambda p: solve_virtual(p, policy, R)

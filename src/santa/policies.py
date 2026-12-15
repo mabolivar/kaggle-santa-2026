@@ -22,6 +22,7 @@ from .p4_hub_share import solve as p4_hub_share
 from .p5_pulse_order import solve as p5_pulse_order
 from .p6_pulse_target import solve as p6_pulse_target
 from .solver import solve as greedy_radix
+from .virtual_registers import vr
 
 Policy = Callable[[Puzzle], Program]
 
@@ -46,4 +47,15 @@ POLICIES: dict[str, Policy] = {
     "mitm_f3": lambda p: mitm_oracle(p, time_limit=150.0),     # with F3, ~37 s/puzzle, ~1.1 GB
     "mitm_fast": lambda p: mitm_fast(p, time_limit=30.0, rebuilds=2),  # numba F3 + 2 pool rebuilds, ~6.6 s/puzzle
     "star_match": lambda p: star_match(p, time_limit=8.0),  # forward/backward star + nearest-value residual, ~5 s/puzzle
+    # plan with R virtual registers, squeeze into 48 (report/public_notebooks.md 4.2); falls back to
+    # the policy's own 48-register program when the squeeze fails
+    "learned_v2_vr96": vr(learned_v2, 96),
+    "v2_vr96": vr(lambda p: cheapest_next(p, budget=1000, score_budget=300, beam=3), 96),
+    "p5_vr96": vr(lambda p: p5_pulse_order(p, time_limit=8.0, table_K=3), 96),
+    "learned_v2_vr128": vr(learned_v2, 128),
+    "v2_vr128": vr(lambda p: cheapest_next(p, budget=1000, score_budget=300, beam=3), 128),
+    "p5_vr128": vr(lambda p: p5_pulse_order(p, time_limit=8.0, table_K=3), 128),
+    "learned_v2_vr160": vr(learned_v2, 160),
+    "v2_vr160": vr(lambda p: cheapest_next(p, budget=1000, score_budget=300, beam=3), 160),
+    "p5_vr160": vr(lambda p: p5_pulse_order(p, time_limit=8.0, table_K=3), 160),
 }
