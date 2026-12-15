@@ -26,7 +26,8 @@ from dataclasses import dataclass, field
 
 from .io import Instruction, Program, Puzzle
 
-Node = "int | tuple"  # leaf: int value in S; inner: (op, left, right, value)
+# Expression node: a leaf is an int value already in S; an inner node is
+# (op, left, right, value).
 
 
 # --------------------------------------------------------------------------- #
@@ -107,44 +108,42 @@ class Machine:
         return v
 
     def emit_tree(self, node) -> int:
-        pinned = set(_leaves(node))
-        return self._emit(node, pinned)
+        """Emit an expression DAG. Values stay pinned only while still needed."""
+        uses: dict[int, int] = {}
+        seen: set[int] = set()
 
-    def _emit(self, node, pinned: set) -> int:
+        def count(n):
+            if isinstance(n, int) or n[3] in seen:
+                return
+            seen.add(n[3])
+            for child in (n[1], n[2]):
+                cv = child if isinstance(child, int) else child[3]
+                uses[cv] = uses.get(cv, 0) + 1
+                count(child)
+
+        count(node)
+        pinned = {v for v in uses if v in self.where}  # leaves
+        return self._emit(node, pinned, uses)
+
+    def _emit(self, node, pinned: set, uses: dict) -> int:
         if isinstance(node, int):
             assert node in self.where, node
             return node
-        op, left, right, _ = node
-        a = self._emit(left, pinned)
+        op, left, right, value = node
+        if value in self.where:  # shared sub-expression already computed
+            return value
+        a = self._emit(left, pinned, uses)
         pinned.add(a)
-        b = self._emit(right, pinned)
+        b = self._emit(right, pinned, uses)
         pinned.add(b)
         v = self.emit(op, a, b, pinned)
-        pinned.add(v)
+        for c in (a, b):
+            uses[c] -= 1
+            if uses[c] <= 0:
+                pinned.discard(c)
+        if uses.get(v, 0) > 0:
+            pinned.add(v)
         return v
-
-
-def _leaves(node):
-    if isinstance(node, int):
-        yield node
-    else:
-        yield from _leaves(node[1])
-        yield from _leaves(node[2])
-
-
-def _cost(node) -> int:
-    """Number of instructions; shared identical sub-trees counted once."""
-    seen = set()
-
-    def rec(n):
-        if isinstance(n, int):
-            return 0
-        if n[3] in seen:
-            return 0
-        seen.add(n[3])
-        return 1 + rec(n[1]) + rec(n[2])
-
-    return rec(node)
 
 
 # --------------------------------------------------------------------------- #
@@ -229,13 +228,15 @@ class Planner:
             return node
         return self._search(t)[1]
 
-    def _search(self, n: int):
+    def _search(self, n: int, depth: int = 0):
         if n in self.S:
             return 0, n
         if n in self.P:
             return 1, self.P[n]
         if n in self.memo:
             return self.memo[n]
+        if depth > 200:
+            raise RecursionError("search depth cap")
         self.budget -= 1
         cands = []
         h = self.h
@@ -243,7 +244,8 @@ class Planner:
         for a in self.Sl:
             if a < n:
                 d = n - a
-                cands.append((1 + h(d), "add", a, d))
+                if d <= n // 2 or d in self.S or d in self.P:
+                    cands.append((1 + h(d), "add", a, d))
                 if a >= 2:
                     q, r = divmod(n, a)
                     if q >= 2:
@@ -253,7 +255,7 @@ class Planner:
                             cands.append((h(q + 1) + 2 + h(s), "mulsub", a, (q + 1, s)))
             elif a > n:
                 d = a - n
-                if d < n:
+                if d <= n // 2 or d in self.S or d in self.P:
                     cands.append((1 + h(d), "sub", a, d))
         # always-available fallbacks: halving / +1 (guarantee termination)
         if n % 2 == 0:
@@ -266,31 +268,31 @@ class Planner:
         best = None
         for _, kind, a, arg in cands[:k]:
             if kind == "dbl":
-                c, sub = self._search(arg)
+                c, sub = self._search(arg, depth + 1)
                 cost, node = c + 1, ("+", sub, sub, n)
             elif kind == "inc":
-                c, sub = self._search(arg)
-                c1, n1 = self._search(1)
+                c, sub = self._search(arg, depth + 1)
+                c1, n1 = self._search(1, depth + 1)
                 cost, node = c + c1 + 1, ("+", sub, n1, n)
             elif kind == "add":
-                c, sub = self._search(arg)
+                c, sub = self._search(arg, depth + 1)
                 cost, node = c + 1, ("+", a, sub, n)
             elif kind == "sub":
-                c, sub = self._search(arg)
+                c, sub = self._search(arg, depth + 1)
                 cost, node = c + 1, ("-", a, sub, n)
             elif kind == "mul":
                 q, r = arg
-                cq, nq = self._search(q)
+                cq, nq = self._search(q, depth + 1)
                 prod = ("*", nq, a, a * q) if r else ("*", nq, a, n)
                 if r:
-                    cr, nr = self._search(r)
+                    cr, nr = self._search(r, depth + 1)
                     cost, node = cq + cr + 2, ("+", prod, nr, n)
                 else:
                     cost, node = cq + 1, prod
             else:  # mulsub
                 q, s = arg
-                cq, nq = self._search(q)
-                cs, ns = self._search(s)
+                cq, nq = self._search(q, depth + 1)
+                cs, ns = self._search(s, depth + 1)
                 cost, node = cq + cs + 2, ("-", ("*", nq, a, a * q), ns, n)
             if best is None or cost < best[0]:
                 best = (cost, node)
@@ -303,7 +305,7 @@ class Planner:
 # --------------------------------------------------------------------------- #
 def solve(puzzle: Puzzle, budget: int = 3000, beam: int = 3) -> Program:
     m = Machine(puzzle)
-    if max(puzzle.starting_values) < 2:  # only 1s: make a 2 so radix steps exist
+    if max(puzzle.starting_values) < 2 and puzzle.value_limit >= 2:  # only 1s: make a 2 so radix steps exist
         one = puzzle.starting_values[0]
         m.emit("+", one, one, set())
 
@@ -316,7 +318,7 @@ def solve(puzzle: Puzzle, budget: int = 3000, beam: int = 3) -> Program:
         if quick:
             for t in quick:
                 if t in m.remaining:
-                    node = Planner(m.values, puzzle.value_limit).plan(t)
+                    node = Planner(m.values, puzzle.value_limit, budget=budget, beam=beam).plan(t)
                     m.emit_tree(node)
             continue
         t = next(t for t in order if t in m.remaining)

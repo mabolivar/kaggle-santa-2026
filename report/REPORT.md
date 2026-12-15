@@ -46,20 +46,43 @@ register range, defined sources, positivity, exact division and the value limit.
   - Otherwise, a bounded beam search over `t = a·q + r`, `t = a·(q+1) − s`, `t = a ± d`, halving, and +1. Here `a ∈ S` acts as the radix, and the search recurses on q, r, s and d.
 - **Registers:** LRU eviction, with the leaves of the expression being emitted pinned.
 
-### 3.3 Policies to add next
-- [ ] Policy portfolio: run several policies per puzzle and keep the shortest valid program.
-- [ ] (next) …
+### 3.3 Safety net
+- Each puzzle runs under a timeout, and any exception is caught. A puzzle with no valid program falls back to the sample program (`--keep-best`).
+- The written CSV is reloaded from disk and fully re-scored before it is submitted.
+
+### 3.4 Policies to add next
+- [ ] Policy portfolio: `POLICIES: dict[name, solve_fn]`. Run them all per puzzle, keep the shortest valid program, and log (id, family, policy, length, seconds).
+- [ ] Cheapest-next ordering: each round, build the remaining target that's cheapest to reach from the current values, instead of the smallest.
+- [ ] Reusable radix table: build pinned powers B, B², B³ and small digits once, then build each target with Horner (aimed at independent and mixed).
+- [ ] Dead-code cleanup: drop instructions whose results are never used and that don't cover a target.
 
 ## 4. Results log
 
 | Iter | Date | Policy | Practice score (LB ratio) | Scored total | Kaggle LB | Notes |
 |---|---|---|---:|---:|---:|---|
 | 0 | 2026-12-15 | sample_submission | – | 1,490,379 | – | provided baseline |
-| 1 | 2026-12-15 | v1 greedy + mixed-radix | TBD | TBD | TBD | first submission |
+| 1 | 2026-12-15 | v1 greedy + mixed-radix, budget 1000, beam 3 | 52,620 (9.95×) | **253,519** (9.43×) | pending (account identity verification) | 0 failures; 141 s on 4 cores |
 
 ## 5. Observations / error analysis
-- Per-family ratios (score / lower bound) on the practice set: see §4 notes.
+
+v1 on the practice set (score / lower bound, budget 1000):
+
+| Family | Score | Lower bound | Ratio |
+|---|---:|---:|---:|
+| independent | 19,416 | 1,307 | 14.86 |
+| mixed | 15,724 | 1,356 | 11.60 |
+| shared | 11,777 | 1,428 | 8.25 |
+| multiplicative | 5,652 | 1,161 | 4.87 |
+| tiny | 51 | 36 | 1.42 |
+
+- Raising the search budget helps little (100 → 1000 gives -2.3%). The gains have to come from new policies, not from more search.
+- `independent` and `mixed` are the worst. Targets there are unrelated large numbers, so each one is built nearly from scratch.
+- The advisor review found and fixed three bugs in v1:
+  - an unbounded `a + d` recursion;
+  - exponential re-walking of shared sub-expressions when emitting;
+  - intermediates that were never unpinned, which could exhaust the 48 registers.
+- About 40% of targets in the shared, multiplicative and mixed families are exact multiples of another target or starting value (advisor's analysis).
 
 ## 6. Next steps
-1. Address the advisor's review findings.
-2. Add a new policy and keep the best program per puzzle.
+1. Get the v1 public score once the account is identity-verified.
+2. Add the policy portfolio plus a second policy (cheapest-next ordering), and keep the best program per puzzle.
