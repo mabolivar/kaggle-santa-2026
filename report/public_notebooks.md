@@ -25,7 +25,10 @@ programs only.
    registers") and fit into 48 registers afterwards with a separate allocator; (b) a backward quotient/remainder
    beam over an exact 2-step dictionary of those leaves; (c) post-optimisation on the *value set* with exact
    meet-in-the-middle repair and **plateau acceptance**, instead of our strict-improvement re-planning.
-4. **Proofs of concept (section 4).** [filled in below]
+4. **Proofs of concept (section 4), 8 puzzles of 127–244 instructions, single process.**
+   Value-set LNS on v11: 1,520 → 1,455 (**−4.3%** in 60 s per puzzle, Python); re-running our `improve` on v11
+   gives 1,513 (−0.5%). Virtual registers on `cheapest_next`: 2,021 at 48 registers → 1,651 planned with 128 and
+   squeezed back into 48 (**−18.3%**, every plan fitted without a single rebuild).
 
 ## 1. Notebook by notebook
 
@@ -336,15 +339,15 @@ additive without care.
 |---:|---|---|---|---|
 | 1 | **Value-set LNS: private-cone cut, exact ≤ 3-new-value regrow over all pair results, plateau + small uphill acceptance, reset** (Barbarich, elfopt, triwalk) | replaces `path_relinking.replan_pass` / `descend`; `scripts/improve.py` calls it instead | see §4; the public ladder gives −13% from 143k; from our 180k, where programs are far from locally tight, more | PoC exists (`value_lns.py`). 1–2 days for a numba/C++ inner loop (target 10^4 moves/s) |
 | 2 | **Dictionary beam constructor with wide leaves**: leaves = starts + scaffold + targets + recent + small values (72–88), exact 2-step dictionary, backward `q·a ± r` beam ranked by `cost + 0.18·log2(residual)`; choose among near-best recipes by distinct new values | new policy next to `mitm_fast` (reuse its numba level sets as the dictionary); replaces `Planner` in the forward part of `bd_*` | their single setting: 174k; with order portfolio 164k. For us: 188k → ≈ 165–170k before LNS | 2–3 days (numba) |
-| 3 | **Virtual registers + squeeze**: plan with 96–128 registers, then allocate into 48 (exact last-use schedule, else Belady with rebuild, then order search) | `virtual_registers.py` (PoC) wraps any policy; `Machine` already reads `puzzle.registers`; extends `realise` | their step: −9% (165.5k → 150.7k). §4 measures it on `bd_search` | 0.5 day to wire into `scripts/solve.py`; 1 day for an order annealer |
+| 3 | **Virtual registers + squeeze**: plan with 96–128 registers, then allocate into 48 (exact last-use schedule, else Belady with rebuild, then order search) | `virtual_registers.py` (PoC) wraps any policy; `Machine` already reads `puzzle.registers`; extends `realise` | their step: −9% (165.5k → 150.7k). §4.2: −18% on `cheapest_next` | 0.5 day to wire into `scripts/solve.py`; 1 day for an order annealer |
 | 4 | **Lookahead and order portfolio**: 6–8 cheapest candidates, keep min `own + 0.4 × remaining`; six target orders per puzzle | extends `cheapest_next` / P5 once (2) exists | −3% (orders), −3% (lookahead) | 1 day |
 | 5 | **Scaffold**: powers of two by squaring, small odd constants, squares on single-start puzzles; values already held are free leaves | pre-pass in the new constructor | −1% to −2%, concentrated in the first target | 0.5 day |
 | 6 | **Recipe recombination by CP-SAT** over the union of all our programs' values and every one-operation relation among them, lazy cycle cuts | replaces `relink`; `closure`/`realise` reused | −2% to −3% below 150 instructions once the pool shares structure (after 1–3) | 2 days; needs OR-tools |
 | 7 | **Deeper regrow shapes**: near-miss `T = X·Y ± R` with Y a sorted neighbour of T/X; Horner chain `((s∘c)∘b)∘a`; joint destroy of a helper with all its consumers | new cases in `value_lns.regrow` | −1% to −2% | 1–2 days |
 | 8 | **Multi-lineage polishing and fresh restarts**: run (1) on several different programs per puzzle (within 8% of the best, < 70% shared values), restart often | extends `improve`'s pool logic | −0.5% to −1% | 0.5 day |
 
-**Order of work.** (1) first because it is already written and measured; (3) next because it is half a day and
-feeds (1) with better and more diverse starts; then (2), which is where the remaining 20–30k sits.
+**Order of work.** (3) first: half a day, the largest measured gain, and it feeds (1) with better starts; then
+(1), already written; then (2), which is where the remaining 20–30k sits.
 
 **What is realistic.** "100×" cannot mean the score: the proven lower bound is 29.7k and the best anyone has is
 119.8k, so the whole remaining headroom from 180k is at most ≈ 1.5×. Read as "reach the top":
@@ -360,4 +363,73 @@ feeds (1) with better and more diverse starts; then (2), which is where the rema
 
 ## 4. Proofs of concept
 
-[results below]
+Two new files, no existing file changed: `src/santa/value_lns.py` (idea 1) and `src/santa/virtual_registers.py`
+(idea 3). Sample: `scored_0037, 0073, 0173, 0273, 0337, 0437, 0673, 0737` (the ids ending in 37 / 73 with a v11
+length of at least 100; none was used to design `path_relinking`). One process, niced, on a machine whose 4 cores
+were busy, so the time-limited numbers are pessimistic. Every program was checked with
+`santa.verify.check_program` on the real 48-register puzzle. "Public" is the length in the 124,833 file, for
+reference only.
+
+### 4.1 Value-set LNS against our current post-optimiser, both starting from v11
+
+| Puzzle | Public | v11 | `path_relinking.improve` again (60 s limit) | `value_lns.improve` (60 s) | LNS moves / accepted / unschedulable |
+|---|---:|---:|---:|---:|---|
+| scored_0037 | 187 | 244 | 241 | **234** | 3,074 / 856 / 34 |
+| scored_0073 | 108 | 141 | 141 | **133** | 14,295 / 5,090 / 0 |
+| scored_0173 | 166 | 240 | 240 | **235** | 3,175 / 820 / 61 |
+| scored_0273 | 166 | 227 | 225 | **223** | 4,010 / 1,149 / 52 |
+| scored_0337 | 107 | 143 | 143 | **134** | 12,571 / 4,471 / 0 |
+| scored_0437 | 121 | 204 | 202 | **186** | 6,502 / 1,909 / 52 |
+| scored_0673 | 152 | 194 | 194 | **189** | 6,229 / 1,813 / 20 |
+| scored_0737 | 100 | 127 | 127 | **121** | 20,995 / 7,842 / 0 |
+| **Total** | 1,107 | 1,520 | 1,513 (−0.5%) | **1,455 (−4.3%)** | |
+
+- `improve` stops by itself after 1–14 s: v11 is already its local optimum. The LNS is still improving at 60 s.
+- 99% of accepted moves are equal-length (plateau) moves; the gains come out of that walk, as the public authors
+  say.
+- Speed is 50–350 moves/s in Python + numpy; the public C++ engines run 100–1,000× more moves. The 200+ programs
+  get only ≈ 3,000 moves in 60 s and gain least, so the −4.3% is a floor for this operator, not its level.
+
+### 4.2 Virtual registers on a forward policy (`cheapest_next`, budget 300 / 100)
+
+| Puzzle | 48 registers | plan 72 → 48 | plan 96 → 48 | plan 128 → 48 | LNS 30 s on the 48 plan | LNS 30 s on the 96 plan |
+|---|---:|---:|---:|---:|---:|---:|
+| scored_0037 | 328 | 303 | 288 | 269 | 305 | 281 |
+| scored_0073 | 173 | 159 | 152 | 146 | 153 | 134 |
+| scored_0173 | 325 | 298 | 276 | 260 | 292 | 260 |
+| scored_0273 | 297 | 285 | 253 | 245 | 268 | 243 |
+| scored_0337 | 179 | 152 | 145 | 142 | 142 | 135 |
+| scored_0437 | 297 | 299 | 249 | 244 | 249 | 231 |
+| scored_0673 | 254 | 227 | 215 | 205 | 211 | 205 |
+| scored_0737 | 168 | 150 | 144 | 140 | 128 | 132 |
+| **Total** | 2,021 | 1,873 (−7.3%) | 1,722 (−14.8%) | **1,651 (−18.3%)** | 1,748 | 1,621 |
+
+- All 24 virtual plans were scheduled into 48 registers by the exact last-use scheduler (`realise`) with **zero
+  rebuilds**: the extra registers are used as a memory of potential operands, not as live width. This reproduces
+  konbu17's observation, and the gain is twice his −9%, because our Planner is weaker with few leaves.
+- It costs no time (0.4–1.6 s per puzzle either way) and has not saturated at 128.
+- The weakest policy we have, in one configuration and 1.5 s, lands at 1,651 against 1,520 for v11 (a 14-policy
+  portfolio plus R&R). With 30 s of LNS the 96-register plans reach 1,621.
+- **It does not transfer to `bd_search` as is.** With `cap` raised alongside the registers its plans get 12%
+  shorter (1,747 → 1,539 on the same puzzles) but hold 60–73 values *live*, and the Belady fallback then
+  thrashes (243 → 553–698 instructions on scored_0037). For `bd_*`, raise the registers only for the forward /
+  residual Planner and keep `cap` ≤ 44, or add a width-minimising scheduler first.
+
+### 4.3 What the two results say together
+
+- The construction gap is confirmed as a *leaf-set* problem: giving the same Planner 128 remembered values
+  instead of 48 is worth −18%.
+- The post-optimisation gap is confirmed as an *acceptance and repair* problem: same representation as our R&R,
+  exact pair-table repair plus plateau moves, −4.3% where R&R finds −0.5%.
+- Neither closes the gap alone. A rough projection for the scored set: virtual registers on every forward policy
+  and on the Planner inside `bd_*` / `mitm_fast` (188k → ≈ 160–170k), then a compiled LNS for 30–60 s per
+  puzzle (a further −8% to −12%) gives **≈ 145–155k**. Getting below 140k needs the dictionary beam (idea 2).
+
+### 4.4 Recommended next step
+
+1. Wire `virtual_registers.plan_virtual` into `scripts/solve.py` for `v2_cheapest_next`, `learned_v2`,
+   `p5_pulse_order` and `p6` at R = 96, 128, 192 and keep the per-puzzle best (half a day; expected 188k →
+   below 170k on its own, since those policies currently lose to `bd_search` only by 10–20%).
+2. Run `value_lns.improve` from `scripts/improve.py` in place of `path_relinking.improve` (expected −4% to −6%
+   at 60 s per puzzle in Python; −10% or more once the move loop is compiled).
+3. Then build the dictionary beam constructor.
