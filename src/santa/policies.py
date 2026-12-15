@@ -12,6 +12,7 @@ from typing import Callable
 from .io import Program, Puzzle
 from .cheapest_next import solve as cheapest_next
 from .p3_backward_budget import solve as p3_backward_budget
+from .p4_hub_share import solve as p4_hub_share
 from .p5_pulse_order import solve as p5_pulse_order
 from .p6_pulse_target import solve as p6_pulse_target
 from .solver import solve as greedy_radix
@@ -27,4 +28,6 @@ POLICIES: dict[str, Policy] = {
     "p3_backward_budget": lambda p: p3_backward_budget(p, K=4, time_limit=4.0, compare_v2=False),
     # target-order search; its incumbent starts from v2, so it is never worse than v2
     "p5_pulse_order": lambda p: p5_pulse_order(p, time_limit=4.0),
+    # ~equal to P3 on practice; registered so it can be run on its own (--policies p4_hub_share)
+    "p4_hub_share": lambda p: p4_hub_share(p, K=4, time_limit=4.0, compare_v2=False),
 }

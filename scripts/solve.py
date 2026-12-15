@@ -71,6 +71,9 @@ def main():
                     help="existing submission; keep its program when it is shorter")
     a = ap.parse_args()
 
+    unknown = [n for n in a.policies.split(",") if n not in POLICIES]
+    if unknown:
+        sys.exit(f"unknown policies {unknown}; registered: {list(POLICIES)}")
     puzzles = load_puzzles(a.puzzles)[: a.limit]
     t0 = time.time()
     with Pool(a.workers) as pool:
