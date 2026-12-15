@@ -11,6 +11,7 @@ from typing import Callable
 
 from .io import Program, Puzzle
 from .backward_demand import solve_best as backward_demand
+from .bd_mitm import solve as bd_mitm, SEARCH_CONFIGS
 from .cheapest_next import solve as cheapest_next
 from .mitm_oracle import solve as mitm_oracle
 from .p3_backward_budget import solve as p3_backward_budget
@@ -39,5 +40,6 @@ POLICIES: dict[str, Policy] = {
     "learned_v2": learned_v2,
     # meet-in-the-middle oracle over stored level sets (exactness_analysis.md experiment 1)
     "mitm_8s": lambda p: mitm_oracle(p, time_limit=8.0),       # F0-F2 only, ~4 s/puzzle
+    "bd_search": lambda p: bd_mitm(p, configs=SEARCH_CONFIGS, time_limit=60.0),  # 13 backward-demand configs, ~1 s/puzzle
     "mitm_f3": lambda p: mitm_oracle(p, time_limit=150.0),     # with F3, ~37 s/puzzle, ~1.1 GB
 }
