@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Callable
 
 from .io import Program, Puzzle
+from .backward_demand import solve_best as backward_demand
 from .cheapest_next import solve as cheapest_next
 from .p3_backward_budget import solve as p3_backward_budget
 from .p4_hub_share import solve as p4_hub_share
@@ -30,4 +31,6 @@ POLICIES: dict[str, Policy] = {
     "p5_pulse_order": lambda p: p5_pulse_order(p, time_limit=8.0, table_K=3),
     # ~equal to P3 on practice; registered so it can be run on its own (--policies p4_hub_share)
     "p4_hub_share": lambda p: p4_hub_share(p, K=4, time_limit=4.0, compare_v2=False),
+    # backward demand-set search (bidirectional_pulse_analysis.md idea 1)
+    "bd_backward_demand": lambda p: backward_demand(p, time_limit=8.0),
 }
