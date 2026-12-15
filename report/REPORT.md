@@ -67,6 +67,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 4 | 2026-12-15 | v3 + P4 `p4_hub_share` run alone, shorter program kept | – | **230,777** (8.58×) | **230,777** (ref 59931207) | P4 alone: 238,306; shorter than v3 on 256 puzzles. 3 P4 timeouts (scored_0279/0647/0982 overran the 30 s hard limit despite the 4 s internal deadline; v3 kept) |
 | 6 | 2026-12-15 | v4 + `bd_backward_demand` (backward demand-set search, [bidirectional_pulse_analysis.md](bidirectional_pulse_analysis.md) idea 1) | – | **210,608** (7.83×) | **210,608** (ref 59934222) | bd alone: 216,070 at 0.26 s/puzzle (better than the whole v4 portfolio); shorter than v4 on 523 puzzles |
 | 7 | 2026-12-15 | v6 + run of P5 (8 s, table_K=3) and fixed P4, shorter program kept | P5 @ 8 s: 11,709 on the 50-puzzle subset | **210,375** (7.82×) | see the Kaggle log | P5 alone 234,218, P4 alone 243,408; 83 puzzles improved over v6 |
+| 8 | 2026-12-15 | v7 + `learned_v2` (user's pair-oracle idea: learned 7-weight cost model replacing the Planner's ranking heuristic, [pair_oracle.md](pair_oracle.md)) | 11,256 (−9.0% vs v2, held-out) | **207,934** (7.73×) | **207,934** (ref 59935654) | learned_v2 alone 221,699 at 2.5 s/puzzle; shorter than v7 on 327 puzzles |
 
 ## 5. Observations / error analysis
 
@@ -125,6 +126,10 @@ Designs: [`pulse_strategies.md`](pulse_strategies.md). Single-policy results on 
 - [`exactness_analysis.md`](exactness_analysis.md): a component-by-component audit. Full exactness is out of reach except on the tiny family, which is already optimal. The arc set, not the search, is the bottleneck. The old P5 dominance label was unsound and is now fixed: sound, score-neutral, and it explores twice as many states.
 - [`bidirectional_pulse_analysis.md`](bidirectional_pulse_analysis.md), from Cabrera et al. 2020: the paper's backward direction carries over as a search over *demand sets*. It repeatedly replaces the largest needed value v with `u·q ± r`, where u is another needed value, so that large targets are built from each other. The number of live demands is capped (the register resource). The small residual demands are built forwards.
 - Result: the largest single gain so far (−8.7%), from changing how targets are built rather than searching harder.
+
+### Iteration 5: learned oracle and meet-in-the-middle oracle
+- `learned_v2` (user's pair-oracle idea): raw operand pairs don't transfer between puzzles, so the map is abstracted into a learned cost model with 7 weights (relative size, closeness to a held value, divisibility). It's fitted on practice puzzles, so the scored set isn't used. It gives −9.0% vs v2 on held-out practice puzzles, and is the first gain on the independent and mixed families.
+- `mitm_f3` (exactness experiment 1): sorted level sets F0–F3 for a frozen pool of 40 values, splits `x op y` searched cheapest first, with residual recursion. On the 50-puzzle subset it scores 10,002, −19.1% vs v2 and −14.6% vs P5 at 8 s, at about 37 s/puzzle and 1.1 GB. Without F3 (`mitm_8s`) it scores 11,367 at 3.9 s/puzzle. The bottleneck is numpy speed when building F3.
 
 ## 6. Next steps
 1. ~~Get the v1 public score~~ Done: 253,519 on Kaggle, matching the local verifier exactly.
