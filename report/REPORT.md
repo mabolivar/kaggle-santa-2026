@@ -13,7 +13,7 @@
 
 | Reference point | Score |
 |---|---:|
-| Trivial lower bound (1 instruction per new target) | 26,902 |
+| Trivial lower bound (1 instruction per new target) | 26,898 |
 | Public leaderboard top (mid-Dec 2026) | ~124k |
 | `sample_submission.csv` baseline | 1,490,379 |
 
@@ -44,14 +44,14 @@ register range, defined sources, positivity, exact division and the value limit.
   - 1 step: `a op b`.
   - 2 steps: `x op c`, where x is a one-step value.
   - Otherwise, a bounded beam search over `t = a·q + r`, `t = a·(q+1) − s`, `t = a ± d`, halving, and +1. Here `a ∈ S` acts as the radix, and the search recurses on q, r, s and d.
-- **Registers:** LRU eviction, with the leaves of the expression being emitted pinned.
+- **Registers:** LRU eviction. The leaves and intermediates of the expression being emitted stay pinned until their last use.
 
 ### 3.3 Safety net
 - Each puzzle runs under a timeout, and any exception is caught. A puzzle with no valid program falls back to the sample program (`--keep-best`).
 - The written CSV is reloaded from disk and fully re-scored before it is submitted.
 
 ### 3.4 Policies to add next
-- [ ] Policy portfolio: `POLICIES: dict[name, solve_fn]`. Run them all per puzzle, keep the shortest valid program, and log (id, family, policy, length, seconds).
+- [x] Policy portfolio: `santa.policies.POLICIES` maps a name to a solve function. `scripts/solve.py` runs every policy per puzzle (each under the timeout), keeps the shortest valid program, and reports which policy won each puzzle. For now, v1 is the only policy.
 - [ ] Cheapest-next ordering: each round, build the remaining target that's cheapest to reach from the current values, instead of the smallest.
 - [ ] Reusable radix table: build pinned powers B, B², B³ and small digits once, then build each target with Horner (aimed at independent and mixed).
 - [ ] Dead-code cleanup: drop instructions whose results are never used and that don't cover a target.
@@ -77,10 +77,12 @@ v1 on the practice set (score / lower bound, budget 1000):
 
 - Raising the search budget helps little (100 → 1000 gives -2.3%). The gains have to come from new policies, not from more search.
 - `independent` and `mixed` are the worst. Targets there are unrelated large numbers, so each one is built nearly from scratch.
-- The advisor review found and fixed three bugs in v1:
+- The code review found these problems in v1 (fixed in c8c6835):
+  - no per-puzzle error handling, so a single crash aborted the whole run;
   - an unbounded `a + d` recursion;
   - exponential re-walking of shared sub-expressions when emitting;
-  - intermediates that were never unpinned, which could exhaust the 48 registers.
+  - intermediates that were never unpinned, which could exhaust the 48 registers;
+  - a `1 + 1` step emitted without checking it against `value_limit`.
 - About 40% of targets in the shared, multiplicative and mixed families are exact multiples of another target or starting value (advisor's analysis).
 
 ## 6. Next steps

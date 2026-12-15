@@ -16,10 +16,15 @@ kaggle competitions download santa-2026 -p data && unzip -o data/santa-2026.zip 
 python scripts/solve.py --puzzles data/practice_puzzles.csv
 
 # build + verify a submission for the scored puzzles
-python scripts/solve.py --puzzles data/puzzles.csv --out submissions/v1.csv
+python scripts/solve.py --puzzles data/puzzles.csv --keep-best data/sample_submission.csv --out submissions/v1.csv
 
 # submit
 kaggle competitions submit santa-2026 -f submissions/v1.csv -m "v1 greedy mixed-radix"
 ```
+
+## Adding a policy
+
+A policy is a function `Puzzle -> Program`. Register it in `src/santa/policies.py`.
+`scripts/solve.py` runs every registered policy on each puzzle (or the ones named with `--policies a,b`), keeps the shortest valid program, and reports how many puzzles each policy won.
 
 `scripts/solve.py` replays every program with `src/santa/verify.py` before writing, so a written CSV is valid.
