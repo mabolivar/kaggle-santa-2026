@@ -124,7 +124,8 @@ def _leaves(node, acc=None) -> set:
 class MitmOracle:
     def __init__(self, pool, limit: int, levels: int = 3, f3_cap: int = 150_000_000,
                  near: int = 6, depth: int = 2, max_hits: int = 8, f3f3: bool = True,
-                 sub_cap: int = 4000, deep_bits: int = 52):
+                 sub_cap: int = 4000, deep_bits: int = 52, deep_cands: int = 12,
+                 deep_if: int = 11):
         t0 = time.perf_counter()
         self.pool = set(int(v) for v in pool)
         self.L = int(limit)
@@ -134,6 +135,8 @@ class MitmOracle:
         self.f3f3 = f3f3
         self.sub_cap = sub_cap
         self.deep_bits = deep_bits
+        self.deep_cands = deep_cands
+        self.deep_if = deep_if
         self.pl = Planner(self.pool, self.L, budget=1)
         S = np.array(sorted(self.pool), dtype=np.int64)
         F1 = np.array(sorted(self.pl.P), dtype=np.int64)
@@ -263,6 +266,8 @@ class MitmOracle:
                     if x != t:
                         cands.append((abs(t - x), kx, x))
             cands.sort()
+            if depth >= 2:
+                cands = cands[:self.deep_cands]
             for _, kx, x in cands:
                 b = best[0] if best else bound
                 if kx + 1 >= b:
@@ -298,7 +303,13 @@ class MitmOracle:
     def plan(self, t: int, bound: int = _INF):
         """(tree_cost, node) for a verified plan cheaper than `bound`, else None."""
         t = int(t)
-        res = self.cost(t, bound, self.depth if t.bit_length() > self.deep_bits else min(1, self.depth))
+        # iterative deepening: one residual level first, a second one only for
+        # large targets or when the first found nothing cheap
+        res = self.cost(t, bound, min(1, self.depth))
+        if self.depth >= 2 and (t.bit_length() > self.deep_bits or res is None or res[0] >= self.deep_if):
+            r2 = self.cost(t, bound if res is None else res[0], self.depth)
+            if r2 is not None:
+                res = r2
         if res is None:
             return None
         node = self.build(int(t), res[1])
@@ -345,7 +356,8 @@ def solve(puzzle: Puzzle, time_limit: float = 8.0, pool_size: int = 40, oracle_f
     hard = t0 + time_limit
     if stats is None:
         stats = {}
-    oracle_kw = oracle_kw or {}
+    oracle_kw = dict(oracle_kw or {})
+    oracle_kw.setdefault("levels", 3 if time_limit >= 30 else 2)  # F3 build alone takes 7-30 s
     m = PoolMachine(puzzle)
     L = puzzle.value_limit
     if max(puzzle.starting_values) < 2 and L >= 2:
