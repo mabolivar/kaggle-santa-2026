@@ -118,7 +118,8 @@ def _planner_plus(pl: Planner, u: int, limit: int) -> Planner:
 # --------------------------------------------------------------------------- #
 # hub search
 # --------------------------------------------------------------------------- #
-def _screen(rem, price, S_arr, P_arr, limit, Sset, P, use_b2=True, use_pp=True, top=12):
+def _screen(rem, price, S_arr, P_arr, limit, Sset, P, use_b2=True, use_pp=True, top=12,
+            f2hits=None, min_count_one=True):
     """Candidate hubs with a screen score; returns [(score, u, {t: step})]."""
     vals, tags, steps = [], [], []
     nS = len(S_arr)
@@ -167,7 +168,9 @@ def _screen(rem, price, S_arr, P_arr, limit, Sset, P, use_b2=True, use_pp=True, 
     sav = np.maximum(0, pr[T] - St)
     score = np.bincount(grp, weights=sav)
     uv = V[start]
-    ok = (cnt >= 2) & (uv > 0) & (uv <= limit)
+    ok = (uv > 0) & (uv <= limit) & ~np.isin(uv, S_arr)
+    if not min_count_one:
+        ok &= cnt >= 2
     # pair candidates (deeper shares the screen cannot see)
     extra = set()
     ra = rem[: min(len(rem), 40)]
@@ -186,24 +189,31 @@ def _screen(rem, price, S_arr, P_arr, limit, Sset, P, use_b2=True, use_pp=True, 
     cands = {}
     idx = np.flatnonzero(ok)
     if len(idx):
-        sc = score[idx] - np.where(np.isin(uv[idx], P_arr), 1, 2)
-        order = idx[np.argsort(-sc, kind="stable")]
-        for g in order[: top].tolist():
-            uu = int(uv[g])
-            if uu in Sset:
-                continue
-            cands[uu] = float(score[g])
+        # estimated hub cost: 1 if in P, 2 if in the F2 (super)set, else 3
+        x = uv[idx]
+        est = np.full(len(x), 3, dtype=np.float64)
+        if f2hits is not None:
+            est[f2hits(x)] = 2
+        est[np.isin(x, P_arr)] = 1
+        net = score[idx] - est
+        keep = net > 0
+        idx, net = idx[keep], net[keep]
+        order = np.argsort(-net, kind="stable")[:top]
+        for g in order.tolist():
+            cands[int(uv[idx[g]])] = float(net[g])
     for e in extra:
         if 0 < e <= limit and e not in Sset and e not in cands:
             cands[int(e)] = -1.0  # unknown screen score: confirm anyway (cheap)
     return list(cands.items())
 
 
-def _hub_search(rem, price, S, pl, tab, limit, *, min_gain, n_confirm, level3, max_hub_cost, stats,
+def _hub_search(rem, price, S, pl, tab, limit, *, min_gain, n_confirm, level3, max_hub_cost, single, stats,
                 t_stop):
     S_arr = np.array(sorted(S), dtype=_I64)
     P_arr = np.array(sorted(pl.P), dtype=_I64)
-    cands = _screen(rem, price, S_arr, P_arr, limit, S, pl.P)
+    f2hits = tab._f2_hits if (tab.f2cache is not None and tab.f2cache.chunks) else None
+    cands = _screen(rem, price, S_arr, P_arr, limit, S, pl.P, top=n_confirm, f2hits=f2hits,
+                    min_count_one=single)
     # confirm: screened by score first, pair extras after (bounded)
     cands.sort(key=lambda c: -c[1])
     screened = [c for c in cands if c[1] >= 0][:n_confirm]
@@ -227,6 +237,7 @@ def _hub_search(rem, price, S, pl, tab, limit, *, min_gain, n_confirm, level3, m
                 break
         if node is None:
             if max_hub_cost <= tab.K:
+                stats["rej_cost"] = stats.get("rej_cost", 0) + 1
                 continue
             try:
                 node = pl.plan(u)
@@ -234,6 +245,7 @@ def _hub_search(rem, price, S, pl, tab, limit, *, min_gain, n_confirm, level3, m
                 continue
             c = tree_cost(node)
             if c > max_hub_cost:
+                stats["rej_cost"] = stats.get("rej_cost", 0) + 1
                 continue
         q = _planner_plus(pl, u, limit)
         tab_u = BudgetTable(q.S, limit, 3, planner=q) if level3 else None
@@ -251,7 +263,8 @@ def _hub_search(rem, price, S, pl, tab, limit, *, min_gain, n_confirm, level3, m
             if s is not None and price[t] > s:
                 gross += price[t] - s
                 deps.append(t)
-        if gross <= min_gain or len(deps) < 1:
+        if gross - c < min_gain or len(deps) < 1:
+            stats["rej_gross"] = stats.get("rej_gross", 0) + 1
             continue
         # Compare with the hub-free alternative for the same dependents:
         # build one dependent t* first, then the others from S u {t*}.
@@ -274,6 +287,8 @@ def _hub_search(rem, price, S, pl, tab, limit, *, min_gain, n_confirm, level3, m
             if time.perf_counter() > t_stop:
                 break
         gain = alt - hub_total
+        if gain < min_gain:
+            stats["rej_alt"] = stats.get("rej_alt", 0) + 1
         if gain >= min_gain and (best is None or gain > best[0]):
             best = (gain, u, node, deps, gross, c)
     return best
@@ -295,6 +310,7 @@ def _p4_raw(puzzle: Puzzle, K: int, t0: float, time_limit: float, stats: dict, *
             budget: int = 1000, score_budget: int = 300, beam: int = 3,
             skip_after: int = 3, skip_every: int = 3,
             min_gain: int = 1, n_confirm: int = 6, level3: bool = False, max_hub_cost: int = 3,
+            single: bool = True,
             max_hubs: int = 10, max_pins: int = 8, pin_rounds: int = 12,
             hub_frac: float = 0.25, hub_skip_after: int = 3, hub_skip_every: int = 3) -> Program:
     deadline = t0 + 0.80 * time_limit
@@ -379,7 +395,8 @@ def _p4_raw(puzzle: Puzzle, K: int, t0: float, time_limit: float, stats: dict, *
         if try_hub:
             th = time.perf_counter()
             res = _hub_search(rem, price, S, pl, tab, limit, min_gain=min_gain,
-                              n_confirm=n_confirm, level3=level3, max_hub_cost=max_hub_cost, stats=stats,
+                              n_confirm=n_confirm, level3=level3, max_hub_cost=max_hub_cost,
+                              single=single, stats=stats,
                               t_stop=min(deadline, th + hub_budget - t_hub))
             t_hub += time.perf_counter() - th
             if res is not None:
