@@ -41,6 +41,7 @@ import time
 from .cheapest_next import solve as v2_solve
 from .cheapest_next import tree_cost
 from .io import Program, Puzzle
+from .p3_backward_budget import BudgetTable, F2Cache, replay
 from .solver import Machine, Planner
 from .verify import InvalidProgram, check_program
 
@@ -99,7 +100,8 @@ def leaves(node) -> frozenset:
 
 
 def complete_from(m: Machine, budget: int = 150, score_budget: int = 50, beam: int = 3,
-                  lazy: bool = True, deadline: float | None = None) -> Machine | None:
+                  lazy: bool = True, deadline: float | None = None, table_K: int = 0,
+                  f2cache: F2Cache | None = None, stats: dict | None = None) -> Machine | None:
     """Finish ``m`` in place with the v2 cheapest-next loop; return m (or None).
 
     lazy=False mirrors ``cheapest_next.solve`` exactly (every remaining target
@@ -108,15 +110,51 @@ def complete_from(m: Machine, budget: int = 150, score_budget: int = 50, beam: i
     targets keep their previous price/plan while its leaves are still in S,
     and only the cheapest stale entries are re-priced until the fresh minimum
     is <= the next stale price. Returns None on deadline.
+
+    table_K >= 3 (P3-style rounds): each round the remaining targets are first
+    probed level by level (0..table_K) with P3's exact BudgetTable; the first
+    level holding a target decides the round (smallest such target) and its
+    optimal witness is emitted with no Planner search. Only when no target
+    costs <= table_K does the round fall back to the pricing above. Levels
+    >= 3 are skipped (every 3rd round probed) after 3 straight misses.
     """
     limit = m.puzzle.value_limit
     cache: dict[int, tuple] = {}  # t -> (cost, node, leaves), maybe stale
+    miss, rnd = 0, 0
     while m.remaining:
         if deadline is not None and time.time() > deadline:
             return None
         S = m.values
         pricer = Planner(S, limit, budget=score_budget, beam=beam)
         best_t, best_node, best_c = None, None, None
+        if table_K >= 3:
+            rnd += 1
+            top = table_K if (miss < 3 or rnd % 3 == 0) else 2
+            tab = BudgetTable(S, limit, table_K, planner=pricer, f2cache=f2cache)
+            rem = sorted(m.remaining)
+            hit = None
+            for lvl in range(top + 1):
+                if lvl == 4 and f2cache is not None:
+                    f2cache.update(S, pricer.P)
+                elif lvl == 4:
+                    break
+                for t in rem:
+                    node = tab.at_level(t, lvl)
+                    if node is not None:
+                        hit = (lvl, t, node)
+                        break
+                if hit is not None:
+                    break
+            if top >= 3:
+                miss = 0 if (hit is not None and hit[0] >= 3) else miss + 1
+            if hit is not None:
+                if hit[0] >= 3:
+                    replay(hit[2], S, limit)  # defensive (ValueError ends the search)
+                    if stats is not None:
+                        stats["comp_tab"] = stats.get("comp_tab", 0) + 1
+                m.emit_tree(hit[2])
+                cache.pop(hit[1], None)
+                continue
         if not lazy:
             for t in sorted(m.remaining):
                 node = pricer.plan(t)
@@ -183,7 +221,8 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
           budget: int = 1000, score_budget: int = 300, beam: int = 3,
           child_score_budget: int = 100, child_budget: int = 300,
           comp_budget: int = 150, comp_score_budget: int = 50, lazy: bool = False,
-          force1: bool = True,
+          force1: bool = True, table_K: int = 0, table_skip: bool = True,
+          comp_table: int = 0,
           base: Program | None = None, stats: dict | None = None) -> Program:
     """P5 target-order pulse. Returns a program never longer than v2's.
 
@@ -195,8 +234,10 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
     deadline = t0 + time_limit
     st = stats if stats is not None else {}
     for key in ("pops", "children", "completions", "improvements", "prune_bound",
-                "prune_rollback", "forced", "deadline"):
+                "prune_rollback", "forced", "deadline", "tab_probes", "tab_hits",
+                "tab_emits", "tab_skipped"):
         st.setdefault(key, 0)
+    st.setdefault("trace", [])
     if base is None:
         base = v2_solve(puzzle, budget=budget, score_budget=score_budget, beam=beam)
     best = base
@@ -204,6 +245,7 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
     st["v2"] = UB
     limit = puzzle.value_limit
 
+    f2c = F2Cache(limit) if max(table_K, comp_table) >= 4 else None
     labels: dict[frozenset, int] = {}  # remaining set -> best g (rollback)
     s_in: list = [None]
     Q: list = []
@@ -213,7 +255,7 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
         nonlocal best, UB
         c = complete_from(clone_machine(m), budget=comp_budget,
                           score_budget=comp_score_budget, beam=beam, lazy=lazy,
-                          deadline=deadline)
+                          deadline=deadline, table_K=comp_table, f2cache=f2c, stats=st)
         if c is None:
             raise _Deadline
         st["completions"] += 1
@@ -226,6 +268,7 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
                 return L
             best, UB = list(c.program), L
             st["improvements"] += 1
+            st["trace"].append((round(time.time() - t0, 2), L))
         return L
 
     def push(m: Machine, depth: int):
@@ -234,13 +277,74 @@ def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
         tick += 1
         heapq.heappush(Q, (psi, -depth, tick, _State(m, depth)))
 
+    tab_state = {"miss": 0, "calls": 0}
+
+    def table_prices(m: Machine, pricer: Planner, prices: list) -> list:
+        """Refine Planner prices with P3's exact BudgetTable (levels 3..table_K).
+
+        Planner.plan is exact for prices <= 2 (S, P, two_step), so a Planner
+        price of 3 is exact as well; level l is probed only for targets priced
+        > l, and only while the k-th cheapest price is > l (otherwise it cannot
+        change the top-k). A table witness at level <= table_K is an optimal
+        plan (level 3 exact; level 4 found => cost exactly 4). Entries become
+        (cost, t, node, exact). Adaptive skip after 3 straight miss rounds.
+        """
+        prices = [(c, t, n, c <= 3) for c, t, n in prices]
+        if table_K < 3 or len(prices) == 0:
+            return prices
+        kk = min(k, len(prices)) - 1
+        if prices[kk][0] < 4:
+            return prices
+        tab_state["calls"] += 1
+        if table_skip and tab_state["miss"] >= 3 and tab_state["calls"] % 3:
+            st["tab_skipped"] += 1
+            return prices
+        S = pricer.S
+        tab = BudgetTable(S, limit, table_K, planner=pricer, f2cache=f2c)
+        hit = False
+        for lvl in range(3, table_K + 1):
+            if prices[kk][0] <= lvl:
+                break
+            if lvl == 4:
+                f2c.update(S, pricer.P)
+            new = []
+            for c, t, n, ex in prices:
+                if c > lvl:
+                    if time.time() > deadline:
+                        raise _Deadline
+                    st["tab_probes"] += 1
+                    node = tab.at_level(t, lvl)
+                    if node is not None:
+                        try:
+                            replay(node, S, limit)
+                        except ValueError:
+                            st["tab_bad"] = st.get("tab_bad", 0) + 1
+                        else:
+                            st["tab_hits"] += 1
+                            hit = True
+                            c, n, ex = lvl, node, True
+                new.append((c, t, n, ex))
+            new.sort(key=lambda x: (x[0], x[1]))
+            prices = new
+        tab_state["miss"] = 0 if hit else tab_state["miss"] + 1
+        return prices
+
     def children(m: Machine):
         """Top-k next targets by price, each emitted on a clone."""
         out = []
-        for c, t, node in price_all(m, child_score_budget, beam)[:k]:
+        pricer = Planner(m.values, limit, budget=child_score_budget, beam=beam)
+        prices = []
+        for t in sorted(m.remaining):
+            node = pricer.plan(t)
+            prices.append((tree_cost(node), t, node))
+        prices.sort(key=lambda x: (x[0], x[1]))
+        prices = table_prices(m, pricer, prices)
+        for c, t, node, exact in prices[:k]:
             if t not in m.remaining:
                 continue
-            if c > 2 and child_budget:
+            if exact:
+                st["tab_emits"] += c >= 3
+            elif c > 2 and child_budget:
                 n2 = Planner(m.values, limit, budget=child_budget, beam=beam).plan(t)
                 if tree_cost(n2) < c:
                     node = n2
