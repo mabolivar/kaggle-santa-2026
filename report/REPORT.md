@@ -52,7 +52,7 @@ register range, defined sources, positivity, exact division and the value limit.
 
 ### 3.4 Policies to add next
 - [x] Policy portfolio: `santa.policies.POLICIES` maps a name to a solve function. `scripts/solve.py` runs every policy per puzzle (each under the timeout), keeps the shortest valid program, and reports which policy won each puzzle. For now, v1 is the only policy.
-- [ ] Cheapest-next ordering: each round, build the remaining target that's cheapest to reach from the current values, instead of the smallest.
+- [x] Cheapest-next ordering (`src/santa/cheapest_next.py`, policy `v2_cheapest_next`). Each round it prices every remaining target with a shared small-budget planner, builds the cheapest one (ties go to the smaller target), and re-plans that target with the full budget.
 - [ ] Reusable radix table: build pinned powers B, B², B³ and small digits once, then build each target with Horner (aimed at independent and mixed).
 - [ ] Dead-code cleanup: drop instructions whose results are never used and that don't cover a target.
 
@@ -62,6 +62,7 @@ register range, defined sources, positivity, exact division and the value limit.
 |---|---|---|---:|---:|---:|---|
 | 0 | 2026-12-15 | sample_submission | – | 1,490,379 | – | provided baseline |
 | 1 | 2026-12-15 | v1 greedy + mixed-radix, budget 1000, beam 3 | 52,620 (9.95×) | **253,519** (9.43×) | **253,519** (ref 59926318) | 0 failures; 141 s on 4 cores |
+| 2 | 2026-12-15 | portfolio {v1, v2 cheapest-next}, best per puzzle | 49,996 (9.45×) | V2_SCORED | not submitted | v2 wins 147/200 practice puzzles |
 
 ## 5. Observations / error analysis
 
@@ -85,6 +86,24 @@ v1 on the practice set (score / lower bound, budget 1000):
   - a `1 + 1` step emitted without checking it against `value_limit`.
 - About 40% of targets in the shared, multiplicative and mixed families are exact multiples of another target or starting value (advisor's analysis).
 
+### Portfolio v1 + v2 on the practice set
+
+| Family | v1 ratio | v1 + v2 ratio |
+|---|---:|---:|
+| independent | 14.86 | 14.26 |
+| mixed | 11.60 | 11.01 |
+| shared | 8.25 | 7.70 |
+| multiplicative | 4.87 | 4.63 |
+| tiny | 1.42 | 1.42 |
+
+### Literature: the Pulse algorithm
+See [`pulse_algorithm_review.md`](pulse_algorithm_review.md). It covers the papers by Medaglia and co-authors, the core pruning ideas, and how they map onto this problem. The most transferable ideas are:
+- incumbent-pruned depth-first search for each target, with the greedy plan as the initial upper bound and "path completion" to keep that bound tight;
+- a depth-limited lookahead over which target to build next.
+
 ## 6. Next steps
 1. ~~Get the v1 public score~~ Done: 253,519 on Kaggle, matching the local verifier exactly.
-2. Add the policy portfolio plus a second policy (cheapest-next ordering), and keep the best program per puzzle.
+2. ~~Policy portfolio + cheapest-next~~ Done (iteration 2).
+3. Pulse-style per-target DFS: an admissible lower bound (one-step check, then a log-squaring bound), pruning against the greedy plan as the incumbent, and memoisation on (value, register set).
+4. Top-k lookahead over the next target (bitmask of built targets as the state), aimed at the shared and multiplicative families.
+5. Window re-optimisation and removal of dead instructions from the final programs.
