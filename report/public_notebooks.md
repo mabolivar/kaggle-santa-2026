@@ -28,7 +28,9 @@ programs only.
 4. **Proofs of concept (section 4), 8 puzzles of 127–244 instructions, single process.**
    Value-set LNS on v11: 1,520 → 1,455 (**−4.3%** in 60 s per puzzle, Python); re-running our `improve` on v11
    gives 1,513 (−0.5%). Virtual registers on `cheapest_next`: 2,021 at 48 registers → 1,651 planned with 128 and
-   squeezed back into 48 (**−18.3%**, every plan fitted without a single rebuild).
+   squeezed back into 48 (**−18.3%**); `learned_v2`: 1,889 → 1,596 (−15.5%), which beats the whole v10
+   portfolio on these puzzles (1,621) with one policy in ≈ 5 s. The best end result is still v11 + LNS (1,455);
+   the virtual-register pipeline plus LNS ends at 1,504.
 
 ## 1. Notebook by notebook
 
@@ -346,14 +348,15 @@ additive without care.
 | 7 | **Deeper regrow shapes**: near-miss `T = X·Y ± R` with Y a sorted neighbour of T/X; Horner chain `((s∘c)∘b)∘a`; joint destroy of a helper with all its consumers | new cases in `value_lns.regrow` | −1% to −2% | 1–2 days |
 | 8 | **Multi-lineage polishing and fresh restarts**: run (1) on several different programs per puzzle (within 8% of the best, < 70% shared values), restart often | extends `improve`'s pool logic | −0.5% to −1% | 0.5 day |
 
-**Order of work.** (3) first: half a day, the largest measured gain, and it feeds (1) with better starts; then
-(1), already written; then (2), which is where the remaining 20–30k sits.
+**Order of work.** (1) first: it is written and is the only change measured to beat v11. (3) alongside: half a
+day, and it feeds (1) with different lineages. Then (2), which is where the remaining 20–30k sits.
 
 **What is realistic.** "100×" cannot mean the score: the proven lower bound is 29.7k and the best anyone has is
 119.8k, so the whole remaining headroom from 180k is at most ≈ 1.5×. Read as "reach the top":
 
-- **150–160k** in a few days is plausible: ideas 1 + 3 on the current portfolio (extrapolated from 8 puzzles).
-- **140–145k** needs idea 2 as well (a constructor of the 146k class) and a compiled inner loop.
+- **≈ 170k** is supported by measurement (ideas 1 + 3, Python, 8 puzzles). **155–165k** in a few days is a
+  projection that needs a compiled LNS loop.
+- **145–150k** needs idea 2 as well (a constructor of the 146k class) and a compiled inner loop.
 - **≈ 132k** needs recombination and tens of core-days of LNS; it is where the public frontier stood after four
   days of many teams.
 - **124k** took the community four weeks, 200+ merged sources, weeks of 20–32-core runs and a GPU. On 4 shared
@@ -406,10 +409,31 @@ reference only.
 
 - All 24 virtual plans were scheduled into 48 registers by the exact last-use scheduler (`realise`) with **zero
   rebuilds**: the extra registers are used as a memory of potential operands, not as live width. This reproduces
-  konbu17's observation, and the gain is twice his −9%, because our Planner is weaker with few leaves.
+  konbu17's observation. The gain is twice his −9%; a likely reason (not tested) is that our Planner is weaker
+  with few leaves.
 - It costs no time (0.4–1.6 s per puzzle either way) and has not saturated at 128.
-- The weakest policy we have, in one configuration and 1.5 s, lands at 1,651 against 1,520 for v11 (a 14-policy
-  portfolio plus R&R). With 30 s of LNS the 96-register plans reach 1,621.
+- `cheapest_next` is our weakest policy, run here at reduced budget: its 128-register plans (1,651) are still
+  above v10 (1,621) and v11 (1,520) on these puzzles.
+- The gain is **sub-additive with the LNS**: −14.8% before LNS (2,021 → 1,722 at 96 registers), −7.3% after 30 s
+  of it (1,748 → 1,621).
+
+**Same test on a stronger forward policy, `learned_v2`** (registry settings), against the portfolio:
+
+| Puzzle | v10 (portfolio) | v11 | `learned_v2`, 48 | `learned_v2`, plan 128 → 48 | + LNS 60 s | v11 + LNS 60 s (§4.1) |
+|---|---:|---:|---:|---:|---:|---:|
+| scored_0037 | 254 | 244 | 319 | 259 | 251 | 234 |
+| scored_0073 | 149 | 141 | 175 | 145 | 140 | 133 |
+| scored_0173 | 257 | 240 | 296 | 246 | 239 | 235 |
+| scored_0273 | 245 | 227 | 287 | 256 (Belady, 1 of 8 not an exact fit) | 218 | 223 |
+| scored_0337 | 150 | 143 | 169 | 144 | 131 | 134 |
+| scored_0437 | 222 | 204 | 265 | 217 | 213 | 186 |
+| scored_0673 | 209 | 194 | 226 | 199 | 192 | 189 |
+| scored_0737 | 135 | 127 | 152 | 130 | 120 | 121 |
+| **Total** | 1,621 | 1,520 | 1,889 | **1,596 (−15.5%)** | 1,504 | **1,455** |
+
+- One policy at 128 virtual registers (2–9 s per puzzle) beats the whole v10 portfolio by 1.5% on these puzzles,
+  and with 60 s of LNS it beats v11 by 1.1%. It does **not** beat v11 + LNS (1,455), though it wins 3 of 8
+  puzzles, so the two starts are complementary and the per-puzzle best of both is 1,444.
 - **It does not transfer to `bd_search` as is.** With `cap` raised alongside the registers its plans get 12%
   shorter (1,747 → 1,539 on the same puzzles) but hold 60–73 values *live*, and the Belady fallback then
   thrashes (243 → 553–698 instructions on scored_0037). For `bd_*`, raise the registers only for the forward /
@@ -421,16 +445,20 @@ reference only.
   instead of 48 is worth −18%.
 - The post-optimisation gap is confirmed as an *acceptance and repair* problem: same representation as our R&R,
   exact pair-table repair plus plateau moves, −4.3% where R&R finds −0.5%.
-- Neither closes the gap alone. A rough projection for the scored set: virtual registers on every forward policy
-  and on the Planner inside `bd_*` / `mitm_fast` (188k → ≈ 165–175k, extrapolated from 8 puzzles), then a compiled LNS for 30–60 s per
-  puzzle (a further −8% to −12%) gives **≈ 150–160k**. Getting below 140k needs the dictionary beam (idea 2).
+- Neither closes the gap alone, and they overlap. What the 8 puzzles support (single seed, loaded machine):
+  v11 + Python LNS ≈ −4% (≈ 172k if it holds on all 1,000); adding virtual-register starts as extra lineages
+  ≈ −5% (per-puzzle best 1,444 of 1,520). Anything beyond that is a projection: a compiled LNS and virtual
+  registers inside the strong constructors could plausibly reach 155–165k. Getting below 145k needs the
+  dictionary beam (idea 2).
 
 ### 4.4 Recommended next step
 
+Step 2 below is the only change measured to beat v11, so it goes first; step 1 is cheap and adds lineages.
+
 1. Wire `virtual_registers.plan_virtual` into `scripts/solve.py` for `v2_cheapest_next`, `learned_v2`,
-   `p5_pulse_order` and `p6` at R = 96, 128, 192 and keep the per-puzzle best (half a day; if the −15% to −18% of §4.2 holds across puzzles, v2 alone goes from ≈ 240k to ≈ 200k and
-   the stronger forward policies should land below our current 188k portfolio; this is an 8-puzzle
-   extrapolation and needs the full run to confirm).
-2. Run `value_lns.improve` from `scripts/improve.py` in place of `path_relinking.improve` (expected −4% to −6%
-   at 60 s per puzzle in Python; −10% or more once the move loop is compiled).
+   `p5_pulse_order` and `p6` at R = 96, 128, 192 and keep the per-puzzle best (half a day; on 8 puzzles `learned_v2` at 128 already edges out the v10 portfolio, 1,596 against 1,621;
+   the full run is needed to confirm).
+2. Run `value_lns.improve` from `scripts/improve.py` after `path_relinking.improve`, on v11 and on the step-1
+   programs (measured −4.3% at 60 s per puzzle in Python, about 17 h single-core for 1,000 puzzles; more is
+   expected once the move loop is compiled, not measured).
 3. Then build the dictionary beam constructor.

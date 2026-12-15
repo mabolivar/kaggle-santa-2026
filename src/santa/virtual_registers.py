@@ -22,7 +22,11 @@ from .verify import check_program
 
 def belady(puzzle: Puzzle, defs, order) -> Program | None:
     """Emit `order` (topological list of needed values); when the register file is
-    full, evict the value whose next use is farthest away and rebuild it on demand."""
+    full, evict the value whose next use is farthest away and rebuild it on demand.
+
+    Fallback only: on plans that hold 60+ values live (bd_search with a raised cap) it
+    thrashes (243 -> 553-698 instructions on scored_0037). Forward-policy plans normally
+    fit exactly and never reach it."""
     n = puzzle.registers
     starts = set(puzzle.starting_values)
     uses: dict[int, list] = {}
