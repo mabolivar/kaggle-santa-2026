@@ -215,7 +215,8 @@ def _bits(v: np.ndarray) -> np.ndarray:
 # --------------------------------------------------------------------------- #
 class StarMatcher:
     def __init__(self, pool, limit: int, *, passes: int = 3, qcap: int = 60_000,
-                 roots: int = 12, f1_roots: int = 2, bpi: float = 4.5, deep0: bool = True):
+                 roots: int = 12, f1_roots: int = 2, bpi: float = 4.5, deep0: bool = True,
+                 small_passes: int = 3):
         """passes: F3 stream passes; qcap: backward values probed per pass;
         roots: residual entries kept per target and pass; f1_roots: how many of
         them also get the F1-operand star; bpi: bits removed per instruction
@@ -225,6 +226,7 @@ class StarMatcher:
         self.L = L = int(limit)
         self.passes, self.qcap, self.nroots, self.f1_roots, self.bpi = passes, qcap, roots, f1_roots, bpi
         self.deep0 = deep0
+        self.small_passes = small_passes  # passes while |F2| <= 20,000 (stream is cheap)
         self.pl = Planner(self.pool, L, budget=1)
         self.S = S = np.array(sorted(self.pool), dtype=np.int64)
         self.F1 = F1 = np.array(sorted(self.pl.P), dtype=np.int64)
@@ -507,7 +509,7 @@ class StarMatcher:
         if self.deep0 and not late():
             front = cat([front, self._expand(e1[self.e_bc[e1] == 1])])
         st["round0_s"] = st.get("round0_s", 0.0) + time.perf_counter() - t0
-        for p in range(self.passes):
+        for p in range(self.passes if len(self.F2) > 20_000 else self.small_passes):
             if late() or len(front) == 0:
                 break
             q, res = self._stream(front, deadline)

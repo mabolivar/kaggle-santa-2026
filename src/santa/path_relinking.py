@@ -357,3 +357,58 @@ def descend(puzzle, cur, deadline, max_pass=4, **kw):
         if not imp or time.time() > deadline:
             break
     return cur
+
+
+# --------------------------------------------------------------------------- #
+# Policy entry point: elite pool -> R&R descent -> truncated PR + descent
+# --------------------------------------------------------------------------- #
+def improve(puzzle: Puzzle, programs: list[Program], time_limit: float = 10.0,
+            pool_size: int = 4, pr_points: int = 3):
+    """Post-optimise a pool of valid programs of one puzzle.
+
+    1. lift each program, run the R&R descent (60% of the budget on the best one);
+    2. relink the two best local optima in both directions and descend from the
+       best `pr_points` realisable points of each path.
+    Returns (program, info); never longer than the best input program."""
+    t0 = time.time()
+    end = t0 + time_limit
+    starts = set(puzzle.starting_values)
+    roots = [t for t in puzzle.targets if t not in starts]
+    pool = sorted({tuple(p) for p in programs}, key=len)[:pool_size]
+    best = list(pool[0])
+    info = {"input": len(best), "rr": [], "pr": None}
+    elite = []
+    for k, pr in enumerate(pool):
+        now = time.time()
+        if now >= end:
+            break
+        share = 0.6 * time_limit if k == 0 else (end - now) * 0.5 / max(1, len(pool) - k)
+        defs, pos = lift(puzzle, list(pr))
+        cur = {x: defs[x] for x in closure(defs, roots, starts, pos)}
+        r = descend(puzzle, cur, min(end, now + share), pos=pos)
+        prog = realise(puzzle, r, [pos])
+        if prog is None:
+            r, prog = cur, list(pr)
+        info["rr"].append(len(prog))
+        elite.append((len(prog), r, pos))
+        if len(prog) < len(best):
+            best = prog
+    elite.sort(key=lambda e: e[0])
+    if len(elite) > 1 and time.time() < end:
+        for i, j in ((0, 1), (1, 0)):
+            _, pts = relink(puzzle, elite[i][1], elite[j][1], None, None,
+                            min(end, time.time() + 0.15 * time_limit))
+            for c, defs in sorted(pts[:-1], key=lambda x: x[0])[:pr_points]:
+                if time.time() >= end:
+                    break
+                if realise(puzzle, defs, [elite[i][2]]) is None:
+                    continue
+                r = descend(puzzle, defs, min(end, time.time() + 0.1 * time_limit), pos=elite[i][2])
+                prog = realise(puzzle, r, [elite[i][2]])
+                if prog is not None and len(prog) < len(best):
+                    best = prog
+                    info["pr"] = len(prog)
+    check_program(puzzle, best)
+    info["best"] = len(best)
+    info["seconds"] = round(time.time() - t0, 2)
+    return best, info
