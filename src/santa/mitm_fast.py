@@ -45,61 +45,79 @@ _OPS = ("+", "-", "*", "/")
 # --------------------------------------------------------------------------- #
 # level-set generation
 # --------------------------------------------------------------------------- #
+@nb.njit(cache=True)
+def _bsearch(A, v):
+    lo, hi = 0, len(A)
+    while lo < hi:
+        mid = (lo + hi) >> 1
+        if A[mid] < v:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+
+
 @nb.njit(cache=True, inline="always")
-def _put_pair(x, c, L, out, n):
-    """Append the legal results of x op c and c op x (same set as _fwd_vals)."""
+def _put_pair(x, c, L, prod_ok, out, n):
+    """Append the legal results of x op c and c op x (same set as _fwd_vals).
+
+    prod_ok: x * c <= L, precomputed by the caller from a sorted bound (the
+    value limit prunes products without a division per pair). Divisions are
+    tested only in the direction where the quotient can be >= 1.
+    """
     if x <= L - c:
         out[n] = x + c
         n += 1
     if x > c:
         out[n] = x - c
         n += 1
+        if prod_ok:
+            out[n] = x * c
+            n += 1
+        if x % c == 0:
+            out[n] = x // c
+            n += 1
     elif c > x:
         out[n] = c - x
         n += 1
-    if x <= L // c:
-        out[n] = x * c
-        n += 1
-    if x % c == 0:
-        out[n] = x // c
-        n += 1
-    if c % x == 0:
-        out[n] = c // x
+        if prod_ok:
+            out[n] = x * c
+            n += 1
+        if c % x == 0:
+            out[n] = c // x
+            n += 1
+    else:  # x == c: x * x and x / x = 1 (twice in _fwd_vals; deduplicated anyway)
+        if prod_ok:
+            out[n] = x * c
+            n += 1
+        out[n] = 1
         n += 1
     return n
 
 
 @nb.njit(cache=True)
 def _gen_cross(X, C, i0, i1, L, out):
-    """Results of X[i0:i1] op C into out; returns count (<= 6*(i1-i0)*len(C))."""
+    """Results of X[i0:i1] op C (C sorted) into out; returns count."""
     n = 0
     for i in range(i0, i1):
         x = X[i]
-        for c in C:
-            n = _put_pair(x, c, L, out, n)
+        kp = _bsearch(C, L // x + 1)  # C[j] * x <= L  <=>  j < kp
+        for j in range(len(C)):
+            n = _put_pair(x, C[j], L, j < kp, out, n)
     return n
 
 
 @nb.njit(cache=True)
 def _gen_tri(X, i0, i1, L, out):
-    """Results of X[i] op X[j] for i0 <= i < i1, j >= i."""
+    """Results of X[i] op X[j] for i0 <= i < i1, j >= i (X sorted)."""
     n = 0
     m = len(X)
     for i in range(i0, i1):
         x = X[i]
+        kp = _bsearch(X, L // x + 1)
         for j in range(i, m):
-            n = _put_pair(x, X[j], L, out, n)
+            n = _put_pair(x, X[j], L, j < kp, out, n)
     return n
-
-
-@nb.njit(cache=True)
-def _isqrt(v):
-    r = np.int64(math.sqrt(np.float64(v)))
-    while r * r > v:
-        r -= 1
-    while (r + 1) * (r + 1) <= v:
-        r += 1
-    return r
 
 
 @nb.njit(cache=True)
@@ -116,6 +134,16 @@ def _gen_self(Y, L, out):
             out[n] = y * y
             n += 1
     return n
+
+
+@nb.njit(cache=True)
+def _isqrt(v):
+    r = np.int64(math.sqrt(np.float64(v)))
+    while r * r > v:
+        r -= 1
+    while (r + 1) * (r + 1) <= v:
+        r += 1
+    return r
 
 
 @nb.njit(cache=True)
@@ -222,18 +250,6 @@ def _ub_down(B, p, q):
             hi = mid
         else:
             lo = mid
-    return lo
-
-
-@nb.njit(cache=True)
-def _bsearch(A, v):
-    lo, hi = 0, len(A)
-    while lo < hi:
-        mid = (lo + hi) >> 1
-        if A[mid] < v:
-            lo = mid + 1
-        else:
-            hi = mid
     return lo
 
 
@@ -391,7 +407,8 @@ class FastMitmOracle(MitmOracle):
     def __init__(self, pool, limit: int, levels: int = 3, f3_cap: int = 150_000_000,
                  near: int = 6, depth: int = 2, max_hits: int = 8, f3f3: bool = True,
                  sub_cap: int = 4000, deep_bits: int = 52, deep_cands: int = 12,
-                 deep_if: int = 11):
+                 deep_if: int = 11, vmax: int | None = None):
+        """vmax (optional, lossy): after the build, drop F2/F3 values above vmax."""
         t0 = time.perf_counter()
         self.pool = set(int(v) for v in pool)
         self.L = int(limit)
@@ -415,6 +432,8 @@ class FastMitmOracle(MitmOracle):
             est = 6 * (len(F2) * len(S) + len(F1) ** 2 // 2)
             if est <= f3_cap:
                 F.append(_build_level(L, [(F2, S)], [F1], [F2]))
+        if vmax is not None:
+            F = F[:2] + [a[:np.searchsorted(a, vmax, side="right")].copy() for a in F[2:]]
         self.F = F
         self._Fcat = np.concatenate(F) if F else np.zeros(0, dtype=np.int64)
         self._off = np.zeros(len(F) + 1, dtype=np.int64)
@@ -449,7 +468,7 @@ def warmup():
 # --------------------------------------------------------------------------- #
 def solve(puzzle: Puzzle, time_limit: float = 30.0, pool_size: int = 40, oracle_frac: float = 0.85,
           budget: int = 1000, score_budget: int = 300, beam: int = 3, min_remaining: int = 3,
-          rebuilds: int = 0, rebuild_gap: int = 6, stats: dict | None = None, log: list | None = None,
+          rebuilds: int = 0, rebuild_gap: int = 6, vmax_mult: float | None = None, stats: dict | None = None, log: list | None = None,
           oracle_kw: dict | None = None) -> Program:
     """mitm_oracle.solve with FastMitmOracle (F3 by default).
 
@@ -495,6 +514,8 @@ def solve(puzzle: Puzzle, time_limit: float = 30.0, pool_size: int = 40, oracle_
                     pool.append(v)
                 if len(pool) >= pool_size:
                     break
+            if vmax_mult is not None:
+                oracle_kw["vmax"] = int(min(L, vmax_mult * max(m.remaining)))
             oracle = FastMitmOracle(pool, L, **oracle_kw)
             m.keep = set(pool)
             stats["build_s"] = round(stats.get("build_s", 0.0) + oracle.build_time, 2)
