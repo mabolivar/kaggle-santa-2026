@@ -124,20 +124,32 @@ def plan_virtual(puzzle: Puzzle, policy, R: int = 128, info: dict | None = None)
     return squeeze(puzzle, defs, pos, info)
 
 
+STATS: dict[str, int] = {"exact": 0, "belady": 0, "fallback": 0}   # per-process counters, for diagnostics
+
+
 def solve_virtual(puzzle: Puzzle, policy, R: int = 128) -> Program:
     """Robust wrapper: plan with R registers, squeeze into puzzle.registers.
 
-    Always returns a program that passes `check_program` on the real puzzle: if the
-    virtual plan fails or cannot be squeezed, the policy's own program on the real
-    puzzle is returned instead (which the caller verifies as usual)."""
+    Always returns a program valid on the real puzzle (or whatever the policy itself
+    returns, which the caller verifies as usual): if the virtual plan fails or cannot be
+    squeezed, the policy's own program on the real puzzle is returned; if it only fits
+    via the Belady fallback (rebuilds), the shorter of that and the policy's own program."""
+    info: dict = {}
     try:
-        prog = plan_virtual(puzzle, policy, R)
+        prog = plan_virtual(puzzle, policy, R, info)
         if prog is not None:
             check_program(puzzle, prog)
-            return prog
     except (Exception, RecursionError):   # noqa: BLE001  (a timeout is a BaseException and passes)
-        pass
-    return policy(puzzle)
+        prog = None
+    if prog is not None and info.get("exact_fit"):
+        STATS["exact"] += 1
+        return prog
+    own = policy(puzzle)
+    if prog is not None and len(prog) < len(own):
+        STATS["belady"] += 1
+        return prog
+    STATS["fallback"] += 1
+    return own
 
 
 def vr(policy, R: int = 128):
