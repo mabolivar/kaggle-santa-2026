@@ -46,14 +46,16 @@ def _run_policy(name, puzzle, timeout):
 def _work(args):
     """Run every selected policy on one puzzle and keep the shortest valid program."""
     puzzle, names, timeout = args
-    best, best_name, errors = None, None, []
+    best, best_name, errors, lengths = None, None, [], {}
     for name in names:
+        t = time.time()
         prog, err = _run_policy(name, puzzle, timeout)
+        lengths[name] = (None if prog is None else len(prog), round(time.time() - t, 2))
         if err:
             errors.append(err)
         elif best is None or len(prog) < len(best):
             best, best_name = prog, name
-    return puzzle.id, best, best_name, errors
+    return puzzle.id, best, best_name, errors, lengths
 
 
 def main():
@@ -74,14 +76,31 @@ def main():
     with Pool(a.workers) as pool:
         names = a.policies.split(",")
         results = pool.map(_work, [(p, names, a.timeout) for p in puzzles], chunksize=4)
-    progs = {pid: prog for pid, prog, _, _ in results if prog is not None}
-    errors = [e for *_, errs in results for e in errs]
+    progs = {pid: prog for pid, prog, *_ in results if prog is not None}
+    errors = [e for _, _, _, errs, _ in results for e in errs]
     print(f"policy failures/timeouts: {len(errors)}", errors[:5])
     wins = defaultdict(int)
-    for _, prog, name, _ in results:
+    for _, prog, name, *_ in results:
         if prog is not None:
             wins[name] += 1
     print("puzzles won per policy:", dict(wins))
+
+    # each policy's own total (as if it were the only policy) + time
+    print(f"  {'policy':22s} {'own total':>10s} {'failed':>7s} {'s/puzzle':>9s} {'wins':>5s}")
+    for name in names:
+        lens = [r[4][name] for r in results]
+        ok = [n for n, _ in lens if n is not None]
+        secs = sum(t for _, t in lens) / max(1, len(lens))
+        print(f"  {name:22s} {sum(ok):10d} {len(lens) - len(ok):7d} {secs:9.2f} {wins.get(name, 0):5d}")
+    if a.out:
+        log = Path(a.out).with_name(Path(a.out).stem + "_policies.csv")
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "w") as f:
+            f.write("id,policy,length,seconds\n")
+            for pid, _, _, _, lens in results:
+                for name, (n, t) in lens.items():
+                    f.write(f"{pid},{name},{'' if n is None else n},{t}\n")
+        print("wrote per-policy log", log)
 
     if a.keep_best:
         prev = load_submission(a.keep_best)
