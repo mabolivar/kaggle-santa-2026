@@ -352,7 +352,7 @@ additive without care.
 **What is realistic.** "100×" cannot mean the score: the proven lower bound is 29.7k and the best anyone has is
 119.8k, so the whole remaining headroom from 180k is at most ≈ 1.5×. Read as "reach the top":
 
-- **150–160k** in a few days is realistic: ideas 1 + 3 on the current portfolio.
+- **150–160k** in a few days is plausible: ideas 1 + 3 on the current portfolio (extrapolated from 8 puzzles).
 - **140–145k** needs idea 2 as well (a constructor of the 146k class) and a compiled inner loop.
 - **≈ 132k** needs recombination and tens of core-days of LNS; it is where the public frontier stood after four
   days of many teams.
@@ -422,14 +422,15 @@ reference only.
 - The post-optimisation gap is confirmed as an *acceptance and repair* problem: same representation as our R&R,
   exact pair-table repair plus plateau moves, −4.3% where R&R finds −0.5%.
 - Neither closes the gap alone. A rough projection for the scored set: virtual registers on every forward policy
-  and on the Planner inside `bd_*` / `mitm_fast` (188k → ≈ 160–170k), then a compiled LNS for 30–60 s per
-  puzzle (a further −8% to −12%) gives **≈ 145–155k**. Getting below 140k needs the dictionary beam (idea 2).
+  and on the Planner inside `bd_*` / `mitm_fast` (188k → ≈ 165–175k, extrapolated from 8 puzzles), then a compiled LNS for 30–60 s per
+  puzzle (a further −8% to −12%) gives **≈ 150–160k**. Getting below 140k needs the dictionary beam (idea 2).
 
 ### 4.4 Recommended next step
 
 1. Wire `virtual_registers.plan_virtual` into `scripts/solve.py` for `v2_cheapest_next`, `learned_v2`,
-   `p5_pulse_order` and `p6` at R = 96, 128, 192 and keep the per-puzzle best (half a day; expected 188k →
-   below 170k on its own, since those policies currently lose to `bd_search` only by 10–20%).
+   `p5_pulse_order` and `p6` at R = 96, 128, 192 and keep the per-puzzle best (half a day; if the −15% to −18% of §4.2 holds across puzzles, v2 alone goes from ≈ 240k to ≈ 200k and
+   the stronger forward policies should land below our current 188k portfolio; this is an 8-puzzle
+   extrapolation and needs the full run to confirm).
 2. Run `value_lns.improve` from `scripts/improve.py` in place of `path_relinking.improve` (expected −4% to −6%
    at 60 s per puzzle in Python; −10% or more once the move loop is compiled).
 3. Then build the dictionary beam constructor.
