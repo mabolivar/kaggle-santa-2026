@@ -69,6 +69,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 7 | 2026-12-15 | v6 + run of P5 (8 s, table_K=3) and fixed P4, shorter program kept | P5 @ 8 s: 11,709 on the 50-puzzle subset | **210,375** (7.82×) | see the Kaggle log | P5 alone 234,218, P4 alone 243,408; 83 puzzles improved over v6 |
 | 8 | 2026-12-15 | v7 + `learned_v2` (user's pair-oracle idea: learned 7-weight cost model replacing the Planner's ranking heuristic, [pair_oracle.md](pair_oracle.md)) | 11,256 (−9.0% vs v2, held-out) | **207,934** (7.73×) | **207,934** (ref 59935654) | learned_v2 alone 221,699 at 2.5 s/puzzle; shorter than v7 on 327 puzzles |
 | 9 | 2026-12-15 | v8 + `bd_search` (backward demand with 13 tuned configs: theta 4–6, down-weighted new small demands, look-ahead over the k largest demands; `bd_mitm.py`) | 10,088 (−10.4% vs bd base) | **194,515** (7.23×) | **194,515** (ref 59937390) | bd_search alone 195,767 at 0.87 s/puzzle; v8 still shorter on 243 puzzles |
+| 10 | 2026-12-15 | v9 + `mitm_fast` (numba MITM with F3 level sets and 2 pool rebuilds; `mitm_fast.py`) | 9,860 (time_limit 150) | **188,099** (6.99×) | **188,099** (ref 59938018) | mitm_fast alone 195,717 at 7.4 s/puzzle; complementary to bd_search (each ~195.7k alone) |
 
 ## 5. Observations / error analysis
 
