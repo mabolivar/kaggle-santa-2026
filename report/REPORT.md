@@ -63,6 +63,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 0 | 2026-12-15 | sample_submission | – | 1,490,379 | – | provided baseline |
 | 1 | 2026-12-15 | v1 greedy + mixed-radix, budget 1000, beam 3 | 52,620 (9.95×) | **253,519** (9.43×) | **253,519** (ref 59926318) | 0 failures; 141 s on 4 cores |
 | 2 | 2026-12-15 | portfolio {v1, v2 cheapest-next}, best per puzzle | 49,996 (9.45×) | **239,799** (8.92×) | **239,799** (ref 59927524) | v2 wins 147/200 practice puzzles |
+| 3 | 2026-12-15 | portfolio {v1, v2, P6, P3, P5} ([pulse_strategies.md](pulse_strategies.md)) | 50-puzzle subset: P5 11,889, P3 12,178, P6 12,256 (v2 12,364) | **230,996** (8.59×) | **230,996** (ref 59930907) | scored-set wins: P5 493, v2 168, P6 154, P3 140, v1 45; 3,017 s on 3 workers |
 
 ## 5. Observations / error analysis
 
@@ -101,9 +102,25 @@ See [`pulse_algorithm_review.md`](pulse_algorithm_review.md). It covers the pape
 - incumbent-pruned depth-first search for each target, with the greedy plan as the initial upper bound and "path completion" to keep that bound tight;
 - a depth-limited lookahead over which target to build next.
 
+### Iteration 3: pulse-inspired policies
+Designs: [`pulse_strategies.md`](pulse_strategies.md). Single-policy results on the 50-puzzle practice subset (every 4th puzzle; v2 = 12,364):
+
+| Policy | Paper idea | Own score | vs v2 |
+|---|---|---:|---:|
+| P5 `p5_pulse_order` | ESPPRC path over targets, plus WCR14 queueing, best promise and greedy path completion | 11,889 | −3.8% |
+| P3 `p3_backward_budget` | ESP16 bounding phase run backwards (user's idea): exact cost tables up to 4 instructions | 12,178 (raw 12,257) | −1.5% |
+| P6 `p6_pulse_target` | CSP13 per-target DFS with incumbent bound pruning | 12,256 | −0.9% |
+| P4 `p4_hub_share` | shared backward sets → non-target "hub" values | 12,253 raw | ≈ P3 raw |
+| P7 `polish` | dead-code removal + redirect peephole | 0 removed | – |
+
+- Searching over the *order* in which targets are built (P5) pays most. Deeper search for a single target pays little.
+- P7 found no dead code: the solvers never emit a value that's already held, and plans contain only needed nodes.
+- All gains come from shared, multiplicative and mixed puzzles. Independent puzzles barely move, so they need a different construction (e.g. a shared radix or digit table).
+- The time-limited policies (P3, P4, P5) depend on wall-clock time. Their results vary by about ±0.3% with CPU load.
+
 ## 6. Next steps
 1. ~~Get the v1 public score~~ Done: 253,519 on Kaggle, matching the local verifier exactly.
 2. ~~Policy portfolio + cheapest-next~~ Done (iteration 2).
-3. Pulse-style per-target DFS: an admissible lower bound (one-step check, then a log-squaring bound), pruning against the greedy plan as the incumbent, and memoisation on (value, register set).
-4. Top-k lookahead over the next target (bitmask of built targets as the state), aimed at the shared and multiplicative families.
-5. Window re-optimisation and removal of dead instructions from the final programs.
+3. ~~Pulse-inspired policies P3–P7~~ Done (iteration 3); P5 is the strongest.
+4. Give P5 a larger time limit, and use P3's exact tables for P5's child pricing.
+5. A new construction for independent and mixed targets (shared radix or digit tables). These families are 14× and 11× the lower bound and dominate the remaining gap.
