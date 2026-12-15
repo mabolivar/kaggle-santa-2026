@@ -27,7 +27,7 @@ POLICIES: dict[str, Policy] = {
                                                  compare_v2=False),
     "p3_backward_budget": lambda p: p3_backward_budget(p, K=4, time_limit=4.0, compare_v2=False),
     # target-order search; its incumbent starts from v2, so it is never worse than v2
-    "p5_pulse_order": lambda p: p5_pulse_order(p, time_limit=4.0),
+    "p5_pulse_order": lambda p: p5_pulse_order(p, time_limit=8.0, table_K=3),
     # ~equal to P3 on practice; registered so it can be run on its own (--policies p4_hub_share)
     "p4_hub_share": lambda p: p4_hub_share(p, K=4, time_limit=4.0, compare_v2=False),
 }

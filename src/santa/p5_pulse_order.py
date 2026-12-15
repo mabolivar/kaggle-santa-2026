@@ -29,6 +29,14 @@ current registers (path dependent). The search follows [WCR14]:
   cheapest-next loop (``complete_from``) on a clone, using a cheap budget and
   lazy re-pricing. If g + len(completion) < UB the incumbent is updated. The
   completion is heuristic, so it never prunes (the paper's min-weight case).
+* Child pricing with P3's exact tables (``table_K`` = 3 or 4, 0 = off):
+  Planner prices of the remaining targets are refined by ``BudgetTable``
+  (levels 3..table_K, one shared ``F2Cache`` per solve) where that can change
+  the top-k; an exact table witness is emitted instead of a re-plan.
+  ``comp_table`` (0/3/4) does the same P3-style inside ``complete_from``.
+  Measured on the 50-puzzle subset (12 s traces): table_K=3 ~ -0..1% vs off,
+  table_K=4 and comp_table=3 neutral; time 4/8/12 s -> 11890/11709/11628
+  (v2 12364), so returns flatten after ~8 s.
 * Internal deadline ``time_limit`` (wall clock, includes the v2 run): the
   search stops itself and returns the incumbent, well before the SIGALRM
   timeout of scripts/solve.py. Results depend on wall clock (CPU load).
@@ -217,11 +225,11 @@ class _State:
         self.depth = depth
 
 
-def solve(puzzle: Puzzle, time_limit: float = 4.0, k: int = 3, delta: int = 2,
+def solve(puzzle: Puzzle, time_limit: float = 8.0, k: int = 3, delta: int = 2,
           budget: int = 1000, score_budget: int = 300, beam: int = 3,
           child_score_budget: int = 100, child_budget: int = 300,
           comp_budget: int = 150, comp_score_budget: int = 50, lazy: bool = False,
-          force1: bool = True, table_K: int = 0, table_skip: bool = True,
+          force1: bool = True, table_K: int = 3, table_skip: bool = True,
           comp_table: int = 0,
           base: Program | None = None, stats: dict | None = None) -> Program:
     """P5 target-order pulse. Returns a program never longer than v2's.
