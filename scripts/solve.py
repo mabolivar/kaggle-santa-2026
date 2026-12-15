@@ -21,7 +21,7 @@ from santa.policies import POLICIES  # noqa: E402
 from santa.verify import check_program  # noqa: E402
 
 
-class _Timeout(Exception):
+class _Timeout(BaseException):  # not Exception: policies must not swallow it
     pass
 
 
@@ -37,7 +37,7 @@ def _run_policy(name, puzzle, timeout):
         prog = POLICIES[name](puzzle)
         check_program(puzzle, prog)  # raises if invalid
         return prog, None
-    except Exception as e:  # noqa: BLE001  (includes _Timeout, RecursionError)
+    except (Exception, _Timeout) as e:  # noqa: BLE001  (incl. RecursionError)
         return None, f"{name}: {type(e).__name__}: {e}"[:200]
     finally:
         signal.alarm(0)
