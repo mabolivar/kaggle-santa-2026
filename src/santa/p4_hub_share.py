@@ -79,11 +79,17 @@ class PinMachine(Machine):
 
 
 def _leaves(node, out: set):
-    if isinstance(node, int):
-        out.add(node)
-    else:
-        _leaves(node[1], out)
-        _leaves(node[2], out)
+    """Leaves of a (possibly heavily shared DAG) tree; each tuple object visited once."""
+    seen = set()
+    stack = [node]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, int):
+            out.add(n)
+        elif id(n) not in seen:
+            seen.add(id(n))
+            stack.append(n[1])
+            stack.append(n[2])
     return out
 
 
@@ -335,8 +341,7 @@ def _p4_raw(puzzle: Puzzle, K: int, t0: float, time_limit: float, stats: dict, *
     n_hubs = 0
 
     def emit(node):
-        lv = _leaves(node, set())
-        if lv & hubs_all:
+        if hubs_all and _leaves(node, set()) & hubs_all:
             v = node if isinstance(node, int) else node[3]
             if v in puzzle.targets:
                 used_by.add(v)
