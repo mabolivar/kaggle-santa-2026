@@ -66,6 +66,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 3 | 2026-12-15 | portfolio {v1, v2, P6, P3, P5} ([pulse_strategies.md](pulse_strategies.md)) | 50-puzzle subset: P5 11,889, P3 12,178, P6 12,256 (v2 12,364) | **230,996** (8.59×) | **230,996** (ref 59930907) | scored-set wins: P5 493, v2 168, P6 154, P3 140, v1 45; 3,017 s on 3 workers |
 | 4 | 2026-12-15 | v3 + P4 `p4_hub_share` run alone, shorter program kept | – | **230,777** (8.58×) | **230,777** (ref 59931207) | P4 alone: 238,306; shorter than v3 on 256 puzzles. 3 P4 timeouts (scored_0279/0647/0982 overran the 30 s hard limit despite the 4 s internal deadline; v3 kept) |
 | 6 | 2026-12-15 | v4 + `bd_backward_demand` (backward demand-set search, [bidirectional_pulse_analysis.md](bidirectional_pulse_analysis.md) idea 1) | – | **210,608** (7.83×) | **210,608** (ref 59934222) | bd alone: 216,070 at 0.26 s/puzzle (better than the whole v4 portfolio); shorter than v4 on 523 puzzles |
+| 7 | 2026-12-15 | v6 + run of P5 (8 s, table_K=3) and fixed P4, shorter program kept | P5 @ 8 s: 11,709 on the 50-puzzle subset | **210,375** (7.82×) | see the Kaggle log | P5 alone 234,218, P4 alone 243,408; 83 puzzles improved over v6 |
 
 ## 5. Observations / error analysis
 
