@@ -65,6 +65,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 2 | 2026-12-15 | portfolio {v1, v2 cheapest-next}, best per puzzle | 49,996 (9.45×) | **239,799** (8.92×) | **239,799** (ref 59927524) | v2 wins 147/200 practice puzzles |
 | 3 | 2026-12-15 | portfolio {v1, v2, P6, P3, P5} ([pulse_strategies.md](pulse_strategies.md)) | 50-puzzle subset: P5 11,889, P3 12,178, P6 12,256 (v2 12,364) | **230,996** (8.59×) | **230,996** (ref 59930907) | scored-set wins: P5 493, v2 168, P6 154, P3 140, v1 45; 3,017 s on 3 workers |
 | 4 | 2026-12-15 | v3 + P4 `p4_hub_share` run alone, shorter program kept | – | **230,777** (8.58×) | **230,777** (ref 59931207) | P4 alone: 238,306; shorter than v3 on 256 puzzles. 3 P4 timeouts (scored_0279/0647/0982 overran the 30 s hard limit despite the 4 s internal deadline; v3 kept) |
+| 6 | 2026-12-15 | v4 + `bd_backward_demand` (backward demand-set search, [bidirectional_pulse_analysis.md](bidirectional_pulse_analysis.md) idea 1) | – | **210,608** (7.83×) | **210,608** (ref 59934222) | bd alone: 216,070 at 0.26 s/puzzle (better than the whole v4 portfolio); shorter than v4 on 523 puzzles |
 
 ## 5. Observations / error analysis
 
@@ -118,6 +119,11 @@ Designs: [`pulse_strategies.md`](pulse_strategies.md). Single-policy results on 
 - P7 found no dead code: the solvers never emit a value that's already held, and plans contain only needed nodes.
 - All gains come from shared, multiplicative and mixed puzzles. Independent puzzles barely move, so they need a different construction (e.g. a shared radix or digit table).
 - The time-limited policies (P3, P4, P5) depend on wall-clock time. Their results vary by about ±0.3% with CPU load.
+
+### Iteration 4: exactness analysis and the backward search
+- [`exactness_analysis.md`](exactness_analysis.md): a component-by-component audit. Full exactness is out of reach except on the tiny family, which is already optimal. The arc set, not the search, is the bottleneck. The old P5 dominance label was unsound and is now fixed: sound, score-neutral, and it explores twice as many states.
+- [`bidirectional_pulse_analysis.md`](bidirectional_pulse_analysis.md), from Cabrera et al. 2020: the paper's backward direction carries over as a search over *demand sets*. It repeatedly replaces the largest needed value v with `u·q ± r`, where u is another needed value, so that large targets are built from each other. The number of live demands is capped (the register resource). The small residual demands are built forwards.
+- Result: the largest single gain so far (−8.7%), from changing how targets are built rather than searching harder.
 
 ## 6. Next steps
 1. ~~Get the v1 public score~~ Done: 253,519 on Kaggle, matching the local verifier exactly.
