@@ -13,6 +13,7 @@ from .io import Program, Puzzle
 from .backward_demand import solve_best as backward_demand
 from .cheapest_next import solve as cheapest_next
 from .p3_backward_budget import solve as p3_backward_budget
+from .pair_oracle import learned_v2
 from .p4_hub_share import solve as p4_hub_share
 from .p5_pulse_order import solve as p5_pulse_order
 from .p6_pulse_target import solve as p6_pulse_target
@@ -33,4 +34,6 @@ POLICIES: dict[str, Policy] = {
     "p4_hub_share": lambda p: p4_hub_share(p, K=4, time_limit=4.0, compare_v2=False),
     # backward demand-set search (bidirectional_pulse_analysis.md idea 1)
     "bd_backward_demand": lambda p: backward_demand(p, time_limit=8.0),
+    # v2 with a learned candidate-ranking cost model (user's pair-oracle idea; report/pair_oracle.md)
+    "learned_v2": learned_v2,
 }

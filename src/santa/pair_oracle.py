@@ -33,7 +33,12 @@ from .solver import Machine, Planner
 # --------------------------------------------------------------------------- #
 # Features and the learned cost model
 # --------------------------------------------------------------------------- #
-DIVK = 48
+DIVK = 48   # 48 = every S value below m (the definition the weights were fitted with)
+
+# Weights fitted on practice slice P[2::4] (labels: realised Planner cost of
+# expanded nodes, beam 6 / budget 3000), tuned on P[1::4], evaluated on P[0::4].
+DEFAULT_W = [3.1766856742724006, 2.680483390522748, -0.08334879410289421, 1.7246724972754144,
+             -1.5202436452353532, -0.7259701629945955, 2.819972291233329]
 FEATURES = ("one", "rel", "rel2", "near", "div", "logS", "lbase")
 
 
@@ -268,3 +273,8 @@ def solve(puzzle: Puzzle, budget: int = 1000, score_budget: int = 300, beam: int
                     best_plan[best_t] = node
         m.emit_tree(best_node)
     return m.program
+
+
+def learned_v2(puzzle: Puzzle) -> Program:
+    """v2 with the learned ranking heuristic (best variant in report/pair_oracle.md)."""
+    return solve(puzzle, model=CostModel(DEFAULT_W), incremental=True)
