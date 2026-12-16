@@ -1,6 +1,6 @@
 # Backward distance-to-starts oracle (`bd_dist`)
 
-**Status (2026-12-16):** calibration and tuning done; warm-up evaluation (`practice[::4]`) running.
+**Status (2026-12-16):** warm-up subset done (h does not beat the bits control out of sample); scored subset `puzzles[::5]` running.
 
 ## 1. The oracle (`src/santa/distance_oracle.py`)
 
@@ -122,6 +122,34 @@ demands: a − b, a // b, a // b + 1 for the 8 largest pool values (priced h(x |
 
 Neutral within noise (−1.7% / +1.4%). Non-demand helpers are rarely picked and do not help. Large β hurts.
 
+## 4. Warm-up subset: 50 practice puzzles `practice[::4]`
+
+References: v2 = 12,364, bd base = 11,255, bd c13 (`bd_search`) = 10,088 (all reproduced here). Settings were fixed
+before this run (from section 3). Beams: θ 4, w = 0.5, branch 3; "w10" = cap 40, xw .25, width 10; "cap44" = cap 44, xw .5,
+width 5 (falls back to cap 42/40/38 if the replay overflows). Share greedy: (4, 40, .25, 5), β = 1, helpers on.
+Single process, 617 s in total (≈ 12 s/puzzle; h-beams 2–8 s each, bits-beams ≤ 0.3 s).
+
+| family | c13 = bd_search | h-beam w10 | h-beam cap44 | bits-beam w10 | bits-beam cap44 | share greedy | **bd_dist** = min(c13, h-beams) | + share | control min(c13, bits-beams) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| independent | 2,399 | 2,383 | 2,415 | 2,356 | 2,333 | 2,424 | 2,359 | 2,358 | 2,324 |
+| mixed | 3,475 | 3,530 | 3,501 | 3,468 | 3,390 | 3,477 | 3,422 | 3,415 | 3,368 |
+| multiplicative | 1,659 | 1,648 | 1,642 | 1,672 | 1,642 | 1,718 | 1,624 | 1,623 | 1,628 |
+| shared | 2,549 | 2,579 | 2,534 | 2,611 | 2,566 | 2,680 | 2,485 | 2,479 | 2,502 |
+| tiny | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
+| **total** | **10,088** | **10,146** | **10,098** | **10,113** | **9,937** | **10,305** | **9,896** | **9,881** | **9,828** |
+| vs c13 | +0.0% | +0.6% | +0.1% | +0.2% | -1.5% | +2.2% | -1.9% | -2.1% | -2.6% |
+
+Per puzzle, the better h-beam beats the better bits-beam on 22, loses on 26, ties on 2.
+
+Helpers (computed non-target values) per target / share used exactly once: bd_search 6.06 / 59.6%,
+share greedy 6.22 / 58.0%, h-beam w10 6.11 / 57.2%. The shared-replacement score does not move these numbers
+(public programs: 3.6 / 42%).
+
+**Reading.** On this held-out subset the gain from a beam is real (−1.9% to −2.6% added to bd_search), but it comes
+from the beam, not from h: the cheap bits cost-to-go is as good or better (control 9,828 vs bd_dist 9,896) and 20×
+faster. The 1.2% edge of h seen on the 16 calibration puzzles did not carry over. The shared-replacement score is
+worse alone (+2.2%) and adds only 15 instructions to bd_dist.
+
 ## Next step
-Warm-up evaluation on `practice[::4]` (log: `/tmp/claude-0/s/919499637705/scratchpad/dist/eval_warm.log`):
-bd_search (c13), h-beams (width 10 at cap 40; cap 44), bits-control beams, share greedy, and their minima.
+Scored subset `puzzles[::5]` (200 puzzles) with the same components, against `bd_search.csv` and `v12.csv`
+(log: `/tmp/claude-0/s/919499637705/scratchpad/dist/eval_scored.log`).
