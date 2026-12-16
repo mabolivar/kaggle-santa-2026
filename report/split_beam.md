@@ -50,3 +50,36 @@ already the best raw constructor, but 14% above v16).
   (|M| grows ~K³). The 48-register limit is not binding at K ≤ 128: most pool values are never used again, so the
   last-use squeeze still fits exactly in 27/30. At K = 192 the live set exceeds 48 and Belady rebuilds thrash.
 - The 3 non-exact K = 128 squeezes cost 10–35 instructions of rebuilds (scored_0094: 281 values → 316).
+
+## Milestone 2: `split_beam` (K = 128, fallback 96) + 30 s det-LNS
+
+`value_lns.improve(puzzle, [prog], time_limit=30, seed=0)` on the raw program (same LNS budget as the
+`detlns_*` pools, whose 30 s includes their construction). Machine load ~4 during the run, so times are inflated.
+
+| 30-puzzle subset | total | vs v16 | W/L vs v16 |
+|---|---:|---:|---:|
+| v16 | 7,474 | | |
+| detlns_dagger (pool) | 7,644 | +2.3% | |
+| detlns_vr128 (pool) | 7,894 | +5.6% | |
+| mitm_fast / bd_search / star_match (raw pools) | 8,742 / 8,804 / 8,500 | | |
+| **split_beam raw** | **6,901** | **−7.7%** | **22/8** |
+| **split_beam + 30 s LNS** | **6,727** | **−10.0%** | **24/6** |
+
+Worst-excess puzzles from gap_analysis §2.3 (v16 → split_beam + LNS): scored_0051 378 → 307, 0218 374 → 308,
+0321 369 → 311, 0263 313 → 266, 0729 371 → 310, 0982 363 → 304. The 3 non-exact squeezes are repaired by the LNS
+(0218: 332 raw → 308).
+
+**Op shapes** (gap_analysis §2.2 definitions, summed over the 30 puzzles):
+
+| shape | v16 | split_beam raw | + LNS |
+|---|---:|---:|---:|
+| `addsub_big` | 3,791 | 3,021 | 2,777 |
+| `mul_small` | 1,704 | 953 | 833 |
+| `mul_mid` | 300 | 266 | 262 |
+| `mul_bal` | 475 | **1,108** | 1,108 |
+| `addsub_corr` | 1,095 | 1,322 | 1,543 |
+| `div` | 109 | 203 | 204 |
+
+The shape moved the way lever 1 predicted: 2.3× the balanced products, −44% radix steps, −20% comparable ±.
+`addsub_big` is still the largest class: these are the residual-chain partial sums (r_k = e ± r_{k+1} where e and
+r_k are close in size because the product only cleared a few bits).
