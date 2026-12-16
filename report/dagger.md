@@ -56,7 +56,20 @@ Rollout-argmin at the root decision of every round, against π (`learned_v2`), 1
 
 ## 3. Round 0 labels
 
-(pending)
+π1 = `learned_v2`, 128 virtual registers, 30 training puzzles (practice, index % 4 ≠ 0, not tiny). 996 s on 1 core (`r0.log`, `r0.pkl`).
+
+| quantity | value |
+|---|---:|
+| decisions on emitted trees (all puzzles) | about 6,000 |
+| (A) hindsight-corrected decisions, agreed by both LNS seeds | **272** (1,443 pairs) |
+| (B) look-ahead decisions (≤ 3 A-flagged + 2 random per puzzle), top 6 + A's candidates | **148** (147 with non-zero spread) |
+| construction → 5 s LNS (best of 2 seeds) | 6,752 → 6,431 (−4.8%) |
+| A-flagged decisions whose P* recipe matches a candidate exactly | low (1 puzzle smoke test: 4 of 56 changed recipes) |
+
+**How A and B agree (88 decisions that carry both labels): 35 agree (40%), 40 disagree (45%), 13 tie.**
+- Hindsight corrections from a short LNS do not predict rollout costs.
+- This fits the advisor's warning: LNS walks plateaus, so most recipe changes are neutral drift, and LNS rebuilds the value set globally rather than correcting one decision.
+- **Only B was shown to be a stronger expert (§2).** A is therefore treated as a candidate label source and selected on validation, not trusted by default.
 
 ## 4. DAgger rounds: validation (practice[::4], 50 puzzles, raw `*_vr128` construction length)
 
