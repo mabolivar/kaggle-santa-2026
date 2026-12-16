@@ -22,7 +22,9 @@ is chosen:
 - **Score.** Every other remaining target is re-priced on the overlay with the round's narrow beam (width 2,
   nprod 3). The candidate's own target, and any target that N already contains, are skipped. The score is
   own cost + λ · Σ estimated cost of the other remaining targets, and the lowest score is materialised.
-  All candidates are scored on the same target set, so candidates for different targets compare like for like.
+  - Plans for the **same** target are compared on the same set of remaining targets.
+  - A candidate for target B is charged λ · price(A), and a candidate for A is charged λ · price(B).
+    So between targets, the cheapest-first preference is scaled by about (1 − λ).
 - **When it runs.** Look-ahead is skipped when the cheapest plan costs ≤ 1 or only one target is left.
   λ = 0 reproduces `split_beam` exactly: 6,901 on the 30-puzzle subset, the same per puzzle as `rL.json`.
 
@@ -46,14 +48,17 @@ No λ is ≥ 1% better than the baseline on raw score.
 
 - **λ = 0.2 is the best, at −0.32% raw** (−0.52% values planned), with W/L 17/13. That is within the noise
   seen for the learned cost-to-go (±0.2–0.4%).
-- **The result gets monotonically worse as λ grows.** The look-ahead estimate is a poor guide: the more weight
-  it gets, the worse the plans.
+- **The result gets monotonically worse as λ grows.** There are two possible causes, and this experiment did
+  not separate them:
+  - the look-ahead estimate is a poor guide;
+  - the (1 − λ) scaling of the own-cost gap between targets lets beam noise flip the order. At λ = 0.7 only
+    30% of that gap is left.
 - **Squeezes get worse.** There are 1–3 more non-exact squeezes, because look-ahead materialises extra helpers
   "for the future" that are then live longer.
 - **It costs about 1.9× the runtime.**
 
-As a second lineage, per-puzzle min(base, λ = 0.2) is −1.07%. That is the same as any second lineage (the learned
-cost-to-go gave −0.7%). The look-ahead itself adds nothing particular. No +30 s LNS run was done, because the gate
+As a second lineage, the per-puzzle raw min(base, λ = 0.2) is 6,827 (−1.07%). The learned cost-to-go as a second
+lineage gives the same: raw min(base, `rLearn`) = 6,829. The look-ahead itself adds nothing particular. No +30 s LNS run was done, because the gate
 is on raw.
 
 Why the look-ahead signal is weak (reading):
@@ -67,10 +72,44 @@ Why the look-ahead signal is weak (reading):
 3. **The candidates are local.** They are the 2 cheapest targets and plans within +1. The direction review
    found that the excess is in helpers that serve a single target, and choosing among near-optimal *private*
    plans cannot create a shared helper. That needs a dedicated shared-helper step: pick H by how many remaining
-   targets it brings within half their bits (split_beam.md "Not done / next"). It cannot come from re-ranking.
+   targets it brings within half their bits (split_beam.md "Not done / next"). Re-ranking as tested here
+   (2 targets × 2 plans within +1, this scoring) did not produce one.
 
-Files:
+Per-puzzle raw (λ = 0 matches `rL.json` on all 30 ids):
 
-- per-puzzle results: scratchpad `sb/la_l{0,2,4,7}.json`;
-- runner: `sb/la_run.py`;
-- comparison: `sb/la_cmp.py`.
+| id | base | λ 0.2 | λ 0.4 | λ 0.7 |
+|---|---:|---:|---:|---:|
+| scored_0051 | 313 | 317 | 317 | 321 |
+| scored_0218 | 332 | 331 | 317 | 337 |
+| scored_0321 | 314 | 304 | 312 | 323 |
+| scored_0263 | 270 | 271 | 268 | 273 |
+| scored_0729 | 325 | 314 | 312 | 325 |
+| scored_0982 | 308 | 306 | 309 | 310 |
+| scored_0369 | 267 | 270 | 270 | 265 |
+| scored_0269 | 310 | 324 | 325 | 314 |
+| scored_0255 | 310 | 305 | 312 | 326 |
+| scored_0094 | 289 | 284 | 279 | 287 |
+| scored_0553 | 203 | 199 | 202 | 202 |
+| scored_0683 | 166 | 163 | 161 | 162 |
+| scored_0734 | 160 | 167 | 164 | 164 |
+| scored_0076 | 172 | 161 | 161 | 163 |
+| scored_0468 | 170 | 169 | 175 | 178 |
+| scored_0920 | 162 | 164 | 164 | 164 |
+| scored_0860 | 158 | 157 | 159 | 160 |
+| scored_0703 | 187 | 188 | 193 | 193 |
+| scored_0534 | 152 | 151 | 154 | 153 |
+| scored_0565 | 238 | 235 | 237 | 239 |
+| scored_0436 | 166 | 164 | 164 | 161 |
+| scored_0667 | 185 | 187 | 188 | 182 |
+| scored_0991 | 192 | 194 | 192 | 196 |
+| scored_0257 | 224 | 218 | 219 | 221 |
+| scored_0590 | 153 | 155 | 158 | 159 |
+| scored_0148 | 196 | 193 | 196 | 196 |
+| scored_0268 | 227 | 231 | 239 | 237 |
+| scored_0159 | 254 | 255 | 262 | 255 |
+| scored_0857 | 247 | 256 | 247 | 245 |
+| scored_0119 | 251 | 246 | 249 | 258 |
+
+The runner and comparison scripts are in `/tmp/claude-0/s/919499637705/scratchpad/sb/la_run.py` and
+`/tmp/claude-0/s/919499637705/scratchpad/sb/la_cmp.py`. To call the variant:
+`santa.split_beam_la.solve_la(puzzle, lam=0.2)`.
