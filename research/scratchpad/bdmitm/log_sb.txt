@@ -1,0 +1,50 @@
+{'id': 'scored_0001', 'fam': None, 'n': 347, 't': 0.34, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 27, 'time': 0.34}, 'v8': 347} rss 35
+{'id': 'scored_0002', 'fam': None, 'n': 377, 't': 0.43, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 23, 'time': 0.43}, 'v8': 377} rss 35
+{'id': 'scored_0003', 'fam': None, 'n': 353, 't': 0.36, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 18, 'time': 0.36}, 'v8': 353} rss 35
+{'id': 'scored_0004', 'fam': None, 'n': 317, 't': 0.31, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 26, 'time': 0.31}, 'v8': 317} rss 35
+{'id': 'scored_0005', 'fam': None, 'n': 62, 't': 0.08, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 62, 'time': 0.08}, 'v8': 54} rss 35
+{'id': 'scored_0006', 'fam': None, 'n': 232, 't': 0.31, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 23, 'time': 0.31}, 'v8': 206} rss 35
+{'id': 'scored_0007', 'fam': None, 'n': 266, 't': 0.44, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 23, 'n_plan': 17, 'n_jit': 12, 'time': 0.44}, 'v8': 266} rss 35
+{'id': 'scored_0008', 'fam': None, 'n': 179, 't': 0.23, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 23, 'time': 0.23}, 'v8': 179} rss 35
+{'id': 'scored_0009', 'fam': None, 'n': 45, 't': 0.03, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 35, 'time': 0.03}, 'v8': 38} rss 35
+{'id': 'scored_0010', 'fam': None, 'n': 273, 't': 0.28, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 29, 'time': 0.28}, 'v8': 271} rss 35
+{'id': 'scored_0011', 'fam': None, 'n': 211, 't': 0.22, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 20, 'time': 0.22}, 'v8': 211} rss 35
+{'id': 'scored_0012', 'fam': None, 'n': 286, 't': 0.25, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 21, 'time': 0.25}, 'v8': 285} rss 35
+{'id': 'scored_0013', 'fam': None, 'n': 260, 't': 0.28, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 28, 'time': 0.28}, 'v8': 260} rss 35
+{'id': 'scored_0014', 'fam': None, 'n': 35, 't': 0.03, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 33, 'time': 0.03}, 'v8': 31} rss 35
+{'id': 'scored_0015', 'fam': None, 'n': 335, 't': 0.32, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 24, 'time': 0.32}, 'v8': 335} rss 35
+{'id': 'scored_0016', 'fam': None, 'n': 245, 't': 0.23, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 16, 'time': 0.23}, 'v8': 245} rss 35
+{'id': 'scored_0017', 'fam': None, 'n': 184, 't': 0.2, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 18, 'time': 0.2}, 'v8': 182} rss 35
+{'id': 'scored_0018', 'fam': None, 'n': 202, 't': 0.22, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 19, 'time': 0.22}, 'v8': 180} rss 35
+{'id': 'scored_0019', 'fam': None, 'n': 29, 't': 0.02, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 28, 'time': 0.02}, 'v8': 24} rss 35
+{'id': 'scored_0020', 'fam': None, 'n': 384, 't': 0.34, 'st': {'n_done': 3, 'cfg': (8, 34, 0, 1.0, 1, 'std', False), 'n_fwd': 25, 'time': 0.34}, 'v8': 384} rss 35
+{'id': 'scored_0021', 'fam': None, 'n': 52, 't': 0.04, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 50, 'time': 0.04}, 'v8': 47} rss 35
+{'id': 'scored_0022', 'fam': None, 'n': 171, 't': 0.24, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 22, 'time': 0.24}, 'v8': 170} rss 35
+{'id': 'scored_0023', 'fam': None, 'n': 244, 't': 0.27, 'st': {'n_done': 3, 'cfg': (8, 34, 0, 1.0, 1, 'std', False), 'n_fwd': 23, 'n_plan': 11, 'time': 0.27}, 'v8': 239} rss 35
+{'id': 'scored_0024', 'fam': None, 'n': 35, 't': 0.02, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 35, 'time': 0.02}, 'v8': 31} rss 35
+{'id': 'scored_0025', 'fam': None, 'n': 213, 't': 0.24, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 20, 'time': 0.24}, 'v8': 202} rss 35
+{'id': 'scored_0026', 'fam': None, 'n': 283, 't': 0.32, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 30, 'time': 0.32}, 'v8': 283} rss 35
+{'id': 'scored_0027', 'fam': None, 'n': 172, 't': 0.21, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 23, 'time': 0.21}, 'v8': 153} rss 35
+{'id': 'scored_0028', 'fam': None, 'n': 257, 't': 0.26, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 18, 'time': 0.26}, 'v8': 257} rss 35
+{'id': 'scored_0029', 'fam': None, 'n': 46, 't': 0.04, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 42, 'time': 0.04}, 'v8': 41} rss 35
+{'id': 'scored_0030', 'fam': None, 'n': 304, 't': 0.31, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 22, 'time': 0.31}, 'v8': 304} rss 35
+{'id': 'scored_0031', 'fam': None, 'n': 428, 't': 0.59, 'st': {'n_done': 4, 'cfg': (8, 34, 0, 1.0, 1, 'std', False), 'n_fwd': 27, 'n_plan': 47, 'n_jit': 18, 'time': 0.59}, 'v8': 428} rss 35
+{'id': 'scored_0032', 'fam': None, 'n': 160, 't': 0.2, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 23, 'time': 0.2}, 'v8': 147} rss 35
+{'id': 'scored_0033', 'fam': None, 'n': 321, 't': 0.33, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 25, 'time': 0.33}, 'v8': 321} rss 35
+{'id': 'scored_0034', 'fam': None, 'n': 261, 't': 0.26, 'st': {'n_done': 4, 'cfg': (8, 34, 0, 1.0, 1, 'std', False), 'n_fwd': 27, 'time': 0.26}, 'v8': 251} rss 35
+{'id': 'scored_0035', 'fam': None, 'n': 160, 't': 0.24, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 21, 'time': 0.24}, 'v8': 151} rss 35
+{'id': 'scored_0036', 'fam': None, 'n': 350, 't': 0.36, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 25, 'time': 0.36}, 'v8': 350} rss 35
+{'id': 'scored_0037', 'fam': None, 'n': 302, 't': 0.28, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 20, 'time': 0.28}, 'v8': 302} rss 35
+{'id': 'scored_0038', 'fam': None, 'n': 221, 't': 0.26, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 18, 'time': 0.26}, 'v8': 210} rss 35
+{'id': 'scored_0039', 'fam': None, 'n': 166, 't': 0.2, 'st': {'n_done': 4, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 17, 'time': 0.2}, 'v8': 143} rss 35
+{'id': 'scored_0040', 'fam': None, 'n': 268, 't': 0.29, 'st': {'n_done': 3, 'cfg': (8, 34, 0, 1.0, 1, 'std', False), 'n_fwd': 27, 'n_plan': 6, 'time': 0.29}, 'v8': 253} rss 35
+{'id': 'scored_0041', 'fam': None, 'n': 212, 't': 0.23, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 22, 'time': 0.23}, 'v8': 212} rss 35
+{'id': 'scored_0042', 'fam': None, 'n': 245, 't': 0.27, 'st': {'n_done': 4, 'cfg': (8, 34, 0, 1.0, 1, 'std', False), 'n_fwd': 27, 'time': 0.27}, 'v8': 245} rss 35
+{'id': 'scored_0043', 'fam': None, 'n': 331, 't': 0.27, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 22, 'time': 0.27}, 'v8': 331} rss 35
+{'id': 'scored_0044', 'fam': None, 'n': 100, 't': 0.14, 'st': {'n_done': 4, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 85, 'time': 0.14}, 'v8': 92} rss 35
+{'id': 'scored_0045', 'fam': None, 'n': 245, 't': 0.25, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 25, 'time': 0.25}, 'v8': 220} rss 35
+{'id': 'scored_0046', 'fam': None, 'n': 44, 't': 0.03, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 34, 'time': 0.03}, 'v8': 36} rss 35
+{'id': 'scored_0047', 'fam': None, 'n': 280, 't': 0.28, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 22, 'n_plan': 24, 'n_jit': 13, 'time': 0.28}, 'v8': 264} rss 35
+{'id': 'scored_0048', 'fam': None, 'n': 223, 't': 0.22, 'st': {'n_done': 3, 'cfg': (8, 38, 0, 1.0, 1, 'std', False), 'n_fwd': 19, 'time': 0.22}, 'v8': 202} rss 35
+{'id': 'scored_0049', 'fam': None, 'n': 249, 't': 0.26, 'st': {'n_done': 4, 'cfg': (8, 42, 0, 1.0, 1, 'std', False), 'n_fwd': 25, 'n_plan': 12, 'time': 0.26}, 'v8': 222} rss 35
+{'id': 'scored_0050', 'fam': None, 'n': 32, 't': 0.01, 'st': {'n_done': 2, 'cfg': (20, 30, 0, 1.0, 1, 'std', False), 'n_fwd': 31, 'time': 0.01}, 'v8': 30} rss 35

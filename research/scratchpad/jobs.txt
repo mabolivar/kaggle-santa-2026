@@ -1,0 +1,10 @@
+default|
+K96|K=(96,)
+K160|K=(160,96)
+K112_b5|K=(112,96),beta=5.0
+beta10|beta=10.0
+w16_p4|width=16,pwidth=4
+w4_p1|width=4,pwidth=1
+learned|ctg="learned"
+seed1|seed=1
+seed2|seed=2

@@ -1,0 +1,91 @@
+# Handoff: Santa 2026 ("The Elf Calculator") — state on 2026-12-16
+
+Branch: `claude/pulse-policies`. Start here, then `report/REPORT.md` (results table, rows 1–18).
+
+## 1. Where we are
+
+| | Score |
+|---|---:|
+| **Our best on Kaggle: v18** (ref 59980405) | **152,146** |
+| Public best (merged notebooks) | ≈ 124,400 |
+| Leaderboard top | ≈ 119,800 |
+| Proven lower bounds | 26,898 trivial, ≈ 28.9–29.7k |
+
+Today: v14 165,638 → v15 161,998 → v16 160,885 → v17 156,882 → v18 152,146.
+
+v18 = per-puzzle minimum of: v17, DAgger π7 + 30 s LNS (`detlns_dagger2_vr128`, alone 160,961),
+`split_beam` + 30 s LNS on all 634 puzzles with mean target bits ≥ 30, and 30 s PR + LNS on the other 366.
+
+## 2. Restoring on a new machine
+
+```bash
+git clone https://github.com/mabolivar/kaggle-santa-2026 && cd kaggle-santa-2026 && git checkout claude/pulse-policies
+pip install numpy numba kaggle        # plus anything in requirements/pyproject if present
+mkdir -p data submissions
+kaggle competitions download santa-2026 -p data && unzip data/*.zip -d data   # data/ is gitignored
+tar xJf artifacts/submissions_v18_and_pools.tar.xz -C submissions          # v18 + per-policy pools
+python scripts/merge_min.py /tmp/check.csv submissions/v18.csv            # re-verifies: 152146
+```
+
+- Kaggle credentials: create a **new** API token on the new machine (Kaggle settings). The token pasted earlier in
+  chat should be expired. Never commit tokens.
+- `data/` and `submissions/` are gitignored; the tarball in `artifacts/` holds what is needed to merge further.
+
+## 3. How things run
+
+- `scripts/solve.py --policies a,b --workers N --timeout T --out X.csv` (comma-separated policies; prints only at
+  the end; `--timeout` must exceed the policy's own time, e.g. 75 for 30 s LNS policies, 90–120 for split_beam).
+- `scripts/improve.py --inputs FULL.csv pool1.csv ... --method both --time 30 --workers N [--ids ...]` path
+  relinking + value-set LNS from a pool; first input must cover every puzzle.
+- `scripts/run_split_beam.py --lns 30 --shard k/4 --out submissions/split_beam_sk.csv` (resumable, per-shard
+  `.jsonl`); merge with `--merge 'submissions/split_beam_s*.csv.jsonl'`.
+- `scripts/merge_min.py OUT.csv IN1.csv IN2.csv ...` per-puzzle min, verifies every program, prints the score.
+- Submit: `kaggle competitions submit santa-2026 -f submissions/vNN.csv -m "..."`; poll
+  `kaggle competitions submissions santa-2026`. Always verify from disk first (one bad program rejects all).
+- Policies are pluggable in `src/santa/policies.py` (`POLICIES` dict).
+- LNS stops on wall-clock time: don't run more workers than free cores.
+
+## 4. What we learned (the reports, in reading order)
+
+| Report | One-line takeaway |
+|---|---|
+| `report/REPORT.md` | All versions and scores |
+| `report/public_notebooks.md` | How the public 124k was built (relay of methods over 4 weeks); ideas only, no public code/outputs used |
+| `report/gap_analysis.md` | Our 30% gap is structural: Horner/radix chains vs balanced products of shared half-size helpers; registers ≤ 0.3% |
+| `report/split_beam.md` | Balanced-split builder (lever 1): −10% vs v16 on 30 hard puzzles; pool size K = 128 is the lever; learned cost-to-go no gain |
+| `report/direction_review.md` | Expert review: remaining gap is in the *basis* (which shared helpers exist); per-target moves exhausted; ≥ 20% unlikely with current direction alone |
+| `report/oracle_tests.md` | Witness-based behavioural test set for oracles: new oracle misses squaring and balanced splits from sparse pools |
+| `report/split_beam_lookahead.md` | Look-ahead across targets: neutral (−0.32%), likely because the pricing oracle is weak |
+| `report/split_beam_portfolio.md` | (in progress at handoff) settings portfolio of split_beam |
+| `report/dagger.md` | DAgger imitation learning: π7 −3.2% vs π4 after LNS; paused until a better teacher (split_beam cost) exists |
+| `report/hub_fix.md` | Shortening the prefix before the first target: negative; big shared bases are good |
+| `report/column_generation.md` | Dantzig–Wolfe by target: −0.12%, not worth a full run |
+| `report/distance_oracle.md` | Radix oracle h: not better than bits as a beam guide; ranks well in the oracle tests with rich pools |
+| `report/path_relinking.md`, `report/star_match.md`, `report/bisect_order.md`, `report/darp_imitation.md` | Earlier explorations |
+
+## 5. Open ideas, ranked (most were on hold at handoff)
+
+1. **Fix the oracle in split_beam first** (from `oracle_tests.md`; each fix testable in seconds with
+   `scripts/oracle_tests.py`): add E1∘E1 products/squares, charge a repeated factor once, seed squaring ladders
+   (s², s⁴, s⁸ …), use h or min(h, bits/β) for the leftover, allow recursive split earlier when the pool is sparse.
+2. **Retry look-ahead across targets** once the oracle prices other targets well (public got −2.8% from it).
+3. **split_beam settings portfolio** (interim: min over 9 settings −2.6% raw on the 30 puzzles; greedy 3 settings
+   −2.2%). If confirmed, full run of 3–4 settings on the ≥ 30-bit puzzles (~8 CPU-h each with 30 s LNS).
+4. **Multi-target ruin & recreate** with split_beam as repair (3–6 targets jointly); 1–4% expected.
+5. **Deliberate shared helpers** in split_beam (choose a helper by how many remaining targets it brings within
+   half their bits).
+6. **Relation-first construction** for shared/mixed puzzles (planted `q·t − p·u = small` relations; 28% of
+   non-independent targets).
+7. **Recombination across programs** (CP-SAT/MILP over the union of recipes) — a large part of the public ladder.
+8. **DAgger with split_beam cost as teacher.**
+
+User's preferences: keep things simple; pluggable policies; use an advisor; orchestrate sub-agents in parallel;
+submit whenever a verified merge beats the current best; report intermediate results.
+
+## 6. Archived working files
+
+`research/scratchpad/` holds the analysis and experiment scripts plus small result files from the session's
+scratchpad (gap analysis, DAgger rounds, split_beam runs, direction review probes, hub fix, colgen, distance
+oracle, MITM, pulse prototypes…). Paths inside them may still point at `/tmp/claude-0/.../scratchpad/`; adjust
+when re-running. Deliberately **not** archived: public notebook sources/text and the decoded public solution
+file (ground rule: ideas only), paper text extracts, and large intermediate data (> 1 MB).

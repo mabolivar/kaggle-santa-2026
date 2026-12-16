@@ -1,0 +1,50 @@
+{"id": "practice_0001", "fam": "multiplicative", "n": 169, "t": 0.33, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 20, "time": 0.33}}
+{"id": "practice_0005", "fam": "independent", "n": 280, "t": 0.38, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 28, "time": 0.38}}
+{"id": "practice_0009", "fam": "multiplicative", "n": 163, "t": 0.25, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 19, "time": 0.25}}
+{"id": "practice_0013", "fam": "independent", "n": 262, "t": 0.42, "st": {"n_done": 3, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 18, "time": 0.42}}
+{"id": "practice_0017", "fam": "shared", "n": 196, "t": 0.35, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 14, "time": 0.35}}
+{"id": "practice_0021", "fam": "multiplicative", "n": 153, "t": 0.37, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 22, "time": 0.37}}
+{"id": "practice_0025", "fam": "mixed", "n": 233, "t": 0.5, "st": {"n_done": 4, "cfg": [8, 34, 0, 1.0, "std"], "n_fwd": 21, "n_plan": 9, "time": 0.5}}
+{"id": "practice_0029", "fam": "mixed", "n": 276, "t": 0.47, "st": {"n_done": 4, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 20, "time": 0.47}}
+{"id": "practice_0033", "fam": "shared", "n": 34, "t": 0.04, "st": {"n_done": 2, "cfg": [20, 30, 0, 1.0, "std"], "n_fwd": 34, "time": 0.03}}
+{"id": "practice_0037", "fam": "independent", "n": 365, "t": 0.45, "st": {"n_done": 4, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 26, "time": 0.45}}
+{"id": "practice_0041", "fam": "mixed", "n": 231, "t": 0.36, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 25, "n_plan": 18, "n_jit": 3, "time": 0.35}}
+{"id": "practice_0045", "fam": "multiplicative", "n": 174, "t": 0.28, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 18, "time": 0.28}}
+{"id": "practice_0049", "fam": "multiplicative", "n": 150, "t": 0.33, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 23, "time": 0.33}}
+{"id": "practice_0053", "fam": "mixed", "n": 352, "t": 0.66, "st": {"n_done": 4, "cfg": [20, 30, 0, 1.0, "std"], "n_fwd": 101, "time": 0.66}}
+{"id": "practice_0057", "fam": "independent", "n": 313, "t": 0.43, "st": {"n_done": 3, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 26, "time": 0.43}}
+{"id": "practice_0061", "fam": "mixed", "n": 369, "t": 0.47, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 24, "time": 0.47}}
+{"id": "practice_0065", "fam": "mixed", "n": 294, "t": 0.44, "st": {"n_done": 3, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 19, "time": 0.44}}
+{"id": "practice_0069", "fam": "independent", "n": 265, "t": 0.43, "st": {"n_done": 4, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 26, "time": 0.43}}
+{"id": "practice_0073", "fam": "shared", "n": 191, "t": 0.37, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 20, "time": 0.37}}
+{"id": "practice_0077", "fam": "multiplicative", "n": 127, "t": 0.28, "st": {"n_done": 4, "cfg": [20, 30, 0, 1.0, "std"], "n_fwd": 92, "time": 0.28}}
+{"id": "practice_0081", "fam": "shared", "n": 232, "t": 0.37, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 19, "time": 0.37}}
+{"id": "practice_0085", "fam": "mixed", "n": 385, "t": 0.45, "st": {"n_done": 3, "cfg": [8, 34, 0, 1.0, "std"], "n_fwd": 17, "time": 0.45}}
+{"id": "practice_0089", "fam": "shared", "n": 219, "t": 0.38, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 22, "time": 0.38}}
+{"id": "practice_0093", "fam": "mixed", "n": 307, "t": 0.44, "st": {"n_done": 4, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 25, "time": 0.44}}
+{"id": "practice_0097", "fam": "multiplicative", "n": 156, "t": 0.31, "st": {"n_done": 3, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 20, "time": 0.31}}
+{"id": "practice_0101", "fam": "shared", "n": 182, "t": 0.28, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 17, "time": 0.28}}
+{"id": "practice_0105", "fam": "mixed", "n": 237, "t": 0.28, "st": {"n_done": 4, "cfg": [8, 34, 0, 1.0, "std"], "n_fwd": 19, "time": 0.28}}
+{"id": "practice_0109", "fam": "multiplicative", "n": 171, "t": 0.25, "st": {"n_done": 4, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 19, "time": 0.25}}
+{"id": "practice_0113", "fam": "independent", "n": 393, "t": 0.41, "st": {"n_done": 4, "cfg": [20, 30, 0, 1.0, "std"], "n_fwd": 102, "time": 0.41}}
+{"id": "practice_0117", "fam": "multiplicative", "n": 178, "t": 0.39, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 22, "time": 0.39}}
+{"id": "practice_0121", "fam": "independent", "n": 356, "t": 0.63, "st": {"n_done": 3, "cfg": [8, 34, 0, 1.0, "std"], "n_fwd": 27, "time": 0.62}}
+{"id": "practice_0125", "fam": "tiny", "n": 3, "t": 0.0, "st": {"n_done": 1, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 3, "time": 0.0}}
+{"id": "practice_0129", "fam": "multiplicative", "n": 153, "t": 0.35, "st": {"n_done": 3, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 21, "time": 0.35}}
+{"id": "practice_0133", "fam": "shared", "n": 215, "t": 0.34, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 20, "time": 0.34}}
+{"id": "practice_0137", "fam": "multiplicative", "n": 116, "t": 0.29, "st": {"n_done": 3, "cfg": [20, 30, 0, 1.0, "std"], "n_fwd": 90, "n_plan": 7, "time": 0.29}}
+{"id": "practice_0141", "fam": "shared", "n": 207, "t": 0.42, "st": {"n_done": 4, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 20, "time": 0.42}}
+{"id": "practice_0145", "fam": "shared", "n": 260, "t": 0.43, "st": {"n_done": 3, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 21, "time": 0.43}}
+{"id": "practice_0149", "fam": "shared", "n": 247, "t": 0.41, "st": {"n_done": 3, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 20, "time": 0.41}}
+{"id": "practice_0153", "fam": "shared", "n": 186, "t": 0.36, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 20, "time": 0.35}}
+{"id": "practice_0157", "fam": "shared", "n": 171, "t": 0.36, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 17, "time": 0.36}}
+{"id": "practice_0161", "fam": "mixed", "n": 361, "t": 0.62, "st": {"n_done": 4, "cfg": [8, 34, 0, 1.0, "std"], "n_fwd": 20, "time": 0.62}}
+{"id": "practice_0165", "fam": "mixed", "n": 305, "t": 0.48, "st": {"n_done": 3, "cfg": [8, 34, 0, 1.0, "std"], "n_fwd": 13, "time": 0.48}}
+{"id": "practice_0169", "fam": "tiny", "n": 3, "t": 0.0, "st": {"n_done": 1, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 3, "time": 0.0}}
+{"id": "practice_0173", "fam": "shared", "n": 188, "t": 0.38, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 18, "time": 0.37}}
+{"id": "practice_0177", "fam": "mixed", "n": 218, "t": 0.37, "st": {"n_done": 4, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 19, "time": 0.36}}
+{"id": "practice_0181", "fam": "independent", "n": 351, "t": 0.58, "st": {"n_done": 4, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 27, "time": 0.58}}
+{"id": "practice_0185", "fam": "shared", "n": 209, "t": 0.39, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 19, "time": 0.39}}
+{"id": "practice_0189", "fam": "shared", "n": 227, "t": 0.42, "st": {"n_done": 3, "cfg": [8, 38, 0, 1.0, "std"], "n_fwd": 17, "time": 0.42}}
+{"id": "practice_0193", "fam": "multiplicative", "n": 151, "t": 0.37, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 22, "time": 0.37}}
+{"id": "practice_0197", "fam": "mixed", "n": 271, "t": 0.5, "st": {"n_done": 4, "cfg": [8, 42, 0, 1.0, "std"], "n_fwd": 24, "n_plan": 12, "n_jit": 3, "time": 0.5}}

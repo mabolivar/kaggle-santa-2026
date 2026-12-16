@@ -1,0 +1,789 @@
+        An exact bidirectional pulse algorithm for the constrained shortest path
+           Nicolás Cabrera, Andrés L. Medaglia, Leonardo Lozano, Daniel Duque
+Centro para la Optimización y Probabilidad Aplicada (COPA), Departamento de Ingeniería
+                                       Industrial,
+                                Universidad de los Andes
+
+
+A constrained shortest path is a minimum-cost sequence of arcs on a directed network that
+satisfies knapsack-type constraints on the resource consumption over the arcs. We propose
+an exact method based on a recursive depth-first search procedure known as the pulse
+algorithm. One of the key novelties of the proposal lies in a bidirectional labeling strategy
+leveraged on parallelism. In addition, we developed a pulse-based heuristic that quickly
+finds near-optimal solutions and shows great potential for column generation schemes. We
+present computational experiments over large real-road networks with up to 6 million
+nodes and 15 million arcs.
+Keywords: Constrained shortest path, bidirectional labeling, large-scale networks
+
+   1. Introduction
+    Let 𝒢 = (𝒩, 𝒜) be a directed graph defined by a set of nodes 𝒩 = {𝓋1 , … , 𝓋𝑖 , … , 𝓋𝑛 }
+and a set of directed arcs 𝒜 = {(𝑖, 𝑗)|𝓋𝑖 ∈ 𝒩, 𝓋𝑗 ∈ 𝒩, 𝑖 ≠ 𝑗}. Each arc (𝑖, 𝑗) ∈ 𝒜 has a cost
+𝑐𝑖𝑗 and a resource consumption 𝑡𝑖𝑗 . The constrained shortest path (CSP) consists on finding
+a path 𝒫 between a start node 𝓋𝑠 ∈ 𝒩 and an end node 𝓋𝑒 ∈ 𝒩 that minimizes the total
+cost, without exceeding a maximum resource consumption 𝑇. The CSP is known to be NP-
+Hard even for the case of one resource (Garey & Johnson, 1979).
+    The CSP naturally arises in a wide range of transportation and logistics applications.
+Examples of problems modeled as a CSP include military aircraft management (Zabarankin,
+Uryasev, & Pardalos, 2005), the orienteering problem with time windows (Righini & Salani,
+2009), and network design (Laporte & Pascoal, 2011). In addition, the CSP is used as an
+auxiliary problem in column generation schemes. Examples include planning and routing
+(Derigs, Friederichs, & Schäfer, 2009), flight planning (Graves, McBride, Gershkoff,
+Anderson, & Mahidhara, 2008), crew pairing (Lavoie, Minoux, & Odier, 1988; Muter et al.,
+2013), shift scheduling (Restrepo, Lozano, & Medaglia, 2012), and tail assignment problem
+in aircraft scheduling (Grönkvist, 2006), among others.
+    There is significant literature addressing the CSP through different solution strategies.
+One effective method to solve the CSP is the pulse algorithm presented by Lozano &
+Medaglia (2013). The method, based on a recursive depth-first search, combines several
+pruning strategies to avoid complete exploration of the solution space. At the time, the
+pulse algorithm compared favorably against state-of-the-art methods based on dynamic
+programming (Dumitrescu & Boland, 2003; Zhu & Wilhelm, 2012) and Lagrangian relaxation
+(Santos, Coutinho-Rodrigues, & Current, 2007). Since then, the pulse algorithm has been
+extended to solve other hard shortest-path variants. The pulse has proven successful on the
+Elementary Shortest Path Problem with Resource Constraints (Lozano, Duque, & Medaglia,
+2015), the Biobjective Shortest Path Problem (Duque, Lozano, & Medaglia, 2015), the
+Weight Constrained Shortest Path Problem with Replenishment (Bolívar, Lozano, &
+Medaglia, 2014), the Orienteering Problem with Time Windows (Duque, Lozano, &
+Medaglia, 2014), and more recently, the Robust Shortest Path (Duque & Medaglia, 2019).
+Beyond the shortest path domain, several authors have used the pulse algorithm as a
+component to solve other hard combinatorial problems. For instance, the pulse algorithm
+has been used in interdiction (Lozano & Smith, 2017), shift scheduling (Restrepo et al.,
+2012), evasive flow (Arslan, Jabali, & Laporte, 2018), resource constrained pickup-and-
+delivery (Schrotenboer, A.H., Ursavas, E., Vis, 2018), and green vehicle routing problems
+(Montoya, Guéret, Mendoza, & Villegas, 2016), among others.
+    Besides pulse-based solution strategies, Thomas et al. (2019) develop an exact
+bidirectional labeling-setting algorithm that exploits the presence of resource constraints
+to overcome the computational challenges of bidirectional A* approaches. This work
+include the pruning strategies proposed in Lozano & Medaglia (2013) and present results
+that demonstrate an improvement against the pulse algorithm on a set of very large
+instances. For the purpose of this paper, we consider the algorithms due to Lozano &
+Medaglia (2013) and Thomas et al. (2019) as the state-of-the-art approaches to the CSP.
+    The contribution of this paper is twofold. From a methodological perspective, we
+propose an exact bidirectional adjustable depth-first (or breadth-first) search algorithm for
+the CSP. The proposed approach takes advantage of the ability to mix depth-first and
+breadth-first search under a parallel computational environment. Although the algorithm is
+exact, we present a pulse-based heuristic that provides high-quality feasible solutions fast.
+For instance, such a heuristic engine could be exploited in a column generation scheme to
+improve computational performance. From a computational perspective, we show
+remarkable speedups against the state-of-the-art algorithms for the CSP, over a set of 360
+instances from real road networks in the US.
+    This paper is organized as follows. Section 2 presents an overview of the proposed
+algorithm. Section 3 provides a detailed description of the acceleration strategies. Section
+4 presents the comparison against the state-of-the-art algorithms for the CSP. Section 5
+presents a sensitivity analysis on the algorithm’s components. Section 6 presents a pulse-
+based heuristic for the CSP. Finally, Section 7 concludes the paper and outlines future work.
+
+   2. Bidirectional pulse algorithm: intuition and overview
+   One of our key contributions to the pulse algorithm is the bidirectional search that allow
+us to explore the network in both search directions in parallel. The algorithm now
+propagates pulses simultaneously from the start node 𝑣𝑠 to the end node 𝑣𝑒 , resulting in a
+forward search (f); and from the end node 𝑣𝑒 to the start node 𝑣𝑠 , in a backward search (b).
+Regardless of the search direction, each pulse traverses the network, building a partial path
+𝒫; while storing the cumulative cost 𝑐(𝒫) and the cumulative resource consumption 𝑡(𝒫).
+For the sake of clarity of the exposition, we denote a partial path 𝒫 arriving to node 𝑣𝑖 by
+𝒫(𝑖) and a partial path 𝒫 coming from 𝑣𝑗 to 𝑣𝑖 by 𝒫(𝑗, 𝑖). Henceforth, we use 𝒫, 𝒫(𝑖), and
+𝒫(𝑗, 𝑖) interchangeably depending on the context.
+    At every node 𝑣𝑖 , we store a list of non-dominated labels ℒ 𝜅 (𝑣𝑖 ) =
+{(𝑐𝑖𝑙 , 𝑡𝑖𝑙 )|𝑙 = 1, … , 𝑅} corresponding to partial paths created on the search direction 𝜅 ∈
+{𝑓, 𝑏}, where 𝑅 denotes the total number of labels (i.e., memory size), and 𝑐𝑖𝑙 and 𝑡𝑖𝑙 are
+the cost and resource consumption, respectively. Classical bidirectional approaches rely on
+storing all non-dominated labels created in both search directions (i.e., 𝑅 = ∞) to
+guarantee optimality. The correctness of our algorithm does not rely on storing all non-
+dominated labels and choosing 𝑅 < ∞ offers a favorable compromise between pruned
+pulses and a dominance check.
+     The original pulse propagation used in the CSP follows a depth-first search (Lozano &
+Medaglia, 2013). On some networks, this behavior could lead to the exploration of
+unpromising regions of the search space, before backtracking and correcting poor decisions
+made earlier. To overcome this problem, we adapted the pulse queueing strategy proposed
+by Bolívar et al. (2014) for the weight constrained shortest path problem with
+replenishment (WCSPP-R). Formally, we include a pulse queue 𝒬𝜅 for each search direction
+𝜅 and define a depth limit denoted by 𝛿. The purpose of 𝛿 is to limit the number of
+additional steps to extend a partial path. Every time a partial path 𝒫, traveling on the search
+direction 𝜅, performs 𝛿 additional steps, its exploration pauses and the corresponding pulse
+is stored in 𝒬𝜅 , saving the partial path 𝒫, the node where the pulse was paused 𝑛(𝒫), the
+cumulative cost 𝑐(𝒫), and the resource consumption 𝑡(𝒫). When the algorithm halts,
+unable to propagate more pulses in the search direction 𝜅, a pulse is dequeued from
+𝒬𝜅 following a given queue discipline.
+    In the pulse algorithmic framework, if nothing prevents pulses from propagating, the
+algorithm enumerates all feasible paths from 𝑣𝑠 to 𝑣𝑒 (in our case, even twice, due to the
+bidirectional search), ensuring that the optimal path 𝒫 ∗ is always found. To avoid a
+complete enumeration of the solution space, the algorithm relies on a set of pruning
+strategies proposed that aggressively and effectively prune pulses, without cutting off the
+optimal solution. The core strategies are pruning by infeasibility, bounds, and dominance
+(Lozano & Medaglia, 2013). In addition, the algorithm uses a set of primal bound-update
+strategies. The intuition behind these strategies is to construct feasible paths without
+reaching the final node on either the forward (𝑣𝑒 ) or the backward direction (𝑣𝑠 ). The
+primal bound-update strategies are the path completion, adapted from Bolívar et al. (2014),
+and the newly proposed strategy called path joins. Figure 1 shows a schematic summary of
+the bidirectional pulse algorithm.
+                           Figure 1. A schematic view of the bidirectional pulse algorithm for the CSP.
+
+      Algorithm 1 presents the pseudocode of the bidirectional pulse algorithm. To propagate
+pulses simultaneously in both search directions, we consider a set of threads 𝜁 = {𝑓, 𝑏},
+one thread for each search direction. Line 1 runs a one-to-all shortest path algorithm to find
+minimal resource consumption paths 𝒫 𝑡 (𝑖,∙) and minimal cost paths 𝒫 𝑐 (𝑖,∙) from every
+node 𝑣𝑖 to both the start node 𝑣𝑠 and the end node 𝑣𝑒 . Line 3 uses the pulse algorithm
+(Algorithm 2) with the directed graph 𝒢ℎ , the start node 𝑠ℎ , the end node 𝑒ℎ and the search
+direction 𝑜ℎ . For instance, the thread in the forward direction calls the pulse with the
+following arguments: 𝒢𝑓 = 𝒢, 𝑠𝑓 = 𝑣𝑠 , 𝑒𝑓 = 𝑣𝑒 and 𝑜𝑓 = 𝑓. On the other hand, for the thread
+in the backward direction, we reverse the network 𝒢 creating a new directed graph 𝒢 ′ =
+(𝒩, 𝒜′) where 𝒜′ = {(𝑗, 𝑖)|(𝑖, 𝑗) ∈ 𝒜}. Then the pulse is called with the arguments: 𝒢𝑏 =
+𝒢 ′ , 𝑠𝑏 = 𝑣𝑒 , 𝑒𝑏 = 𝑣𝑠 and 𝑜𝑏 = 𝑏. If one thread ends, the other one stops immediately,
+because once a thread ends, it means all paths have been enumerated (either explicitly or
+implicitly). Line 5 retrieves an optimal path. Finally, line 6 returns an optimal constrained
+shortest path. Although the previous algorithm only uses two threads, it could be easily
+extended to use more threads propagating multiple pulses in each search direction.
+ Algorithm 1 Bidirectional pulse algorithm
+ Input: 𝒢, directed graph; 𝑇, resource constraint; 𝑣𝑠 start node; 𝑣𝑒 end node.
+ Output: 𝒫 ∗ , optimal path.
+ 1: initialize(𝒢, 𝑇, 𝑣𝑠 , 𝑣𝑒 )
+ 2: for ℎ ∈ 𝜁 do
+ 3: 𝒫ℎ ← CallPulse(𝒢ℎ , 𝑇, 𝑠ℎ , 𝑒ℎ , 𝑜ℎ )                                                            ⊳ see Algorithm 2
+ 4: end for
+ 5: 𝒫 ∗ ← arg min 𝑐(𝒫ℎ )
+                 𝒫ℎ |ℎ∈𝜁
+ 6: return 𝒫 ∗
+
+
+   Algorithm 2 presents the pseudocode of the pulse algorithm. Lines 1 and 2 initialize the
+optimal path 𝒫 ∗ with the start node 𝑣𝑠 . Without loss of generality, note that we initialize
+with the start node 𝑣𝑠 , because the start node 𝑣𝑠 and the end node 𝑣𝑒 , which depend on
+the current search direction 𝜅, are passed to the pulse algorithm through its arguments
+accordingly. Line 3 initializes the pulse queue 𝒬𝜅 with a paused pulse at node 𝑣𝑠 . Lines 4-9
+propagate pulses stored in 𝒬𝜅 . Line 5 selects the next pulse to be processed given the queue
+discipline and removes it from 𝒬𝜅 . line 6 propagates the pulse (Algorithm 3) resuming the
+exploration at node 𝑛(𝒫) and setting the path depth to zero. Finally, line 8 returns an
+optimal path 𝒫 ∗ , which is obtained (and modified) through the recursion.
+ Algorithm 2 Pulse algorithm
+ Input: 𝒢, directed graph; 𝑇, resource constraint; 𝑣𝑠 start node; 𝑣𝑒 end node; 𝜅 search direction.
+ Output: 𝒫 ∗ , optimal path.
+ 1: 𝒫 ∗ ← ∅
+ 2: 𝒫 ← {𝑣𝑠 }
+ 3: push(𝒬 𝜅 , 𝒫)
+ 4: while 𝒬 𝜅 ≠ ∅ do
+ 5:      𝒫 ← pop(𝒬 𝜅 )                                                                  ⊳ see Section 3.3
+ 6:      pulse(𝑛(𝒫), 𝑐(𝒫), 𝑡(𝒫), 0, 𝒫, 𝜅)                                               ⊳ see Algorithm 3
+ 7: end while
+ 8: return 𝒫 ∗
+
+
+    Algorithm 3 shows the body of the recursive pulse function. The set Γ + (𝑣𝑖 ) = {𝑣𝑗 ∈
+𝒩|(𝑖, 𝑗) ∈ 𝒜} comprises the nodes directly connected from node 𝑣𝑖 . Lines 2 through 5
+update the cumulative cost, the resource consumption, the pulse depth, and the partial
+path. Line 6 checks if it is feasible to reach the end node 𝑣𝑒 from node 𝑣𝑗 given that the path
+has already a resource consumption of 𝑡′. Line 7 tries to prune the pulse using lower bounds
+on the best cost achievable by the current partial path. Line 8 checks the dominance
+relations of 𝒫′ against a list of non-dominated partial paths ℒ 𝜅 (𝑣𝑗 ) for node 𝑣𝑗 . Line 9
+explores the possibility of completing the partial path 𝒫′ with the minimum cost feasible
+path. Line 10 tries to join partial paths using the lists of non-dominated partial paths for
+node 𝑣𝑗 that were created in the opposite direction. Line 11 checks if the path has reached
+the maximum depth 𝛿, if so, line 12 adds it to the pulse queue 𝒬𝜅 . Finally, line 14 recursively
+propagates the pulse through node 𝑣𝑗 .
+ Algorithm 3 Pulse function
+ Input: 𝑣𝑖 , node; 𝑐, cumulative cost; 𝑡 cumulative resource; 𝑑, depth; 𝒫, partial path; 𝜅, search direction.
+ Output: void
+ 1: for 𝒗𝒋 ∈ Γ + (𝑣𝑖 ) do
+ 2:      𝑐 ′ ← 𝑐 + 𝑐𝑖𝑗
+ 3:      𝑡 ′ ← 𝑡 + 𝑡𝑖𝑗
+ 4:      𝑑′ ← 𝑑 + 1
+ 5:      𝒫′ ← 𝒫 ∪ {𝑣𝑗 }
+ 6:      if checkFeasibility(𝑣𝑗 , 𝑡 ′ , κ) = true then                                       ⊳ see Section 3.1.1
+ 7:          if checkBounds(𝑣𝑗 , 𝑐 ′ , κ) = false then                                       ⊳ see Section 3.1.2
+                                               ′
+ 8:              if checkDominance(𝑣𝑗 , 𝒫 , κ) = false then                                  ⊳ see Section 3.1.3
+ 9:                  if checkCompletePath(𝑣𝑗 , 𝑐 ′ , 𝑡 ′ , κ) = false then                   ⊳ see Section 3.2.1
+                                         ′   ′
+ 10:                     joinPaths(𝑣𝑗 , 𝑐 , 𝑡 , κ)                                           ⊳ see Section 3.2.2
+ 11:                if 𝑑 ′ > 𝛿 then                                                                ⊳ see Section 3.3
+ 12:                    push(𝒬 𝜅 , 𝒫′)
+ 13:                else
+ 14:                    pulse(𝑣𝑗 , 𝑐 ′ , 𝑡 ′ , 𝑑 ′ , 𝒫 ′ , κ)
+ 15:                end if
+ 16:              end if
+ 17:          end if
+ 18:       end if
+ 19:   end if
+ 20: end for
+
+
+
+    3. Acceleration strategies for the bidirectional pulse
+    In this section, we first review the core pruning strategies of the bidirectional pulse
+algorithm, namely infeasibility, bounds, and dominance pruning. Then, we present a
+detailed description of the primal bound-update strategies. Finally, we discuss key aspects
+regarding the pulse queue and its exploration order.
+
+          3.1 Pruning strategies
+    The pulse algorithm heavily depends on the strength of its pruning strategies. This
+section outlines the different strategies implemented for the CSP. For the sake of clarity, for
+a pulse traversing the network on the search direction 𝜅, henceforth we use 𝓈𝜅 and ℯ𝜅 to
+refer to the start and end nodes, respectively. Specifically, for a pulse in the forward
+direction, we let 𝓈𝑓 = 𝑣𝑠 and ℯ𝑓 = 𝑣𝑒 ; while for a pulse traversing in the backward direction,
+we let 𝓈𝑏 = 𝑣𝑒 and ℯ𝑏 = 𝑣𝑠 . Figure 2 shows a summary of the pruning strategies used on
+the bidirectional pulse algorithm.
+
+
+
+
+                                Figure 2. Summary of the bidirectional pulse pruning strategies.
+
+3.1.1. Pruning by infeasibility
+    The idea behind this strategy is to prune pulses as soon as it is known that it will not be
+possible to reach the end node meeting the resource constraint. Thus, we can easily prune
+a partial path 𝒫(𝑠𝜅 , 𝑖) arriving to node 𝑣𝑖 in the search direction 𝜅 when the cumulative
+resource consumption 𝑡(𝒫(𝑠𝜅 , 𝑖)) already (meets or) exceeds the maximum resource
+consumption 𝑇. However, we can make this pruning strategy stronger by using the
+information of the resource consumption 𝑡(𝒫 𝑡 (𝑖, ℯ𝜅 )) of the minimal resource-
+consumption path 𝒫 𝑡 (𝑖, ℯ𝜅 ) from 𝑣𝑖 to the final node ℯ𝜅 . More specifically, let 𝑡𝜅 (𝑣𝑖 ) = 𝑇 −
+𝑡(𝒫 𝑡 (𝑖, ℯ𝜅 )) be the resource consumption limit for a partial path arriving to any given node
+𝑣𝑖 in the search direction 𝜅. Thus, we prune partial path 𝒫(𝑠𝜅 , 𝑖), if 𝑡(𝒫(𝑠𝜅 , 𝑖)) > 𝑡𝜅 (𝑣𝑖 ).
+
+     To obtain the minimum resource consumption from every node 𝑣𝑖 to the end node 𝑣𝑒 ,
+we reverse the network 𝒢 creating a new directed graph 𝒢 ′ = (𝒩, 𝒜′) where 𝒜′ =
+{(𝑗, 𝑖)|(𝑖, 𝑗) ∈ 𝒜}. Next, we set 𝑣𝑒 as the source node. Then, we run a one-to-all shortest
+path algorithm to find the minimum resource consumption from the end node 𝑣𝑒 to every
+node 𝑣𝑖 . Similarly, we can find the minimum resource consumption from the start node 𝑣𝑠
+to every node 𝑣𝑖 . To do so, we first set 𝑣𝑠 as the source node. Then we run a one-to-all
+shortest path algorithm on the original network 𝒢. These one-to-all shortest paths are part
+of the initialization step of the bidirectional pulse algorithm.
+3.1.2. Pruning by bounds
+    In a similar fashion, we can prune a pulse as soon as it is proven to have a cost above
+the best objective 𝑐̅ found so far, i.e., we prune a partial path 𝒫(𝑠𝜅 , 𝑖) if 𝑐(𝒫(𝑠𝜅 , 𝑖)) ≥ 𝑐̅.
+Furthermore, we can prune a pulse using the cumulative cost of the minimum cost path
+𝑐(𝒫 𝑐 (𝑖, ℯ𝜅 )) from 𝑣𝑖 to the final node ℯ𝜅 . Given that 𝑐(𝒫 𝑐 (𝑖, ℯ𝜅 )) is the best achievable cost,
+we can safely prune a pulse if 𝑐(𝒫(𝑠𝜅 , 𝑖)) + 𝑐(𝒫 𝑐 (𝑖, ℯ𝜅 )) ≥ 𝑐̅. The shortest path
+computations to find a minimum cost path from every node 𝑣𝑖 to both 𝑣𝑠 and 𝑣𝑒 are
+conducted in initialization step.
+3.1.2. Pruning by dominance
+    Due to the pulse recursion, a node 𝑣𝑖 could be reached by several pulses. With this in
+mind, we define dominance relations between two partial paths 𝒫1 (𝑖) and 𝒫2 (𝑖) arriving to
+node 𝑣𝑖 on the same search direction 𝜅. We say partial path 𝒫1 strongly dominates 𝒫2 if:
+
+                         𝑐(𝒫1 (𝑖)) < 𝑐(𝒫2 (𝑖)) and 𝑡(𝒫1 (𝑖)) < 𝑡(𝒫2 (𝑖)).
+
+    Additionally, we say that 𝒫1 weakly dominates 𝒫2 if:
+
+                        𝑐(𝒫1 (𝑖)) ≤ 𝑐(𝒫2 (𝑖)) and 𝑡(𝒫1 (𝑖)) < 𝑡(𝒫2 (𝑖)) or
+
+                         𝑐(𝒫1 (𝑖)) < 𝑐(𝒫2 (𝑖)) and 𝑡(𝒫1 (𝑖)) ≤ 𝑡(𝒫2 (𝑖)).
+
+   With these relationships, we use the non-dominated list ℒ 𝜅 (𝑣𝑖 ) to check for strong
+and weak dominance to prune incoming pulses to node 𝑣𝑖 from both search directions.
+        3.2 Primal bound-update strategies
+    In the context of the pulse algorithm, the strategy of pruning by bounds is not that
+effective at initial stages of the algorithm, where the quality of the primal bound is weak.
+For this reason, we devise primal bound-update strategies with the purpose of
+strengthening these primal bounds. Figure 3 shows a summary of the proposed strategies.
+
+
+
+
+                                Figure 3. Primal bound update strategies.
+
+3.2.1. Path completion
+    The purpose of this strategy is to update the primal bound early in the exploration of
+the network. Leveraging past computations, namely the minimum cost path or the
+minimum time path to reach the final node ℯ𝜅 , we test whether joining such a path with the
+path being explored improves the primal bound. Formally, let us consider a partial path
+𝒫(𝓈𝜅 , 𝑖) arriving to node 𝑣𝑖 in the search direction 𝜅. The path completion strategy greedily
+adds the minimum cost path 𝒫 𝑐 (𝑖, ℯ𝑘 ) to the partial path 𝒫(𝓈𝜅 , 𝑖), i.e., 𝒫(𝓈𝜅 , ℯ𝜅 ) =
+𝒫(𝓈𝜅 , 𝑖) ∪ 𝒫 𝑐 (𝑖, ℯ𝜅 ). If the completed path 𝒫(𝓈𝜅 , ℯ𝜅 ) is feasible and 𝑐(𝒫(𝓈𝜅 , ℯ𝜅 ) ) < 𝑐̅, we
+update the incumbent solution and prune the incoming pulse 𝒫(𝓈𝜅 , 𝑖), because (by
+construction) we know that 𝒫(𝓈𝜅 , ℯ𝜅 ) is already the minimum cost path beginning with the
+partial path 𝒫(𝓈𝜅 , 𝑖).
+    In case the minimum cost path cannot be successfully added to the current partial path,
+there is still a chance to update the incumbent solution. Given a partial path 𝒫(𝓈𝜅 , 𝑖), the
+path can be completed by adding the minimum time feasible path 𝒫 𝑡 (𝑖, ℯ𝑘 ) to the partial
+path 𝒫(𝓈𝜅 , 𝑖), i. e. , 𝒫(𝓈𝜅 , ℯ𝜅 ) = 𝒫(𝓈𝜅 , 𝑖) ∪ 𝒫 𝑡 (𝑖, ℯ𝜅 ). If the completed path 𝒫(𝓈𝜅 , ℯ𝜅 ) is
+feasible and 𝑐(𝒫(𝓈𝜅 , ℯ𝜅 ) ) < 𝑐̅, the incumbent solution can be updated. Note, however,
+that the associated pulse 𝒫(𝓈𝜅 , 𝑖) cannot be pruned because there is still a chance to find
+a path with a lower cost than 𝑐(𝒫 𝑡 (𝑖, ℯ𝜅 ) ).
+3.2.2 Path joins
+    Historically, bidirectional label-setting methods have suffered from poor computational
+performance. Pohl (1969) argued that the reason for the poor performance is that paths
+starting in one direction do not meet with those coming from the other direction. This
+notion is commonly known as the “crossing missiles metaphor”. Most of the solutions to
+solve this problem focus on joining labels created from both search directions and defining
+a search perimeter. For example, Thomas et al. (2019) defined a perimeter based on the
+resource consumption. Specifically, if a label had consumed more than half of the resource,
+the label is not expanded. As mentioned on §2, the definition of this perimeter implies
+storing all non-dominated paths which may lead to scalability problems. In contrast, we do
+not define a search perimeter, but do consider a strategy to link paths created in both
+search directions using a limited number of labels.
+    Formally, given a partial path 𝒫(𝑠𝜅 , 𝑖) arriving to node 𝑣𝑖 ∈ 𝒩 in the search direction 𝜅,
+the path joins strategy adds all paths stored on ℒ 𝜅′ (𝑣𝑖 ), which are the paths that arrived at
+node 𝑣𝑖 from the opposite direction 𝜅 ′ . Adding a path 𝒫(ℯ𝜅′ , 𝑖) to the partial path 𝒫(𝓈𝜅 , 𝑖)
+creates a complete path 𝒫(𝓈𝜅 , ℯ𝜅 ), i.e., 𝒫(𝓈𝜅 , ℯ𝜅 ) = 𝒫(𝓈𝜅 , 𝑖) ∪ 𝒫(ℯ𝜅′ , 𝑖). If the complete
+path is feasible and 𝑐(𝒫(𝓈𝜅 , ℯ𝜅 )) < 𝑐̅, the incumbent solution can be updated.
+3.2.3 Pulse queueing
+    The choice between a depth-first search (DFS) or a breadth-first search (BFS) strategy is
+non-trivial since performance of each strategy is instance dependent. Thus, we combine
+both search behaviors with a pulse queue 𝒬𝜅 for each search direction 𝜅. The key idea
+behind these queues is to halt pulses propagated following the pure DFS strategy embedded
+in the recursive pulse function, whenever these pulses reach a maximum depth limit 𝛿.
+Recall that 𝛿 limits the number of additional steps, before reaching too far. Once the
+algorithm is unable to find more paths, the queued pulses are explored. If 𝛿 is small the
+algorithm behaves as a pure BFS and is capable of timely reroute the search. In contrast, if
+𝛿 is large enough, the algorithm behaves as a pure DFS.
+    The queue discipline for each 𝒬𝜅 is critical for the algorithm’s performance because it
+defines the graph exploration order. Given a partial path 𝒫(𝓈𝜅 , 𝑖) arriving to node 𝑣𝑖 , in the
+search direction 𝜅, we consider a best promise queueing discipline. The best promise of a
+partial path 𝜓𝜅 (𝒫(𝓈𝜅 , 𝑖)) = 𝑐(𝒫(𝓈𝜅 , 𝑖)) + 𝑐(𝒫 𝑐 (𝑖, ℯ𝜅 )). The idea behind this queue
+discipline is to explore first those partial paths which promise the best possible objective
+function, i.e., those paths with a better chance of improving the incumbent (i.e., minimum
+𝜓𝜅 (𝒫(𝓈𝜅 , 𝑖)) ).
+
+   4. Computational experiments
+   In this section we compare the proposed bidirectional pulse algorithm (labeled by “BP”)
+against the algorithms proposed by Lozano & Medaglia (2013) (labeled by “PA”) and
+Thomas et al. (2019) (labeled by “RC-BDA*”). The proposed algorithm “BD” and the original
+pulse algorithm “PA” were implemented in Java, compiled using Eclipse SDK version 4.8.0,
+and the experiments executed on a computer with an Intel Core i7-4610M @3.00 GHz with
+8 GB of RAM allocated to the memory heap size of the Java Virtual Machine on Windows
+10.
+    To compare our method with the state-of-the-art algorithms we use the large-sized US-
+road-network instances proposed in Sedeño-Noda et al. (2015). Each instance is a
+combination of a road network (denoted “Road”), a destination (denoted “Dest”), and a
+tightness factor p. Low (high) values of p indicate that the resource constraint is tight
+(loose). We considered nine road networks, with five destinations each. Additionally, we
+used values of p ranging from 0.1 to 0.8, for a total of 360 instances Table 1 describes the
+road networks and its size in terms of the number of nodes and arcs.
+                           Table 1. Large-sized US-road networks information.
+
+                           Road network                          Nodes       Arcs
+               BAY San Francisco Bay Area                         321,270    800,172
+               NY New York City                                   264,346    733,846
+               COL Colorado                                       435,666 1,057,066
+               FLA Florida                                      1,070,376 2,712,798
+               NE Northeast USA                                 1,524,453 3,897,636
+               CAL California and Nevada                        1,890,815 4,657,742
+               LKS Great Lakes                                  2,758,119 6,885,658
+               E   Eastern USA                                  3,598,623 8,778,114
+               W   Western USA                                  6,262,104 15,248,146
+
+
+    The benchmark results of the RC-BDA* presented in this paper are taken from those
+reported in Thomas et al. (2019). They coded their algorithm in a PC running 64-bit Ubuntu
+14.04 with a quad core 2.5 GHz Intel i7-4710HQ processor with 8GB of RAM. For the sake
+of fairness, we scaled our times by 1.12 according to the LINPACK benchmark (Dongarra,
+2009).
+    Table 2 compares the performance of the bidirectional pulse algorithm against the
+benchmark algorithms. Each row corresponds to a road network from the US presented in
+Table 1. Columns 2, 4, and 6, show the average runtime in seconds for each algorithm over
+the 40 instances (combination of tightness and destination) per road network. Columns 3,
+5, and 7, show the number of instances solved in less than 14,400s (4 hours) by each
+algorithm (out of 40). After fine tuning the bidirectional pulse algorithm, the depth limit was
+set to two (𝛿=2) and the memory size for each node was set to three labels (𝑅=3).
+                     Table 2. Computational results on large-sized US-road network instances.
+
+                                PA                            RC-BDA*                           BP
+   Road network
+                    Average time (s)    Solved      Average time (s) Solved        Average time (s)    Solved
+       BAY                     25.57       40/40                 1.27      40/40                0.30      40/40
+       NY                     100.82       40/40                 0.59      40/40                0.23      40/40
+       COL                1,443.99*        36/40                 4.60      40/40                1.67      40/40
+       FLA                5,880.72*        24/40                62.32      40/40                2.64      40/40
+       NE                 1,816.21*        35/40                 4.06      40/40                1.24      40/40
+       CAL                4,341.90*        28/40               643.87      40/40           1,909.93*      35/40
+       LKS                5,765.08*        24/40            1,896.74*      37/40           1,759.26*      36/40
+        E                 3,969.30*        29/40                65.08      40/40               13.63      40/40
+        W                 8,641.01*        16/40            1,063.44       40/40             859.59*      38/40
+                                         272/360                         357/360                        349/360
+*Average time is calculated with a computational time of 14,400 seconds for unsolved instances
+
+    Table 2 shows that the proposed bidirectional pulse (BP) solves 349 out of the 360
+instances within the time limit. The proposed bidirectional pulse solves 87 more instances
+than the original pulse algorithm (PA), thus showing a remarkable improvement in terms of
+scalability. In contrast, the RC-BDA* solve slightly more instances (eight) than the
+bidirectional pulse. In terms of average times, these times vary widely depending on the
+road network. However, we can see qualitatively that the proposed BP behaves much better
+than the original pulse (PA), and it is competitive against RC-BDA*. To delve into these
+differences, we present Table 3.
+   Table 3 shows complementary information to analyze the algorithm’s performance. For
+each road network from the US (column 1), columns 2, and 4, show the geometric mean of
+the speedups of the bidirectional pulse (BP) against each benchmark algorithm. When
+comparing two algorithms (say A and B), a value of 1 means that there is no speedup; values
+greater than 1, show a speedup of A over B; and values less than 1, show a speedup of B
+over A. Columns 3, and 5, present the number of instances in which the bidirectional pulse
+was faster than the corresponding algorithm.
+               Table 3. Geometric speedups vs benchmark algorithms on large-size US-road networks.
+
+                                                   PA                        RC-BDA*
+                       Road network    Geometric mean               Geometric mean
+                                                        BP Wins                      BP Wins
+                                         of speedups                  of speedups
+                          BAY                      1.03      9/40               2.89     36/40
+                          NY                       3.93     18/40               2.33     38/40
+                          COL                      1.37      7/40               2.79     40/40
+                          FLA                     69.33     24/40               8.35     40/40
+                           NE                      3.56     16/40               3.07     40/40
+                          CAL                      3.81     19/40               4.76     35/40
+                          LKS                      5.53     20/40               5.16     35/40
+                           E                       4.82     13/40               2.20     34/40
+                           W                      23.40     22/40               7.19     37/40
+                       Overall avg.               12.97   148/360               4.30   335/360
+
+   Remarkably, Table 3 shows that the proposed bidirectional pulse is consistently stable
+and faster most of the time than the benchmark approaches (PA and RC-BDA*) and has
+better speedups by road network. Specifically, the bidirectional pulse is 12 times faster in
+average than the pulse algorithm (PA), although the PA is faster in more than half of all
+instances (212 out of 360 instances). Note than when the original PA solves an instance, it
+solves it fast, but when it struggles, it affects the average times per road network adding a
+lot of variability. In comparison with the RC-BDA*, the bidirectional pulse (BP) is almost four
+times faster in average. Furthermore, the bidirectional pulse is faster in 335 out of 349
+instances (that it solves within the time limit). One possible explanation for the good
+behavior of BP is its ability to stop whenever the search is over in either one of the search
+directions. Thus, the BP exploits the fact that exploring the network in one search direction
+could be faster unlike the RC-BDA*.
+    To further analyze the performance of the bidirectional pulse against RC-BDA*, we
+decided to use a subset of the testbed considering only destinations 4 and 5 (which are
+farther from the origin) for a total of 144 instances. We chose those instances, based on the
+fact that when the destination is more distant to the origin, the instance difficulty increases.
+Table 4 presents the computational performance of both the bidirectional pulse (BP) and
+RC-BDA* on this subset of the testbed. Note that in average the bidirectional pulse is 10
+times faster in average than RC-BDA* on these instances. In addition, the bidirectional pulse
+is faster in 137 out of the 144 instances, thus showing a better performance on tough
+instances. Moreover, on the largest network “Western USA” the average speedup is about
+14 times in favor of BP against RC-BDA*.
+             Table 4. Runtime comparison on the US-road network instances with destinations 4 and 5.
+
+                           RC-BDA*                              BP                 Geometric mean
+ Road network                                                                                          BP Wins
+                 Average time (s)     Solved      Average time (s) Solved             of speedups
+     BAY                     2.61         16/16                0.38      16/16               7.53        15/16
+      NY                     0.75         16/16                0.26      16/16               2.51        15/16
+     COL                    10.35         16/16                3.69      16/16               4.15        16/16
+     FLA                    37.55         16/16                2.11      16/16              15.68        16/16
+      NE                     5.56         16/16                1.54      16/16               3.77        16/16
+     CAL                    60.05         16/16                2.37      16/16              12.73        16/16
+      LKS              4,662.73*          13/16           4,383.81*      12/16               7.91        11/16
+       E                   155.29         16/16               29.95      16/16               5.15        16/16
+       W                1,758.01          16/16              297.44      16/16              36.89        16/16
+                                        141/144                       140/144               10.70      137/144
+*Average time is calculated with a computational time of 14,400 seconds for unsolved instances
+
+
+    5. Sensitivity analysis of the bidirectional pulse
+    We conducted three experiments to better assess the performance of the bidirectional
+pulse. First, we propose an experiment to evaluate the impact of performing a bidirectional
+search against a single-directional search on the CSP. Second, we conducted an experiment
+on the relative effectiveness of the pruning and the primal bound-update strategies. And
+finally, we conducted a sensitivity analysis on the value of the maximum depth limit 𝛿 on
+the pulse queues. For these experiments we selected five road networks from the testbed
+proposed in §4. Specifically, we chose the road networks of San Francisco Bay Area, New
+York City, Colorado, Florida, and Eastern USA. These networks are a representative sample
+of the original testbed with a mixture between smaller and larger networks.
+
+    5.1 Bidirectional versus single-directional search
+    To analyze the impact of exploring the search space in both directions we ran all 40
+instances (combinations of tightness and destination) on each of the selected five networks,
+performing a single-directional search, sending pulses either in the forward direction or the
+backward direction (fixing all strategies outlined in §3). Table 5 compares the performance
+of each algorithm. Columns 2, 3, and 4 show the average computational times achieved
+with the bidirectional pulse (BP), the forward direction pulse (FDP) and the backward
+direction pulse (BDP), respectively. In addition, columns 4 and 5, show the speedups
+achieved by the bidirectional pulse against the single-directional pulses. Finally, column 6
+shows the speedup of the pulse on the forward direction against the pulse on the backward
+direction. To calculate these speedups, we first computed the speedup achieved on each of
+the 40 instances (i.e., pairwise or head-to-head) for each road network. Then, we calculated
+the geometric mean.
+                  Table 5. Bidirectional pulse vs single-directional pulse on large-size road networks.
+
+                                                                            BP vs FDP       BP vs BDP          FDP vs BDP
+  Road network        BP (s)           FDP (s)            BDP (s)
+                                                                            speedup         speedup             speedup
+      BAY                       0.30           0.26                  0.79           0.77                2.61             3.11
+       NY                       0.23           0.85                  0.20           3.52                0.85             0.24
+      COL                       1.67           1.61                  2.31           0.93                1.42             1.53
+      FLA                       2.64           1.98                 14.35           0.78                5.21             7.32
+        E                      13.63         239.26                 12.94          10.30                0.94             0.05
+   Overall avg.                 3.69          48.79                  6.12           3.26                2.21             2.45
+
+    Note that sending a pulse in the forward direction achieves better results in three out
+of the five road networks. In the rest, the pulse in the backward direction is faster. It is worth
+mentioning that the FDP is seven times faster in average than the BDP in the Florida road
+network. However, on the Eastern USA road network the FDP is 20 times slower in average
+than the BDP. Thus, choosing the direction on which the pulse traverses the network has a
+tremendous impact on the pulse performance, yet it is very difficult to anticipate which
+direction is better. On the other hand, note that the bidirectional pulse takes the lowest
+computational time on average, compared to the single-directional pulses. Furthermore,
+the bidirectional pulse achieves speedups of two and three times in average against the BDP
+and the FDP, respectively. This means that performing a bidirectional search allows the
+algorithm to perform well without a significant overhead, while eliminating the a-priori
+decision of sending a pulse forward or backwards.
+    In the bidirectional pulse we tracked which search direction finished first. Recall that the
+bidirectional algorithm stops when any of the pulses ends. Figure 4 shows how frequently
+a pulse in a search direction finishes first. Note that pulses sent on the forward direction
+seem to find an optimal path faster. However, pulses on the backward direction ended first
+in about 44% of the instances. Nothing conclusive, yet it again supports conducting a
+bidirectional search to mitigate the risk of choosing the “wrong” direction.
+
+                                100%
+                                 90%
+                                 80%
+                                 70%
+                    Frequency    60%
+                                 50%
+                                                                                       Backward
+                                 40%
+                                 30%                                                   Forward
+                                 20%
+                                 10%
+                                  0%
+                                       COL   BAY       FLA        E        NY
+                                                   Road network
+
+
+            Figure 4. Race between forward and backward search in the bidirectional pulse algorithm.
+
+    Although we could only speculate about the reason for the behavior shown in Figure 4,
+the distribution of the costs (and resources) over the network is a key factor that supports
+a bidirectional search. It is possible that along one direction the cumulative cost (or resource
+consumption) of a pulse could increase at a faster rate (with arcs with larger weights),
+allowing a more aggressive pulse pruning at an early stage of the algorithm, thus ultimately
+speeding up the search for an optimal path.
+
+   5.2 Relative effectiveness of the bidirectional pulse acceleration strategies
+   We designed two experiments to assess the relative contribution of the acceleration
+and pruning strategies to the overall performance of the bidirectional pulse algorithm. For
+both experiments we ran all 40 instances (combinations of tightness and destination) on
+each of the selected five networks.
+    In the first experiment, we analyzed which strategies update the primal bound more
+frequently. Figure 5 shows that the minimum-time path completion in both the forward
+(MTF) and backward (MTB) direction are the ones that update the incumbent more
+frequently. Moreover, the algorithm relies on the minimum-time path completion strategy
+to update the primal bound about 70% of the time. Note that the path joins (PJ) strategy
+seems to have greater impact when the resource constraint is tighter (smaller p values). On
+the contrary, regardless of the search direction, the minimum-cost path completion relative
+effectiveness increases when the resource constraint is loose (larger p values).
+                       100%
+                       90%
+                       80%
+                       70%
+           Frequency   60%                                                                                           MTF
+                       50%                                                                                           MTB
+                       40%                                                                                           PJ
+                       30%                                                                                           MCF
+                       20%                                                                                           MCB
+                       10%
+                        0%
+                                  0.1        0.2      0.3       0.4         0.5         0.6     0.7     0.8
+                                                            Tightness factor (p)
+
+                              Figure 5. Relative effectiveness of the primal bound-update strategies.
+
+    In the second experiment, we analyzed the relative effectiveness of the pruning
+strategies based on how aggressive they are pruning partial paths. Figure 6 shows the
+relative effectiveness of the pruning strategies as the tightness factor varies. In summary,
+the most effective strategy is dominance pruning. More specifically, the algorithm relies on
+this strategy to prune almost 80% of the partial paths, followed by bounds pruning with
+15%, and infeasibility pruning with just 5%. Nonetheless, this analysis measures the relative
+effectiveness of strategies, since pruning a path at an early stage might be more effective
+than a very frequent pruning strategy used at a later stage. Note that as the resource
+constraint becomes loose, the relative effectiveness of the bounds pruning strategy
+increases.
+
+                       100%
+                       90%
+                       80%
+                       70%
+           Frequency
+
+
+
+
+                       60%
+                       50%                                                                                    Dominance
+                       40%                                                                                    Bounds
+                       30%                                                                                    Infeasibility
+                       20%
+                       10%
+                        0%
+                                 0.1       0.2      0.3      0.4      0.5         0.6     0.7     0.8
+                                                      Tightness factor (p)
+
+                                       Figure 6. Relative effectiveness of the pruning strategies.
+   5.3 The effect of halting pulses: queues and their depth limit
+    Finally, we studied the impact of the maximum depth limit 𝛿 (of the pulse queues) on
+the algorithm’s performance. With this purpose we ran all 40 instances (combinations of
+tightness and destination) on each of the selected five networks. Then, we used the
+performance degradation proposed by Bolívar et al. (2014), defined as the ratio of the
+average time (for a given 𝛿) to the minimum average time (across all values of 𝛿). A
+performance degradation of 1 means that the given depth limit 𝛿 achieved the minimum
+average time (as good as it gets). Figure 7 shows the performance degradation as a function
+of the depth limit over each road network.
+
+
+
+
+           Figure 7. Sensitivity analysis on the depth limit on a sample of large-sized US-road networks.
+
+    For all the road networks considered, the algorithm achieved its best performance with
+a depth limit of two. Note that an increase on the depth limit favors depth over breadth,
+and in these road networks, it degrades the performance of the bidirectional pulse. The
+short depth allows the bidirectional pulse to re-route the search more frequently, without
+going too deep into the network when it is too late to backtrack.
+
+   6. A pulse-based heuristic for the CSP
+    The bidirectional pulse is an exact algorithm for the CSP. However, in some applications
+finding the optimal solution is not mandatory. For example, when the CSP is used as the
+auxiliary problem on a column generation scheme, it is only necessary to find paths with
+negative reduced cost. For this reason, we analyze the ability of the bidirectional pulse to
+find high quality solutions in initial stages of the algorithm using the primal bound-update
+strategies on the California and the Great Lakes road networks. We chose in particular these
+networks because all algorithms struggled to solve all instances to optimality (within the
+time limit of four hours), and for those they solved, they took longer (on average) than on
+the other road networks. In particular, RC-BDA*and BP, failed to solve (within the time limit)
+3and 9 instances out of 80 on these hard road networks. Figures 8 and 9 show the number
+of instances solved to optimality and those instances with a solution within a 1% optimality
+gap for the California and the Great Lakes road networks, respectively. Note, that we found
+the optimal solutions for the instances for which we did not report results on §4 using a
+machine with Intel Xeon E5-2630 v3 @2.40 GHz with 14 GB allocated on the memory heap
+size of the Java Virtual Machine.
+
+
+
+
+            Figure 8. Performance of the bidirectional pulse on the California road network instances.
+
+
+
+
+           Figure 9. Performance of the bidirectional pulse on the Great Lake road network instances.
+
+    Note that in all the California road network instances, the bidirectional pulse found a
+solution within a 1% gap in less than one second. However, to solve five of those instances
+to optimality, the algorithm took more than four hours before running out of memory,
+leaving those instances unsolved. Similarly, for the Great Lakes instances, the bidirectional
+pulse found solutions within a 1% gap in less than 20 seconds. However, the algorithm failed
+to find the optimal solution for four of those 40 instances. Thus, we conclude that the
+bidirectional pulse finds high quality solutions in initial stages of the algorithm, yet it could
+fail to prove optimality in some instances.
+    Based on the previous analysis, in some applications it might be worth to design a pulse-
+based heuristic for the CSP just by adding a naïve time stopping criterion to the pulse
+algorithm. Formally, we impose a computational time limit Υ. If the computational time
+reaches this value Υ, the algorithm stops, and we accept the current incumbent solution.
+To evaluate the quality of the solutions obtained with this pulse-based heuristic, we used
+the whole testbed of 360 instances introduced in § 4, varying the time limit Υ. Figure 10
+shows the number of instances where the heuristic found a solution within a 1% gap for a
+given computational time budget Υ. Note that 99%, 95%, and 90% of all instances are within
+1% of the optimal solution in less than 30, 5, and 3 seconds, respectively.
+
+
+
+
+  Figure 10. Quality of the pulse-based heuristic as the fraction of instances within 1% optimality as a function of the
+                         computational budget (time limit) for the large-size US-road networks.
+
+
+   7. Concluding remarks
+    In this work we presented an exact algorithm for the CSP that solves large-size road
+networks with up to 6,000,000 nodes and 15,000,000 arcs. The algorithm is based on a
+bidirectional adjustable depth-first (or breadth-first) search leveraged by parallelism and a
+set of acceleration strategies. Specifically, we incorporate core pruning strategies that allow
+to prune partial paths at early stages of the search. In addition, we integrate the path
+completion and the path joins strategies to update the incumbent solution in intermediate
+parts of the network. It is noteworthy that the only parameters to be defined by the user
+are the maximum number of labels stored at each node (i.e., 𝑅) and the depth limit 𝛿 that
+adjust the search behavior (between breadth and depth emphasis).
+    From a computational perspective, we conducted several experiments over 360
+instances from nine large-scale road networks of the US to test the performance of the
+proposed algorithm against two state-of-the-art algorithms, namely, the (original) pulse
+algorithm –PA– (Lozano & Medaglia, 2013)and the bidirectional A* algorithm – RC-BDA*–
+(Thomas et al. , 2019). Against PA, the proposed bidirectional pulse algorithm reached
+average speedups of up to 70 times and was on average 12 times faster. Moreover, the
+bidirectional pulse was able to solve 87 instances more within the time limit. On the other
+hand, compared against the RC-BDA*, the bidirectional pulse was on average four times
+faster, even though the RC-BDA* solved 8 instances more. Furthermore, on a head-to-head
+comparison, the bidirectional pulse was faster on 93% of the 360 instances. In summary,
+the bidirectional pulse algorithm presents a fast, reliable, and stable exact algorithm for the
+CSP.
+    In addition, we conducted a comprehensive sensitivity analysis to better understand the
+algorithm components and their relative contribution to the bidirectional pulse. First, we
+showed the impact of performing a bidirectional search comparing the algorithm against
+the mono-directional pulse algorithm. Then, we design an experiment to test the primal
+bound-update strategies in which we observed that the path joins strategy has a major
+relevance when the resource constraint is tighter. Also, we note that the minimum-time
+path completion is the most used strategy to create feasible solutions at early stages of the
+search. In addition, we analyzed the impact of halting pulses on the bidirectional search,
+varying the pulse depth limit, noting that a smaller value leads to better results (favoring
+breadth over depth, in this case).
+    Finally, although the bidirectional pulse is an exact method for the CSP, we derive a new
+heuristic for the CSP that finds high quality solutions for time-constrained applications —
+like in the pricing problem within a column generation scheme—. We show that the
+heuristic can find solutions within 1% of optimality in less than 30 seconds for 99% of the
+360 instances of the testbed.
+   We are currently working on an extension to incorporate uncertainty on the arc weights
+and which deals with chance constraints. We are also evaluating the benefits vs. the
+overhead of using multiple threads on each search direction.
+
+    8. References
+
+Arslan, O., Jabali, O., & Laporte, G. (2018). Exact solution of the evasive flow capturing problem.
+     Operations Research, 66(6), 1625–1640. https://doi.org/10.1287/opre.2018.1756
+Bolívar, M. A., Lozano, L., & Medaglia, A. L. (2014). Acceleration strategies for the weight
+     constrained shortest path problem with replenishment. Optimization Letters, 8(8), 2155–
+     2172. https://doi.org/10.1007/s11590-014-0742-x
+Derigs, U., Friederichs, S., & Schäfer, S. (2009). A new approach for air cargo network planning.
+     Transportation Science, 43(3), 370–380. https://doi.org/10.1287/trsc.1090.0282
+Dumitrescu, I., & Boland, N. (2003). Improved preprocessing, labeling and scaling algorithms for
+    the weight-constrained shortest path problem. Networks, 42(3), 135–153.
+    https://doi.org/10.1002/net.10090
+Duque, D., Lozano, L., & Medaglia, A. L. (2014). Solving the orienteering problem with time
+    windows via the pulse framework. Computers and Operations Research, 54, 168–176.
+    https://doi.org/10.1016/j.cor.2014.08.019
+Duque, D., Lozano, L., & Medaglia, A. L. (2015). An exact method for the biobjective shortest path
+    problem for large-scale road networks. European Journal of Operational Research, 242(3),
+    788–797. https://doi.org/10.1016/j.ejor.2014.11.003
+Garey, M. R., & Johnson, D. S. (1979). Computers and intractability: a guide to the theory of NP-
+    completeness (W.H. Freem). New York.
+Graves, G. W., McBride, R. D., Gershkoff, I., Anderson, D., & Mahidhara, D. (2008). Flight crew
+     scheduling. Management Science, 39(6), 736–745. https://doi.org/10.1287/mnsc.39.6.736
+Grönkvist, M. (2006). Accelerating column generation for aircraft scheduling using constraint
+    propagation. Computers and Operations Research, 33(10), 2918–2934.
+    https://doi.org/10.1016/j.cor.2005.01.017
+Laporte, G., & Pascoal, M. M. B. (2011). Minimum cost path problems with relays. Computers and
+     Operations Research, 38(1), 165–173. https://doi.org/10.1016/j.cor.2010.04.010
+Lavoie, S., Minoux, M., & Odier, E. (1988). A New approach of crew pairing problems by column
+     generation and application to air transport. European Journal of Operational Research, 35,
+     45–58.
+Lozano, L., Duque, D., & Medaglia, A. L. (2015). An exact algorithm for the elementary shortest
+     path problem with resource constraints. Transportation Science Published online in Articles in
+     Advance 23. (February), 1–10. https://doi.org/10.1287/trsc.2014.0582
+Lozano, L., & Medaglia, A. L. (2013). On an exact method for the constrained shortest path
+     problem. Computers and Operations Research, 40(1), 378–384.
+     https://doi.org/10.1016/j.cor.2012.07.008
+Lozano, L., & Smith, J. C. (2017). A backward sampling framework for interdiction problems with
+     fortification. INFORMS Journal on Computing, 29(1), 123–139.
+     https://doi.org/10.1287/ijoc.2016.0721
+Montoya, A., Guéret, C., Mendoza, J. E., & Villegas, J. G. (2016). A multi-space sampling heuristic
+    for the green vehicle routing problem. Transportation Research Part C: Emerging
+    Technologies, 70, 113–128. https://doi.org/10.1016/j.trc.2015.09.009
+Muter, I., Ilker Birbil, Ş., Bülbül, K., Şahin, G., Yenigün, H., Taş, D., & Tüzün, D. (2013). Solving a
+    robust airline crew pairing problem with column generation. Computers and Operations
+    Research, 40(3), 815–830. https://doi.org/10.1016/j.cor.2010.11.005
+Pohl, I. (1969). Bi-directional and heuristic search in path problems. Slac-104, 32, 170.
+      https://doi.org/10.2172/4785039
+Restrepo, M. I., Lozano, L., & Medaglia, A. L. (2012). Constrained network-based column
+     generation for the multi-activity shift scheduling problem. International Journal of Production
+     Economics, 140(1), 466–472. https://doi.org/10.1016/j.ijpe.2012.06.030
+Righini, G., & Salani, M. (2009). Decremental state space relaxation strategies and initialization
+     heuristics for solving the Orienteering Problem with Time Windows with dynamic
+     programming. Computers and Operations Research, 36(4), 1191–1203.
+     https://doi.org/10.1016/j.cor.2008.01.003
+Santos, L., Coutinho-Rodrigues, J., & Current, J. R. (2007). An improved solution algorithm for the
+     constrained shortest path problem. Transportation Research Part B: Methodological, 41(7),
+     756–771. https://doi.org/10.1016/j.trb.2006.12.001
+Schrotenboer, A.H., Ursavas, E., Vis, I. F. A. (2018). A branch-and-price-and-cut algorithm for
+     resource constrained pickup and delivery problems. Transportation Science . In press.
+Sedeño-Noda, A., & Alonso-Rodríguez, S. (2015). An enhanced K-SP algorithm with pruning
+    strategies to solve the constrained shortest path problem. Applied Mathematics and
+    Computation, 265, 602–618. https://doi.org/10.1016/j.amc.2015.05.109
+Thomas, B. W., Calogiuri, T., & Hewitt, M. (2019). An exact bidirectional A ⋆ approach for solving
+    resource-constrained shortest path problems. Networks, 73(2), 187–205.
+    https://doi.org/10.1002/net.21856
+Zabarankin, M., Uryasev, S., & Pardalos, P. (2005). Optimal risk path algorithms. Cooperative
+     Control and Optimization, 273–298. https://doi.org/10.1007/0-306-47536-7_13
+Zhu, X., & Wilhelm, W. E. (2012). A three-stage approach for the resource-constrained shortest
+     path as a sub-problem in column generation. Computers and Operations Research, 39(2),
+     164–178. https://doi.org/10.1016/j.cor.2011.03.008
+

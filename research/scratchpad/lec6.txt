@@ -1,0 +1,456 @@
+DAgger: Taming Covariate Shift
+       with No Regret
+
+        Sanjiban Choudhury
+
+
+
+                                 1
+    Really cool talk today!
+
+
+My Six Decade Experience in Visual Imaging
+
+
+            Prof. Don Greenburg
+
+
+    Colloquium at 11:45am, in G01 Gates Hall
+
+                                               2
+3
+        Today’s class
+
+What is DAGGER?
+
+DAGGER in the real world
+
+Why aggregate data?
+                           4
+Behavior Cloning
+
+
+
+                     Expert runs
+                     away after
+                   demonstrations
+
+
+
+                                    5
+                    The Big Problem with BC
+           Train                                  Test
+T−1                                 T−1
+
+∑                                   ∑
+      st∼dt
+          π ⋆   [ℓ(st, π(st))]            st∼dt
+                                              π   [ℓ(st, π(st))]
+t=0                                 t=0
+𝔼
+𝔼
+                                                                   6
+         Goal: Bound on-policy loss
+
+          T−1
+
+          ∑        st∼dt
+                       π   [ℓ(st, π(st))]
+          t=0
+
+If we can bound above, we can bound performance di erence
+  𝔼
+                      J(π) − J(π*)
+                                                            7
+
+
+
+
+                                             ff
+What if we interactively
+queried the expert on
+states the learner visits?
+DAGGER: A meta-algorithm for imitation learning
+
+
+
+
+                                                  9
+                                 [Ross et al’11]
+   DAgger: Initializations
+Data
+
+
+
+
+                      Human drives
+
+
+             Policy
+              π1
+                                              10
+                                           [Ross et al’11]
+               DAgger: Iteration 1
+      Data             Robot π1 drives
+
+
+
+
+    Old Data             Human corrects!
+
+              DATA
+         GATE
+     R E                                   Policy
+A GG                                         π2
+                                                        11
+                                         [Ross et al’11]
+               DAgger: Iteration 2
+      Data             Robot π2 drives
+
+
+
+
+    Old Data
+
+              DATA
+         GATE
+     R E                                 Policy
+A GG                                       π3
+                                                      12
+                                               [Ross et al’11]
+          DAgger: Iteration N
+                             Robot πN drives
+
+
+
+
+    After many iterations ….
+we are able to drive like a human!
+
+
+
+
+                                                            13
+              DAgger (Dataset Aggregation)
+    Initialize with a random policy π1 # Can be BC
+    Initialize empty data bu er         ← {}
+    For i = 1,…, N
+           Execute policy πi in the real world and collect data
+                     i = {s , a ,
+                           0 0 1 1s , a , …}     #  Also called a rollout
+
+          Query the expert for the optimal action on learner states
+                              ⋆               ⋆
+                   i = {s0, π   (s0 ), s1 , π  (s1 ), …}
+          Aggregate data     ← ∪ i
+          Train a new learner on this dataset πi+1 ← Train( )
+    Select the best policy in π1:N+1
+𝒟
+𝒟
+     𝒟
+          𝒟
+𝒟
+𝒟
+              𝒟
+                                                                            14
+                        ff
+      The DAGGER Guarantee
+
+      DAGGER returns a policy π such that
+
+T−1
+
+∑     st∼dt
+          π   [ℓ(st, π(st))] ≤ O(ϵT)
+t=0
+𝔼
+                                            15
+        Today’s class
+
+What is DAGGER?
+
+DAGGER in the real world
+
+Why aggregate data?
+                           16
+Many cool applications of DAGGER in robotics
+
+
+
+Lee et al, Learning quadrupedal locomotion over
+                                                  Chen et al Learning by Cheating(2020)
+challenging terrain (2020)
+
+
+
+
+Choudhury et al, Data Driven Planning via          Pan et al Imitation learning for agile autonomous
+Imitation Learning (2018)                          driving (2019)                                      17
+How do we actually apply DAGGER in practice?
+
+
+
+      Asking a human expert to label every state
+                the robot visits is hard
+
+
+
+
+                                                   18
+  Option 1: Extend DAGGER to di erent
+       degrees of human feedback
+
+
+Can we extend DAGGER to handle easier forms of human feedback
+                preferences, interventions, etc?
+
+
+                   Yes (*Future lectures!)
+
+                                                                19
+
+
+
+
+                                             ff
+Option 2: Use an algorithmic oracle
+
+
+      What if we had a powerful algorithm
+        that we can run in train time
+             but not at test time?
+
+
+
+
+                                            20
+21
+Quiz: Is the teacher policy realizable?
+
+
+
+
+                                          22
+        Today’s class
+
+What is DAGGER?
+
+DAGGER in the real world
+
+Why aggregate data?
+                           23
+    But why does
+aggregating data work?
+
+
+                         24
+                   Why aggregate data?
+    Initialize with a random policy π1
+    Initialize empty data bu er         ← {}
+    For i = 1,…, N
+           Execute policy πi in the real world and collect data
+                     i = {s , a ,
+                           0 0 1 1s , a , …}
+         Query the expert for the optimal action on learner states
+                             ⋆               ⋆
+                  i = {s0, π   (s0 ), s1 , π  (s1 ), …}
+         Aggregate data     ← ∪ i
+         Train a new learner on this dataset πi+1 ← Train( )
+    Select the best policy in π1:N+1
+𝒟
+𝒟
+     𝒟
+          𝒟
+𝒟
+𝒟
+              𝒟
+                                                                     25
+                       ff
+       From
+Imitation Learning
+        to
+    Interactive
+No-Regret Learning
+      Interactive Learning
+
+
+
+Learner             Adversary
+
+
+ min l(π)           Choose l(π)
+  π
+                                  27
+                    Interactive Learning
+    Learner                                   Adversary
+Initialize policy
+                             π1 [policy]
+                                             Chooses loss
+                            l1( . ) [loss]
+
+Update policy                π2
+                                             Chooses loss
+                            l2( . )
+                                                            28
+What is the best that I can do in such an
+           adversarial setting?
+
+
+
+                                            29
+       From
+Imitation Learning
+        to
+    Interactive
+No-Regret Learning
+How do we design algorithms that
+        are no-regret?
+                 N                    N
+
+                 ∑                    ∑
+      Regret =         li(πi) − min         li(π*)
+                               π*
+                 i=1                  i=1
+
+             (Learner)           (Best in
+                                hindsight)
+
+
+
+                                                     31
+ At every round t, choose
+the best policy in hindsight
+                   i−1
+
+                   ∑
+    πi = arg min         lj(π)
+             π
+                   j=1
+            (lowest total loss)
+
+
+
+
+                                  32
+∑
+    li              l1
+         Policy 1
+--                  1.0
+
+
+         Policy 2
+--                  0.2
+
+
+         Policy 3
+--                  0.5
+
+                          Avg. Regret:   --   33
+∑
+    li              l1    l2
+         Policy 1
+1.0                 1.0   0.5
+
+
+         Policy 2
+0.2                 0.2   0.5
+
+
+         Policy 3
+0.5                 0.5   0.2
+
+                                Avg. Regret: 0.80
+                                                    34
+∑
+    li              l1    l2    l3
+         Policy 1
+1.5                 1.0   0.5   0.5
+
+
+         Policy 2
+0.7                 0.2   0.5   1.0
+
+
+         Policy 3
+0.7                 0.5   0.2   0.2
+
+                                      Avg. Regret: 0.40
+                                                          35
+∑
+    li              l1    l2    l3    l4
+         Policy 1
+2.0                 1.0   0.5   0.5   1.0
+
+
+         Policy 2
+1.7                 0.2   0.5   1.0   0.2
+
+
+         Policy 3
+0.9                 0.5   0.2   0.2   0.5
+
+                                            Avg. Regret: 0.53
+                                                                36
+∑
+    li              l1    l2    l3    l4       l5
+         Policy 1
+3.0                 1.0   0.5   0.5   1.0     0.5
+
+
+         Policy 2
+1.9                 0.2   0.5   1.0   0.2     1.0
+
+
+         Policy 3
+1.4                 0.5   0.2   0.2   0.5     0.2
+
+                                            Avg. Regret: 0.40
+                                                                37
+∑
+    li              l1    l2    l3    l4       l5   l6
+         Policy 1
+3.5                 1.0   0.5   0.5   1.0     0.5   1.0
+
+
+         Policy 2
+2.9                 0.2   0.5   1.0   0.2     1.0   0.5
+
+
+         Policy 3
+1.6                 0.5   0.2   0.2   0.5     0.2   0.2
+
+                                            Avg. Regret: 0.32
+                                                                38
+∑
+    li              l1    l2    l3    l4       l5   l6
+         Policy 1
+4.5                 1.0   0.5   0.5   1.0     0.5   1.0
+
+
+         Policy 2
+3.4                 0.2   0.5   1.0   0.2     1.0   0.5
+
+
+         Policy 3
+1.8                 0.5   0.2   0.2   0.5     0.2   0.2
+
+                                            Avg. Regret: 0.26
+                                                                39
+Is FTL no-regret?
+
+
+
+                    40
+  FTL is no-regret if
+
+1. We are in the continuous setting
+
+
+    2. Loss is strongly convex
+
+
+
+                                      41
+Back to the
+  proof!
+
