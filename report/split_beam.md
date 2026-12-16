@@ -127,7 +127,9 @@ The bits version (`ctg="bits"`, rank = cost + bits(r)/7) stays the default and i
 | bits (baseline) | 6,865 | 6,901 | **6,727** | 22/8 / 24/6 | 27/30 | 13.6 |
 | learned (round 1) | **6,839** | **6,890** | 6,756 | 21/8 / 23/7 | 24/30 | 21.5 |
 | learned vs bits, W/L | 16/9 | 14/12 | 15/9 | | | |
-| per-puzzle min(bits, learned) + LNS | | | 6,680 | | | |
+| learned round 2 (DAgger: +50 practice puzzles constructed with round 1, refit on 7,343 samples) | 6,851 | 6,917 | 6,773 | 22/7 / 23/7 | 23/30 | 21.1 |
+| per-puzzle min(bits, learned r1) + LNS | | | 6,680 | | | |
+| per-puzzle min(bits, r1, r2) + LNS | | | 6,656 | | | |
 
 **Reading.** The model predicts better (MAE −27%), but the search hardly changes:
 - −0.4% values planned and −0.2% raw;
@@ -137,3 +139,14 @@ The bits version (`ctg="bits"`, rank = cost + bits(r)/7) stays the default and i
 
 The ranking within a beam layer is decided mostly by cost, and bits(r) already explains most of h. Taking the
 per-puzzle min of the two lineages gives −0.7% (6,680), which is what a second lineage of any kind is worth.
+
+Round 2 (on-policy samples from the learned beam, val MAE 0.74 again) does not help either. Raw is +0.2% against
+bits (W/L 15/15) and +LNS is +0.7% (12/17). The shipped `split_beam_ctg.json` is round 1. **Decision:** keep
+`ctg="bits"` as the default. The learned variant stays selectable (`split_beam_learned`) and is only useful as an
+extra lineage.
+
+## Full run (not started here)
+
+On 1 CPU the full ≥ 30-bit run (634 puzzles) takes over 2 h: about 14 s per puzzle raw, about 44 s with 30 s of
+LNS. So it is left as a command (`scripts/run_split_beam.py`, resumable, per-shard logs, merge step). A smoke test
+on 3 puzzles wrote a verified partial CSV and the per-puzzle min summary.
