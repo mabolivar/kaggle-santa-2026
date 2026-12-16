@@ -413,8 +413,9 @@ def learned_dagger(puzzle: Puzzle) -> Program:
     return solve(puzzle, load_pol())
 
 
-def learned_dagger_vr128(puzzle: Puzzle) -> Program:
-    return solve_vr(puzzle, load_pol(), (128, 96))
+def learned_dagger_vr128(puzzle: Puzzle, name: str | None = None) -> Program:
+    """name: entry in dagger_weights.json (None = "selected", i.e. pi4)."""
+    return solve_vr(puzzle, load_pol(name=name), (128, 96))
 
 
 # --------------------------------------------------------------------------- #
@@ -622,13 +623,14 @@ def fit(pairs_X, pairs_b, pairs_w, lam=1.0, T=1.0):
     return r.x.tolist()
 
 
-def detlns_dagger_vr128(puzzle: Puzzle, time_limit: float = 30.0, seed: int = 0) -> Program:
+def detlns_dagger_vr128(puzzle: Puzzle, time_limit: float = 30.0, seed: int = 0,
+                        name: str | None = None) -> Program:
     """learned_dagger_vr128 construction + value-set LNS for the rest of time_limit (as grasp.det_lns)."""
     import time
     from .value_lns import improve
     from .verify import check_program
     t0 = time.time()
-    prog = learned_dagger_vr128(puzzle)
+    prog = learned_dagger_vr128(puzzle, name)
     left = time_limit - (time.time() - t0)
     if left > 0.2:
         prog = improve(puzzle, prog, time_limit=left, seed=seed)

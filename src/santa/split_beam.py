@@ -205,7 +205,9 @@ def split_options(pool: Pool, r: int, lvl: int, nq: int = 2, beta: float = 7.0):
     idx = np.arange(max(0, min(lo, hi - 8)), hi)
     if len(idx) == 0:
         return out
-    order = sorted(idx, key=lambda k: (int(Mc[k]), -int(Mv[k])))[:nq]
+    order = sorted(idx, key=lambda k: int(Mc[k]) + (hb - int(Mv[k]).bit_length()) / beta)[:nq]
+    if hi - 1 not in order:
+        order.append(hi - 1)
     for k in order:
         a = int(Mv[k])
         if a < 2:
@@ -223,7 +225,7 @@ def split_options(pool: Pool, r: int, lvl: int, nq: int = 2, beta: float = 7.0):
 
 
 def plan_target(pool: Pool, t: int, width: int = 8, depth: int = 10, beta: float = 7.0,
-                nsum: int = 2, nprod: int = 6, lvl: int = 0, maxlvl: int = 3):
+                nsum: int = 2, nprod: int = 6, lvl: int = 0, maxlvl: int = 5, mingain: float = 2.0):
     """Beam over residuals. Returns (cost, steps) with steps from t downward; last has r'=0."""
     if pool.cost(t) == 0:
         return 0, []
@@ -236,9 +238,9 @@ def plan_target(pool: Pool, t: int, width: int = 8, depth: int = 10, beta: float
         nxt = {}
         for _, c, r, steps in beam:
             ch = expand(pool, r, nsum, nprod, beta)
-            if r == t and lvl < maxlvl and r > 1 << 12:
-                gain = max(r.bit_length() - (rr + 1).bit_length() for _, rr, _ in ch)
-                if gain < 8:
+            if lvl < maxlvl and r > 1 << 12:
+                gain = max((r.bit_length() - rr.bit_length()) / max(dc, 1) for dc, rr, _ in ch)
+                if r == t and gain < 3 or gain < mingain:
                     ch += split_options(pool, r, lvl, beta=beta)
             for dc, rr, st in ch:
                 cc = c + dc
@@ -248,7 +250,7 @@ def plan_target(pool: Pool, t: int, width: int = 8, depth: int = 10, beta: float
                 if rr == 0:
                     best = (cc, s2)
                     continue
-                if rr >= r:
+                if rr >= r or (r > 1 << 16 and st[0] != "q" and r.bit_length() - rr.bit_length() < mingain * dc):
                     continue
                 sc = cc + math.log2(rr + 1) / beta
                 if rr not in nxt or nxt[rr][0] > sc:
@@ -307,7 +309,22 @@ def construct(puzzle: Puzzle, K: int = 44, width: int = 8, pwidth: int = 2, dept
             if s2 is not None and c2 < c:
                 c, steps = c2, s2
         if steps is None:
-            raise RuntimeError(f"{puzzle.id}: no plan for {t}")
+            # bootstrap: small constants 1, 2, 4 first; then deeper search
+            s0 = min(pool.starts)
+            new: list = []
+            for v, d in ((1, ("/", s0, s0)), (2, ("+", 1, 1)), (4, ("+", 2, 2))):
+                if v not in pool.V:
+                    pool.add(v, d, new)
+                    new.append(v)
+                    break
+            if new:
+                pool.touch(new)
+                continue
+            depth *= 2
+            if depth > 80:
+                raise RuntimeError(f"{puzzle.id}: no plan for {t}")
+            pool.memo = {}
+            continue
         new = materialise(pool, steps)
         used = set(new) | {t}
         for v in list(new):

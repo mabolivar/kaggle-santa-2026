@@ -67,4 +67,7 @@ POLICIES: dict[str, Policy] = {
     # weights in dagger_weights.json ("selected"), 128 virtual registers, ~4 s/puzzle
     "learned_dagger_vr128": learned_dagger_vr128,
     "detlns_dagger_vr128": lambda p: detlns_dagger_vr128(p, time_limit=30.0),
+    # same with pi7 (DAgger rounds 4-6, report/dagger.md section 7): held-out -4.3% raw, -3.2% +LNS vs pi4
+    "learned_dagger2_vr128": lambda p: learned_dagger_vr128(p, name="pi7"),
+    "detlns_dagger2_vr128": lambda p: detlns_dagger_vr128(p, time_limit=30.0, name="pi7"),
 }
