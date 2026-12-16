@@ -1,0 +1,346 @@
+"""Balanced-split constructor (report/gap_analysis.md, lever 1; results in report/split_beam.md).
+
+Builds each target as BIG +- small, where BIG is a product A*B of two cheap values:
+
+  * the pool V is the set of values held (capped at `K` working values, LRU eviction);
+  * E1 = every one-op result over V (cost 1), E2 = every x o y with x in V, y in E1 (cost 2);
+    M = V u E1 u E2 as one sorted array with per-value cost 0/1/2;
+  * backward beam over residuals r (start r = t). One step replaces r by |r - e| where e is
+    either a value of M near r (cost c(e) + 1) or a product A*B with A in V u E1 and B the
+    neighbours of r/A in M (cost c(A) + c(B) + 2); r = e is terminal (cost c(e), or + 1 for
+    a product). Rank = cost + bits(r) / beta.
+  * cheapest-first target order: every remaining target is priced with a narrow beam, the
+    cheapest one is re-planned with the full beam and materialised; all new values join V.
+
+The plan is a value DAG (defs, pos) squeezed into the real 48 registers by
+virtual_registers.squeeze and verified with check_program.
+"""
+from __future__ import annotations
+
+import math
+import time
+
+import numpy as np
+
+from .io import Program, Puzzle
+from .verify import check_program
+from .virtual_registers import squeeze
+
+OPC = ("+", "-", "*", "/")
+
+
+class Pool:
+    def __init__(self, puzzle: Puzzle, K: int):
+        self.L = puzzle.value_limit
+        self.K = K
+        self.starts = set(puzzle.starting_values)
+        self.stamp = 0
+        self.V: dict[int, int] = {v: 0 for v in self.starts}   # value -> last use
+        self.defs: dict[int, tuple] = {}
+        self.pos: dict[int, int] = {}
+        self.dirty = True
+
+    # ------------------------------------------------------------------ sets
+    def build(self):
+        L = self.L
+        Vl = sorted(self.V)
+        Vs = set(Vl)
+        e1: dict[int, tuple] = {}
+        for i, a in enumerate(Vl):
+            for b in Vl[i:]:
+                for op, x, y, v in (("+", a, b, a + b), ("-", b, a, b - a), ("*", a, b, a * b),
+                                    ("/", b, a, b // a if b % a == 0 else 0),
+                                    ("/", a, b, a // b if a % b == 0 else 0)):
+                    if 0 < v <= L and v not in Vs and v not in e1:
+                        e1[v] = (op, x, y)
+        self.e1 = e1
+        Va = np.array(Vl, dtype=np.int64)
+        E1a = np.array(sorted(e1), dtype=np.int64)
+        # E2 = x o y, x in V, y in E1
+        vals, ops, xs, ys = [], [], [], []
+        if len(E1a):
+            for x in Vl:
+                xi = np.int64(x)
+                y = E1a
+                s = y + xi
+                m = s <= L
+                vals.append(s[m]); ops.append(np.zeros(m.sum(), np.int8)); xs.append(np.full(m.sum(), x, np.int64)); ys.append(y[m])
+                d = np.abs(y - xi)
+                m = d > 0
+                vals.append(d[m]); ops.append(np.ones(m.sum(), np.int8)); xs.append(np.full(m.sum(), x, np.int64)); ys.append(y[m])
+                m = y <= L // x
+                vals.append(y[m] * xi); ops.append(np.full(m.sum(), 2, np.int8)); xs.append(np.full(m.sum(), x, np.int64)); ys.append(y[m])
+                m = (y % xi) == 0
+                vals.append(y[m] // xi); ops.append(np.full(m.sum(), 3, np.int8)); xs.append(np.full(m.sum(), x, np.int64)); ys.append(y[m])
+                m = (y < xi) & ((xi % y) == 0)
+                vals.append(xi // y[m]); ops.append(np.full(m.sum(), 4, np.int8)); xs.append(np.full(m.sum(), x, np.int64)); ys.append(y[m])
+            E2v = np.concatenate(vals)
+            E2o = np.concatenate(ops)
+            E2x = np.concatenate(xs)
+            E2y = np.concatenate(ys)
+            E2v, k = np.unique(E2v, return_index=True)
+            E2o, E2x, E2y = E2o[k], E2x[k], E2y[k]
+        else:
+            E2v = np.zeros(0, np.int64)
+            E2o = np.zeros(0, np.int8)
+            E2x = E2y = E2v
+        self.E2 = (E2v, E2o, E2x, E2y)
+        allv = np.concatenate([Va, E1a, E2v])
+        allc = np.concatenate([np.zeros(len(Va), np.int8), np.ones(len(E1a), np.int8),
+                               np.full(len(E2v), 2, np.int8)])
+        Mv, k = np.unique(allv, return_index=True)
+        self.Mv, self.Mc = Mv, allc[k]
+        self.Mf = Mv.astype(np.float64)
+        A = np.concatenate([Va, E1a])
+        Ac = np.concatenate([np.zeros(len(Va), np.int8), np.ones(len(E1a), np.int8)])
+        self.Av, self.Ac, self.Af = A, Ac, A.astype(np.float64)
+        self.dirty = False
+
+    def cost(self, v: int) -> int:
+        if v in self.V or v in self.defs:
+            return 0
+        i = int(np.searchsorted(self.Mv, v))
+        if i < len(self.Mv) and int(self.Mv[i]) == v:
+            return int(self.Mc[i])
+        return 99
+
+    # --------------------------------------------------------- materialise
+    def recipe(self, v: int):
+        if v in self.e1:
+            return self.e1[v]
+        E2v, E2o, E2x, E2y = self.E2
+        i = int(np.searchsorted(E2v, v))
+        assert i < len(E2v) and int(E2v[i]) == v, v
+        o, x, y = int(E2o[i]), int(E2x[i]), int(E2y[i])
+        if o == 0:
+            return ("+", x, y)
+        if o == 1:
+            return ("-", max(x, y), min(x, y))
+        if o == 2:
+            return ("*", x, y)
+        if o == 3:
+            return ("/", y, x)
+        return ("/", x, y)
+
+    def add(self, v, d, new):
+        if v in self.starts or v in self.defs:
+            return
+        op, a, b = d
+        r = {"+": a + b, "-": a - b, "*": a * b, "/": a // b if b and a % b == 0 else -1}[op]
+        assert r == v and 0 < v <= self.L, (v, d)
+        self.defs[v] = d
+        self.pos[v] = len(self.pos)
+        new.append(v)
+
+    def mat(self, v: int, new: list):
+        """Make sure v exists (in defs or starts), adding its E1/E2 recipe."""
+        if v in self.starts or v in self.defs:
+            return
+        d = self.recipe(v)
+        self.mat(d[1], new)
+        self.mat(d[2], new)
+        self.add(v, d, new)
+
+    def touch(self, vals):
+        self.stamp += 1
+        for v in vals:
+            self.V[v] = self.stamp
+        if len(self.V) > self.K:
+            cand = sorted((s, v) for v, s in self.V.items() if v not in self.starts)
+            for s, v in cand[: len(self.V) - self.K]:
+                del self.V[v]
+        self.dirty = True
+
+
+def expand(pool: Pool, r: int, nsum: int = 2, nprod: int = 6, beta: float = 7.0):
+    """Children of residual r: list of (dcost, r', step). step = ('s', e) or ('p', A, B)."""
+    out = []
+    Mv, Mc = pool.Mv, pool.Mc
+    n = len(Mv)
+    i = int(np.searchsorted(Mv, r))
+    for j in range(max(0, i - nsum), min(n, i + nsum)):
+        e = int(Mv[j])
+        rr = abs(r - e)
+        out.append((int(Mc[j]) + (1 if rr else 0), rr, ("s", e)))
+    # products
+    Af, Ac, Av = pool.Af, pool.Ac, pool.Av
+    rf = float(r)
+    q = rf / Af
+    idx = np.searchsorted(pool.Mf, q)
+    L = float(pool.L)
+    best = []
+    for dlt in (-1, 0):
+        j = np.clip(idx + dlt, 0, n - 1)
+        B = pool.Mf[j]
+        P = Af * B
+        res = np.abs(rf - P)
+        ok = (P <= L) & (Af > 1.5) & (B > 1.5)
+        c = Ac + Mc[j] + 2
+        sc = c + np.log2(res + 1.0) / beta
+        sc[~ok] = 1e9
+        k = np.argpartition(sc, min(nprod, len(sc) - 1))[:nprod] if len(sc) > nprod else np.arange(len(sc))
+        for kk in k:
+            if sc[kk] < 1e8:
+                best.append((sc[kk], int(Av[kk]), int(Mv[j[kk]]), int(Ac[kk]) + int(Mc[j[kk]])))
+    best.sort()
+    seen = set()
+    for _, a, b, c in best[: 2 * nprod]:
+        p = a * b
+        if p > pool.L or (a, b) in seen:
+            continue
+        seen.add((a, b))
+        rr = abs(r - p)
+        out.append((c + (2 if rr else 1), rr, ("p", a, b)))
+    return out
+
+
+def split_options(pool: Pool, r: int, lvl: int, nq: int = 2, beta: float = 7.0):
+    """Balanced split r = A*Y + c (or A*(Y+1) - c) with Y planned recursively (bootstrap)."""
+    out = []
+    hb = r.bit_length() / 2 + 1
+    Mv, Mc = pool.Mv, pool.Mc
+    hi = int(np.searchsorted(Mv, 1 << int(hb), side="right"))
+    lo = int(np.searchsorted(Mv, 1 << max(1, int(hb * 0.6))))
+    idx = np.arange(max(0, min(lo, hi - 8)), hi)
+    if len(idx) == 0:
+        return out
+    order = sorted(idx, key=lambda k: (int(Mc[k]), -int(Mv[k])))[:nq]
+    for k in order:
+        a = int(Mv[k])
+        if a < 2:
+            continue
+        y = r // a
+        for yy in (y, y + 1):
+            if yy < 2 or a * yy > pool.L:
+                continue
+            cy, ys = plan_target(pool, yy, width=2, depth=10, beta=beta, lvl=lvl + 1)
+            if ys is None and cy:
+                continue
+            rr = abs(r - a * yy)
+            out.append((int(Mc[k]) + cy + (2 if rr else 1), rr, ("q", a, yy, ys)))
+    return out
+
+
+def plan_target(pool: Pool, t: int, width: int = 8, depth: int = 10, beta: float = 7.0,
+                nsum: int = 2, nprod: int = 6, lvl: int = 0, maxlvl: int = 3):
+    """Beam over residuals. Returns (cost, steps) with steps from t downward; last has r'=0."""
+    if pool.cost(t) == 0:
+        return 0, []
+    beam = [(0.0, 0, t, ())]
+    best = (10**9, None)
+    for _ in range(depth):
+        nxt = {}
+        for _, c, r, steps in beam:
+            ch = expand(pool, r, nsum, nprod, beta)
+            if lvl < maxlvl and r > 1 << 12:
+                gain = max(r.bit_length() - (rr + 1).bit_length() for _, rr, _ in ch)
+                if gain < 8:
+                    ch += split_options(pool, r, lvl, beta=beta)
+            for dc, rr, st in ch:
+                cc = c + dc
+                if cc >= best[0]:
+                    continue
+                s2 = steps + ((r, rr, st),)
+                if rr == 0:
+                    best = (cc, s2)
+                    continue
+                if rr >= r:
+                    continue
+                sc = cc + math.log2(rr + 1) / beta
+                if rr not in nxt or nxt[rr][0] > sc:
+                    nxt[rr] = (sc, cc, rr, s2)
+        if not nxt:
+            break
+        beam = sorted(nxt.values())[:width]
+        if beam[0][0] >= best[0]:
+            break
+    return best
+
+
+def materialise(pool: Pool, steps) -> list:
+    new: list = []
+    # build bottom-up: last step has rr == 0
+    for r, rr, st in reversed(steps):
+        if st[0] == "s":
+            e = st[1]
+            pool.mat(e, new)
+        elif st[0] == "q":
+            _, a, y, ys = st
+            pool.mat(a, new)
+            new += materialise(pool, ys)
+            e = a * y
+            pool.add(e, ("*", a, y), new)
+        else:
+            _, a, b = st
+            pool.mat(a, new)
+            pool.mat(b, new)
+            e = a * b
+            pool.add(e, ("*", a, b), new)
+        if rr == 0:
+            continue
+        if r > e:
+            pool.add(r, ("+", e, rr), new)
+        else:
+            pool.add(r, ("-", e, rr), new)
+    return new
+
+
+def construct(puzzle: Puzzle, K: int = 44, width: int = 8, pwidth: int = 2, depth: int = 10,
+              beta: float = 7.0, stats: dict | None = None):
+    pool = Pool(puzzle, K)
+    rem = set(puzzle.targets) - pool.starts
+    while rem:
+        if pool.dirty:
+            pool.build()
+        prices = []
+        for t in sorted(rem):
+            c, steps = plan_target(pool, t, width=pwidth, depth=depth, beta=beta, nprod=3)
+            prices.append((c, t, steps))
+        c, t, steps = min(prices, key=lambda x: (x[0], x[1]))
+        if c > 1 and width > pwidth:
+            c2, s2 = plan_target(pool, t, width=width, depth=depth, beta=beta)
+            if s2 is not None and c2 < c:
+                c, steps = c2, s2
+        if steps is None:
+            raise RuntimeError(f"{puzzle.id}: no plan for {t}")
+        new = materialise(pool, steps)
+        used = set(new) | {t}
+        for v in list(new):
+            d = pool.defs[v]
+            used.update(x for x in (d[1], d[2]) if x in pool.V)
+        pool.touch(used)
+        rem -= set(new)
+        rem.discard(t)
+    return pool
+
+
+def solve(puzzle: Puzzle, K: int = 44, width: int = 8, pwidth: int = 2, depth: int = 10,
+          beta: float = 7.0, stats: dict | None = None) -> Program:
+    Ks = (K,) if isinstance(K, int) else K
+    best = None
+    for k in Ks:
+        pool = construct(puzzle, k, width, pwidth, depth, beta)
+        info: dict = {}
+        prog = squeeze(puzzle, pool.defs, pool.pos, info)
+        if stats is not None:
+            stats.setdefault("runs", []).append((k, len(pool.defs), info.get("exact_fit"),
+                                                 None if prog is None else len(prog)))
+        if prog is None:
+            continue
+        check_program(puzzle, prog)
+        if best is None or len(prog) < len(best):
+            best = prog
+    if best is None:
+        raise RuntimeError(f"{puzzle.id}: squeeze failed")
+    return best
+
+
+def detlns(puzzle: Puzzle, time_limit: float = 30.0, seed: int = 0, **kw) -> Program:
+    from .value_lns import improve
+    t0 = time.time()
+    prog = solve(puzzle, **kw)
+    left = time_limit - (time.time() - t0)
+    if left > 0.2:
+        prog = improve(puzzle, [prog], time_limit=left, seed=seed)
+    check_program(puzzle, prog)
+    return prog
