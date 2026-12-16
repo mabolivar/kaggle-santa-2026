@@ -297,3 +297,36 @@ Offline check on D4, the first-choice regret on states visited by π5:
 - **Noise.** The step from π5 to π6 (−0.8%, W/L 24/19) is near the ±0.5% noise floor. The step from π4 to π6 (−2.3%, W/L 31/13) is not.
 - **Optimism.** α was picked from 8 values on the same 50 puzzles, so the validation number is somewhat optimistic.
 - **Weights.** `share` moved further negative, to −0.63. `snear` and `sdiv` became positive, at +0.2.
+
+**Round 6: π7 trained on D0–D5 (B only)**
+
+D5 was collected with π6 (α = 1.5) on the 34 puzzles `TR[1::4]`, the D1 puzzles revisited. D5 has **406 B states** and took 33 min. Aggregate B is 1,834 states and 42,574 pairs.
+
+Offline check on D5, the first-choice regret on states visited by π6:
+
+| ranker | regret |
+|---|---:|
+| base | 1.72 |
+| π4 | 1.85 |
+| π5 | 1.75 |
+| π6 | 1.67 |
+
+The weights are converging: `mrel` 2.06, `srel` −0.79, `nO` −0.71, `share` −0.53, `snear` +0.37.
+
+| π7 α | validation total | Δ vs learned_v2_vr128 | W/L vs learned_v2_vr128 | Δ vs π4 | W/L vs π4 | Δ vs π6 (8,735) | W/L vs π6 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.75 | 8,892 | −4.07% | 38/9 | −0.50% | 27/14 | | |
+| 1.0 | 8,817 | −4.88% | 41/5 | −1.34% | 32/12 | | |
+| 1.25 | 8,713 | −6.00% | 41/5 | −2.51% | 35/9 | −0.25% | 20/18 |
+| **1.5** | **8,701** | **−6.13%** | **40/5** | **−2.64%** | **33/11** | **−0.39%** | **21/17** |
+| 2.0 | 8,788 | −5.19% | 36/10 | −1.67% | 23/21 | +0.61% | 17/26 |
+| 2.5 | 8,763 | −5.46% | 37/11 | −1.95% | 25/16 | | |
+
+**Selected: π7 at α = 1.5**, stored as `pi7`.
+- **Diminishing returns.** The best validation totals by round are π4 8,937, π5 8,804, π6 8,735 and π7 8,701. The last two steps are each within the ±0.5% noise floor.
+- **Candidate for the held-out test.** π7 is the only one tested.
+- **Decision rule, fixed before the test.**
+  - π7 beats π4 if the held-out +LNS total, averaged over seeds 0 and 1, is lower by more than both of these:
+    - the seed-to-seed spread of π4's own +LNS total;
+    - 0.5%.
+  - π7 must also have more wins than losses per puzzle.
