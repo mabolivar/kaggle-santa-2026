@@ -49,13 +49,24 @@ def bisect_rank(targets) -> dict:
 
 def construct(puzzle: Puzzle, alpha: float = 0.2, rng: random.Random | None = None,
               rank_tb: bool = False, budget: int = 1000, score_budget: int = 300,
-              beam: int = 3) -> Program:
+              beam: int = 3, learned: bool = False) -> Program:
+    """learned=True: price/plan with learned_v2's FastPlanner + cost model
+    (pair_oracle.py) instead of the plain Planner (alpha = 0 then = learned_v2)."""
     m = root_machine(puzzle)
     limit = puzzle.value_limit
     rank = bisect_rank(puzzle.targets) if rank_tb else None
+    if learned:
+        from .pair_oracle import DEFAULT_W, CostModel, FastPlanner, IncrementalP
+        model, inc = CostModel(DEFAULT_W), IncrementalP(limit)
+
+        def mk(S, b, P=None):
+            return FastPlanner(S, limit, budget=b, beam=beam, P=P, model=model)
+    else:
+        def mk(S, b, P=None):
+            return Planner(S, limit, budget=b, beam=beam)
     while m.remaining:
         S = m.values
-        pricer = Planner(S, limit, budget=score_budget, beam=beam)
+        pricer = mk(S, score_budget, inc.update(S) if learned else None)
         prices = []
         for t in sorted(m.remaining):
             node = pricer.plan(t)
@@ -72,7 +83,7 @@ def construct(puzzle: Puzzle, alpha: float = 0.2, rng: random.Random | None = No
             else:
                 c, t, node = rng.choice(rcl)
         if c > 2:
-            n2 = Planner(S, limit, budget=budget, beam=beam).plan(t)
+            n2 = mk(S, budget, pricer.P).plan(t)
             if tree_cost(n2) < c:
                 node = n2
         m.emit_tree(node)
