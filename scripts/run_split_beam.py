@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--min-bits", type=float, default=30.0)
     ap.add_argument("--lns", type=float, default=0.0, help="value_lns seconds after construction")
     ap.add_argument("--ctg", default="bits")
+    ap.add_argument("--kw", default="", help="extra solve() kwargs, e.g. 'width=16,pwidth=4' or 'K=(112,96),beta=5.0'")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--timeout", type=int, default=300, help="seconds per puzzle, then skip it")
     ap.add_argument("--merge", default=None, help="glob of shard .jsonl logs: only merge them into --out")
@@ -76,7 +77,7 @@ def main():
             signal.signal(signal.SIGALRM, _alarm)
             signal.alarm(a.timeout)
             try:
-                prog = solve(p, ctg=a.ctg)
+                prog = solve(p, ctg=a.ctg, **eval('dict(' + a.kw + ')'))
                 if a.lns > 0:
                     from santa.value_lns import improve
                     prog = improve(p, [prog], time_limit=a.lns, seed=0)
