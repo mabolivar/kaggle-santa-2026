@@ -76,6 +76,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 14 | 2026-12-16 | v13 + `detlns_learned_vr128` (learned_v2 with 128 virtual registers, then 30 s value-set LNS, all puzzles; alone 171,005) + `bd_beam_bits` (backward beam, alone 190,954) | — | **165,638** (6.16×) | **165,638** (ref 59952970) | detlns shorter than v13 on 309 puzzles |
 | 15 | 2026-12-16 | v14 + `detlns_dagger_vr128` (DAgger-corrected learned_v2 policy π4, 128 virtual registers, 30 s value-set LNS; alone 164,583, shorter than v14 on 481 puzzles) | — | **161,998** (6.02×) | **161,998** (ref 59957691) | −2.2% over v14, 0 errors |
 | 16 | 2026-12-16 | v15 post-optimised by `scripts/improve.py --method both` (30 s/puzzle, 4 workers; pool = v15, detlns_dagger, detlns_vr128, vr128, star_match, mitm_fast, bd_search, bd_beam_bits) | — | **160,885** (5.98×) | **160,885** (ref 59961648) | −0.69% over v15, 0 errors |
+| 17 | 2026-12-16 | v16 + `split_beam` (balanced-split constructor, K = 128, + 30 s LNS) on half of the ≥ 30-bit puzzles (shards 0–1 of 4: 318 puzzles, shorter on 214) + hub-fix leftovers | — | **156,882** (5.83×) | **156,882** (ref 59977130) | −2.5% over v16, 0 errors |
 
 ## 5. Observations / error analysis
 
