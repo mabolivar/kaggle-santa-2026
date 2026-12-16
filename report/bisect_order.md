@@ -145,7 +145,9 @@ with `path_relinking.path_relink_pool` in the last 15% of the time; the remainde
 | (i) one deterministic v2 construction + 30 s LNS | 6,145 | +1.8% | 14 / 14 |
 | GRASP, Planner, α = 0.2 | 6,098 | +1.0% | 12 / 15 |
 | (i) deterministic `learned_v2_vr128` + 30 s LNS | 5,790 | −4.1% | 26 / 1 |
-| **GRASP, learned, α = 0.2** | **5,778** | **−4.3%** | 26 / 1 |
+| GRASP, learned, α = 0.2 | 5,778 | −4.3% | 26 / 1 |
+| **v12 + 30 s LNS** (`value_lns.improve` from v12, same budget) | **5,674** | **−6.0%** | 29 / 0 |
+| per-puzzle best of v12 + LNS and GRASP | 5,643 | −6.5% | GRASP wins 10 of 30 |
 
 **Effect of α.** First 15 of the 30 puzzles, learned constructor, 30 s per puzzle; v12 = 3,359 on these puzzles.
 
@@ -168,6 +170,8 @@ with `path_relinking.path_relink_pool` in the last 15% of the time; the remainde
 - Almost all of the gain comes from the constructor (`learned_v2` with virtual registers) plus LNS. A one-start
   construction with LNS (control i) does as well as GRASP.
 - With the plain Planner, GRASP (+1.0%) beats its own control (+1.8%), but both lose to v12.
+- At an equal 30 s budget, LNS started from v12 beats GRASP by 1.8% (5,674 against 5,778). GRASP still wins
+  10 of 30 puzzles, so it is a weak source of diversity, worth 31 instructions as a per-puzzle best.
 - `grasp` is therefore **not registered**. For the time budget, run `learned_v2_vr128` and then
   `value_lns.improve` (or `scripts/improve.py`) on it. Reconsider GRASP only with a much cheaper constructor, when
   ≥ 20 starts fit in the budget.
