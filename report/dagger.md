@@ -1,5 +1,7 @@
 # DAgger (cost-sensitive, AggreVaTe-style) for the learned_v2 candidate ranker
 
+**Update (2026-12-16, rounds 4–6, §7–8):** π7 replaces π4. On the held-out test it is −4.3% raw and −3.2% +LNS against π4. It is registered as `detlns_dagger2_vr128`. DAgger is paused until it can resume with the split_beam expert.
+
 **Status (2026-12-16 06:20 UTC): done.**
 - Three DAgger rounds; selected π4 (look-ahead labels only).
 - Validation: −3.6%.
@@ -206,7 +208,7 @@ At fixed α = 0.5: π2 −1.48%, π3 −2.04%, π4 −2.38%. The α grids differ
 
 ## 6. Recommendation and next steps
 
-1. **Use `detlns_dagger_vr128` in place of `detlns_learned_vr128`** in the full run, and add it to the portfolio. It has the same CPU budget and gives −3.7% on the held-out scored test.
+1. **(Superseded by §8: use `detlns_dagger2_vr128`, which runs π7.) Use `detlns_dagger_vr128` in place of `detlns_learned_vr128`** in the full run, and add it to the portfolio. It has the same CPU budget and gives −3.7% on the held-out scored test.
 2. **Hindsight (A) labels were not shown to help as implemented.**
    - Across 3 rounds, A and B agree at chance: 103 agree, 111 disagree, 30 tie, out of 244 overlapping decisions.
    - The one A+B fit (wA = 1, α = 0.5, round 1) made validation 2.2% worse.
@@ -254,7 +256,7 @@ At fixed α = 0.5: π2 −1.48%, π3 −2.04%, π4 −2.38%. The α grids differ
 
 **Round 4: π5 trained on D0–D3 (B only)**
 
-D3 was collected with π4 (α = 1) on 44 puzzles. It has **524 B states** (262 of them root states, 515 with non-zero spread) and took 30 min on 2 processes. Aggregate B is 1,020 states and 24,300 pairs.
+D3 was collected with π4 (α = 1) on 44 puzzles. It has **524 B states** (263 of them root states, 515 with non-zero spread) and took 30 min on 2 processes. Aggregate B is 1,020 states and 24,300 pairs.
 
 | π5 α | validation total | Δ vs learned_v2_vr128 | W/L vs learned_v2_vr128 | Δ vs π4 (8,937) | W/L vs π4 |
 |---:|---:|---:|---:|---:|---:|
@@ -356,7 +358,7 @@ The weights are converging: `mrel` 2.06, `srel` −0.79, `nO` −0.71, `share` �
 **Reading**
 - **Decision rule met.** The gain is −3.2%, more than the 0.05% π4 seed spread and more than 0.5%, with 19 wins against 5 losses.
 - **π7 beats π4 on held-out data.** The validation gain (−2.6%) transferred: −4.3% raw, and about 75% of it survives LNS.
-- **Against learned_v2_vr128.** Using the §5 base, which ran under a different load, π7 is about −8.6% raw and −6.6% +LNS.
+- **Against learned_v2_vr128.** Using the §5 base, which ran under a different load, π7 is about −8.6% raw and −6.7% +LNS.
 - **Largest gains.**
   - scored_0051 and scored_0315 were π4's two worst losses in §5. On them π7 is −15% and −12% raw.
   - scored_0183, 0447 and 0612 gain −6 to −8%.
@@ -415,3 +417,9 @@ The weights are converging: `mrel` 2.06, `srel` −0.79, `nO` −0.71, `share` �
 - **Full run.** Run `detlns_dagger2_vr128` on all 1,000 puzzles.
 - **More rounds.** Further rounds are unlikely to pay. The π6 → π7 validation step was −0.4%, inside the noise, and the weights have converged.
 - **Next lever.** Look at the expert (H = 6, or a better cost-to-go) or at the features, not at more labels.
+
+**Status: paused (2026-12-16).**
+- **π5 and π6 are superseded by π7.** Neither was run on the held-out set: a π5 test was started and then stopped on request. Both stay selectable as `pi5` and `pi6` in `dagger_weights.json`.
+- **DAgger resumes with the split_beam expert.** Its plan cost replaces the bit-count cost-to-go, once that builder works.
+- **Scripts for resuming:** `collect2.py`, `train.py`, `val.py`, `test2.py` and `lc.py`, in the scratchpad `dagger/` directory.
+- **Data:** `r0.pkl` to `r5.pkl` are D0 to D5. D0–D2 also hold hindsight (A) labels, which are unused.
