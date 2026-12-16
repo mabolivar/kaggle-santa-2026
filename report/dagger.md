@@ -268,3 +268,32 @@ D3 was collected with π4 (α = 1) on 44 puzzles. It has **524 B states** (262 o
 - **Selected: π5 at α = 1.25.** It sits on the 1.25–1.5 plateau and has the better W/L. It is stored as `pi5`; `"selected"` stays `pi4`.
 - **Weights.** Most weights are close to π4's: `mrel` +2.2, `srel` −1.1, `nO` −0.68.
 - **Exception.** `share` changed sign, from +1.05 to −0.17. That supports the confound reading in §6.4.
+
+**Round 5: π6 trained on D0–D4 (B only)**
+
+D4 was collected with π5 (α = 1.25) on the 34 puzzles `TR[0::4]`. These are the D0 puzzles, revisited under the new policy. D4 has **408 B states** and took 35 min on 2 processes. Aggregate B is 1,428 states and 33,485 pairs.
+
+Offline check on D4, the first-choice regret on states visited by π5:
+
+| ranker | regret |
+|---|---:|
+| base | 2.51 |
+| π4 | 2.26 |
+| π5 | 2.25 |
+| fit on D0–D4, in-sample | 2.19 |
+
+| π6 α | validation total | Δ vs learned_v2_vr128 | W/L vs learned_v2_vr128 | Δ vs π4 | W/L vs π4 | Δ vs π5 (8,804) | W/L vs π5 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.5 | 8,974 | −3.18% | 31/13 | +0.41% | 19/24 | | |
+| 0.75 | 8,894 | −4.05% | 37/10 | −0.48% | 26/19 | | |
+| 1.0 | 8,822 | −4.82% | 41/5 | −1.29% | 31/11 | +0.20% | 23/20 |
+| 1.25 | 8,768 | −5.41% | 41/6 | −1.89% | 33/11 | −0.41% | 24/22 |
+| **1.5** | **8,735** | **−5.76%** | **37/8** | **−2.26%** | **31/13** | **−0.78%** | **24/19** |
+| 2.0 | 8,723 | −5.89% | 37/10 | −2.39% | 31/14 | | |
+| 2.5 | 8,833 | −4.70% | 34/12 | −1.16% | 23/23 | | |
+| 3.0 | 8,892 | −4.07% | 33/14 | −0.50% | 19/27 | | |
+
+**Selected: π6 at α = 1.5**, the interior of the 1.5–2.0 plateau. It is stored as `pi6`.
+- **Noise.** The step from π5 to π6 (−0.8%, W/L 24/19) is near the ±0.5% noise floor. The step from π4 to π6 (−2.3%, W/L 31/13) is not.
+- **Optimism.** α was picked from 8 values on the same 50 puzzles, so the validation number is somewhat optimistic.
+- **Weights.** `share` moved further negative, to −0.63. `snear` and `sdiv` became positive, at +0.2.
