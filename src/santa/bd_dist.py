@@ -31,6 +31,9 @@ from .distance_oracle import DistanceOracle
 from .io import Program, Puzzle
 
 
+TIE_EPS = 0.01
+
+
 def _bits(x):
     return x.bit_length()
 
@@ -42,6 +45,10 @@ class _H:
         self.o = DistanceOracle(p.starting_values, p.value_limit)
         self.starts = set(p.starting_values)
 
+    def tau(self, theta):
+        """h level of a theta-bit value (per-puzzle fit of h0 against log2)."""
+        return self.o.kappa * theta + self.o.c0
+
     def batch(self, xs, pool_arr):
         if not xs:
             return {}
@@ -50,11 +57,33 @@ class _H:
 
 
 
-def set_cost(H, D, starts):
-    """Σ_d h(d | starts + demands < d): radices that are demands are paid once."""
-    arr = np.array(sorted(set(starts).union(D)), dtype=np.int64)
-    ds = np.array(sorted(set(D) - set(starts)), dtype=np.int64)
-    return int(H.o.set_cost_sorted(ds, arr))
+def set_cost(H, D, starts, cache=None):
+    """Σ_d h(d | starts + demands < d): radices that are demands are paid once.
+
+    cache: optional dict (d, demands below d) -> h, shared between beam states."""
+    allv = sorted(set(starts).union(D))
+    ds = [d for d in allv if d not in starts]
+    if cache is None:
+        return int(H.o.set_cost_sorted(np.array(ds, dtype=np.int64), np.array(allv, dtype=np.int64)))
+    keys = []
+    miss = []
+    below = []
+    j = 0
+    for d in ds:
+        while allv[j] < d:
+            j += 1
+        k = (d, tuple(allv[:j]))
+        keys.append(k)
+        if k not in cache:
+            miss.append(d)
+    if miss:
+        c = H.o.prefix_costs(np.array(miss, dtype=np.int64), np.array(allv, dtype=np.int64))
+        mk = {d: int(x) for d, x in zip(miss, c.tolist())}
+        for k in keys:
+            if k[0] in mk:
+                cache[k] = mk[k[0]]
+    del below
+    return sum(cache[k] for k in keys)
 
 
 def _cands(v, D, starts, limit, cap, theta, H, xw, score, jq=0):
@@ -86,8 +115,27 @@ def _cands(v, D, starts, limit, cap, theta, H, xw, score, jq=0):
         if r and (q + 1) * u <= limit:
             raw.append((2, [q + 1, u - r], [((q + 1) * u, "*", u, q + 1), (v, "-", (q + 1) * u, u - r)]))
     small = lambda x: _bits(x) <= theta  # noqa: E731
-    if score == "phi":
-        hv = None
+    if score in ("phi", "tie"):
+        ph = lambda x: max(0, _bits(x) - theta)  # noqa: E731
+        out = []
+        for cost, new, tr in raw:
+            fresh = [x for x in set(new) if x not in ps]
+            held = [x for x in fresh if not (jq and small(x))]
+            if len(held) > room:
+                continue
+            extra = sum(1 for x in fresh if small(x))
+            den = cost + xw * extra
+            out.append(((ph(v) - sum(ph(x) for x in fresh)) / den, new, tr, cost, fresh, den))
+        if score == "tie" and out:
+            # h only for the candidates tied (within 1e-9) with the best phi score
+            top = max(o[0] for o in out)
+            tied = [o for o in out if o[0] >= top - 1e-9]
+            if len(tied) > 1:
+                need = sorted({x for o in tied for x in o[4]} | {v})
+                hs = H.batch(need, np.array(pool, dtype=np.int64))
+                out = [(o[0] + TIE_EPS * (hs[v] - sum(hs[x] for x in o[4])) / o[5], *o[1:])
+                       if o[0] >= top - 1e-9 else o for o in out]
+        return [o[:4] for o in out]
     else:
         need = {x for _, new, _ in raw for x in new if x not in ps}
         need.add(v)
@@ -99,18 +147,99 @@ def _cands(v, D, starts, limit, cap, theta, H, xw, score, jq=0):
         if len(held) > room:
             continue
         extra = sum(1 for x in fresh if small(x))
-        if score == "phi":
-            ph = lambda x: max(0, _bits(x) - theta)  # noqa: E731
-            sc = (ph(v) - sum(ph(x) for x in fresh)) / (cost + xw * extra)
-        elif score == "ratio":
+        if score == "ratio":
             sc = (hs[v] - sum(hs[x] for x in fresh)) / (cost + xw * extra)
-        else:  # add
+        elif score == "add":
             sc = hs[v] - sum(hs[x] for x in fresh) - cost - xw * extra
+        elif score == "hclip":     # φ with bits replaced by h: max(0, h - tau)
+            tau = H.tau(theta)
+            hc = lambda x: max(0, hs[x] - tau)  # noqa: E731
+            sc = (hc(v) - sum(hc(x) for x in fresh)) / (cost + xw * extra)
+        else:
+            raise ValueError(score)
         out.append((sc, new, tr, cost))
     return out
 
 
-def backward(p, theta, cap, xw=1.0, look=1, score="ratio", H=None, jq=0):
+def _cands_share(v, D, starts, limit, cap, theta, H, xw, beta=1.0, kg=8, M=8, helpers=True, gcache=None):
+    """Shared-replacement scoring (coordinator's extra task).
+
+    Base: the φ score of `_cands`. Helper candidates x that are NOT demands are added
+    as radices: x in {a - b, a // b, a // b + 1} for the 8 largest pool values a > b,
+    each priced h(x | pool) (1 for a difference of two demands). The top-M candidates
+    by the preliminary score get  + beta * Σ_{fresh x} gain(x) / den, with
+    gain(x) = Σ_{d in kg largest other demands} max(0, h(d | A) - h(d | A + x))."""
+    base = _cands(v, D, starts, limit, cap, theta, H, xw, "phi")
+    if base and base[0][0] >= 1e9:
+        return base
+    pool = sorted(u for u in (D | starts) if u < v)
+    ps = set(pool)
+    pool_arr = np.array(pool, dtype=np.int64)
+    room = cap - (len(D) - 1)
+    ph = lambda x: max(0, _bits(x) - theta)  # noqa: E731
+    small = lambda x: _bits(x) <= theta  # noqa: E731
+    cands = []      # (prelim, new, tr, cost, fresh, den)
+    for sc, new, tr, cost in base:
+        fresh = [x for x in set(new) if x not in ps]
+        den = cost + xw * sum(1 for x in fresh if small(x))
+        cands.append((sc, new, tr, cost, fresh, den))
+    if helpers:
+        big = pool[-8:]
+        xs = set()
+        for i, a in enumerate(big):
+            for b in big[:i]:
+                if b < 2:
+                    continue
+                for x in (a - b, a // b, a // b + 1):
+                    if 2 <= x < v and x not in ps and not small(x):
+                        xs.add(x)
+        if xs:
+            hx = H.batch(sorted(xs), pool_arr)
+            for x in xs:
+                q, r = divmod(v, x)
+                raw = []
+                if r == 0:
+                    raw.append((1, [x, q], [(v, "*", x, q)]))
+                elif q == 1:
+                    raw.append((1, [x, r], [(v, "+", x, r)]))
+                else:
+                    raw.append((2, [x, q, r], [(q * x, "*", x, q), (v, "+", q * x, r)]))
+                if r and (q + 1) * x <= limit:
+                    raw.append((2, [x, q + 1, x - r], [((q + 1) * x, "*", x, q + 1), (v, "-", (q + 1) * x, x - r)]))
+                for cost, new, tr in raw:
+                    fresh = [y for y in set(new) if y not in ps]
+                    if len(fresh) > room:
+                        continue
+                    extra = sum(1 for y in fresh if small(y))
+                    den = cost + hx[x] + xw * extra
+                    sc = (ph(v) - sum(ph(y) for y in fresh if y != x)) / den
+                    cands.append((sc, new, tr, cost + hx[x], fresh, den))
+    if beta > 0 and cands:
+        cands.sort(key=lambda c: -c[0])
+        others = sorted(d for d in D if d != v and not small(d))[-kg:]
+        if others:
+            ds = np.array(others, dtype=np.int64)
+            av = np.array(sorted((D | starts) - {v}), dtype=np.int64)
+            hb = H.o.base_excl(ds, av)
+            if gcache is None:
+                gcache = {}
+            out = []
+            for i, c in enumerate(cands):
+                if i < M:
+                    g = 0
+                    for x in c[4]:
+                        if small(x):
+                            continue
+                        if x not in gcache:
+                            gcache[x] = H.o.gain(x, ds, hb, av)
+                        g += gcache[x]
+                    c = (c[0] + beta * g / c[5],) + c[1:]
+                out.append(c)
+            cands = out
+    return [c[:4] for c in cands]
+
+
+def backward(p, theta, cap, xw=1.0, look=1, score="ratio", H=None, jq=0, share=None):
     """Greedy backward demand search (copy of bd_mitm.backward with h scoring)."""
     if H is None and score != "phi":
         H = _H(p)
@@ -125,7 +254,10 @@ def backward(p, theta, cap, xw=1.0, look=1, score="ratio", H=None, jq=0):
             break
         best, v = None, None
         for w in big[:look]:
-            cs = _cands(w, D, starts, limit, cap, theta, H, xw, score, jq)
+            if score == "share":
+                cs = _cands_share(w, D, starts, limit, cap, theta, H, xw, **(share or {}))
+            else:
+                cs = _cands(w, D, starts, limit, cap, theta, H, xw, score, jq)
             r = max(cs, key=lambda c: c[0]) if cs else None
             if r is not None and (best is None or r[0] > best[0]):
                 best, v = r, w
@@ -146,9 +278,13 @@ def backward(p, theta, cap, xw=1.0, look=1, score="ratio", H=None, jq=0):
     return D, fwd, maxD
 
 
-def beam_backward(p, theta, cap, xw=0.5, width=5, branch=3, w=1.0, score="ratio",
-                  H=None, look=1, top=3, max_states=200000):
-    """Beam over demand sets, f = g + w·H(D). Returns up to `top` (f, D, fwd) terminals."""
+def beam_backward(p, theta, cap, xw=0.5, width=5, branch=3, w=1.0, score="tie",
+                  H=None, look=1, top=3, ctg="h", share=None):
+    """Beam over demand sets, f = g + w·H(D). Returns up to `top` (f, D, fwd) terminals.
+
+    Children of a state: the `branch` best-scored reductions (`score`) of each of the
+    `look` largest demands. ctg="h": H(D) = Σ h(d | starts + smaller demands);
+    ctg="bits": the same per-puzzle line kappa*bits + c0 without the oracle (control)."""
     if H is None:
         H = _H(p)
     starts = set(p.starting_values)
@@ -157,11 +293,15 @@ def beam_backward(p, theta, cap, xw=0.5, width=5, branch=3, w=1.0, score="ratio"
     beam = [(0.0, 0, D0, ())]
     terminals = []
     hcache = {}
+    dcache = {}
 
     def Hset(D):
         k = D
         if k not in hcache:
-            hcache[k] = set_cost(H, D, starts)
+            if ctg == "h":
+                hcache[k] = set_cost(H, D, starts, dcache)
+            else:
+                hcache[k] = sum(H.o.kappa * _bits(d) + H.o.c0 for d in D if d not in starts)
         return hcache[k]
 
     it = 0
@@ -176,7 +316,10 @@ def beam_backward(p, theta, cap, xw=0.5, width=5, branch=3, w=1.0, score="ratio"
             Ds = set(D)
             opts = []
             for v in big[:look]:
-                cs = _cands(v, Ds, starts, limit, cap, theta, H, xw, score)
+                if score == "share":
+                    cs = _cands_share(v, Ds, starts, limit, cap, theta, H, xw, **(share or {}))
+                else:
+                    cs = _cands(v, Ds, starts, limit, cap, theta, H, xw, score)
                 cs.sort(key=lambda c: -c[0])
                 for c in cs[:branch]:
                     opts.append((v, c))

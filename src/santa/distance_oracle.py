@@ -206,7 +206,8 @@ def _dig1(d, tabv, tabc, R, rc, av, limit, H0):
     if d < len(H0):
         c = H0[d]
     else:
-        c = _h0(d, tabv, tabc, R, rc, av, limit)
+        # large digit: per-puzzle linear fit of the shallow h0 against log2 (see DistanceOracle)
+        c = int(H0[0] * 0.001 * np.log2(float(d)) + H0[1] * 0.001 + 0.5)
     return UNTABLED if c >= BIG else max(c, UNTABLED)
 
 
@@ -274,13 +275,23 @@ def _h1(v, tabv, tabc, R, rc, av, limit, H0):
     arg = 0
     for pass_ in range(2):
         arr = av if pass_ == 0 else R
-        for j in range(len(arr)):
+        for jj in range(len(arr)):
+            j = len(arr) - 1 - jj          # large radices first: few levels, tight bound early
             a = arr[j]
             if a < 2:
                 continue
             ca = 0 if pass_ == 0 else rc[j]
             if ca >= best:
                 continue
+            if a <= v:
+                # lower bound: one multiply per level below the leading digit
+                L = 0
+                x = v
+                while x >= a:
+                    x = x // a
+                    L += 1
+                if ca + L - 1 >= best:
+                    continue
             if a > v:
                 c = ca + 1 + _dig1(a - v, tabv, tabc, R, rc, av, limit, H0)
             else:
@@ -312,6 +323,65 @@ def _set_cost(ds, arr, tabv, tabc, R, rc, limit, H0):
         c, _ = _h1(d, tabv, tabc, R, rc, arr[:j], limit, H0)
         tot += c
     return tot
+
+
+@njit(cache=True)
+def _prefix_costs(ds, arr, tabv, tabc, R, rc, limit, H0):
+    """h(d | arr values < d) for each d of sorted ds (arr sorted)."""
+    out = np.empty(len(ds), dtype=np.int64)
+    j = 0
+    for i in range(len(ds)):
+        d = ds[i]
+        while j < len(arr) and arr[j] < d:
+            j += 1
+        out[i] = _h1(d, tabv, tabc, R, rc, arr[:j], limit, H0)[0]
+    return out
+
+
+@njit(cache=True)
+def _gain(x, ds, hbase, av, tabv, tabc, R, rc, limit, H0):
+    """Σ_d max(0, h(d | av - d) - h(d | av - d + x)); hbase[i] = h(ds[i] | av - ds[i])."""
+    n = len(av)
+    tot = 0
+    for i in range(len(ds)):
+        d = ds[i]
+        if d <= x or hbase[i] <= 1:
+            continue
+        a2 = np.empty(n + 1, dtype=np.int64)
+        m = 0
+        put = False
+        for j in range(n):
+            if not put and x < av[j]:
+                a2[m] = x
+                m += 1
+                put = True
+            if av[j] != d and av[j] != x:
+                a2[m] = av[j]
+                m += 1
+        if not put:
+            a2[m] = x
+            m += 1
+        c = _h1(d, tabv, tabc, R, rc, a2[:m], limit, H0)[0]
+        if c < hbase[i]:
+            tot += hbase[i] - c
+    return tot
+
+
+@njit(cache=True)
+def _base_excl(ds, av, tabv, tabc, R, rc, limit, H0):
+    """h(d | av - d) for each d."""
+    out = np.empty(len(ds), dtype=np.int64)
+    n = len(av)
+    for i in range(len(ds)):
+        d = ds[i]
+        a2 = np.empty(n, dtype=np.int64)
+        m = 0
+        for j in range(n):
+            if av[j] != d:
+                a2[m] = av[j]
+                m += 1
+        out[i] = _h1(d, tabv, tabc, R, rc, a2[:m], limit, H0)[0]
+    return out
 
 
 class DistanceOracle:
@@ -350,6 +420,22 @@ class DistanceOracle:
         self._empty = np.zeros(0, dtype=np.int64)
         N = int(min(SMALL_N, max(int(self.R.max()) + 1, 2) * 4, self.limit + 1))
         self.H0 = _small_table(N, self.tabv, self.tabc, self.R, self.rc, self.limit)
+        # large digits (>= N): h0 ~ kappa*log2(d) + c0, fitted on a log-uniform sample of the
+        # exact shallow h0; stored (x1000) in the unused slots H0[0], H0[1]
+        rng = np.random.default_rng(12345)
+        hi = max(np.log2(N) + 1, np.log2(float(self.limit)))
+        xs = np.unique((2.0 ** rng.uniform(np.log2(N), hi, 160)).astype(np.int64))
+        xs = xs[(xs >= N) & (xs <= self.limit)]
+        ys = np.array([_h0(int(x), self.tabv, self.tabc, self.R, self.rc, self._empty, self.limit)
+                       for x in xs], dtype=float)
+        ok = ys < BIG
+        if ok.sum() >= 5:
+            k, c0 = np.polyfit(np.log2(xs[ok].astype(float)), ys[ok], 1)
+        else:
+            k, c0 = 2.0, 0.0
+        self.kappa, self.c0 = float(k), float(c0)
+        self.H0[0] = int(round(k * 1000))
+        self.H0[1] = int(round(c0 * 1000))
 
     def avail_array(self, avail) -> np.ndarray:
         if avail is None:
@@ -365,6 +451,16 @@ class DistanceOracle:
     def h(self, v: int, avail=None, av_arr=None) -> int:
         av = av_arr if av_arr is not None else self.avail_array(avail)
         return int(_h1(int(v), self.tabv, self.tabc, self.R, self.rc, av, self.limit, self.H0)[0])
+
+    def base_excl(self, ds, av):
+        return _base_excl(ds, av, self.tabv, self.tabc, self.R, self.rc, self.limit, self.H0)
+
+    def gain(self, x, ds, hbase, av) -> int:
+        """Shared-replacement gain of helper x over demands ds (see bd_dist score='share')."""
+        return int(_gain(int(x), ds, hbase, av, self.tabv, self.tabc, self.R, self.rc, self.limit, self.H0))
+
+    def prefix_costs(self, ds, arr):
+        return _prefix_costs(ds, arr, self.tabv, self.tabc, self.R, self.rc, self.limit, self.H0)
 
     def set_cost_sorted(self, ds, arr) -> int:
         return _set_cost(ds, arr, self.tabv, self.tabc, self.R, self.rc, self.limit, self.H0)
