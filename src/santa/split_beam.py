@@ -39,6 +39,7 @@ class Pool:
         self.defs: dict[int, tuple] = {}
         self.pos: dict[int, int] = {}
         self.dirty = True
+        self.ctg = None                 # None = bits(r)/beta; else a CostToGo model
 
     # ------------------------------------------------------------------ sets
     def build(self):
@@ -252,11 +253,15 @@ def plan_target(pool: Pool, t: int, width: int = 8, depth: int = 10, beta: float
                     continue
                 if rr >= r or (r > 1 << 16 and st[0] != "q" and r.bit_length() - rr.bit_length() < mingain * dc):
                     continue
-                sc = cc + math.log2(rr + 1) / beta
+                sc = cc + math.log2(rr + 1) / beta if pool.ctg is None else cc
                 if rr not in nxt or nxt[rr][0] > sc:
                     nxt[rr] = (sc, cc, rr, s2)
         if not nxt:
             break
+        if pool.ctg is not None:                      # learned cost-to-go: score = cost + h(r)
+            vals = list(nxt.values())
+            h = pool.ctg.predict(pool, [x[2] for x in vals])
+            nxt = {x[2]: (x[1] + float(hh), x[1], x[2], x[3]) for x, hh in zip(vals, h)}
         beam = sorted(nxt.values())[:width]
         if beam[0][0] >= best[0]:
             break
@@ -293,8 +298,10 @@ def materialise(pool: Pool, steps) -> list:
 
 
 def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, depth: int = 10,
-              beta: float = 7.0, stats: dict | None = None):
+              beta: float = 7.0, stats: dict | None = None, ctg: str = "bits", samples: list | None = None):
     pool = Pool(puzzle, K)
+    if ctg == "learned":
+        pool.ctg = CostToGo.load()
     rem = set(puzzle.targets) - pool.starts
     while rem:
         if pool.dirty:
@@ -325,6 +332,15 @@ def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, dep
                 raise RuntimeError(f"{puzzle.id}: no plan for {t}")
             pool.memo = {}
             continue
+        if samples is not None and steps:
+            # (features of each residual on the chosen path, planned instructions from it to terminal)
+            rs, togo, left = [], [], c
+            for r, rr, st in steps:
+                rs.append(r)
+                togo.append(left)
+                left -= step_cost(pool, st, rr)
+            F = features(pool, rs)
+            samples += [(list(map(float, f)), float(y)) for f, y in zip(F, togo)]
         new = materialise(pool, steps)
         used = set(new) | {t}
         for v in list(new):
@@ -337,11 +353,11 @@ def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, dep
 
 
 def solve(puzzle: Puzzle, K=(128, 96), width: int = 8, pwidth: int = 2, depth: int = 10,
-          beta: float = 7.0, stats: dict | None = None) -> Program:
+          beta: float = 7.0, stats: dict | None = None, ctg: str = "bits") -> Program:
     Ks = (K,) if isinstance(K, int) else K
     best = None
     for k in Ks:
-        pool = construct(puzzle, k, width, pwidth, depth, beta)
+        pool = construct(puzzle, k, width, pwidth, depth, beta, ctg=ctg)
         info: dict = {}
         prog = squeeze(puzzle, pool.defs, pool.pos, info)
         if stats is not None:
@@ -357,6 +373,90 @@ def solve(puzzle: Puzzle, K=(128, 96), width: int = 8, pwidth: int = 2, depth: i
     if best is None:
         raise RuntimeError(f"{puzzle.id}: squeeze failed")
     return best
+
+
+# --------------------------------------------------------------------------- #
+# learned cost-to-go (report/split_beam.md, "learned cost-to-go")
+# --------------------------------------------------------------------------- #
+CTG_PATH = __file__.rsplit("/", 1)[0] + "/split_beam_ctg.json"
+FEATS = ("one", "bits", "gapM", "costM", "gap1", "gap0", "logM", "logA", "logV", "limit",
+         "popfrac", "tz", "divq", "small", "bits_logM", "bits2")
+
+
+def step_cost(pool: Pool, st, rr) -> int:
+    """Planned cost of one beam step (as priced in expand / split_options)."""
+    if st[0] == "s":
+        return pool.cost(st[1]) + (1 if rr else 0)
+    if st[0] == "p":
+        return pool.cost(st[1]) + pool.cost(st[2]) + (2 if rr else 1)
+    _, a, y, ys = st
+    cy = sum(step_cost(pool, s2, r2) for _, r2, s2 in ys) if ys else 0
+    return pool.cost(a) + cy + (2 if rr else 1)
+
+
+def features(pool: Pool, rs) -> np.ndarray:
+    """Cheap, scale-free features of residuals rs under the current pool (one row each)."""
+    r = np.array(rs, dtype=np.float64)
+    ri = np.array(rs, dtype=np.int64)
+    b = np.log2(r + 1.0)
+    out = np.zeros((len(rs), len(FEATS)))
+    out[:, 0] = 1.0
+    out[:, 1] = b
+    gaps = []
+    for Mv, Mf, Mc, flt in ((pool.Mv, pool.Mf, pool.Mc, None), (pool.Mv, pool.Mf, pool.Mc, 1), (pool.Mv, pool.Mf, pool.Mc, 0)):
+        if flt is not None:
+            m = Mc <= flt
+            Mf, Mc = Mf[m], Mc[m]
+        if len(Mf) == 0:
+            gaps.append((b, np.full(len(rs), 2.0)))
+            continue
+        i = np.searchsorted(Mf, r)
+        lo = np.clip(i - 1, 0, len(Mf) - 1)
+        hi = np.clip(i, 0, len(Mf) - 1)
+        dlo, dhi = np.abs(r - Mf[lo]), np.abs(Mf[hi] - r)
+        j = np.where(dlo <= dhi, lo, hi)
+        gaps.append((np.log2(np.minimum(dlo, dhi) + 1.0), Mc[j].astype(np.float64)))
+    out[:, 2], out[:, 3] = gaps[0]
+    out[:, 4] = gaps[1][0]
+    out[:, 5] = gaps[2][0]
+    out[:, 6] = math.log2(len(pool.Mv) + 1)
+    out[:, 7] = math.log2(len(pool.Av) + 1)
+    out[:, 8] = math.log2(len(pool.V) + 1)
+    out[:, 9] = math.log2(pool.L)
+    out[:, 10] = np.array([bin(x).count("1") / max(1, x.bit_length()) for x in rs])
+    out[:, 11] = np.array([min(16, (x & -x).bit_length() - 1) if x else 0 for x in rs])
+    small = np.array(sorted(v for v in pool.V if 2 < v < 1 << 24), dtype=np.int64)[-48:]
+    if len(small):
+        div = (ri[:, None] % small[None, :]) == 0
+        lb = np.log2(small.astype(np.float64))
+        best = np.where(div, lb[None, :], 0.0).max(axis=1)
+        out[:, 12] = np.where(best > 0, b - best, b)            # bits of the best exact quotient
+    else:
+        out[:, 12] = b
+    out[:, 13] = np.maximum(0.0, 16.0 - b)
+    out[:, 14] = b * out[:, 6] / 20.0
+    out[:, 15] = b * b / 64.0
+    return out
+
+
+class CostToGo:
+    def __init__(self, w, mu, sd):
+        self.w, self.mu, self.sd = np.array(w), np.array(mu), np.array(sd)
+
+    _cache = None
+
+    @classmethod
+    def load(cls, path: str = CTG_PATH):
+        if cls._cache is None:
+            import json
+            d = json.load(open(path))
+            cls._cache = cls(d["w"], d["mu"], d["sd"])
+        return cls._cache
+
+    def predict(self, pool: Pool, rs) -> np.ndarray:
+        X = (features(pool, rs) - self.mu) / self.sd
+        X[:, 0] = 1.0
+        return np.maximum(0.0, X @ self.w)
 
 
 def detlns(puzzle: Puzzle, time_limit: float = 30.0, seed: int = 0, **kw) -> Program:

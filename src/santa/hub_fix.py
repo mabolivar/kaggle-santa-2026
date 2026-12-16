@@ -98,3 +98,73 @@ def fix(puzzle: Puzzle, base: Program, time_limit: float = 60.0, seed: int = 1,
     left = t_end - time.time()
     out = value_lns.improve(puzzle, [start], time_limit=max(left, 0.1), seed=seed)
     return out
+
+
+# --------------------------------------------------------------------------- #
+# literal splice: short chain to one target, rest of the base program unchanged
+# --------------------------------------------------------------------------- #
+def private_cones(puzzle: Puzzle, program: Program):
+    """(defs, pos, priv): priv[t] = #base values whose only downstream target is t (incl. t)."""
+    starts = set(puzzle.starting_values)
+    T = set(puzzle.targets) - starts
+    defs, pos = lift(puzzle, program)
+    order = closure(defs, sorted(T, key=lambda v: pos[v]), starts, pos)
+    order.sort(key=lambda v: pos[v])
+    users: dict = {}
+    for v in order:
+        for x in set(defs[v][1:]):
+            users.setdefault(x, set()).add(v)
+    down = {}
+    for v in reversed(order):
+        s = {v} if v in T else set()
+        for c in users.get(v, ()):
+            s |= down[c]
+        down[v] = s
+    priv: dict = {}
+    for v in order:
+        if len(down[v]) == 1:
+            t = next(iter(down[v]))
+            priv[t] = priv.get(t, 0) + 1
+    return defs, pos, priv
+
+
+def splice(puzzle: Puzzle, base: Program, budget: int = 3000, beam: int = 3):
+    """Planner chain from the starts to the target with the best private_cone - chain, spliced in
+    front of the base program; helpers freed by it are dropped. Returns (program, info) or None."""
+    from .path_relinking import _tree_defs, realise
+    starts = set(puzzle.starting_values)
+    defs, pos, priv = private_cones(puzzle, base)
+    pl = Planner(starts, puzzle.value_limit, budget=budget, beam=beam)
+    best = None
+    for t in sorted(set(puzzle.targets) - starts):
+        node = pl.plan(t)
+        g = priv.get(t, 0) - tree_cost(node)
+        if best is None or g > best[0]:
+            best = (g, t, node)
+    g, t, node = best
+    chain: dict = {}
+    _tree_defs(node, chain)
+    nd = dict(defs)
+    nd.update(chain)            # chain values only depend on starts and each other: acyclic
+    p2 = {v: (k - len(chain) - 1) for k, v in enumerate(sorted(chain, key=lambda v: v.bit_length()))}
+    pos2 = dict(pos)
+    pos2.update(p2)
+    pos3 = {v: k for v, k in pos.items() if v not in chain}   # chain values just before first use
+    prog = realise(puzzle, nd, [pos2, pos3])
+    if prog is None:
+        return None
+    check_program(puzzle, prog)
+    return prog, dict(t_bits=t.bit_length(), chain=tree_cost(node), priv=priv.get(t, 0), ceiling=g)
+
+
+def fix_splice(puzzle: Puzzle, base: Program, time_limit: float = 60.0, seed: int = 1,
+               stats: dict | None = None) -> Program:
+    t_end = time.time() + time_limit
+    r = splice(puzzle, base)
+    if r is None:
+        return list(base)
+    prog, info = r
+    if stats is not None:
+        stats.update(info)
+        stats["spliced"] = len(prog)
+    return value_lns.improve(puzzle, [prog], time_limit=max(t_end - time.time(), 0.1), seed=seed)
