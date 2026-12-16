@@ -298,8 +298,10 @@ def materialise(pool: Pool, steps) -> list:
 
 
 def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, depth: int = 10,
-              beta: float = 7.0, stats: dict | None = None, ctg: str = "bits", samples: list | None = None):
+              beta: float = 7.0, stats: dict | None = None, ctg: str = "bits", samples: list | None = None,
+              seed: int | None = None):
     pool = Pool(puzzle, K)
+    rng = None if seed is None else __import__("random").Random(seed)
     if ctg == "learned":
         pool.ctg = CostToGo.load()
     rem = set(puzzle.targets) - pool.starts
@@ -310,7 +312,11 @@ def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, dep
         for t in sorted(rem):
             c, steps = plan_target(pool, t, width=pwidth, depth=depth, beta=beta, nprod=3)
             prices.append((c, t, steps))
-        c, t, steps = min(prices, key=lambda x: (x[0], x[1]))
+        if rng is None:
+            c, t, steps = min(prices, key=lambda x: (x[0], x[1]))
+        else:                          # optional: random target among those within 1 instruction of the cheapest
+            cmin = min(x[0] for x in prices)
+            c, t, steps = rng.choice(sorted((x for x in prices if x[0] <= cmin + 1), key=lambda x: x[1]))
         if c > 1 and width > pwidth:
             c2, s2 = plan_target(pool, t, width=width, depth=depth, beta=beta)
             if s2 is not None and c2 < c:
@@ -353,11 +359,11 @@ def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, dep
 
 
 def solve(puzzle: Puzzle, K=(128, 96), width: int = 8, pwidth: int = 2, depth: int = 10,
-          beta: float = 7.0, stats: dict | None = None, ctg: str = "bits") -> Program:
+          beta: float = 7.0, stats: dict | None = None, ctg: str = "bits", seed: int | None = None) -> Program:
     Ks = (K,) if isinstance(K, int) else K
     best = None
     for k in Ks:
-        pool = construct(puzzle, k, width, pwidth, depth, beta, ctg=ctg)
+        pool = construct(puzzle, k, width, pwidth, depth, beta, ctg=ctg, seed=seed)
         info: dict = {}
         prog = squeeze(puzzle, pool.defs, pool.pos, info)
         if stats is not None:
