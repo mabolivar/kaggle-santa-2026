@@ -95,6 +95,7 @@ class Pool:
         Ac = np.concatenate([np.zeros(len(Va), np.int8), np.ones(len(E1a), np.int8)])
         self.Av, self.Ac, self.Af = A, Ac, A.astype(np.float64)
         self.dirty = False
+        self.memo = {}
 
     def cost(self, v: int) -> int:
         if v in self.V or v in self.defs:
@@ -226,13 +227,16 @@ def plan_target(pool: Pool, t: int, width: int = 8, depth: int = 10, beta: float
     """Beam over residuals. Returns (cost, steps) with steps from t downward; last has r'=0."""
     if pool.cost(t) == 0:
         return 0, []
+    key = (t, width, depth, nprod, lvl)
+    if key in pool.memo:
+        return pool.memo[key]
     beam = [(0.0, 0, t, ())]
     best = (10**9, None)
     for _ in range(depth):
         nxt = {}
         for _, c, r, steps in beam:
             ch = expand(pool, r, nsum, nprod, beta)
-            if lvl < maxlvl and r > 1 << 12:
+            if r == t and lvl < maxlvl and r > 1 << 12:
                 gain = max(r.bit_length() - (rr + 1).bit_length() for _, rr, _ in ch)
                 if gain < 8:
                     ch += split_options(pool, r, lvl, beta=beta)
@@ -254,6 +258,7 @@ def plan_target(pool: Pool, t: int, width: int = 8, depth: int = 10, beta: float
         beam = sorted(nxt.values())[:width]
         if beam[0][0] >= best[0]:
             break
+    pool.memo[key] = best
     return best
 
 
