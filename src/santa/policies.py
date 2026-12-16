@@ -56,8 +56,9 @@ POLICIES: dict[str, Policy] = {
     "p5_vr128": vr(lambda p: p5_pulse_order(p, time_limit=8.0, table_K=3), (128, 96)),               # ~8-16 s/puzzle
     # learned_v2 with 128 virtual registers, then value-set LNS for the rest of 30 s (grasp.py control (i))
     "detlns_learned_vr128": lambda p: det_lns(p, time_limit=30.0, vr=128, learned=True),
-    # bd_search + backward beams over demand sets, f = g + 0.5*H(D) with the distance oracle h and the bits
-    # control as cost-to-go (report/distance_oracle.md): -2.1% vs bd_search on scored[::5], ~10 s/puzzle
+    # bd_search + 4 backward beams over demand sets, f = g + 0.5*H(D) with the distance oracle h and the bits
+    # control as cost-to-go (report/distance_oracle.md): -2.9% vs bd_search on scored[::5]; ~10 s/puzzle,
+    # stops starting beams after 15 s (use --timeout >= 30). Superset of bd_beam_bits: run one of the two.
     "bd_dist": lambda p: bd_dist(p),
     # same with the bits cost-to-go beams only (-2.3% vs bd_search on scored[::5]), ~1.5 s/puzzle
     "bd_beam_bits": lambda p: bd_dist(p, beams=BITS_BEAMS),

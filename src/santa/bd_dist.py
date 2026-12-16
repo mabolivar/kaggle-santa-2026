@@ -164,14 +164,16 @@ def _cands(v, D, starts, limit, cap, theta, H, xw, score, jq=0):
     return out
 
 
-def _cands_share(v, D, starts, limit, cap, theta, H, xw, beta=1.0, kg=8, M=8, helpers=True, gcache=None):
+def _cands_share(v, D, starts, limit, cap, theta, H, xw, beta=1.0, kg=8, M=8, helpers=True, gcache=None,
+                 form="phi"):
     """Shared-replacement scoring (coordinator's extra task).
 
     Base: the φ score of `_cands`. Helper candidates x that are NOT demands are added
     as radices: x in {a - b, a // b, a // b + 1} for the 8 largest pool values a > b,
     each priced h(x | pool) (1 for a difference of two demands). The top-M candidates
     by the preliminary score get  + beta * Σ_{fresh x} gain(x) / den, with
-    gain(x) = Σ_{d in kg largest other demands} max(0, h(d | A) - h(d | A + x))."""
+    gain(x) = Σ_{d in kg largest other demands} max(0, h(d | A) - h(d | A + x)).
+    form="add": the literal ranking  -(cost + Σ h(fresh) - h(v)) + beta * Σ gain  instead."""
     base = _cands(v, D, starts, limit, cap, theta, H, xw, "phi")
     if base and base[0][0] >= 1e9:
         return base
@@ -217,6 +219,12 @@ def _cands_share(v, D, starts, limit, cap, theta, H, xw, beta=1.0, kg=8, M=8, he
                     den = cost + hx[x] + xw * extra
                     sc = (ph(v) - sum(ph(y) for y in fresh if y != x)) / den
                     cands.append((sc, new, tr, cost + hx[x], fresh, den))
+    if form == "add" and cands:
+        need = sorted({x for c in cands for x in c[4]} | {v})
+        hs = H.batch(need, pool_arr)
+        # cost already includes h(x) for a non-demand helper x; do not count it twice
+        cands = [(-(c[3] + sum(hs[x] for x in c[4] if not (len(c[1]) == 3 and x == c[1][0])) - hs[v]),
+                  c[1], c[2], c[3], c[4], 1.0) for c in cands]
     if beta > 0 and cands:
         cands.sort(key=lambda c: -c[0])
         others = sorted(d for d in D if d != v and not small(d))[-kg:]
@@ -387,15 +395,17 @@ SHARE = [(4, 40, 0.25, 5, {"beta": 1.0, "helpers": True})]
 
 
 def solve(puzzle: Puzzle, beams=None, greedy=(), share=(), c13: bool = True,
-          stats: dict | None = None) -> Program:
+          time_limit: float = 15.0, stats: dict | None = None) -> Program:
     """Shortest verified program of: bd_search (`bd_mitm` with SEARCH_CONFIGS, if c13),
     the backward beams `beams` (default H_BEAMS + BITS_BEAMS), greedy h-scored configs
-    `greedy` and shared-replacement greedy configs `share`."""
+    `greedy` and shared-replacement greedy configs `share`. Beams run cheapest first
+    (bits before h); no new beam/greedy run starts after `time_limit` seconds."""
     t0 = time.perf_counter()
     if stats is None:
         stats = {}
     if beams is None:
-        beams = H_BEAMS + BITS_BEAMS
+        beams = BITS_BEAMS + H_BEAMS
+    deadline = t0 + time_limit
     cands = []
     if c13:
         try:
@@ -404,16 +414,22 @@ def solve(puzzle: Puzzle, beams=None, greedy=(), share=(), c13: bool = True,
             pass
     H = _H(puzzle)
     for b in beams:
+        if cands and time.perf_counter() > deadline:
+            break
         prog = run_beam(puzzle, H, b)
         if prog is not None:
             cands.append((("beam",) + tuple(b), prog))
     for th, cap, xw, lk, sc in greedy:
+        if cands and time.perf_counter() > deadline:
+            break
         try:
             D, fwd, _ = backward(puzzle, th, cap, xw, lk, sc, H)
             cands.append((("g", th, cap, xw, lk, sc), complete(puzzle, D, fwd)))
         except (AssertionError, RuntimeError, KeyError, ValueError, RecursionError):
             pass
     for th, cap, xw, lk, sp in share:
+        if cands and time.perf_counter() > deadline:
+            break
         try:
             D, fwd, _ = backward(puzzle, th, cap, xw, lk, "share", H, share=sp)
             cands.append((("share", th, cap, xw, lk), complete(puzzle, D, fwd)))
