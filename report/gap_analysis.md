@@ -95,3 +95,129 @@ Predicted counts on the scored set: shared 329, independent 241, multiplicative 
   +2.0 in independent, +1.6 in mixed, +1.3 in shared and +0.46 in multiplicative.
 - **Number of starts doesn't matter much.** v16/public is 1.28–1.32 for 1–6 starts. Single-start puzzles are no
   worse than the rest relative to public, although they cost more per target.
+
+## 2. Failure modes
+
+All counts below come from replaying the programs into value DAGs: one recipe per distinct value, in creation
+order. "Public" columns are aggregate counts over the 124,833 reference file. No recipe from it was looked at
+individually or reused.
+
+### 2.1 What is *not* the problem
+
+| Check | v16 | Public ref |
+|---|---:|---:|
+| Instructions that recompute a value already held (redundant) | **0** | 0 |
+| Instructions that recompute a value that was evicted (register spill) | **0** | 0 |
+| Dead instructions (non-target values with no use) | **0** | 0 |
+| Programs that peak at ≥ 47 live values | 44% (independent 81%) | 27% (independent 64%) |
+
+- **Without the register limit, v16 would be exactly as long.** Its unlimited-register length is its number of
+  distinct values, which equals its instruction count (160,885).
+- **The 48-register limit only costs anything indirectly**, by blocking some LNS moves. I measured that cost
+  directly with value-set LNS on 16 puzzles: 4 per class, at the 20/45/70/95% length quantiles, 60 s each, from
+  v16, same seed.
+
+| 16-puzzle sample | Total |
+|---|---:|
+| v16 | 2,995 |
+| v16 + 60 s LNS, 48 registers | 2,984 (−0.37%) |
+| v16 + 60 s LNS, **128 registers** | 2,974 (−0.70%) |
+| Public ref | 2,314 (v16 is +29.4%) |
+
+- **The register limit is worth about 0.3%** of length under LNS.
+- **More LNS on v16 also buys little.** The engine runs 0.2–3 M moves per minute, 99% of the accepted moves are
+  plateau moves, and it still finds only about 0.4% per minute. v16 sits deep in a local optimum that is about 30%
+  above the public lineage on the same puzzles.
+- None of the pool members (`vr128`, `detlns_*`, `star_match`, `mitm_fast`, `bd_*`) beats v16 on any puzzle.
+
+**So the gap is structural.** It comes from the shape of the value DAG our constructors build, not from registers,
+redundancy or polishing time.
+
+### 2.2 Where the extra instructions are
+
+Instructions = new targets + helpers (non-target values). So the whole 36,052 gap is helpers: **4.98 helpers per
+target against 3.64**.
+
+| Decomposition of the 36,052 excess | v16 | Public | Excess |
+|---|---:|---:|---:|
+| Instructions up to and including the first target | 33,559 | 28,021 | **+5,538** (15%) |
+| Instructions after the first target | 127,326 | 96,812 | **+30,514** (85%) |
+| Helpers serving one target only (private) | 41,123 | 32,902 | +8,221 |
+| Helpers on the path to ≥ 2 targets | 92,864 | 65,033 | +27,831 |
+| Targets built with another target as an operand | 4,695 | 2,080 | +2,615 |
+| Targets later used as an operand | 40% | 22% | |
+| Squarings x·x | 1,036 | 2,488 | −1,452 |
+
+**By operation shape (the clearest signature).** Each instruction is labelled by its operands relative to its
+result v:
+
+| Shape | Definition | v16 | Public | Excess |
+|---|---|---:|---:|---:|
+| `addsub_big` | ± of two operands both within 16 bits of v (linear combination of comparable values) | 79,967 | 56,245 | **+23,722** |
+| `mul_small` | v = x·k with k ≤ 8 bits (radix shift / Horner step) | 24,073 | 10,132 | **+13,941** |
+| `mul_mid` | product with the smaller factor between 8 bits and 30% of v | 5,757 | 4,295 | +1,462 |
+| `mul_bal` | product with both factors ≥ 30% of v's bits (balanced split, X·Y ≈ v) | 22,866 | 25,590 | **−2,724** |
+| `addsub_corr` (+ chained) | v = x ± r, r at least 16 bits smaller than v (final correction) | 25,117 | 25,416 | −299 |
+| `div` | | 3,105 | 3,155 | −50 |
+
+By class, `addsub_big` / `mul_small` / `mul_bal` excess is:
+
+| Class | `addsub_big` | `mul_small` | `mul_bal` |
+|---|---:|---:|---:|
+| independent | +8.4k | +7.1k | −2.8k |
+| shared | +8.1k | +3.0k | +0.5k |
+| mixed | +5.3k | +3.4k | −0.7k |
+| multiplicative | +1.9k | +0.4k | +0.3k |
+
+Helper size relative to the largest target. In independent puzzles, **+11.5k of the 13.4k excess are helpers at
+60–90% of the target size**: the partial sums of radix and Horner chains. Public has fewer helpers there, more
+balanced products, and more near-target (≥ 90%) values. In shared and mixed the excess is spread over 10–80%.
+
+How the 6,708 independent targets are finished (last instruction):
+
+| Last step of the target | v16 | Public |
+|---|---:|---:|
+| small correction `BIG ± r` | 1,442 | **3,538** |
+| `x·k`, k ≤ 8 bits | **1,427** | 82 |
+| comparable ± | 3,697 | 2,752 |
+
+**Reading.** Our constructors (backward demand `u·q ± r`, radix/Horner, learned forward planner + LNS) write a large
+value as **small-multiplier steps plus additions of comparable-size partial values**. That shape is a mixed-radix
+chain, about one instruction per 6–8 bits, with every partial value private to one or two targets. The public
+programs build **shared half-size helpers**, combine them in **balanced products** X·Y that land close to a
+target, and finish with one small correction. This happens about 2.5× as often, and the near-target product is
+often reused for the next target (5.7 one-instruction targets per puzzle against 4.4). Our LNS can't move from one
+shape to the other: the change touches dozens of values at once, which is far beyond a ≤ 3-new-value regrow.
+
+### 2.3 The worst 10 puzzles by excess over public
+
+| Puzzle | Class | Targets × bits | Starts | v16 | Public | Excess | Δ`addsub_big` | Δ`mul_small` | Δ`mul_bal` | First target: v16 / public |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| scored_0051 | independent | 32 × 59 | 2 | 378 | 260 | 118 | +137 | +40 | −33 | 102 / 58 |
+| scored_0218 | independent | 32 × 59 | 1 | 374 | 263 | 111 | +134 | +61 | −37 | 149 / 64 |
+| scored_0321 | independent | 32 × 59 | 4 | 369 | 259 | 110 | +32 | +61 | −9 | 71 / 36 |
+| scored_0263 | mixed | 32 × 52 | 2 | 313 | 203 | 110 | +64 | +58 | −19 | 34 / 55 |
+| scored_0729 | independent | 32 × 59 | 2 | 371 | 261 | 110 | +116 | +64 | −38 | 157 / 59 |
+| scored_0982 | independent | 31 × 59 | 1 | 363 | 254 | 109 | +77 | +79 | −37 | 244 / 52 |
+| scored_0369 | shared | 31 × 53 | 4 | 308 | 199 | 109 | +108 | +46 | −22 | 91 / 33 |
+| scored_0269 | independent | 32 × 59 | 3 | 366 | 258 | 108 | +63 | +75 | −31 | 46 / 57 |
+| scored_0255 | independent | 32 × 59 | 5 | 364 | 257 | 107 | +64 | +69 | −16 | 31 / 61 |
+| scored_0094 | independent | 29 × 59 | 5 | 342 | 236 | 106 | +47 | +68 | −36 | 30 / 30 |
+
+Over these 10, Δ`addsub_big` + Δ`mul_small` = +1,463 against an excess of 1,098, partly offset by −278 balanced
+products. That is the same signature as the full set. What the programs do badly:
+
+- **scored_0051** (and 0218, 0729, 0982): the first target appears only after 102–244 instructions. That prefix is
+  a hub of radix values: 1, 2, 4, 8, 16, 32, then products of starts and dozens of `x·k ± y` partials at 20–48 bits.
+  Afterwards each target costs 7–39 more instructions, in runs like `+32 +32 +32 +32 *37 −32 +32 *46 …`: additive
+  walks at mid size followed by a small-multiplier step. Public uses squarings and 26–34-bit helpers (5–7 per
+  puzzle against 0–1 in v16), then `*58`/`*60` balanced products and a final `±`. It gets 1–4 instructions per
+  target for most of the second half.
+- **scored_0553** (worst ratio, 1.68×, shared, 31 × 44 bits): v16 spends **101 instructions before the first
+  target** (a 36-bit one). After that it pays 1–3 per target, as public does. Public reaches its first target (the
+  58-bit maximum) in 31 instructions. 70 of the 84 excess are in the hub. The same pattern (hub much larger than
+  needed, cheap tail) appears in 0369 (91 against 33).
+- **The `mul_small` excess is radix and Horner shifts.** In independent puzzles v16 finishes 1,427 targets as
+  `x·k` with k ≤ 8 bits (public: 82). That needs an exact private x = t/k, built by its own chain.
+- **No redundant recomputation, no spill, no dead code in any of them.** All 10 peak at 47–48 live values, as do
+  the public programs for the same puzzles.
