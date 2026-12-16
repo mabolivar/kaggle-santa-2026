@@ -2,6 +2,7 @@
 
     python3 scripts/hub_eval.py flag --out flagged.jsonl            # pre, Planner cmin, splice ceiling per puzzle
     python3 scripts/hub_eval.py run --ids ... --arms splice ctrl --time 60 --out rows.jsonl
+    python3 scripts/hub_eval.py merge --rows rows.jsonl --out submissions/v16_hub.csv   # min(base, arms)
 
 Arms (each gets `--time` seconds in total, same seed, after one value_lns warmup):
   construct  hub_fix.fix: greedy rebuild from a short prefix chain, then value_lns
@@ -65,21 +66,43 @@ def run(puzzles, base, ids, arms, T, seed, out):
         print(json.dumps({k: v for k, v in row.items() if not k.endswith("_prog")}), flush=True)
 
 
+def merge(puzzles, base, rows, out):
+    from santa.io import write_submission
+    from santa.verify import score_submission
+    best = dict(base)
+    ps = {p.id: p for p in puzzles}
+    for path in rows:
+        for line in open(path):
+            r = json.loads(line)
+            for k, v in r.items():
+                if k.endswith("_prog"):
+                    prog = [tuple(i) for i in v]
+                    check_program(ps[r["id"]], prog)
+                    if len(prog) < len(best[r["id"]]):
+                        best[r["id"]] = prog
+    total = score_submission(puzzles, best)       # check_program on every puzzle
+    write_submission(out, best)
+    print(f"base {sum(len(base[p.id]) for p in puzzles)} -> {total}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("flag", "run"))
+    ap.add_argument("cmd", choices=("flag", "run", "merge"))
     ap.add_argument("--puzzles", default="data/puzzles.csv")
     ap.add_argument("--base", default="submissions/v16.csv")
     ap.add_argument("--ids", nargs="+")
     ap.add_argument("--arms", nargs="+", default=["splice", "ctrl"])
     ap.add_argument("--time", type=float, default=60.0)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--rows", nargs="+", default=[])
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     puzzles = load_puzzles(a.puzzles)
     base = load_submission(a.base)
     if a.cmd == "flag":
         flag(puzzles, base, a.out)
+    elif a.cmd == "merge":
+        merge(puzzles, base, a.rows, a.out)
     else:
         run(puzzles, base, a.ids, a.arms, a.time, a.seed, a.out)
 
