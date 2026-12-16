@@ -127,31 +127,40 @@ def plan_virtual(puzzle: Puzzle, policy, R: int = 128, info: dict | None = None)
 STATS: dict[str, int] = {"exact": 0, "belady": 0, "fallback": 0}   # per-process counters, for diagnostics
 
 
-def solve_virtual(puzzle: Puzzle, policy, R: int = 128) -> Program:
-    """Robust wrapper: plan with R registers, squeeze into puzzle.registers.
+def solve_virtual(puzzle: Puzzle, policy, widths=(128, 96)) -> Program:
+    """Robust wrapper: plan with each width in `widths` in turn, squeeze into puzzle.registers.
 
-    Always returns a program valid on the real puzzle (or whatever the policy itself
-    returns, which the caller verifies as usual): if the virtual plan fails or cannot be
-    squeezed, the policy's own program on the real puzzle is returned; if it only fits
-    via the Belady fallback (rebuilds), the shorter of that and the policy's own program."""
-    info: dict = {}
-    try:
-        prog = plan_virtual(puzzle, policy, R, info)
-        if prog is not None:
+    Returns the first plan that fits exactly (no rebuilds). Wider plans sometimes hold
+    more than 48 values live and only fit via the Belady fallback, which thrashes, so a
+    narrower width is tried next. If none fits exactly, returns the shortest of the
+    Belady programs and the policy's own program on the real puzzle. Every program
+    returned by the squeeze is checked with `check_program`; the policy's own program
+    is verified by the caller as usual."""
+    if isinstance(widths, int):
+        widths = (widths,)
+    cands = []
+    for R in widths:
+        info: dict = {}
+        try:
+            prog = plan_virtual(puzzle, policy, R, info)
+            if prog is None:
+                continue
             check_program(puzzle, prog)
-    except (Exception, RecursionError):   # noqa: BLE001  (a timeout is a BaseException and passes)
-        prog = None
-    if prog is not None and info.get("exact_fit"):
-        STATS["exact"] += 1
-        return prog
+        except (Exception, RecursionError):   # noqa: BLE001  (a timeout is a BaseException and passes)
+            continue
+        if info.get("exact_fit"):
+            STATS["exact"] += 1
+            return prog
+        cands.append(prog)
     own = policy(puzzle)
-    if prog is not None and len(prog) < len(own):
+    best = min(cands, key=len, default=None)
+    if best is not None and len(best) < len(own):
         STATS["belady"] += 1
-        return prog
+        return best
     STATS["fallback"] += 1
     return own
 
 
-def vr(policy, R: int = 128):
-    """`Puzzle -> Program` policy: `policy` planned with R virtual registers."""
-    return lambda p: solve_virtual(p, policy, R)
+def vr(policy, widths=(128, 96)):
+    """`Puzzle -> Program` policy: `policy` planned with virtual registers (see solve_virtual)."""
+    return lambda p: solve_virtual(p, policy, widths)
