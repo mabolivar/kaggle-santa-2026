@@ -74,6 +74,11 @@ def inv(t, W, L):
     ok = t.astype(np.float64) * c.astype(np.float64) <= L * 1.0000001
     out.append(np.where(ok, t * np.where(ok, c, 1), 0).ravel())               # x / c = t
     out.append(np.where(c % t == 0, c // t, 0).ravel())                       # c / x = t
+    t1 = t.ravel()
+    out.append(np.where(t1 % 2 == 0, t1 // 2, 0))                             # x + x = t
+    rt = np.sqrt(t1.astype(np.float64)).astype(np.int64)
+    for d in (-1, 0, 1):                                                      # x * x = t
+        out.append(np.where((rt + d) * (rt + d) == t1, rt + d, 0))
     x = np.concatenate(out)
     x = x[(x > 0) & (x <= L)]
     return np.unique(x)
@@ -112,6 +117,23 @@ def marginal(t, Wset, L):
     ok = f * t <= L
     if ok.any() and isin(P1[ok] * t, P1).any():
         return 3
+    # t = y o x (either order) with x in P1 and y built from x: y = x o c (c in W) or y = x o x
+    x = P1
+    ys = [t - x, t + x, x - t, np.where(t % x == 0, t // x, 0), np.where(ok, np.where(ok, x, 1) * t, 0),
+          np.where(x % t == 0, x // t, 0)]
+    for y in ys:
+        k = y > 0
+        y, xx = y[k], x[k]
+        if not len(y):
+            continue
+        fy = y.astype(np.float64) * xx.astype(np.float64)
+        rel = [y - xx, xx - y, y + xx, np.where(y % xx == 0, y // xx, 0), np.where(xx % y == 0, xx // y, 0),
+               np.where(fy <= L, y * np.where(fy <= L, xx, 1), 0)]
+        if any(isin(r, W).any() for r in rel):
+            return 3
+        fx = xx.astype(np.float64)
+        if ((y == 2 * xx) | ((fx * fx <= L) & (y == xx * np.where(fx * fx <= L, xx, 1)))).any():
+            return 3
     return 4
 
 
