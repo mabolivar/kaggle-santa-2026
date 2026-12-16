@@ -330,3 +330,88 @@ The weights are converging: `mrel` 2.06, `srel` −0.79, `nO` −0.71, `share` �
     - the seed-to-seed spread of π4's own +LNS total;
     - 0.5%.
   - π7 must also have more wins than losses per puzzle.
+
+## 8. Held-out test, rounds 4+: π7 against π4 (30 scored puzzles)
+
+**Setup**
+- **Puzzles.** The same 30 held-out puzzles as §5: `puzzles.csv[17::33][:30]`.
+- **Script.** `test2.py`, run as 2 processes.
+- **Order.** π4 and π7 are interleaved per puzzle, and the order alternates with the puzzle and the seed.
+- **+LNS.** Each +LNS run is a fresh construction plus `value_lns.improve` for the rest of 30 s wall clock, done once with seed 0 and once with seed 1.
+- **Reproduction check.** π4 raw reproduces §5 exactly: 5,955, the same on 30 of 30 puzzles. π4 +LNS with seed 0 is 5,689, against 5,685 in §5.
+- **Verification.** Every program passed `check_program`.
+
+| | π4 | **π7** | Δ | W/L (π7 vs π4) |
+|---|---:|---:|---:|---:|
+| raw construction | 5,955 | **5,698** | **−4.32%** | 23/6 |
+| +LNS, seed 0 | 5,689 | 5,512 | −3.11% | 21/6 |
+| +LNS, seed 1 | 5,692 | 5,501 | −3.36% | 20/5 |
+| **+LNS, mean of 2 seeds** | 5,690.5 | **5,506.5** | **−3.23%** | 19/5 (seed-summed) |
+| seed-to-seed spread of +LNS | +0.05% | −0.20% | | |
+
+**Further totals**
+- Taking the per-puzzle min of π4 and π7 at +LNS seed 0 gives 5,493. This is the `solve.py` portfolio of both policies.
+- The best of all four +LNS runs gives 5,463.
+
+**Reading**
+- **Decision rule met.** The gain is −3.2%, more than the 0.05% π4 seed spread and more than 0.5%, with 19 wins against 5 losses.
+- **π7 beats π4 on held-out data.** The validation gain (−2.6%) transferred: −4.3% raw, and about 75% of it survives LNS.
+- **Against learned_v2_vr128.** Using the §5 base, which ran under a different load, π7 is about −8.6% raw and −6.6% +LNS.
+- **Largest gains.**
+  - scored_0051 and scored_0315 were π4's two worst losses in §5. On them π7 is −15% and −12% raw.
+  - scored_0183, 0447 and 0612 gain −6 to −8%.
+- **Losses.** The biggest is scored_0216, at +6% after LNS.
+
+| puzzle | π4 raw | π7 raw | π4 +LNS s0 | π7 +LNS s0 | π4 +LNS s1 | π7 +LNS s1 |
+|---|---:|---:|---:|---:|---:|---:|
+| scored_0018 | 153 | 152 | 146 | 143 | 143 | 138 |
+| scored_0051 | 405 | 346 | 390 | 342 | 396 | 344 |
+| scored_0084 | 51 | 49 | 39 | 38 | 39 | 39 |
+| scored_0117 | 231 | 226 | 225 | 222 | 225 | 223 |
+| scored_0150 | 200 | 188 | 191 | 186 | 195 | 184 |
+| scored_0183 | 384 | 353 | 366 | 346 | 367 | 345 |
+| scored_0216 | 184 | 186 | 169 | 179 | 166 | 178 |
+| scored_0249 | 336 | 332 | 328 | 326 | 328 | 323 |
+| scored_0282 | 52 | 51 | 43 | 45 | 44 | 43 |
+| scored_0315 | 304 | 269 | 296 | 265 | 297 | 265 |
+| scored_0348 | 3 | 3 | 3 | 3 | 3 | 3 |
+| scored_0381 | 244 | 242 | 241 | 239 | 241 | 239 |
+| scored_0414 | 157 | 158 | 146 | 144 | 138 | 142 |
+| scored_0447 | 285 | 262 | 276 | 260 | 279 | 260 |
+| scored_0480 | 171 | 170 | 166 | 167 | 166 | 165 |
+| scored_0513 | 182 | 178 | 178 | 175 | 178 | 173 |
+| scored_0546 | 173 | 168 | 164 | 160 | 165 | 160 |
+| scored_0579 | 194 | 192 | 186 | 189 | 189 | 190 |
+| scored_0612 | 361 | 338 | 353 | 330 | 352 | 332 |
+| scored_0645 | 240 | 233 | 233 | 228 | 234 | 227 |
+| scored_0678 | 198 | 190 | 191 | 188 | 189 | 188 |
+| scored_0711 | 27 | 28 | 21 | 20 | 21 | 21 |
+| scored_0744 | 383 | 367 | 370 | 361 | 372 | 360 |
+| scored_0777 | 46 | 47 | 34 | 34 | 35 | 35 |
+| scored_0810 | 37 | 41 | 29 | 29 | 29 | 29 |
+| scored_0843 | 167 | 168 | 161 | 162 | 162 | 164 |
+| scored_0876 | 243 | 240 | 235 | 237 | 239 | 237 |
+| scored_0909 | 205 | 191 | 191 | 183 | 192 | 183 |
+| scored_0942 | 188 | 183 | 180 | 175 | 175 | 180 |
+| scored_0975 | 151 | 147 | 138 | 136 | 133 | 131 |
+
+**Registration**
+- π7 is stored as `pi7` in `dagger_weights.json`.
+- `"selected"` stays `pi4`, so `learned_dagger_vr128` and `detlns_dagger_vr128` are unchanged.
+- New policies are `learned_dagger2_vr128` and `detlns_dagger2_vr128`; the latter adds 30 s LNS. Both have the same CPU cost as the π4 versions.
+- `learned_dagger_vr128` and `detlns_dagger_vr128` take an optional weights-entry `name`.
+- Smoke test on scored_0216 through `POLICIES`: 184 for π4 and 186 for π7 raw, matching the test, and 176 for `detlns_dagger2_vr128`. All were verified.
+
+**Summary by round (best validated α, validation on practice[::4], 50 puzzles)**
+
+| policy | B states | validation | Δ vs π4 (W/L) | held-out raw vs π4 | held-out +LNS vs π4 |
+|---|---:|---:|---:|---:|---:|
+| π4 (α 1.0) | 496 | 8,937 | | 5,955 | 5,690.5 |
+| π5 (α 1.25) | 1,020 | 8,804 | −1.49% (33/12) | not tested | not tested |
+| π6 (α 1.5) | 1,428 | 8,735 | −2.26% (31/13) | not tested | not tested |
+| **π7 (α 1.5)** | 1,834 | **8,701** | **−2.64% (33/11)** | **5,698: −4.3% (23/6)** | **5,506.5: −3.2% (19/5)** |
+
+**Next steps**
+- **Full run.** Run `detlns_dagger2_vr128` on all 1,000 puzzles.
+- **More rounds.** Further rounds are unlikely to pay. The π6 → π7 validation step was −0.4%, inside the noise, and the weights have converged.
+- **Next lever.** Look at the expert (H = 6, or a better cost-to-go) or at the features, not at more labels.
