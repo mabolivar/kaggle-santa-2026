@@ -279,6 +279,26 @@ def tree_values(node, out=None):
     return out
 
 
+def canon(node, built=None):
+    """Make every value occur with one subtree, in emission (left-first DFS) order. A node whose
+    value is already produced inside its own subtree (V = (V - 1) + 1 chains) is replaced by that
+    inner production. Machine.emit_tree fails on such self-nested trees (KeyError in _emit)."""
+    if built is None:
+        built = {}
+    if isinstance(node, int):
+        return node
+    v = node[3]
+    if v in built:
+        return built[v]
+    l2 = canon(node[1], built)
+    r2 = canon(node[2], built)
+    if v in built:
+        return built[v]
+    out = node if (l2 is node[1] and r2 is node[2]) else (node[0], l2, r2, v)
+    built[v] = out
+    return out
+
+
 def step(m: Machine, pol, inc: IncrementalP, budget=1000, score_budget=300, beam=3, rec=None,
          record=False):
     """One cheapest-next round with policy pol. Returns the emitted tree's cost."""
@@ -308,7 +328,7 @@ def step(m: Machine, pol, inc: IncrementalP, budget=1000, score_budget=300, beam
                 if v not in S and v in src.choice:
                     decs.append((v, src.choice[v]))
         rec.append(dict(snap=_snap(m), t=best_t, tree=best_node, cost=best_c, decs=decs))
-    m.emit_tree(best_node)
+    m.emit_tree(canon(best_node))
     return best_c
 
 
@@ -349,7 +369,11 @@ def solve_vr(puzzle: Puzzle, pol=None, widths=(128, 96), trace=None) -> Program:
             return prog
         cands.append((prog, R, vp, rec, vprog))
     rec = [] if trace is not None else None
-    own = solve(puzzle, pol, rec)
+    try:
+        own = solve(puzzle, pol, rec)
+    except (Exception, RecursionError):   # noqa: BLE001  never fail: fall back to learned_v2
+        from .pair_oracle import learned_v2
+        own, rec = learned_v2(puzzle), []
     best = min(cands, key=lambda c: len(c[0]), default=None)
     if best is not None and len(best[0]) < len(own):
         if trace is not None:
@@ -564,7 +588,7 @@ def lookahead(trace: dict, r: int, n: int, pol, idx=None, kmax=8, H=4, kc=None):
             _, sub = fp.expand(n, base[i])
             tree = subst(R["tree"], n, sub)
             m = restore(vp, R["snap"], prog)
-            m.emit_tree(tree)
+            m.emit_tree(canon(tree))
             inc = IncrementalP(limit)
             inc.S, inc.P = set(inc0.S), dict(inc0.P)
             for _ in range(H):

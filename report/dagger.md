@@ -1,6 +1,6 @@
 # DAgger (cost-sensitive, AggreVaTe-style) for the learned_v2 candidate ranker
 
-**Status (2026-12-16 03:40 UTC):** round 0 in progress: baseline validation, then label collection.
+**Status (2026-12-16 04:30 UTC):** round 1 validated (best −1.9% on validation); round-1 data collection with π2 is running.
 
 Code: `src/santa/dagger.py` (new). Weights: `src/santa/dagger_weights.json`.
 Scripts, logs and data: `/tmp/claude-0/s/919499637705/scratchpad/dagger/`
@@ -73,7 +73,31 @@ Rollout-argmin at the root decision of every round, against π (`learned_v2`), 1
 
 ## 4. DAgger rounds: validation (practice[::4], 50 puzzles, raw `*_vr128` construction length)
 
-(pending)
+Baseline π1 = `learned_v2_vr128`: **9,269** (200 s on 1 core). Wins and losses are counted per puzzle against the baseline. Every program passed `check_program`.
+
+**Round 1: π2 trained on the round-0 data D0, with λ = 0.3**
+
+| variant | labels | α | μ | gate | total | Δ | W/L |
+|---|---|---:|---:|---:|---:|---:|---:|
+| r1B | B | 1.0 | 0 | 0 | 9,272 | +0.03% | 20/28 |
+| r1B | B | **0.5** | 0 | 0 | 9,132 | **−1.48%** | 27/16 |
+| r1B | B | 0.25 | 0 | 0 | 9,163 | −1.14% | 30/16 |
+| r1B | B | 1.0 | 1.0 | 0 | 9,413 | +1.55% | 14/32 |
+| r1B | B | 0.5 | 0.5 | 4 | **9,092** | **−1.91%** | 32/14 |
+| r1AB | A + B | 0.5 | 0 | 0 | 9,473 | +2.20% | 17/31 |
+| r1A | A | 0.25 | 0 | 0 | crashed on puzzle 2 (see note) | | |
+
+**Note on the crash.** A-only weights produced a self-nested plan, V = (a·q − 1) + 1 with a·q = V, on which the pre-existing `Machine.emit_tree` raises `KeyError`.
+- Fix: `dagger.canon` rewrites every tree so that each value has one subtree, and drops the redundant outer operation.
+- `solve_vr` also falls back to `learned_v2` if the policy fails.
+- The w = 0 reproduction still holds.
+
+**Reading**
+- Hindsight (A) labels make the policy worse, consistent with the 40% agreement in §3. Look-ahead (B) labels help.
+- The scale of the residual matters: α = 1 is neutral, α = 0.5 is best.
+- Letting the learned term act on the in-beam selection at long-horizon nodes adds another −0.4%. The expert check gained by changing selection, so this is expected.
+- π2, used for the round-1 data collection, is r1B at α = 0.5, μ = 0, chosen before the μ result was in.
+- On the effect size: the noise floor from witness order is about ±0.5%. A gain of −1.5% to −1.9% with 27–32 wins against 14–16 losses is beyond that, though n = 50 puzzles.
 
 ## 5. Final test (30 scored puzzles)
 
