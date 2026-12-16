@@ -83,3 +83,57 @@ Worst-excess puzzles from gap_analysis §2.3 (v16 → split_beam + LNS): scored_
 The shape moved the way lever 1 predicted: 2.3× the balanced products, −44% radix steps, −20% comparable ±.
 `addsub_big` is still the largest class: these are the residual-chain partial sums (r_k = e ± r_{k+1} where e and
 r_k are close in size because the product only cleared a few bits).
+
+**Equal-time check.** v16 given the same 30 s of LNS (seed 0) goes from 7,474 to 7,458. split_beam + 30 s LNS
+(6,727) is **−9.8%** against that, W/L 24/6. By mean target bits (n, v16 + 30 s LNS → split_beam raw → + LNS, wins):
+
+| bin | n | v16 + LNS | split_beam raw | + LNS | wins |
+|---|---:|---:|---:|---:|---:|
+| [30, 40) | 8 | 1,273 | 1,327 | 1,288 (+1.2%) | 3/8 |
+| [40, 50) | 8 | 1,579 | 1,557 | 1,499 (−5.1%) | 7/8 |
+| [50, 70) | 14 | 4,606 | 4,017 | 3,940 (−14.5%) | 14/14 |
+
+The gain grows with target size. All 6 losses are in the 30–40-bit bin (worst: scored_0436 153 against 122,
+scored_0534 150 against 133). Below about 40 bits the v16 lineage is still better. A per-puzzle min keeps both.
+
+## Learned cost-to-go (`ctg="learned"`)
+
+The bits version (`ctg="bits"`, rank = cost + bits(r)/7) stays the default and is unchanged. With
+`ctg="learned"`, the beam ranks children by cost + h(r), where h is a ridge regression
+(`split_beam.CostToGo`, weights in `src/santa/split_beam_ctg.json`). It is registered as `split_beam_learned` and
+`detlns_split_beam_learned`.
+
+- **Labels.** Each target's chosen plan is a residual chain t = r_0 → r_1 → … → terminal. For every r_i the label
+  is the planned instructions from r_i to the terminal (Σ of step costs), and the features are computed against
+  the pool at that moment.
+- **Features** (16, scale-free, vectorised per beam layer):
+  - bits(r), and bits(r)² / 64;
+  - the log gap to the nearest value in M, in V ∪ E1 and in V, plus the cost of the nearest M value;
+  - log |M|, log |A|, log |V|, log2(limit);
+  - popcount fraction and trailing zeros;
+  - bits of the best exact quotient r / v for v ∈ V (v < 2^24);
+  - max(0, 16 − bits);
+  - bits · log |M|.
+- **Training data.** 50 practice puzzles with mean bits ≥ 30 (seeded shuffle of the 125 such), constructed with
+  the bits version at K = 128. That gives 3,630 samples, with a by-puzzle 80/20 split for validation.
+  - Validation MAE: learned **0.74** instructions; linear in bits 1.01; bits/7 1.03. The fitted slope on bits
+    alone is 0.149 ≈ 1/6.7, so β = 7 was already calibrated.
+  - In the fitted model the gap to the nearest M value and the pool sizes carry most of the weight.
+- **Held-out evaluation.** The same 30 scored puzzles (no scored puzzle used in training), K = (128, 96), then
+  30 s LNS:
+
+| 30 scored puzzles | values planned (K = 128) | raw | + 30 s LNS | W/L vs v16 (raw / LNS) | exact squeeze | s/puzzle |
+|---|---:|---:|---:|---:|---:|---:|
+| bits (baseline) | 6,865 | 6,901 | **6,727** | 22/8 / 24/6 | 27/30 | 13.6 |
+| learned (round 1) | **6,839** | **6,890** | 6,756 | 21/8 / 23/7 | 24/30 | 21.5 |
+| learned vs bits, W/L | 16/9 | 14/12 | 15/9 | | | |
+| per-puzzle min(bits, learned) + LNS | | | 6,680 | | | |
+
+**Reading.** The model predicts better (MAE −27%), but the search hardly changes:
+- −0.4% values planned and −0.2% raw;
+- +0.4% after LNS (the totals are within seed noise; W/L favours learned 15/9);
+- 1.6× slower, because of the feature cost per layer;
+- 3 more non-exact squeezes, which are where the learned plans lose their edge.
+
+The ranking within a beam layer is decided mostly by cost, and bits(r) already explains most of h. Taking the
+per-puzzle min of the two lineages gives −0.7% (6,680), which is what a second lineage of any kind is worth.
