@@ -300,6 +300,20 @@ def _many(vals, tabv, tabc, R, rc, av, limit, H0):
     return out, rad
 
 
+@njit(cache=True)
+def _set_cost(ds, arr, tabv, tabc, R, rc, limit, H0):
+    """Σ h(d | arr values < d) for sorted ds (arr sorted, contains ds)."""
+    tot = 0
+    j = 0
+    for i in range(len(ds)):
+        d = ds[i]
+        while j < len(arr) and arr[j] < d:
+            j += 1
+        c, _ = _h1(d, tabv, tabc, R, rc, arr[:j], limit, H0)
+        tot += c
+    return tot
+
+
 class DistanceOracle:
     """Per-puzzle oracle: exact 0/1/2-step table and small radices from `starts`."""
 
@@ -351,6 +365,9 @@ class DistanceOracle:
     def h(self, v: int, avail=None, av_arr=None) -> int:
         av = av_arr if av_arr is not None else self.avail_array(avail)
         return int(_h1(int(v), self.tabv, self.tabc, self.R, self.rc, av, self.limit, self.H0)[0])
+
+    def set_cost_sorted(self, ds, arr) -> int:
+        return _set_cost(ds, arr, self.tabv, self.tabc, self.R, self.rc, self.limit, self.H0)
 
     def set_cost(self, D, avail=()) -> int:
         """Estimate for building a whole demand set D: each d priced with the smaller
