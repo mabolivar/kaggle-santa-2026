@@ -1,6 +1,9 @@
 # DAgger (cost-sensitive, AggreVaTe-style) for the learned_v2 candidate ranker
 
-**Status (2026-12-16 05:00 UTC):** rounds 1 and 2 validated (−1.9% and −1.8% on validation); round-2 data collection with π3 is running.
+**Status (2026-12-16 06:20 UTC): done.**
+- Three DAgger rounds; selected π4 (look-ahead labels only).
+- Validation: −3.6%.
+- Scored test, 30 held-out puzzles: raw −4.5% and +30 s LNS −3.7% against `learned_v2_vr128`; +LNS −5.9% against v12 (W/L 27/2).
 
 Code: `src/santa/dagger.py` (new). Weights: `src/santa/dagger_weights.json`.
 Scripts, logs and data: `/tmp/claude-0/s/919499637705/scratchpad/dagger/`
@@ -108,12 +111,105 @@ D1 was collected with π2 on 30 other training puzzles: A 224, B 208 decisions (
 
 π3 (`pi3` in the weights file) is the same fit on all 30 D1 puzzles. The weights barely moved: for example, `share` went from 0.956 to 0.962.
 
+**Round 3: π4 trained on D0 ∪ D1 ∪ D2 (B only, λ = 0.3)**
+
+D2 was collected with π3. The collector was killed by the shared OOM killer after 20 of 30 puzzles; the per-puzzle pickles survived. D2 has A 151 and B 140 decisions, and A and B agree 29, disagree 29, tie 6. Aggregate D: 496 B decisions, 9,252 training pairs.
+
+| variant | α | total | Δ | W/L |
+|---|---:|---:|---:|---:|
+| π3 (D0 + all of D1), for reference | 0.5 | 9,080 | −2.04% | 29/15 |
+| π4 | 0.5 | 9,048 | −2.38% | 32/14 |
+| π4 | 0.75 | 9,014 | −2.75% | 34/11 |
+| **π4** | **1.0** | **8,937** | **−3.58%** | **36/11** |
+| π4 | 1.5 | 9,032 | −2.56% | 27/18 |
+
+**Summary by DAgger round (best validated α)**
+
+| policy | data | validation total | Δ vs learned_v2_vr128 |
+|---|---|---:|---:|
+| π1 = learned_v2_vr128 | none | 9,269 | |
+| π2 | D0 (148 B) | 9,092 (μ 0.5, gate 4) / 9,132 (plain) | −1.9% / −1.5% |
+| π3 | D0 + D1 (356 B) | 9,080 | −2.0% |
+| **π4 (selected)** | D0 + D1 + D2 (496 B) | **8,937** | **−3.6%** |
+
+**Selected policy: π4 at α = 1.** It is stored as `pi4`, the `"selected"` entry in `dagger_weights.json`, and registered as `learned_dagger_vr128` and `detlns_dagger_vr128` (+ 30 s LNS). Its CPU time is about the same as `learned_v2_vr128`: 173–250 s per 50-puzzle validation pass, against 200 s.
+
+**π4 weights (residual on top of base; lower score = better):**
+- `mrel` +2.0 and `srel` −1.3: prefer splitting a residual into balanced parts rather than leaving one big "other" child.
+- `nO` −0.68: the base over-penalises unresolved children, consistent with the long-horizon value of new helpers.
+- `rad` −0.5 and `rad_reln` +0.6: prefer large radices at small nodes.
+- `k_mulr` −0.27 and `k_mulsub` −0.43: prefer Horner steps.
+- `k_dbl` +0.46.
+- `share` **+1.05**: candidates whose new children are one step from many other targets are ranked *lower*. This is counter-intuitive. A likely confound is that such children are small or common values whose sharing the base already credits. Not investigated.
+- `nT` never fired: children are almost never remaining targets.
+
 - On the effect size: the noise floor from witness order is about ±0.5%. A gain of −1.5% to −1.9% with 27–32 wins against 14–16 losses is beyond that, though n = 50 puzzles.
 
 ## 5. Final test (30 scored puzzles)
 
-(pending)
+**Setup**
+- Puzzles `puzzles.csv[17::33][:30]`, which were never used for training or selection.
+- "base" is `learned_v2_vr128`; "new" is `learned_dagger_vr128` (π4).
+- "+LNS" means construction plus `value_lns.improve` for the rest of 30 s wall clock, seed 0, which is `det_lns`.
+- The two policies were interleaved per puzzle under the same load, which alternated between 1 and 2 of my processes next to the 3-worker full run.
+- v12 lengths come from `submissions/v12.csv`. Every program passed `check_program`. Logs: `test_p0.log` and `test_p1.log`.
 
-## 6. Next step
+| | v12 | base raw | **new raw** | base + LNS | **new + LNS** |
+|---|---:|---:|---:|---:|---:|
+| total (30) | 6,042 | 6,235 | **5,955** | 5,901 | **5,685** |
+| Δ vs base (same column type) | | | **−4.5%** | | **−3.7%** |
+| Δ vs v12 | | +3.2% | −1.4% | −2.3% | **−5.9%** |
+| W/L vs base | | | 22/5 | | 22/4 |
+| W/L vs v12 | | | | 23/4 | **27/2** |
 
-Finish the round-0 collection, train π2, and validate α ∈ {0.25, 0.5, 1}.
+| puzzle | v12 | base raw | new raw | base + LNS | new + LNS |
+|---|---:|---:|---:|---:|---:|
+| scored_0018 | 155 | 155 | 153 | 142 | 147 |
+| scored_0051 | 393 | 393 | 405 | 381 | 387 |
+| scored_0084 | 45 | 47 | 51 | 40 | 39 |
+| scored_0117 | 245 | 246 | 231 | 236 | 228 |
+| scored_0150 | 210 | 210 | 200 | 202 | 197 |
+| scored_0183 | 403 | 427 | 384 | 403 | 365 |
+| scored_0216 | 201 | 205 | 184 | 195 | 168 |
+| scored_0249 | 362 | 391 | 336 | 377 | 332 |
+| scored_0282 | 46 | 51 | 52 | 44 | 43 |
+| scored_0315 | 292 | 292 | 304 | 279 | 293 |
+| scored_0348 | 3 | 3 | 3 | 3 | 3 |
+| scored_0381 | 255 | 255 | 244 | 244 | 241 |
+| scored_0414 | 152 | 159 | 157 | 143 | 143 |
+| scored_0447 | 293 | 293 | 285 | 275 | 278 |
+| scored_0480 | 172 | 176 | 171 | 170 | 165 |
+| scored_0513 | 180 | 190 | 182 | 182 | 177 |
+| scored_0546 | 177 | 177 | 173 | 170 | 166 |
+| scored_0579 | 207 | 207 | 194 | 196 | 187 |
+| scored_0612 | 365 | 365 | 361 | 354 | 349 |
+| scored_0645 | 242 | 242 | 240 | 235 | 232 |
+| scored_0678 | 203 | 206 | 198 | 191 | 189 |
+| scored_0711 | 23 | 27 | 27 | 22 | 21 |
+| scored_0744 | 418 | 420 | 383 | 396 | 371 |
+| scored_0777 | 43 | 46 | 46 | 35 | 35 |
+| scored_0810 | 35 | 39 | 37 | 29 | 29 |
+| scored_0843 | 171 | 171 | 167 | 162 | 159 |
+| scored_0876 | 251 | 264 | 243 | 251 | 237 |
+| scored_0909 | 181 | 222 | 205 | 212 | 195 |
+| scored_0942 | 175 | 207 | 188 | 195 | 173 |
+| scored_0975 | 144 | 149 | 151 | 137 | 136 |
+
+**Reading**
+- The validation gain (−3.6%) transfers to the scored distribution, at −4.5% raw.
+- About 80% of it survives LNS (−3.7%). LNS does not substitute for better long-horizon construction decisions.
+- The biggest gains are on large independent-style puzzles (scored_0183, 0216, 0249, 0744, 0909, 0942: −7 to −12%).
+- Losses are on a few puzzles (scored_0051, 0315: +3–5%).
+
+## 6. Recommendation and next steps
+
+1. **Use `detlns_dagger_vr128` in place of `detlns_learned_vr128`** in the full run, and add it to the portfolio. It has the same CPU budget and gives −3.7% on the held-out scored test.
+2. **Drop hindsight (A) labels.** A and B agree only at chance (about 40/45/15 across 3 rounds, 237 overlapping decisions), and A+B made validation 2.2% worse.
+3. **More DAgger rounds are still paying.** Validation went −1.5 → −2.0 → −3.6% as the B data grew from 148 to 496 decisions, and the best α grew with it from 0.5 to 1.
+   - The cheapest next gain is more B labels, which can run 2 processes once the CPU is free: about 45 s per puzzle and 7 decisions per puzzle. Re-select α each round.
+   - Also worth trying: more root decisions in the B sample, which the expert check showed matter, and H = 6.
+4. **Investigate the positive `share` weight.** It may be a confound with the base ĥ. A per-child "makes another target cheaper" feature measured with ĥ, not the one-step table, may work better.
+
+**Caveats**
+- Validation is 50 puzzles and the test is 30. α was selected on validation (5 values), so the validation number is slightly optimistic; the test was run once.
+- LNS wall clock under shared load adds noise to the +LNS column. The policies were interleaved to limit it.

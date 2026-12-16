@@ -620,3 +620,17 @@ def fit(pairs_X, pairs_b, pairs_w, lam=1.0, T=1.0):
 
     r = minimize(f, np.zeros(X.shape[1]), jac=True, method="L-BFGS-B")
     return r.x.tolist()
+
+
+def detlns_dagger_vr128(puzzle: Puzzle, time_limit: float = 30.0, seed: int = 0) -> Program:
+    """learned_dagger_vr128 construction + value-set LNS for the rest of time_limit (as grasp.det_lns)."""
+    import time
+    from .value_lns import improve
+    from .verify import check_program
+    t0 = time.time()
+    prog = learned_dagger_vr128(puzzle)
+    left = time_limit - (time.time() - t0)
+    if left > 0.2:
+        prog = improve(puzzle, prog, time_limit=left, seed=seed)
+    check_program(puzzle, prog)
+    return prog

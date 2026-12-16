@@ -20,6 +20,7 @@ from .star_match import solve as star_match
 from .grasp import det_lns
 from .p3_backward_budget import solve as p3_backward_budget
 from .pair_oracle import learned_v2
+from .dagger import learned_dagger_vr128, detlns_dagger_vr128
 from .p4_hub_share import solve as p4_hub_share
 from .p5_pulse_order import solve as p5_pulse_order
 from .p6_pulse_target import solve as p6_pulse_target
@@ -62,4 +63,8 @@ POLICIES: dict[str, Policy] = {
     "bd_dist": lambda p: bd_dist(p),
     # same with the bits cost-to-go beams only (-2.3% vs bd_search on scored[::5]), ~1.5 s/puzzle
     "bd_beam_bits": lambda p: bd_dist(p, beams=BITS_BEAMS),
+    # learned_v2 ranker retrained with DAgger on look-ahead rollout labels (report/dagger.md);
+    # weights in dagger_weights.json ("selected"), 128 virtual registers, ~4 s/puzzle
+    "learned_dagger_vr128": learned_dagger_vr128,
+    "detlns_dagger_vr128": lambda p: detlns_dagger_vr128(p, time_limit=30.0),
 }
