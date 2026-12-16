@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import signal
 import sys
 import time
 from pathlib import Path
@@ -24,6 +25,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from santa.io import load_puzzles, load_submission, write_submission  # noqa: E402
 from santa.split_beam import solve  # noqa: E402
 from santa.verify import check_program  # noqa: E402
+
+
+class _Timeout(BaseException):  # not Exception: the solver must not swallow it
+    pass
+
+
+def _alarm(signum, frame):
+    raise _Timeout()
 
 
 def mean_bits(p):
@@ -40,6 +49,7 @@ def main():
     ap.add_argument("--lns", type=float, default=0.0, help="value_lns seconds after construction")
     ap.add_argument("--ctg", default="bits")
     ap.add_argument("--shard", default="0/1")
+    ap.add_argument("--timeout", type=int, default=300, help="seconds per puzzle, then skip it")
     ap.add_argument("--merge", default=None, help="glob of shard .jsonl logs: only merge them into --out")
     a = ap.parse_args()
     k, n = map(int, a.shard.split("/"))
@@ -63,15 +73,19 @@ def main():
             if p.id in done:
                 continue
             ts = time.time()
+            signal.signal(signal.SIGALRM, _alarm)
+            signal.alarm(a.timeout)
             try:
                 prog = solve(p, ctg=a.ctg)
                 if a.lns > 0:
                     from santa.value_lns import improve
                     prog = improve(p, [prog], time_limit=a.lns, seed=0)
                 check_program(p, prog)
-            except Exception as e:  # noqa: BLE001
+            except (Exception, _Timeout) as e:  # noqa: BLE001
                 print(p.id, "ERR", repr(e)[:200], flush=True)
                 continue
+            finally:
+                signal.alarm(0)
             r = {"id": p.id, "len": len(prog), "ref": len(ref[p.id]), "t": round(time.time() - ts, 1),
                  "program": [list(x) for x in prog]}
             f.write(json.dumps(r) + "\n")

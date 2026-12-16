@@ -459,12 +459,11 @@ class CostToGo:
         return np.maximum(0.0, X @ self.w)
 
 
-def detlns(puzzle: Puzzle, time_limit: float = 30.0, seed: int = 0, **kw) -> Program:
+def detlns(puzzle: Puzzle, lns_time: float = 30.0, seed: int = 0, **kw) -> Program:
+    """split_beam, then value_lns.improve for a fixed `lns_time` seconds (as measured in report/split_beam.md)."""
     from .value_lns import improve
-    t0 = time.time()
     prog = solve(puzzle, **kw)
-    left = time_limit - (time.time() - t0)
-    if left > 0.2:
-        prog = improve(puzzle, [prog], time_limit=left, seed=seed)
+    if lns_time > 0:
+        prog = improve(puzzle, [prog], time_limit=lns_time, seed=seed)
     check_program(puzzle, prog)
     return prog

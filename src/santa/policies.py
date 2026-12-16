@@ -72,10 +72,12 @@ POLICIES: dict[str, Policy] = {
     "learned_dagger2_vr128": lambda p: learned_dagger_vr128(p, name="pi7"),
     "detlns_dagger2_vr128": lambda p: detlns_dagger_vr128(p, time_limit=30.0, name="pi7"),
     # balanced-split constructor (gap_analysis.md lever 1, report/split_beam.md): BIG = A*B products of cheap
-    # pool values finished by +- residual chains; 128-value pool (96 if the squeeze is not exact), ~14 s/puzzle
+    # pool values finished by +- residual chains; 128-value pool (96 if the squeeze is not exact).
+    # ~14 s/puzzle on >=30-bit puzzles, up to ~50 s: use --timeout >= 90 (det-LNS variants: construction + 30 s LNS,
+    # --timeout >= 120). Best on >= 40-bit puzzles; scripts/run_split_beam.py runs it on the >= 30-bit subset.
     "split_beam": lambda p: split_beam(p),
-    "detlns_split_beam": lambda p: split_beam_detlns(p, time_limit=30.0),
-    # same with the learned cost-to-go h(r) (ridge, split_beam_ctg.json) in place of bits(r)/7, ~1.6x slower
+    "detlns_split_beam": lambda p: split_beam_detlns(p, lns_time=30.0),
+    # same with the learned cost-to-go h(r) (ridge, split_beam_ctg.json) in place of bits(r)/7, ~1.6x slower, neutral
     "split_beam_learned": lambda p: split_beam(p, ctg="learned"),
-    "detlns_split_beam_learned": lambda p: split_beam_detlns(p, time_limit=30.0, ctg="learned"),
+    "detlns_split_beam_learned": lambda p: split_beam_detlns(p, lns_time=30.0, ctg="learned"),
 }
