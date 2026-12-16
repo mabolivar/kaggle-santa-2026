@@ -16,6 +16,7 @@ from .cheapest_next import solve as cheapest_next
 from .mitm_oracle import solve as mitm_oracle
 from .mitm_fast import solve as mitm_fast
 from .star_match import solve as star_match
+from .grasp import det_lns
 from .p3_backward_budget import solve as p3_backward_budget
 from .pair_oracle import learned_v2
 from .p4_hub_share import solve as p4_hub_share
@@ -52,4 +53,6 @@ POLICIES: dict[str, Policy] = {
     "learned_v2_vr128": vr(learned_v2, (128, 96)),                                                   # ~4 s/puzzle
     "v2_vr128": vr(lambda p: cheapest_next(p, budget=1000, score_budget=300, beam=3), (128, 96)),    # ~2 s/puzzle
     "p5_vr128": vr(lambda p: p5_pulse_order(p, time_limit=8.0, table_K=3), (128, 96)),               # ~8-16 s/puzzle
+    # learned_v2 with 128 virtual registers, then value-set LNS for the rest of 30 s (grasp.py control (i))
+    "detlns_learned_vr128": lambda p: det_lns(p, time_limit=30.0, vr=128, learned=True),
 }
