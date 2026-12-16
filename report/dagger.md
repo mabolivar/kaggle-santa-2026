@@ -63,7 +63,7 @@ Rollout-argmin at the root decision of every round, against π (`learned_v2`), 1
 
 | quantity | value |
 |---|---:|
-| decisions on emitted trees (all puzzles) | about 6,000 |
+| decisions on emitted trees (all puzzles) | not counted; estimated at 5–7k from about 75–330 per puzzle in the reproduction run |
 | (A) hindsight-corrected decisions, agreed by both LNS seeds | **272** (1,443 pairs) |
 | (B) look-ahead decisions (≤ 3 A-flagged + 2 random per puzzle), top 6 + A's candidates | **148** (147 with non-zero spread) |
 | construction → 5 s LNS (best of 2 seeds) | 6,752 → 6,431 (−4.8%) |
@@ -88,7 +88,7 @@ Baseline π1 = `learned_v2_vr128`: **9,269** (200 s on 1 core). Wins and losses 
 | r1B | B | 1.0 | 1.0 | 0 | 9,413 | +1.55% | 14/32 |
 | r1B | B | 0.5 | 0.5 | 4 | **9,092** | **−1.91%** | 32/14 |
 | r1AB | A + B | 0.5 | 0 | 0 | 9,473 | +2.20% | 17/31 |
-| r1A | A | 0.25 | 0 | 0 | crashed on puzzle 2 (see note) | | |
+| r1A | A | 0.25 | 0 | 0 | crashed on puzzle 2 (see note); not re-run after the fix | | |
 
 **Note on the crash.** A-only weights produced a self-nested plan, V = (a·q − 1) + 1 with a·q = V, on which the pre-existing `Machine.emit_tree` raises `KeyError`.
 - Fix: `dagger.canon` rewrites every tree so that each value has one subtree, and drops the redundant outer operation.
@@ -132,6 +132,8 @@ D2 was collected with π3. The collector was killed by the shared OOM killer aft
 | π3 | D0 + D1 (356 B) | 9,080 | −2.0% |
 | **π4 (selected)** | D0 + D1 + D2 (496 B) | **8,937** | **−3.6%** |
 
+At fixed α = 0.5: π2 −1.48%, π3 −2.04%, π4 −2.38%. The α grids differ between rounds; π3 was run at 0.5 only.
+
 **Selected policy: π4 at α = 1.** It is stored as `pi4`, the `"selected"` entry in `dagger_weights.json`, and registered as `learned_dagger_vr128` and `detlns_dagger_vr128` (+ 30 s LNS). Its CPU time is about the same as `learned_v2_vr128`: 173–250 s per 50-puzzle validation pass, against 200 s.
 
 **π4 weights (residual on top of base; lower score = better):**
@@ -151,7 +153,8 @@ D2 was collected with π3. The collector was killed by the shared OOM killer aft
 - Puzzles `puzzles.csv[17::33][:30]`, which were never used for training or selection.
 - "base" is `learned_v2_vr128`; "new" is `learned_dagger_vr128` (π4).
 - "+LNS" means construction plus `value_lns.improve` for the rest of 30 s wall clock, seed 0, which is `det_lns`.
-- The two policies were interleaved per puzzle under the same load, which alternated between 1 and 2 of my processes next to the 3-worker full run.
+- The two policies were interleaved per puzzle. The test ran as one process of mine next to the 3-worker full run: part 1 started after part 0 finished.
+- The base raw lengths equal the stored `learned_v2_vr128` lengths in `submissions/vr128_policies.csv` on 30 of 30 puzzles, so the comparison is against the real baseline. The registered `learned_dagger_vr128` and `detlns_dagger_vr128` were also run once through `POLICIES` (scored_0216: 184 and 169, both verified).
 - v12 lengths come from `submissions/v12.csv`. Every program passed `check_program`. Logs: `test_p0.log` and `test_p1.log`.
 
 | | v12 | base raw | **new raw** | base + LNS | **new + LNS** |
@@ -198,18 +201,26 @@ D2 was collected with π3. The collector was killed by the shared OOM killer aft
 **Reading**
 - The validation gain (−3.6%) transfers to the scored distribution, at −4.5% raw.
 - About 80% of it survives LNS (−3.7%). LNS does not substitute for better long-horizon construction decisions.
-- The biggest gains are on large independent-style puzzles (scored_0183, 0216, 0249, 0744, 0909, 0942: −7 to −12%).
+- The biggest gains are on large puzzles (scored_0183, 0216, 0249, 0744, 0909, 0942: −7 to −12%). The scored file has no family column.
 - Losses are on a few puzzles (scored_0051, 0315: +3–5%).
 
 ## 6. Recommendation and next steps
 
 1. **Use `detlns_dagger_vr128` in place of `detlns_learned_vr128`** in the full run, and add it to the portfolio. It has the same CPU budget and gives −3.7% on the held-out scored test.
-2. **Drop hindsight (A) labels.** A and B agree only at chance (about 40/45/15 across 3 rounds, 237 overlapping decisions), and A+B made validation 2.2% worse.
-3. **More DAgger rounds are still paying.** Validation went −1.5 → −2.0 → −3.6% as the B data grew from 148 to 496 decisions, and the best α grew with it from 0.5 to 1.
+2. **Hindsight (A) labels were not shown to help as implemented.**
+   - Across 3 rounds, A and B agree at chance: 103 agree, 111 disagree, 30 tie, out of 244 overlapping decisions.
+   - The one A+B fit (wA = 1, α = 0.5, round 1) made validation 2.2% worse.
+   - A-only was never validated, because the run crashed before the fix.
+   - **π4 therefore uses look-ahead (B) labels only.**
+3. **More DAgger rounds probably pay, but this is not established.**
+   - At fixed α = 0.5, validation went −1.48 → −2.04 → −2.38% for π2, π3 and π4. Each step is about the size of the ±0.5% noise.
+   - The jump to −3.6% came from α = 1 on π4. π3 was only run at α = 0.5.
    - The cheapest next gain is more B labels, which can run 2 processes once the CPU is free: about 45 s per puzzle and 7 decisions per puzzle. Re-select α each round.
    - Also worth trying: more root decisions in the B sample, which the expert check showed matter, and H = 6.
 4. **Investigate the positive `share` weight.** It may be a confound with the base ĥ. A per-child "makes another target cheaper" feature measured with ĥ, not the one-step table, may work better.
 
 **Caveats**
+- **Message correction.** The round-2 message to main said "D0+D1 = 557 B decisions"; the correct figure is 356 (148 + 208). Final aggregate: A 647, B 496.
+- π4's validation was reported in the final message rather than in a separate round-3 message.
 - Validation is 50 puzzles and the test is 30. α was selected on validation (5 values), so the validation number is slightly optimistic; the test was run once.
 - LNS wall clock under shared load adds noise to the +LNS column. The policies were interleaved to limit it.
