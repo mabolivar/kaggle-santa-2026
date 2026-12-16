@@ -447,7 +447,7 @@ class _CG:
             by_t[ti].append(lam[j])
         for l in by_t:
             m.AddExactlyOne(l)
-        zs, ws = [], []
+        zs, ws, zhint = [], [], []
         for s, mem in groups:
             if len(s) == 1:
                 zs.append(lam[s[0]])             # private to one column
@@ -456,6 +456,7 @@ class _CG:
                 for j in s:
                     m.AddImplication(lam[j], z)
                 zs.append(z)
+                zhint.append((z, mem))
             ws.append(len(mem))
         m.Minimize(sum(w * z for w, z in zip(ws, zs)))
         inc_ids = {self.idx[v] for v in self.inc}
@@ -466,6 +467,11 @@ class _CG:
                 hint.add((ti, max(ks, key=lambda k: len(self.cols[ti][k][0]))))
         for j, tk in enumerate(cid):
             m.AddHint(lam[j], 1 if tk in hint else 0)
+        hint_vals = set()
+        for ti, k in hint:
+            hint_vals |= self.cols[ti][k][0]
+        for z, mem in zhint:
+            m.AddHint(z, 1 if mem[0] in hint_vals else 0)
         s = cp_model.CpSolver()
         s.parameters.num_workers = 1
         s.parameters.max_time_in_seconds = max(0.5, time_limit)
