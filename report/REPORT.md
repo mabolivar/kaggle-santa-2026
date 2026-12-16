@@ -71,6 +71,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 9 | 2026-12-15 | v8 + `bd_search` (backward demand with 13 tuned configs: theta 4–6, down-weighted new small demands, look-ahead over the k largest demands; `bd_mitm.py`) | 10,088 (−10.4% vs bd base) | **194,515** (7.23×) | **194,515** (ref 59937390) | bd_search alone 195,767 at 0.87 s/puzzle; v8 still shorter on 243 puzzles |
 | 10 | 2026-12-15 | v9 + `mitm_fast` (numba MITM with F3 level sets and 2 pool rebuilds; `mitm_fast.py`) | 9,860 (time_limit 150) | **188,099** (6.99×) | **188,099** (ref 59938018) | mitm_fast alone 195,717 at 7.4 s/puzzle; complementary to bd_search (each ~195.7k alone) |
 | 11 | 2026-12-15 | v10 post-optimised with path relinking + ruin-and-recreate descent (`path_relinking.py`, `scripts/improve.py`, pool = v10, mitm_fast, bd_search, v8, v7; 10 s/puzzle) | — | **179,884** (6.69×) | **179,884** (ref 59938814) | −4.4% over v10; almost all from the R&R descent (see [path_relinking.md](path_relinking.md)) |
+| 12 | 2026-12-16 | v11 + second PR pass (179,507) + forward policies planned with 128 virtual registers and squeezed into 48 (`learned_v2_vr128`, `v2_vr128`; idea from public notebooks, [public_notebooks.md](public_notebooks.md)) | — | **177,150** (6.59×) | **177,150** (ref 59942839) | learned_v2_vr128 alone 182,171 (best single policy; plain learned_v2 was 221,699) |
 
 ## 5. Observations / error analysis
 

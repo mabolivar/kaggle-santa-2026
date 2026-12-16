@@ -150,8 +150,9 @@ class _CG:
         self.inc_order = order
         self.PI = None
         self.mu = None
-        self.zlp = {}
         self.z_rmp = None
+        self.F: set[int] = set()                 # dive: value ids already paid
+        self.fixT: dict[int, int] = {}           # dive: target index -> fixed column
 
     # ---- value / recipe registry ---------------------------------------- #
     def _vid(self, v):
@@ -206,15 +207,19 @@ class _CG:
         return n
 
     # ---- restricted master LP ------------------------------------------- #
-    def _incidence(self):
+    def _incidence(self, lp=False):
         cid = []                                   # global column id -> (ti, k)
         sig = {}
+        F = self.F if lp else ()
         for ti, cl in enumerate(self.cols):
+            if lp and ti in self.fixT:
+                continue
             for k, (key, _) in enumerate(cl):
                 j = len(cid)
                 cid.append((ti, k))
                 for v in key:
-                    sig.setdefault(v, []).append(j)
+                    if v not in F:
+                        sig.setdefault(v, []).append(j)
         groups = {}
         for v, s in sig.items():
             groups.setdefault(tuple(s), []).append(v)
@@ -223,8 +228,11 @@ class _CG:
     def solve_lp(self):
         from scipy.optimize import linprog
         from scipy.sparse import coo_matrix
-        cid, groups = self._incidence()
-        nc, ng, nt = len(cid), len(groups), len(self.roots)
+        cid, groups = self._incidence(lp=True)
+        tmap = {}
+        for ti, _ in cid:
+            tmap.setdefault(ti, len(tmap))
+        nc, ng, nt = len(cid), len(groups), len(tmap)
         rows, cols_, data = [], [], []
         rowinfo = []
         r = 0
@@ -241,27 +249,34 @@ class _CG:
                 rowinfo.append((ti, g))
                 r += 1
         A_ub = coo_matrix((data, (rows, cols_)), shape=(r, nc + ng)).tocsr()
-        A_eq = coo_matrix((np.ones(nc), ([c[0] for c in cid], np.arange(nc))), shape=(nt, nc + ng)).tocsr()
+        A_eq = coo_matrix((np.ones(nc), ([tmap[c[0]] for c in cid], np.arange(nc))), shape=(nt, nc + ng)).tocsr()
         c = np.r_[np.zeros(nc), np.array([len(m) for _, m in groups], dtype=float)]
         res = linprog(c, A_ub=A_ub, b_ub=np.zeros(r), A_eq=A_eq, b_eq=np.ones(nt),
-                      bounds=(0, 1), method="highs-ds")
+                      bounds=(0, 1), method="highs-ipm")
         if res.status != 0:
             raise RuntimeError(f"LP status {res.status}")
         nv = len(self.vals)
-        PI = np.zeros((nt, nv))
+        PI = np.zeros((len(self.roots), nv))
         marg = -res.ineqlin.marginals
         for (ti, g), m in zip(rowinfo, marg):
             if m > 1e-12:
                 mem = groups[g][1]
                 PI[ti, mem] = m / len(mem)
         self.PI = PI
-        self.mu = np.array(res.eqlin.marginals)
+        self.mu = np.zeros(len(self.roots))
+        for ti, r_ in tmap.items():
+            self.mu[ti] = res.eqlin.marginals[r_]
+        self.lam = {cid[j]: res.x[j] for j in range(nc) if res.x[j] > 1e-9}
         self.has_z = np.zeros(nv, dtype=bool)
+        if self.F:
+            self.has_z[list(self.F)] = True
         self.zl = np.zeros(nv)
         for g, (s, mem) in enumerate(groups):
             self.has_z[mem] = True
             self.zl[mem] = res.x[nc + g]
-        self.z_rmp = float(res.fun)
+        if self.F:
+            self.zl[list(self.F)] = 1.0
+        self.z_rmp = float(res.fun) + len(self.F)
         self.st["lp_solves"] = self.st.get("lp_solves", 0) + 1
         return self.z_rmp
 
@@ -318,6 +333,8 @@ class _CG:
         g = np.ones(len(self.vals))
         g[:n0] = 1.0 - self.zl
         for ti in range(len(self.roots)):
+            if ti in self.fixT:
+                continue
             c = self._cost_vec(ti)
             cp = c + 1e-4 * g + 1e-6
             tree = self._tree(ti, cp)
@@ -363,6 +380,40 @@ class _CG:
             z = self.solve_lp()
         self.st["cg_iters"] = self.st.get("cg_iters", 0) + it
         return z
+
+    def dive(self, deadline, rng=None, iters=2):
+        """Diving with column generation: fix the column of largest lambda, mark its values
+        paid (their rows vanish, so pricing sees them at cost 0), re-price, repeat."""
+        self.F, self.fixT = set(), {}
+        try:
+            while len(self.fixT) < len(self.roots):
+                if time.time() > deadline:
+                    return None
+                self.solve_lp()
+                for _ in range(iters):
+                    if not self.price(refine=False):
+                        break
+                    self.solve_lp()
+                cand = []
+                for (ti, k), x in self.lam.items():
+                    extra = len(self.cols[ti][k][0] - self.F)
+                    cand.append((-round(x, 6), extra, ti, k))
+                cand.sort()
+                # every column that became free is fixed at once
+                free = [c for c in cand if c[1] == 0]
+                if free:
+                    for _, _, ti, k in free:
+                        self.fixT.setdefault(ti, k)
+                    continue
+                pick = cand[0]
+                if rng is not None and len(cand) > 1 and rng.random() < 0.5:
+                    pick = cand[int(rng.integers(0, min(3, len(cand))))]
+                _, _, ti, k = pick
+                self.fixT[ti] = k
+                self.F |= self.cols[ti][k][0]
+            return list(self.fixT.items())
+        finally:
+            self.F, self.fixT = set(), {}
 
     # ---- bounds ----------------------------------------------------------- #
     def bounds(self):
@@ -561,7 +612,7 @@ def _valid(puzzle, prog):
         return False
 
 
-def _run(puzzle, pool, time_limit, mode, st):
+def _run(puzzle, pool, time_limit, mode, st, ip_share=0.3):
     t0 = time.time()
     end = t0 + time_limit
     cg = _CG(puzzle, pool, st)
@@ -578,28 +629,42 @@ def _run(puzzle, pool, time_limit, mode, st):
             if sol:
                 cg.adopt(sol)
         return cg.best_prog
-    rounds = 0
-    while time.time() < end - 1.0:
-        rounds += 1
-        left = end - time.time()
-        grew = cg.expand(k_new=3 if mode == "full" else 0)
-        cg.cg(time.time() + 0.35 * left)
-        nprimal = cg.price_primal()
-        st["primal_cols"] = st.get("primal_cols", 0) + nprimal
-        if nprimal:
-            cg.solve_lp()
-        chosen = cg.solve_ip(min(0.35 * left, max(1.0, end - time.time())))
-        improved = False
+    rng = np.random.default_rng(1)
+    k_new = 3 if mode == "full" else 0
+    t_dive = t0 + (1.0 - ip_share) * time_limit
+    dives = stale = 0
+    tr = st.setdefault("trace", [])
+
+    def root():
+        cg.expand(k_new=k_new)
+        cg.cg(min(t_dive, time.time() + 0.2 * time_limit))
+        st["primal_cols"] = st.get("primal_cols", 0) + cg.price_primal()
+
+    root()
+    st["z_root0"] = cg.z_rmp
+    while time.time() < t_dive and stale < 4:
+        chosen = cg.dive(t_dive, rng if dives else None)
+        if chosen is None:
+            break
+        dives += 1
+        sol = cg.decode(chosen)
+        st.setdefault("dive_vals", []).append(len(sol[0]) if sol else None)
+        if sol and cg.adopt(sol):
+            stale = 0
+            tr.append((round(time.time() - t0, 1), "dive", len(cg.best_prog)))
+            root()
+        else:
+            stale += 1
+    st["dives"] = dives
+    st["after_dive"] = len(cg.best_prog)
+    left = end - time.time()
+    if left > 1.0:
+        chosen = cg.solve_ip(left - 0.5)
         if chosen:
             sol = cg.decode(chosen)
-            if sol:
-                improved = cg.adopt(sol)
-        st.setdefault("trace", []).append((round(time.time() - t0, 1), len(cg.best_prog),
-                                           round(cg.z_rmp, 2), st.get("ip_obj")))
-        if not improved and (not grew or rounds >= 2):
-            break
-    st["rounds"] = rounds
-    cg.solve_lp()
+            if sol and cg.adopt(sol):
+                tr.append((round(time.time() - t0, 1), "ip", len(cg.best_prog)))
+    cg.cg(time.time() + 5.0)
     st["z_rmp"] = cg.z_rmp
     st["L_H"], st["L_glob"] = cg.bounds()
     st["cols"] = sum(len(c) for c in cg.cols)
