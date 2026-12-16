@@ -224,3 +224,47 @@ At fixed α = 0.5: π2 −1.48%, π3 −2.04%, π4 −2.38%. The α grids differ
 - π4's validation was reported in the final message rather than in a separate round-3 message.
 - Validation is 50 puzzles and the test is 30. α was selected on validation (5 values), so the validation number is slightly optimistic; the test was run once.
 - LNS wall clock under shared load adds noise to the +LNS column. The policies were interleaved to limit it.
+
+## 7. DAgger rounds 4+ (2026-12-16)
+
+**Changes from rounds 1–3**
+- **Collection is B only** (`collect2.py` in the scratchpad). The two LNS runs and the hindsight labels are skipped.
+- **State mix.** Each puzzle gets 12 states: 6 root decisions (n = the round's target) and 6 uniform non-root decisions on the emitted trees. Before, about 3 of 7 states were hindsight-flagged, so the state distribution differs from D0–D2.
+- **Candidates.** Each state labels the policy's top 6 plus 2 random candidates from policy ranks 6–9, so the ranker can learn to promote candidates from outside its own top 6.
+- **Unchanged:** the expert (H = 4, bit-count cost-to-go), λ = 0.3, and the features.
+- **α grid.** Each round uses the fixed grid 0.5, 0.75, 1, 1.5, extended when the best value is at the edge.
+- **Puzzles.** Round 4 used the 44 training puzzles not yet used: `TR[3::4]` (34) and `TR[2::4][20:30]` (10, dropped by the OOM kill in round 3). Later rounds revisit training puzzles under the new policy.
+- **Workers.** 2 processes, with `OMP/NUMBA_NUM_THREADS=1`.
+- **Reproduction check.** π4 at α = 1 reproduced the validation total of 8,937 exactly in this container (`val_pi4chk`).
+
+**Offline learning curve.** This is the puzzle-split holdout in `lc.py`: first-choice regret in label units, lower is better.
+
+| data | train states | regret |
+|---|---:|---:|
+| holdout over D0–D2 (base regret 3.08) | | |
+| D0 | 123 | 2.97 |
+| D0–D1 | 290 | 2.93 |
+| D0–D2 | 367 | 2.78 |
+| holdout over D0–D3 (base regret 2.33) | | |
+| D0–D2 | 381 | 2.60 |
+| D0–D3 | 762 | 2.43 |
+
+- The curve still improves with more data, but the offline metric is weak. On D3, the states π4 itself visits, π4's ranking has a *higher* first-choice regret than the base: 2.02 against 1.82, with top-3 hit rates of 0.63 and 0.64.
+- So the offline ranking metric does not predict the validation gains. Selection is by validation program length only.
+
+**Round 4: π5 trained on D0–D3 (B only)**
+
+D3 was collected with π4 (α = 1) on 44 puzzles. It has **524 B states** (262 of them root states, 515 with non-zero spread) and took 30 min on 2 processes. Aggregate B is 1,020 states and 24,300 pairs.
+
+| π5 α | validation total | Δ vs learned_v2_vr128 | W/L vs learned_v2_vr128 | Δ vs π4 (8,937) | W/L vs π4 |
+|---:|---:|---:|---:|---:|---:|
+| 0.5 | 9,079 | −2.05% | 34/13 | +1.59% | 11/33 |
+| 0.75 | 8,991 | −3.00% | 36/10 | +0.60% | 20/22 |
+| 1.0 | 8,858 | −4.43% | 39/5 | −0.88% | 28/14 |
+| **1.25** | **8,804** | **−5.02%** | **39/7** | **−1.49%** | **33/12** |
+| 1.5 | 8,803 | −5.03% | 37/9 | −1.50% | 33/11 |
+| 2.0 | 8,875 | −4.25% | 31/13 | −0.69% | 21/23 |
+
+- **Selected: π5 at α = 1.25.** It sits on the 1.25–1.5 plateau and has the better W/L. It is stored as `pi5`; `"selected"` stays `pi4`.
+- **Weights.** Most weights are close to π4's: `mrel` +2.2, `srel` −1.1, `nO` −0.68.
+- **Exception.** `share` changed sign, from +1.05 to −0.17. That supports the confound reading in §6.4.
