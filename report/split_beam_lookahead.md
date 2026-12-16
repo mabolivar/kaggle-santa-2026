@@ -1,0 +1,76 @@
+# split_beam with one-step look-ahead across targets
+
+Date: 2026-12-16. Code: `src/santa/split_beam_la.py` (a separate module; `split_beam.py` is not changed and the
+defaults are untouched). It is not registered as a policy, because it failed the kill criterion. Nothing was submitted.
+
+## Method
+
+The constructor is the same as `split_beam.construct`: K = 128 pool, E1/E2, residual beam, narrow pricing of
+every remaining target each round, and cheapest-first order. What changes is how the plan to materialise next
+is chosen:
+
+- **Candidates.** The 2 cheapest targets by narrow price. For each, up to 2 distinct width-8 plans whose cost is
+  within +1 of that target's best plan (`plan_alts`, a copy of the beam that keeps completions inside the
+  slack). Plans are deduplicated by the set of new values they create. That gives up to 4 candidates per round.
+- **Pricing against an overlay (no rebuild).** Each candidate is materialised on a shadow copy of the defs, which
+  gives its new values N. The current M and A arrays are overlaid with:
+  - N at cost 0;
+  - N ∘ V and N ∘ N at cost 1.
+
+  There is no E2 delta and no `build()`. Building is 74% of the baseline runtime, so a rebuild per candidate
+  would cost 4–5×. The overlay has its own memo and is never materialised.
+- **Score.** Every other remaining target is re-priced on the overlay with the round's narrow beam (width 2,
+  nprod 3). The candidate's own target, and any target that N already contains, are skipped. The score is
+  own cost + λ · Σ estimated cost of the other remaining targets, and the lowest score is materialised.
+  All candidates are scored on the same target set, so candidates for different targets compare like for like.
+- **When it runs.** Look-ahead is skipped when the cheapest plan costs ≤ 1 or only one target is left.
+  λ = 0 reproduces `split_beam` exactly: 6,901 on the 30-puzzle subset, the same per puzzle as `rL.json`.
+
+## Results: raw, the 30 hard puzzles (report/split_beam.md subset), K = (128, 96)
+
+Every configuration ran in this session under the same load: 2 workers of mine plus another agent, load ≈ 4.
+The baseline is the λ = 0 rerun.
+
+| variant | raw total | vs baseline | W/L vs baseline | values planned @K128 | exact squeeze | s/puzzle | per-puzzle min(base, this) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| split_beam (λ = 0, rerun) | 6,901 | | | 6,865 | 27/30 | 18.1 | |
+| look-ahead λ = 0.2 | 6,879 | −0.32% | 17/13 | 6,829 (−0.52%) | 25/30 | 32.8 | 6,827 (−1.07%) |
+| look-ahead λ = 0.4 | 6,905 | +0.06% | 12/15 | 6,861 (−0.06%) | 25/30 | 34.6 | 6,832 |
+| look-ahead λ = 0.7 | 6,969 | +0.99% | 9/19 | 6,907 (+0.61%) | 24/30 | 34.8 | 6,870 |
+
+On average, look-ahead changes the cheapest-first choice in 18–24 rounds per puzzle.
+
+## Verdict: kill criterion met, stopped
+
+No λ is ≥ 1% better than the baseline on raw score.
+
+- **λ = 0.2 is the best, at −0.32% raw** (−0.52% values planned), with W/L 17/13. That is within the noise
+  seen for the learned cost-to-go (±0.2–0.4%).
+- **The result gets monotonically worse as λ grows.** The look-ahead estimate is a poor guide: the more weight
+  it gets, the worse the plans.
+- **Squeezes get worse.** There are 1–3 more non-exact squeezes, because look-ahead materialises extra helpers
+  "for the future" that are then live longer.
+- **It costs about 1.9× the runtime.**
+
+As a second lineage, per-puzzle min(base, λ = 0.2) is −1.07%. That is the same as any second lineage (the learned
+cost-to-go gave −0.7%). The look-ahead itself adds nothing particular. No +30 s LNS run was done, because the gate
+is on raw.
+
+Why the look-ahead signal is weak (reading):
+
+1. **The narrow price barely moves.** With 128 pool values and about 1 M E2 values, adding 5–15 new values
+   with only their one-op closure rarely changes the narrow-beam cost of another target by a whole instruction.
+   Most of the estimated Σ difference between candidates is beam noise, not sharing.
+2. **The overlay is biased against the sharing that matters.** The overlay leaves out N ∘ E1, the E2 delta.
+   That is exactly where a new mid-size value pays off for another target, as the B in A·B or A·(N ∘ v).
+   Pricing it properly needs a rebuild per candidate, which is 4–5× runtime.
+3. **The candidates are local.** They are the 2 cheapest targets and plans within +1. The direction review
+   found that the excess is in helpers that serve a single target, and choosing among near-optimal *private*
+   plans cannot create a shared helper. That needs a dedicated shared-helper step: pick H by how many remaining
+   targets it brings within half their bits (split_beam.md "Not done / next"). It cannot come from re-ranking.
+
+Files:
+
+- per-puzzle results: scratchpad `sb/la_l{0,2,4,7}.json`;
+- runner: `sb/la_run.py`;
+- comparison: `sb/la_cmp.py`.
