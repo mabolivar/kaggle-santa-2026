@@ -5,9 +5,10 @@ Date: 2026-12-16. Subject: `submissions/v16.csv` = 160,885. Every program was re
 `gap/table.py`). Nothing was submitted.
 
 **About the reference column.** "Public ref" is the per-puzzle length in the 124,833 public merge that was already
-decoded to the scratchpad for `public_notebooks.md` §2. The same ground rule applies here: it is used **only** for
-per-puzzle lengths and aggregate structure counts. No program, recipe or value was taken from it, and it is not in
-the repository. Every table also has a column that doesn't depend on it (the lower bound). If you don't want to use
+decoded to the scratchpad for `public_notebooks.md` §2. The same ground rule applies here: it is used for per-puzzle
+lengths and aggregate structure counts, and for one more thing: §2.3 printed the op/bit-length traces of two
+reference programs (scored_0051 and scored_0553) and describes them. No program, recipe or value from it was reused
+or seeded anywhere, and it is not in the repository. Every table also has a column that doesn't depend on it (the lower bound). If you don't want to use
 this reference, drop the "public" columns.
 
 ## 1. Per-puzzle bounds, classes and the excess table
@@ -25,7 +26,8 @@ says nothing about how hard a target is beyond the first few instructions. **v16
 loose the bound is.** The gap you can act on is v16 − public ref (36,052).
 
 **Classes.** Scored puzzles have no family label, so I fitted a rule-based classifier on the 200 labelled practice
-puzzles. Accuracy is 87.5%: `independent` and `tiny` are 100%; the errors are mixed↔shared and shared→multiplicative.
+puzzles. In-sample accuracy is 87.5%. `independent` and `tiny` are 100% and solid. The errors are mixed↔shared and
+shared→multiplicative, so treat the mixed and shared rows as approximate.
 It uses these features:
 
 - log2 spread of the targets: `independent` < 4.5 bits, every other family > 5;
@@ -124,7 +126,9 @@ individually or reused.
 | v16 + 60 s LNS, **128 registers** | 2,974 (−0.70%) |
 | Public ref | 2,314 (v16 is +29.4%) |
 
-- **The register limit is worth about 0.3%** of length under LNS.
+- **The register limit is worth at most about 0.3%** of length under LNS (10 instructions on one seed; the
+  128-register run is worse on 4 of the 16 puzzles), so it is inside seed noise. Unschedulable moves are under 1% of
+  all moves.
 - **More LNS on v16 also buys little.** The engine runs 0.2–3 M moves per minute, 99% of the accepted moves are
   plateau moves, and it still finds only about 0.4% per minute. v16 sits deep in a local optimum that is about 30%
   above the public lineage on the same puzzles.
@@ -138,12 +142,23 @@ redundancy or polishing time.
 Instructions = new targets + helpers (non-target values). So the whole 36,052 gap is helpers: **4.98 helpers per
 target against 3.64**.
 
-| Decomposition of the 36,052 excess | v16 | Public | Excess |
+| Decomposition of the 36,052 excess (these two rows sum to it) | v16 | Public | Excess |
 |---|---:|---:|---:|
 | Instructions up to and including the first target | 33,559 | 28,021 | **+5,538** (15%) |
 | Instructions after the first target | 127,326 | 96,812 | **+30,514** (85%) |
-| Helpers serving one target only (private) | 41,123 | 32,902 | +8,221 |
-| Helpers on the path to ≥ 2 targets | 92,864 | 65,033 | +27,831 |
+
+The prefix excess is concentrated. 511 puzzles have a longer prefix than public (+10.4k gross), and the
+172 puzzles with a prefix at least 20 longer hold +7.6k of it (74 independent, 66 shared, 26 mixed).
+
+Structure counts. These are overlapping views of the same helpers; don't add them up:
+
+| Structure count | v16 | Public | Δ |
+|---|---:|---:|---:|
+| Helpers whose nearest downstream targets are exactly one ("private": every path from the helper reaches the same first target) | 41,123 | 32,902 | +8,221 |
+| … reaching 2–4 targets | 35,889 | 26,405 | +9,484 |
+| … reaching ≥ 5 targets (hub) | 56,975 | 38,628 | **+18,347** |
+| Helpers with exactly one direct consumer | 51% | 42% | |
+| Mean longest dependency chain (independent / mixed / shared / multiplicative) | 32.1 / 27.5 / 25.9 / 23.0 | 22.6 / 22.8 / 20.6 / 22.5 | |
 | Targets built with another target as an operand | 4,695 | 2,080 | +2,615 |
 | Targets later used as an operand | 40% | 22% | |
 | Squarings x·x | 1,036 | 2,488 | −1,452 |
@@ -183,7 +198,9 @@ How the 6,708 independent targets are finished (last instruction):
 
 **Reading.** Our constructors (backward demand `u·q ± r`, radix/Horner, learned forward planner + LNS) write a large
 value as **small-multiplier steps plus additions of comparable-size partial values**. That shape is a mixed-radix
-chain, about one instruction per 6–8 bits, with every partial value private to one or two targets. The public
+chain, about one instruction per 6–8 bits. It is a long chain of single-use links: 51% of helpers have one consumer
+against 42%, and the dependency chains are deeper (32 against 23 in independent). Most of these links still sit
+inside a large shared hub, not in one target's private cone. The public
 programs build **shared half-size helpers**, combine them in **balanced products** X·Y that land close to a
 target, and finish with one small correction. This happens about 2.5× as often, and the near-target product is
 often reused for the next target (5.7 one-instruction targets per puzzle against 4.4). Our LNS can't move from one
@@ -202,16 +219,16 @@ shape to the other: the change touches dozens of values at once, which is far be
 | scored_0369 | shared | 31 × 53 | 4 | 308 | 199 | 109 | +108 | +46 | −22 | 91 / 33 |
 | scored_0269 | independent | 32 × 59 | 3 | 366 | 258 | 108 | +63 | +75 | −31 | 46 / 57 |
 | scored_0255 | independent | 32 × 59 | 5 | 364 | 257 | 107 | +64 | +69 | −16 | 31 / 61 |
-| scored_0094 | independent | 29 × 59 | 5 | 342 | 236 | 106 | +47 | +68 | −36 | 30 / 30 |
+| scored_0094 | independent | 29 × 59 | 5 | 342 | 236 | 106 | +47 | +68 | −36 | 108 / 30 |
 
 Over these 10, Δ`addsub_big` + Δ`mul_small` = +1,463 against an excess of 1,098, partly offset by −278 balanced
 products. That is the same signature as the full set. What the programs do badly:
 
-- **scored_0051** (and 0218, 0729, 0982): the first target appears only after 102–244 instructions. That prefix is
+- **scored_0051** (and 0218, 0729, 0982, 0094): the first target appears only after 102–244 instructions. That prefix is
   a hub of radix values: 1, 2, 4, 8, 16, 32, then products of starts and dozens of `x·k ± y` partials at 20–48 bits.
   Afterwards each target costs 7–39 more instructions, in runs like `+32 +32 +32 +32 *37 −32 +32 *46 …`: additive
-  walks at mid size followed by a small-multiplier step. Public uses squarings and 26–34-bit helpers (5–7 per
-  puzzle against 0–1 in v16), then `*58`/`*60` balanced products and a final `±`. It gets 1–4 instructions per
+  walks at mid size followed by a small-multiplier step. Public squares more (2–7 squarings per puzzle
+  against 0–3 in v16), builds many half-size (26–34-bit) helpers, then `*58`/`*60` balanced products and a final `±`. It gets 1–4 instructions per
   target for most of the second half.
 - **scored_0553** (worst ratio, 1.68×, shared, 31 × 44 bits): v16 spends **101 instructions before the first
   target** (a 36-bit one). After that it pays 1–3 per target, as public does. Public reaches its first target (the
@@ -221,3 +238,87 @@ products. That is the same signature as the full set. What the programs do badly
   `x·k` with k ≤ 8 bits (public: 82). That needs an exact private x = t/k, built by its own chain.
 - **No redundant recomputation, no spill, no dead code in any of them.** All 10 peak at 47–48 live values, as do
   the public programs for the same puzzles.
+
+## 3. Levers, ranked by estimated saving
+
+**Excluded by the measurements above.** None of these is worth more than about 1k:
+
+- register handling: 0 spills, and at most 0.3% under LNS with 128 registers;
+- dead code and recomputation: 0;
+- merging the existing pools: no member beats v16 anywhere;
+- more LNS time in the current neighbourhood: −0.37% per extra minute per puzzle on the 16-puzzle sample;
+- per-target re-synthesis of `X·Y ± R` with X, Y, R already in the value set: `value_lns` already covers it with
+  its `b1` / `b2chain` / `b2mitm` regrow (`u = x∘d` with x a pair result, chains and meet in the middle over pair
+  results).
+
+The views in §2 overlap, so the levers below are not additive. Lever 2 is partly inside lever 1.
+
+| Rank | Lever | Ceiling (measured) | Capture assumption | Expected saving |
+|---:|---|---|---|---:|
+| 1 | Balanced-split constructor with shared half-size helpers, for ≥ 30-bit independent, mixed and shared puzzles | 32.4k: the gap in those cells (v16 132.1k against public 101.1k). The shape excess is the same size (`addsub_big` + `mul_small` − `mul_bal` = +34.9k) | New lineage + our LNS reaches 1.15–1.20× public in those cells (now 1.31×). Basis: the public single-run constructor was 146.5k = 1.17× the 124.8k final | **8–14k** |
+| 2 | Hub dissolution: joint destroy of an over-built prefix or hub | Prefix excess: +5.5k net, 7.6k in the 172 puzzles that are ≥ 20 over public. Hub helpers (≥ 5 downstream targets): +18.3k | 30–50% of the 7.6k concentrated part. LNS can't reach it today, because hub helpers are never in a private cone | **2–4k** |
+| 3 | Shared-helper insertion move in LNS: add one new value that turns ≥ 2 targets into `H·X ± small` | Single-use links: 51% against 42% of helpers. Targets finished by a small correction: 1,442 against 3,538 (independent) | Small: public deep-rebuild moves of this kind gave a few hundred on converged programs. Ours are far from converged for this move, so ×3–10 | **1–3k** |
+
+### Lever 1: balanced-split constructor (new lineage, then the existing LNS)
+
+**Why.** Excess in independent, mixed and shared is radix/Horner shape: `x·k` with k ≤ 8 bits (+13.9k) and ± of
+comparable partials (+23.7k). Public builds half-size helpers, balanced products and a final small correction (2.5×
+as many targets finished that way). LNS can't switch shapes (§2.1).
+
+**Sketch.** New policy `src/santa/split_beam.py`, registered in `policies.py`. Per puzzle:
+
+```
+V   = starts + scaffold {1, 2, squares of starts, 2^k by squaring}             # grows as values are made
+order = cheapest-first with 1-step lookahead (own + 0.4·rest), priced by the beam below
+for t in order:
+    beam (width 10–30) over residuals r, starting at r = t, rank = cost + 0.18·log2(r):
+        r ← |r − X·Y|          X ∈ V ∪ P1(V) with bits(X) ∈ [0.35, 0.65]·bits(r),
+                               Y ∈ {⌊r/X⌋, ⌈r/X⌉} looked up in V ∪ P1 ∪ P2 (exact 2-step dictionary,
+                               reuse the mitm_fast numba level sets)
+        r ← |r − d|            d = sorted neighbours of r in V ∪ P1            # final correction
+        terminal: r ∈ V ∪ P1 ∪ P2
+    when no balanced X exists: create H ≈ √r or H ≈ r/X, choosing the H that maximises
+        #{remaining targets t' with |t' − H·X'| < 2^(bits(t')/2) for some X' ∈ V}   # shared half-size helper
+    materialise the chain; add every new value to V (128 virtual registers)
+squeeze into 48 registers (virtual_registers.py), then value_lns.improve for 30 s
+```
+
+**Validate** on the 16-puzzle sample from §2.1 and the worst 10 before a full run. The target is ≤ 1.2× public on
+the independent rows; the scored_0051 class is at 1.45× today.
+
+### Lever 2: hub dissolution (joint destroy in `value_lns`)
+
+**Why.** 172 puzzles carry 7.6k of prefix excess. Examples: scored_0553 spends 101 instructions before its first
+target, against 31 in public; scored_0982 spends 244 against 52. The cut in `value_lns._run` only takes a root plus
+its *private* cone. Hub helpers have many consumers, so they are never removed together with what they feed.
+
+**Sketch.** In `value_lns._run`, add a root mode with probability about 0.1:
+
+1. Pick a helper h created before the first target, with ≥ 3 consumers.
+2. Set R = h ∪ every helper consumer of h ∪ their private cones (cap 30–40).
+3. Set budget = |R non-target| − 1 (plus plateau slack).
+4. Regrow with the existing b0–b3 machinery, but order U so that the targets in R are re-derived first from
+   starts + the scaffold.
+
+**Cheaper variant, outside the numba loop.** For the 172 flagged puzzles, take the first target t1 and run an exact
+`mitm_fast` search for it from the starts alone. Splice that chain in, delete every prefix helper that is no longer
+needed, and let `value_lns.improve` repair the rest for 60 s. Keep the result only when it is shorter.
+
+### Lever 3: shared-helper insertion move
+
+**Why.** Single-use links are 51% of v16 helpers against 42% in public. In public, a new near-target or half-size
+value usually pays for itself over several targets. The current regrow prices one root at a time, so a helper that
+only pays off over two targets is never accepted.
+
+**Sketch.** New move in `value_lns.py`. Over 2–3 targets t_i whose cones are cut together:
+
+1. Enumerate candidate H = round(t_i / X) for X ∈ V with bits(X) ≈ bits(t_i)/2, and H = t_i ± d (a near-target
+   hub).
+2. Keep the H for which the largest number of t_j satisfy `t_j = H·X' ± r`, with X' ∈ V and r ∈ V ∪ P1.
+3. Insert H through `_setnode`, regrow the cut targets against D ∪ {H}, and accept on plateau or better.
+
+The move can also seed lever 1's constructor with H candidates.
+
+**Order of work.** Do lever 2's cheap variant first: half a day, and it gives a direct measurement on 172 puzzles.
+Then lever 1, which is the only lever with a ceiling above 10k. Then lever 3 as an LNS move that also serves
+lever 1's lineages.
