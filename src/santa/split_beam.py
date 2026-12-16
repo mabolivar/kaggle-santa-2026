@@ -292,7 +292,7 @@ def materialise(pool: Pool, steps) -> list:
     return new
 
 
-def construct(puzzle: Puzzle, K: int = 44, width: int = 8, pwidth: int = 2, depth: int = 10,
+def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, depth: int = 10,
               beta: float = 7.0, stats: dict | None = None):
     pool = Pool(puzzle, K)
     rem = set(puzzle.targets) - pool.starts
@@ -336,7 +336,7 @@ def construct(puzzle: Puzzle, K: int = 44, width: int = 8, pwidth: int = 2, dept
     return pool
 
 
-def solve(puzzle: Puzzle, K: int = 44, width: int = 8, pwidth: int = 2, depth: int = 10,
+def solve(puzzle: Puzzle, K=(128, 96), width: int = 8, pwidth: int = 2, depth: int = 10,
           beta: float = 7.0, stats: dict | None = None) -> Program:
     Ks = (K,) if isinstance(K, int) else K
     best = None
@@ -352,6 +352,8 @@ def solve(puzzle: Puzzle, K: int = 44, width: int = 8, pwidth: int = 2, depth: i
         check_program(puzzle, prog)
         if best is None or len(prog) < len(best):
             best = prog
+        if info.get("exact_fit"):
+            break                      # narrower pools are only a fallback for a non-exact squeeze
     if best is None:
         raise RuntimeError(f"{puzzle.id}: squeeze failed")
     return best

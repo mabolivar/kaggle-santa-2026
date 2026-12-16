@@ -26,6 +26,7 @@ from .p5_pulse_order import solve as p5_pulse_order
 from .p6_pulse_target import solve as p6_pulse_target
 from .solver import solve as greedy_radix
 from .virtual_registers import vr
+from .split_beam import solve as split_beam, detlns as split_beam_detlns
 
 Policy = Callable[[Puzzle], Program]
 
