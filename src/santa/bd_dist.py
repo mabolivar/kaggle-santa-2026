@@ -352,6 +352,29 @@ def beam_backward(p, theta, cap, xw=0.5, width=5, branch=3, w=1.0, score="tie",
     return out
 
 
+def run_beam(p, H, b, top=3):
+    """Beam setting b = (theta, cap, xw, width, branch, w, score, ctg): shortest completed
+    program of the `top` best terminals; if none completes (register overflow at a
+    high cap), retry with cap - 2 down to 38. Returns None if nothing works."""
+    th, cap, xw, width, branch, w, sc, ctg = b
+    while True:
+        best = None
+        try:
+            res = beam_backward(p, th, cap, xw, width, branch, w, sc, H, ctg=ctg, top=top)
+        except (AssertionError, RuntimeError, KeyError, ValueError, RecursionError):
+            res = []
+        for _, D, f in res:
+            try:
+                prog = complete(p, D, f)
+            except (AssertionError, RuntimeError, KeyError, ValueError, RecursionError):
+                continue
+            if best is None or len(prog) < len(best):
+                best = prog
+        if best is not None or cap <= 38:
+            return best
+        cap -= 2
+
+
 # greedy configurations (theta, cap, xw, look, score)
 H_CONFIGS = [(4, 40, 0.25, 5, "ratio"), (4, 42, 0.5, 5, "ratio"), (6, 40, 0.5, 2, "ratio"),
              (8, 38, 1.0, 1, "ratio"), (4, 40, 0.5, 5, "add"), (6, 40, 0.5, 2, "add")]

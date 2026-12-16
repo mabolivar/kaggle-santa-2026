@@ -1,6 +1,6 @@
 # Backward distance-to-starts oracle (`bd_dist`)
 
-**Status (2026-12-16):** calibration done; integrating h into the backward demand search (`src/santa/bd_dist.py`).
+**Status (2026-12-16):** calibration and tuning done; warm-up evaluation (`practice[::4]`) running.
 
 ## 1. The oracle (`src/santa/distance_oracle.py`)
 
@@ -66,6 +66,62 @@ Raw h underestimates the Planner by 5 to 12 instructions, which is expected: the
 never pays for register pressure or for digits that collide. Only 7–22% of values have h above the truth.
 The signal is modest: h adds rank information that bit length lacks, but not much.
 
+## 3. Integration (`src/santa/bd_dist.py`) and tuning on the calibration puzzles
+
+All tuning used only the 16 non-tiny calibration puzzles (`practice[2::4]`, 4 per family). `bd_dist.backward` is a
+copy of `bd_mitm.backward`; with `score="phi"` it reproduces `bd_mitm` exactly (checked on 6 puzzles).
+
+### 3.1 h as the greedy ranking (one backward config, completed by `bd_mitm.complete`; total over 16 puzzles)
+
+| config (θ, cap, xw, look) | φ (original) | `tie` (φ, h breaks ties) | `hclip` max(0, h−τ) | `ratio` (h(v) − Σh(fresh))/cost | `add` |
+|---|---:|---:|---:|---:|---:|
+| (6, 40, .5, 2) | 4,171 | 4,259 | worse on all 3 finished puzzles (+20–40%) | worse (+25%, one outlier ×5) | worse on 6/6 in a smoke test |
+| (4, 40, .25, 5) | 4,140 | 4,070 | | | |
+| (8, 38, 1, 1) | 4,597 | 4,418 | | | |
+
+Replacing φ by h in the greedy score is clearly worse (`hclip`, `ratio`, `add`), and also 50–100× slower. The reason:
+h is nearly *consistent* along its own radix path, so "h progress per instruction" is ≈ 1 for every sensible
+reduction and the score stops discriminating; bit progress, which rewards dividing by a big existing demand, is
+the better greedy signal. Using h only to break φ ties (`tie`) is a wash: −1.2% in total, ±5% per config/puzzle.
+
+### 3.2 h as the cost-to-go of a backward beam (A*-style f = g + w·H(D))
+
+Beam over demand sets: children = the 3 best φ-scored reductions of the largest demand; f = g + w·H(D), g = backward
+instructions so far, H(D) = Σ_d h(d | starts + smaller demands) (radices that are demands are paid once). States
+deduplicated by D; the 3 best terminals are completed. Control `bits`: the same beam with H replaced by
+Σ (κ·bits(d) + c0), the per-puzzle straight-line fit of h against bit length (same scale, no oracle).
+Greedy reference with the same base config (4, 40, .25, 5): 4,140.
+
+| beam (θ, cap, xw, width, branch) | ctg | w | total | vs greedy | time (16 puzzles) |
+|---|---|---:|---:|---:|---:|
+| (4, 40, .25, 5, 3) | bits | 0.5 | 4,007 | −3.2% | 2 s |
+| (4, 40, .25, 5, 3) | h | 0.35 | 3,984 | −3.8% | 41 s |
+| (4, 40, .25, 5, 3) | h | **0.5** | **3,958** | −4.4% | 37 s |
+| (4, 40, .25, 5, 3) | h | 0.7 | 4,042 | −2.4% | 35 s |
+| (4, 40, .25, 5, 3) | h | 1.0 | 4,040 | −2.4% | |
+| (4, 40, .25, 5, 3) | h | 2.0 | 4,103 | −0.9% | |
+| (4, 40, .25, **10**, 3) | h | 0.5 | **3,928** | −5.1% | 69 s |
+| (4, 40, .25, 5, **5**) | h | 0.5 | 3,997 | −3.5% | 59 s |
+| (4, 40, .25, 5, 3), `tie` expansion | h | 0.5 | 3,983 | −3.8% | 37 s |
+| (6, 40, .5, 5, 3) | h | 0.5 | 4,124 | −0.4% | 36 s |
+| (4, 44, .5, 5, 3) | h | 0.5 | best on shared (217/224/200 vs ≈250/240/220) but the replay overflows the 48 registers on 6/16 | | 38 s |
+
+The beam itself is most of the gain (−3.2% with the bits control). h as cost-to-go adds a further ≈1.2%
+(3,958 vs 4,007 at w = 0.5), at about 20× the time. The cap-44 beam now retries at cap 42, 40, 38 when the replay overflows.
+
+### 3.3 Shared-replacement scoring (coordinator's extra task), greedy, same 16 puzzles
+
+`score="share"`: φ score plus β·Σ_{fresh x} gain(x)/den with gain(x) = Σ over the 8 largest other demands of
+max(0, h(d | A) − h(d | A ∪ {x})), evaluated for the top-8 candidates. `helpers=True` also offers radices x that are not
+demands: a − b, a // b, a // b + 1 for the 8 largest pool values (priced h(x | pool), = 1 for a difference of two demands).
+
+| config | φ | β=0 + helpers | β=1, no helpers | β=1 + helpers | β=3 + helpers |
+|---|---:|---:|---:|---:|---:|
+| (4, 40, .25, 5) | 4,140 | 4,135 | 4,070 | 4,077 | 4,277 |
+| (6, 40, .5, 2) | 4,171 | 4,179 | 4,196 | 4,229 | 4,312 |
+
+Neutral within noise (−1.7% / +1.4%). Non-demand helpers are rarely picked and do not help. Large β hurts.
+
 ## Next step
-Use h as the ranking and cost-to-go in a copy of `bd_mitm.backward` (`src/santa/bd_dist.py`), first tuned on
-calibration puzzles only, then evaluated on the warm-up subset `practice[::4]`.
+Warm-up evaluation on `practice[::4]` (log: `/tmp/claude-0/s/919499637705/scratchpad/dist/eval_warm.log`):
+bd_search (c13), h-beams (width 10 at cap 40; cap 44), bits-control beams, share greedy, and their minima.
