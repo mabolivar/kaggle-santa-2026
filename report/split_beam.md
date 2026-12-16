@@ -93,8 +93,22 @@ r_k are close in size because the product only cleared a few bits).
 | [40, 50) | 8 | 1,579 | 1,557 | 1,499 (−5.1%) | 7/8 |
 | [50, 70) | 14 | 4,606 | 4,017 | 3,940 (−14.5%) | 14/14 |
 
-The gain grows with target size. All 6 losses are in the 30–40-bit bin (worst: scored_0436 153 against 122,
-scored_0534 150 against 133). Below about 40 bits the v16 lineage is still better. A per-puzzle min keeps both.
+The gain grows with target size. Of the 6 losses, 5 are in the 30–40-bit bin and 1 is scored_0436 (40–50 bits,
+153 against 122). Below about 40 bits the v16 lineage is still mostly better. A per-puzzle min keeps both.
+
+**Unbiased projection.** 11 of the 30 puzzles are the hand-picked worst-excess IDs, 10 of them in [50, 70), so the
+−10% above overstates the gain. The 19 random puzzles alone, as per-puzzle min(split_beam + 30 s LNS, v16) against
+v16:
+
+| bin | random n | v16 | split_beam raw | min(+LNS, v16) | change | puzzles in set | v16 there | projected |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [30, 40) | 8 | 1,276 | 1,327 | 1,254 | −1.7% | 287 | 47,109 | −0.8k |
+| [40, 50) | 7 | 1,375 | 1,354 | 1,274 | −7.3% | 232 | 49,933 | −3.7k |
+| [50, 70) | 4 | 1,068 | 979 | 969 | −9.3% | 115 | 35,308 | −3.3k |
+| **≥ 30 bits** | 19 | | | | | 634 | 132,350 | **≈ −7.8k (−5.9%)** |
+
+Reweighting by bin size projects about **−7.8k on the 160,885 total**. That is inside the 7–12k estimate of
+gap_analysis lever 1, but it rests on 19 puzzles (4 in the top bin), so treat it as ±3k.
 
 ## Learned cost-to-go (`ctg="learned"`)
 
@@ -145,8 +159,27 @@ bits (W/L 15/15) and +LNS is +0.7% (12/17). The shipped `split_beam_ctg.json` is
 `ctg="bits"` as the default. The learned variant stays selectable (`split_beam_learned`) and is only useful as an
 extra lineage.
 
-## Full run (not started here)
+## Full run
 
-On 1 CPU the full ≥ 30-bit run (634 puzzles) takes over 2 h: about 14 s per puzzle raw, about 44 s with 30 s of
-LNS. So it is left as a command (`scripts/run_split_beam.py`, resumable, per-shard logs, merge step). A smoke test
-on 3 puzzles wrote a verified partial CSV and the per-puzzle min summary.
+`scripts/run_split_beam.py` is resumable, keeps per-shard logs, has a merge step and a per-puzzle alarm (300 s).
+Timings were taken under machine load of about 4:
+
+| run | per puzzle | 634 puzzles on 1 CPU | on 2 CPUs | on 4 CPUs |
+|---|---:|---:|---:|---:|
+| raw | about 14 s | about 2.5 h | about 1.2 h | about 40 min |
+| `--lns 30` | about 44 s | about 7.7 h | about 3.9 h | about 2 h |
+
+The coordinator started the `--lns 30` run in 4 shards (`--shard k/4 --out submissions/split_beam_s{k}.csv`).
+Merge it with `python scripts/run_split_beam.py --merge 'submissions/split_beam_s*.csv.jsonl' --out
+submissions/split_beam.csv`.
+
+## Not done / next
+
+- **The shared-helper step is not implemented.** The task asked for "create a new helper H that serves the most
+  remaining targets". Here the `q` split recurses on a private Y, and sharing happens only through the pool.
+  `addsub_big` is still the largest shape class (residual-chain partial sums).
+  - Next: when no product clears enough bits, pick H ≈ r/X with X ∈ V by how many remaining targets t′ get a
+    residual < 2^(bits(t′)/2) against H · M.
+- **Wider exact fit.** K = 128 is the best pool size. The limit is the squeeze (3/30 non-exact). A pool eviction
+  that is aware of liveness could allow larger K.
+- **30–40-bit puzzles.** split_beam alone is mostly worse there. The per-puzzle min handles this.
