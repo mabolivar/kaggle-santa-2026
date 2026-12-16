@@ -130,6 +130,7 @@ class _CG:
         self.colset: list[set] = [set() for _ in self.roots]
         self.pos_list = []
         self.prog_vals = []
+        self.lifted = []
         # pool
         for prog in programs:
             defs, pos = lift(puzzle, prog)
@@ -142,12 +143,22 @@ class _CG:
                 self._add_rec(v, _OPC.index(op), a, b)
             self.prog_vals.append(order)
             self._add_cones({v: defs[v] for v in order}, order)
+            self.lifted.append(({v: defs[v] for v in order}, order, pos))
         self.n_seed_vals = len(self.vals)
         self.best_prog = list(programs[0])
         defs, pos = lift(puzzle, self.best_prog)
         order = closure(defs, self.roots, self.starts, pos)
         self.inc = {v: defs[v] for v in order}
         self.inc_order = order
+        # (a') re-emit every lifted program: lifting drops dead code and duplicate values
+        for d, o, ps in sorted(self.lifted, key=lambda x: len(x[1])):
+            if len(o) >= len(self.best_prog):
+                break
+            prog = realise(puzzle, d, [ps])
+            if prog is not None:
+                self.best_prog, self.inc, self.inc_order = prog, d, o
+                break
+        stats["reemit"] = len(self.best_prog)
         self.PI = None
         self.mu = None
         self.z_rmp = None
@@ -670,7 +681,7 @@ def _run(puzzle, pool, time_limit, mode, st, ip_share=0.3):
             sol = cg.decode(chosen)
             if sol and cg.adopt(sol):
                 tr.append((round(time.time() - t0, 1), "ip", len(cg.best_prog)))
-    cg.cg(time.time() + 5.0)
+    cg.solve_lp()
     st["z_rmp"] = cg.z_rmp
     st["L_H"], st["L_glob"] = cg.bounds()
     st["cols"] = sum(len(c) for c in cg.cols)
