@@ -18,13 +18,15 @@ mul(q)   = 0 if q == 1 else R_a(q) + 1
 ```
 
 computed as a carry DP over floor(v/a^i) and floor(v/a^i)+1 (numba, int64). Digits are priced by the exact table,
-else by H0 / a nested shallow h0 over the small radices (untabled small digit = 3). Exact division by an available
-divisor is the zero-digit case. Radix 2 with digits 1 is the binary method. Cost: about 70 µs per value with
-40 available values, plus about 0.2 s numba warm-up per process (cached on disk).
+else by H0 (digits below the table size, up to 2^17); a larger digit d is priced κ·log2(d) + c0, a per-puzzle straight-line
+fit of the shallow h0 (radices = small radices, untabled small digit = 3) on 160 log-uniform samples. Radices are
+tried largest first and skipped when (levels − 1) already reaches the best cost found. Exact division by an available
+divisor is the zero-digit case. Radix 2 with digits 1 is the binary method. Cost: about 45 µs per value with
+30 available values (5 ms for the ≈100 values of one reduction step), plus about 0.2 s numba warm-up per process (cached on disk).
 
 **h is a heuristic, not a lower bound.** Squaring (x·x), reuse of shared intermediates and combinations of two
 large values can all make the true distance shorter than any radix expansion (example: from {1}, h(2^40+1) = 41,
-but squaring reaches it in 7). It is not an upper bound either, because digits are priced from the starts only
+but squaring reaches it in 8: 2, then six multiplications to 2^40, then +1). It is not an upper bound either, because digits are priced from the starts only
 and the untabled-digit price 3 is a guess.
 
 ## 2. Calibration (20 practice puzzles, `practice[2::4]`, 4 per family; disjoint from the warm-up subset and the `SEARCH_CONFIGS` tuning set)
@@ -46,7 +48,7 @@ instruction scale.
 ### B: targets, starts + all smaller targets available (n=251, mean true cost 20.1)
 | estimator | pooled Pearson | per-puzzle Spearman | per-puzzle Kendall | MAE raw | bias | MAE after affine fit | share est > true |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| h | 0.868 | 0.438 | 0.376 | 5.56 | -4.65 | 4.76 | 0.22 |
+| h | 0.866 | 0.449 | 0.370 | 5.28 | -4.05 | 4.87 | 0.27 |
 | phi | 0.879 | 0.395 | 0.318 | 14.79 | +14.61 | 4.58 | 0.96 |
 | 0.18log2 | 0.875 | 0.386 | 0.304 | 13.02 | -12.91 | 4.64 | 0.03 |
 | bits | 0.876 | 0.395 | 0.318 | 20.54 | +20.54 | 4.63 | 0.99 |
@@ -54,13 +56,12 @@ instruction scale.
 ### C: fresh q/r values priced by backward search, from the starts (n=1920, mean true cost 15.9)
 | estimator | pooled Pearson | per-puzzle Spearman | per-puzzle Kendall | MAE raw | bias | MAE after affine fit | share est > true |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| h | 0.865 | 0.946 | 0.846 | 5.64 | -5.45 | 4.69 | 0.07 |
+| h | 0.865 | 0.946 | 0.846 | 5.65 | -5.45 | 4.69 | 0.07 |
 | phi | 0.867 | 0.930 | 0.811 | 4.97 | -1.57 | 5.03 | 0.38 |
 | 0.18log2 | 0.866 | 0.930 | 0.797 | 12.37 | -12.37 | 5.06 | 0.00 |
 | bits | 0.866 | 0.930 | 0.811 | 6.97 | +4.41 | 5.05 | 0.80 |
-
 **Reading.** h agrees with the truth a little better than bit length on *rank within a puzzle*:
-Kendall 0.85 vs 0.81 on the fresh q/r values that the backward search actually prices (C), and Spearman 0.44 vs 0.40 for
+Kendall 0.85 vs 0.81 on the fresh q/r values that the backward search actually prices (C), and Spearman 0.45 vs 0.40 for
 targets mid-solve (B). On the *scale across puzzles* (pooled Pearson, MAE after an affine fit) it is no better than bits.
 Raw h underestimates the Planner by 5 to 12 instructions, which is expected: the Planner is an upper bound, and h
 never pays for register pressure or for digits that collide. Only 7–22% of values have h above the truth.
@@ -75,7 +76,7 @@ copy of `bd_mitm.backward`; with `score="phi"` it reproduces `bd_mitm` exactly (
 
 | config (θ, cap, xw, look) | φ (original) | `tie` (φ, h breaks ties) | `hclip` max(0, h−τ) | `ratio` (h(v) − Σh(fresh))/cost | `add` |
 |---|---:|---:|---:|---:|---:|
-| (6, 40, .5, 2) | 4,171 | 4,259 | worse on all 3 finished puzzles (+20–40%) | worse (+25%, one outlier ×5) | worse on 6/6 in a smoke test |
+| (6, 40, .5, 2) | 4,171 | 4,259 | worse on all 3 puzzles run (+3% to +40%; run stopped, too slow) | worse on 3 independent puzzles; on a 6-puzzle smoke test +3–10%, better on 1 | worse on 5/6 in the smoke test |
 | (4, 40, .25, 5) | 4,140 | 4,070 | | | |
 | (8, 38, 1, 1) | 4,597 | 4,418 | | | |
 
@@ -121,6 +122,16 @@ demands: a − b, a // b, a // b + 1 for the 8 largest pool values (priced h(x |
 | (6, 40, .5, 2) | 4,171 | 4,179 | 4,196 | 4,229 | 4,312 |
 
 Neutral within noise (−1.7% / +1.4%). Non-demand helpers are rarely picked and do not help. Large β hurts.
+The helper candidates tested were differences a − b and quotients a // b, a // b + 1 of the 8 largest pool values,
+priced by h. No gcd-like candidates were tried (gcds of large random demands are almost always tiny).
+
+The literal ranking asked for, `cost + Σ h(fresh) − h(v) − β·gain` (form="add"), was also run on the first 6 calibration
+puzzles with (4, 40, .25, 5). β = 0 + helpers gave 540/377/496/472/390/243 against φ 420/305/423/401/351/217, and β = 1 had
+pathological cases (950, 1,883). It is 10–40% worse, for the same reason as the additive h score in 3.1, so it was stopped.
+
+Matched baseline: the share greedy uses one config, so it should be compared with the single φ config (4, 40, .25, 5),
+not with the 13-config bd_search. Share vs single φ: warm-up 10,305 vs 10,378 (−0.7%); scored 37,775 vs 37,949
+(−0.5%, 199 puzzles, φ overflowed the registers on scored_0776).
 
 ## 4. Warm-up subset: 50 practice puzzles `practice[::4]`
 
@@ -171,7 +182,8 @@ bd_search is taken from `submissions/bd_search.csv`. Every program passed `check
 Per puzzle, the better h-beam beats the better bits-beam on 89 and loses on 88: a tie.
 bd_search alone is never shorter than v12 on these puzzles. All four beams together are shorter than v12 on 14 puzzles.
 
-Helpers (computed non-target values) per target / share used exactly once: bd_search 6.15 / 59.0%,
+Helpers (computed non-target values; uses counted per produced instance) per target / share used exactly once.
+This definition differs from the one behind the coordinator's 5.7 / 63% figure, so compare only within this table: bd_search 6.15 / 59.0%,
 share greedy 6.41 / 58.2%, h-beam w10 6.17 / 57.6%, v12 5.52 / 57.7%. The shared-replacement score does not reduce
 helper count or single use.
 
@@ -184,8 +196,8 @@ helper count or single use.
    instruction" does not discriminate between reductions. φ's bit progress is the better greedy signal.
 3. **The backward beam (width 5–10, f = g + 0.5·H(D)) is the real gain.** It adds −2.9% to bd_search on the scored
    subset and −3.2% on the warm-up. The h and bits cost-to-go tie out of sample (89 vs 88 puzzle wins), and the bits version is 20× cheaper.
-4. **Shared-replacement scoring** (gain(x) = Σ_d max(0, h(d|A) − h(d|A∪x)), with non-demand helpers a−b, a//b): neutral to
-   worse alone (+3.5%). It does not change helper statistics and adds only −5 instructions on top of `bd_dist` against v12.
+4. **Shared-replacement scoring** (gain(x) = Σ_d max(0, h(d|A) − h(d|A∪x)), with non-demand helpers a−b, a//b): −0.5%
+   against its matched single φ config (+3.5% against the 13-config bd_search). It does not change helper statistics and adds only −5 instructions on top of `bd_dist` against v12.
 5. **Against v12** `bd_dist` improves 14 of 200 puzzles, by −112 instructions (−0.33%), so roughly
    −550 on the full 1000. That is small, but positive and cheap. Recommendation: run `bd_beam_bits` (≈ 1.5 s/puzzle) or `bd_dist`
    (≈ 10 s/puzzle) on all 1000 puzzles and merge the per-puzzle minimum into v12. The beam is also a better
@@ -194,3 +206,8 @@ helper count or single use.
 
 Files: `src/santa/distance_oracle.py`, `src/santa/bd_dist.py`; programs from this run:
 `/tmp/claude-0/s/919499637705/scratchpad/dist/bd_dist_scored.csv` (best of c13, h-beams, share per puzzle); logs in the same folder.
+
+## Next step
+For the coordinator: run `bd_dist` on all 1000 puzzles (`--timeout 30` or more; ≈ 10 s/puzzle in one process, ≈ 3 h).
+For a quick pass, run `bd_beam_bits` (≈ 1.5 s/puzzle, ≈ 25 min) instead. Then merge the per-puzzle minimum with v12. Expected gain ≈ −550.
+`bd_dist` includes `bd_beam_bits`, so only one of them needs to run. No further work on h or on shared-replacement scoring is planned.
