@@ -116,15 +116,19 @@ def main():
     t0 = time.time()
     out = dict(base)
     n_err = 0
+    done_before = done_after = 0
     init = (_init_worker, (puzzles[0], base[puzzles[0].id])) if a.method != "pr" else (None, ())
     with Pool(a.workers, initializer=init[0], initargs=init[1]) as pool:
         for i, (pid, prog, errors) in enumerate(pool.imap_unordered(_work, jobs), 1):
+            done_before += len(base[pid])
+            done_after += len(prog)
             out[pid] = prog
             if errors:
                 n_err += 1
                 print(f"{pid}: {'; '.join(errors)}", flush=True)
             if i % 50 == 0:
-                print(f"{i}/{len(jobs)} {time.time() - t0:.0f}s", flush=True)
+                print(f"{i}/{len(jobs)} {time.time() - t0:.0f}s  done so far: {done_before} -> {done_after} "
+                      f"({100 * (done_after - done_before) / done_before:+.2f}%)", flush=True)
     before = sum(len(base[p.id]) for p in sel)
     after = sum(len(out[p.id]) for p in sel)
     print(f"selected puzzles: {before} -> {after} ({after - before:+d}); puzzles with errors: {n_err}")
