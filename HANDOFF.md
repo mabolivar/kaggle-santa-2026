@@ -56,7 +56,7 @@ python scripts/merge_min.py /tmp/check.csv submissions/v18.csv            # re-v
 | `report/direction_review.md` | Expert review: remaining gap is in the *basis* (which shared helpers exist); per-target moves exhausted; ≥ 20% unlikely with current direction alone |
 | `report/oracle_tests.md` | Witness-based behavioural test set for oracles: new oracle misses squaring and balanced splits from sparse pools |
 | `report/split_beam_lookahead.md` | Look-ahead across targets: neutral (−0.32%), likely because the pricing oracle is weak |
-| `report/split_beam_portfolio.md` | (in progress at handoff) settings portfolio of split_beam |
+| `report/split_beam_portfolio.md` | Settings portfolio: −3.0% raw (min of 10) vs default; 3 settings chosen, full run not yet done |
 | `report/dagger.md` | DAgger imitation learning: π7 −3.2% vs π4 after LNS; paused until a better teacher (split_beam cost) exists |
 | `report/hub_fix.md` | Shortening the prefix before the first target: negative; big shared bases are good |
 | `report/column_generation.md` | Dantzig–Wolfe by target: −0.12%, not worth a full run |
@@ -69,8 +69,18 @@ python scripts/merge_min.py /tmp/check.csv submissions/v18.csv            # re-v
    `scripts/oracle_tests.py`): add E1∘E1 products/squares, charge a repeated factor once, seed squaring ladders
    (s², s⁴, s⁸ …), use h or min(h, bits/β) for the leftover, allow recursive split earlier when the pool is sparse.
 2. **Retry look-ahead across targets** once the oracle prices other targets well (public got −2.8% from it).
-3. **split_beam settings portfolio** (interim: min over 9 settings −2.6% raw on the 30 puzzles; greedy 3 settings
-   −2.2%). If confirmed, full run of 3–4 settings on the ≥ 30-bit puzzles (~8 CPU-h each with 30 s LNS).
+3. **split_beam settings portfolio — ready to run** (`report/split_beam_portfolio.md`): min over 10 raw runs
+   −3.0% vs default on 30 hard puzzles; chosen extra settings `learned`, `w16_p4`, `K112_b5` (≈ −2.8% raw;
+   expect ≈ −1% to −2% vs v18 after LNS, i.e. ≈ −1.3k to −2.6k). About 10–15 CPU-h raw for 634 puzzles:
+   ```
+   export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1   # one process per shard k = 0..3
+   python scripts/run_split_beam.py --lns 0 --ctg learned --shard $k/4 --out submissions/sb_learned_s$k.csv
+   python scripts/run_split_beam.py --lns 0 --kw 'width=16,pwidth=4' --shard $k/4 --out submissions/sb_w16_s$k.csv
+   python scripts/run_split_beam.py --lns 0 --kw 'K=(112,96),beta=5.0' --shard $k/4 --out submissions/sb_k112_s$k.csv
+   python scripts/run_split_beam.py --merge 'submissions/sb_learned_s*.csv.jsonl' --out submissions/sb_learned.csv  # etc.
+   ```
+   Then per-puzzle min against v18 (`scripts/merge_min.py`), 30 s LNS on the puzzles that changed
+   (`scripts/improve.py --ids ...`), merge again, verify, submit if < 152,146.
 4. **Multi-target ruin & recreate** with split_beam as repair (3–6 targets jointly); 1–4% expected.
 5. **Deliberate shared helpers** in split_beam (choose a helper by how many remaining targets it brings within
    half their bits).
