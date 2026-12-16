@@ -44,6 +44,24 @@ class _Deadline(Exception):
     pass
 
 
+def _consistent(node) -> bool:
+    """Every value in the DAG has one definition (Machine.emit_tree needs this)."""
+    seen: dict[int, object] = {}
+    stack = [node]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, int):
+            continue
+        old = seen.get(n[3])
+        if old is not None:
+            if old is not n and old != n:
+                return False
+            continue
+        seen[n[3]] = n
+        stack += [n[1], n[2]]
+    return True
+
+
 def _anchor_plan(planner: Planner, t: int, lo, hi):
     """Bracket plans t = hi - d and t = lo + d (d planned by the Planner search)."""
     out = []
@@ -57,7 +75,9 @@ def _anchor_plan(planner: Planner, t: int, lo, hi):
             sub = planner.plan(d)
         except RecursionError:
             continue
-        out.append((op, a, sub, t))
+        node = (op, a, sub, t)
+        if _consistent(node):
+            out.append(node)
     return out
 
 
