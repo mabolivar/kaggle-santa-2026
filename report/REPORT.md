@@ -73,6 +73,7 @@ register range, defined sources, positivity, exact division and the value limit.
 | 11 | 2026-12-15 | v10 post-optimised with path relinking + ruin-and-recreate descent (`path_relinking.py`, `scripts/improve.py`, pool = v10, mitm_fast, bd_search, v8, v7; 10 s/puzzle) | — | **179,884** (6.69×) | **179,884** (ref 59938814) | −4.4% over v10; almost all from the R&R descent (see [path_relinking.md](path_relinking.md)) |
 | 12 | 2026-12-16 | v11 + second PR pass (179,507) + forward policies planned with 128 virtual registers and squeezed into 48 (`learned_v2_vr128`, `v2_vr128`; idea from public notebooks, [public_notebooks.md](public_notebooks.md)) | — | **177,150** (6.59×) | **177,150** (ref 59942839) | learned_v2_vr128 alone 182,171 (best single policy; plain learned_v2 was 221,699) |
 | 13 | 2026-12-16 | v12 post-optimised by `scripts/improve.py --method both` (path relinking, then value-set LNS with plateau moves; pool = v12, vr128, star_match, mitm_fast, bd_search; 20 s/puzzle, 3 workers) | — | **166,620** (6.19×) | **166,620** (ref 59946837) | −5.9% over v12, 0 errors |
+| 14 | 2026-12-16 | v13 + `detlns_learned_vr128` (learned_v2 with 128 virtual registers, then 30 s value-set LNS, all puzzles; alone 171,005) + `bd_beam_bits` (backward beam, alone 190,954) | — | **165,638** (6.16×) | **165,638** (ref 59952970) | detlns shorter than v13 on 309 puzzles |
 
 ## 5. Observations / error analysis
 
