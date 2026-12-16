@@ -1,6 +1,6 @@
 # DAgger (cost-sensitive, AggreVaTe-style) for the learned_v2 candidate ranker
 
-**Status (2026-12-16 04:30 UTC):** round 1 validated (best −1.9% on validation); round-1 data collection with π2 is running.
+**Status (2026-12-16 05:00 UTC):** rounds 1 and 2 validated (−1.9% and −1.8% on validation); round-2 data collection with π3 is running.
 
 Code: `src/santa/dagger.py` (new). Weights: `src/santa/dagger_weights.json`.
 Scripts, logs and data: `/tmp/claude-0/s/919499637705/scratchpad/dagger/`
@@ -97,6 +97,17 @@ Baseline π1 = `learned_v2_vr128`: **9,269** (200 s on 1 core). Wins and losses 
 - The scale of the residual matters: α = 1 is neutral, α = 0.5 is best.
 - Letting the learned term act on the in-beam selection at long-horizon nodes adds another −0.4%. The expert check gained by changing selection, so this is expected.
 - π2, used for the round-1 data collection, is r1B at α = 0.5, μ = 0, chosen before the μ result was in.
+**Round 2: π3 trained on D0 ∪ D1 (B only, λ = 0.3)**
+
+D1 was collected with π2 on 30 other training puzzles: A 224, B 208 decisions (206 with spread). A and B again disagree: 39 agree, 42 disagree, 11 tie.
+
+| variant | α | μ | gate | total | Δ | W/L |
+|---|---:|---:|---:|---:|---:|---:|
+| r2B (29 of the 30 D1 puzzles) | 0.5 | 0 | 0 | 9,099 | **−1.83%** | 30/15 |
+| r2B (29 of the 30 D1 puzzles) | 0.5 | 0.5 | 4 | 9,116 | −1.65% | 31/13 |
+
+π3 (`pi3` in the weights file) is the same fit on all 30 D1 puzzles. The weights barely moved: for example, `share` went from 0.956 to 0.962.
+
 - On the effect size: the noise floor from witness order is about ±0.5%. A gain of −1.5% to −1.9% with 27–32 wins against 14–16 losses is beyond that, though n = 50 puzzles.
 
 ## 5. Final test (30 scored puzzles)
