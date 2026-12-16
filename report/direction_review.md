@@ -180,11 +180,11 @@ replaced by a random integer of the same bit length). Per target:
 | group | targets | mean bits | rel2 | rel3 | gcd | d ≤ 3 | rel2 in null |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | practice independent | 1,307 | 49.9 | 0.9% | 0.0% | 0.2% | 0.0% | 0.8% |
-| practice shared | 1,428 | 36.0 | **53.4%** | 14.5% | 10.1% | 8.0% | 0.1% |
-| practice mixed | 1,356 | 43.2 | **21.2%** | 5.5% | 2.5% | 1.5% | 0.7% |
-| practice multiplicative | 1,161 | 23.3 | 5.2% | 1.6% | 7.7% | 10.8% (null 8.1%) | 0.2% |
+| practice shared | 1,428 | 36.0 | **53.4%** | 14.5% | 10.1% | 8.3% | 0.1% |
+| practice mixed | 1,356 | 43.2 | **21.2%** | 5.5% | 2.5% | 1.6% | 0.7% |
+| practice multiplicative | 1,161 | 23.3 | 5.2% | 1.6% | 7.7% | 11.6% (null 9.2%) | 0.2% |
 | scored, start > 40 (independent) | 6,809 | 46.7 | 0.7% | 0.1% | 0.5% | 0.0% | 0.3% |
-| scored, other | 20,089 | 33.7 | **28.0%** | 8.0% | 7.7% | 7.1% | 0.6% |
+| scored, other | 20,089 | 33.7 | **28.0%** | 8.0% | 7.7% | 7.6% | 0.6% |
 
 Components of the rel2 graph (`cluster2.py`; a component of size s has s − 1 "followers"):
 
