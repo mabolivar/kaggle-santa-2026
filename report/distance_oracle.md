@@ -1,6 +1,6 @@
 # Backward distance-to-starts oracle (`bd_dist`)
 
-**Status (2026-12-16):** warm-up subset done (h does not beat the bits control out of sample); scored subset `puzzles[::5]` running.
+**Status (2026-12-16):** done. The backward beam helps (−2.9% vs bd_search); h does not beat a bits cost-to-go; the v12 gain is small (−0.33%). Policies `bd_dist` and `bd_beam_bits` are registered.
 
 ## 1. The oracle (`src/santa/distance_oracle.py`)
 
@@ -150,6 +150,47 @@ from the beam, not from h: the cheap bits cost-to-go is as good or better (contr
 faster. The 1.2% edge of h seen on the 16 calibration puzzles did not carry over. The shared-replacement score is
 worse alone (+2.2%) and adds only 15 instructions to bd_dist.
 
-## Next step
-Scored subset `puzzles[::5]` (200 puzzles) with the same components, against `bd_search.csv` and `v12.csv`
-(log: `/tmp/claude-0/s/919499637705/scratchpad/dist/eval_scored.log`).
+## 5. Scored subset: 200 puzzles `puzzles[::5]`
+
+Same settings as section 4, single process, 2,216 s (≈ 11 s/puzzle under load). v12 on these puzzles: 33,553.
+bd_search is taken from `submissions/bd_search.csv`. Every program passed `check_program`.
+
+| variant | total | vs bd_search | Σ min(v12, variant) | vs v12 | puzzles shorter than v12 |
+|---|---:|---:|---:|---:|---:|
+| bd_search (= `bd_search.csv`) | 36,799 | +0.0% | 33,553 | +0 | 0 |
+| h-beam w10 alone | 36,890 | +0.2% | 33,484 | -69 | 9 |
+| h-beam cap44 alone | 36,954 | +0.4% | 33,507 | -46 | 7 |
+| bits-beam w10 alone (control) | 37,086 | +0.8% | 33,474 | -79 | 8 |
+| bits-beam cap44 alone (control) | 36,825 | +0.1% | 33,479 | -74 | 8 |
+| share greedy alone | 38,101 | +3.5% | 33,539 | -14 | 3 |
+| min(bd_search, h-beams) | 36,016 | -2.1% | 33,463 | -90 | 12 |
+| min(bd_search, bits-beams) = policy `bd_beam_bits` | 35,962 | -2.3% | 33,468 | -85 | 9 |
+| min(bd_search, all 4 beams) = policy `bd_dist` | 35,728 | -2.9% | 33,441 | -112 | 14 |
+| everything incl. share | 35,699 | -3.0% | 33,436 | -117 | 15 |
+
+Per puzzle, the better h-beam beats the better bits-beam on 89 and loses on 88: a tie.
+bd_search alone is never shorter than v12 on these puzzles. All four beams together are shorter than v12 on 14 puzzles.
+
+Helpers (computed non-target values) per target / share used exactly once: bd_search 6.15 / 59.0%,
+share greedy 6.41 / 58.2%, h-beam w10 6.17 / 57.6%, v12 5.52 / 57.7%. The shared-replacement score does not reduce
+helper count or single use.
+
+## 6. Conclusions and recommendation
+
+1. **h is a usable but weak distance estimate.** It ranks values within a puzzle slightly better than bit length
+   (Kendall 0.85 vs 0.81 on the values the backward search prices), but it is no better on scale.
+   It is neither a lower bound (squaring and shared intermediates beat radix expansions) nor an upper bound.
+2. **As the greedy ranking it hurts.** h is almost consistent along its own radix path, so "h progress per
+   instruction" does not discriminate between reductions. φ's bit progress is the better greedy signal.
+3. **The backward beam (width 5–10, f = g + 0.5·H(D)) is the real gain.** It adds −2.9% to bd_search on the scored
+   subset and −3.2% on the warm-up. The h and bits cost-to-go tie out of sample (89 vs 88 puzzle wins), and the bits version is 20× cheaper.
+4. **Shared-replacement scoring** (gain(x) = Σ_d max(0, h(d|A) − h(d|A∪x)), with non-demand helpers a−b, a//b): neutral to
+   worse alone (+3.5%). It does not change helper statistics and adds only −5 instructions on top of `bd_dist` against v12.
+5. **Against v12** `bd_dist` improves 14 of 200 puzzles, by −112 instructions (−0.33%), so roughly
+   −550 on the full 1000. That is small, but positive and cheap. Recommendation: run `bd_beam_bits` (≈ 1.5 s/puzzle) or `bd_dist`
+   (≈ 10 s/puzzle) on all 1000 puzzles and merge the per-puzzle minimum into v12. The beam is also a better
+   construction to feed the LNS / post-optimisation than greedy bd_search. Do not invest further in h itself.
+   A better use of time is a wider beam with the cheap cost-to-go, and register-feasible caps above 40.
+
+Files: `src/santa/distance_oracle.py`, `src/santa/bd_dist.py`; programs from this run:
+`/tmp/claude-0/s/919499637705/scratchpad/dist/bd_dist_scored.csv` (best of c13, h-beams, share per puzzle); logs in the same folder.

@@ -87,14 +87,28 @@ instructions read that bracket.
 | `ends` | 0.37 | 0.08 | 0.63 | 7.80 | 17.8 | 1 |
 | `learned_v2_vr128` | 0.24 | 0.13 | 0.62 | 5.49 | 7.9 | 26 |
 
-1. **Mid targets almost never reuse the endpoints.** Only 8% of builds read the lower endpoint and 2% the upper.
-   - At the top levels the endpoints are orders of magnitude apart: the median span of a puzzle is 4×10⁶ to 3×10⁷,
-     while the median adjacent ratio is 1.04 to 1.37.
-   - `lo·q + r` is then just a generic radix step, which any held value offers equally well.
-   - `hi − d` needs d ≤ t/2. Explicit `hi − d` / `lo + d` plans ("anchors") never beat the Planner (+36 overall).
-   - Exact division `hi / k` almost never applies.
-   - Endpoints become near neighbours only at the deepest levels, where v2 gets them for free anyway: v2 picks the
-     target that is currently cheapest, typically the one next to a held value.
+1. **Mid targets rarely reuse the endpoints.** Only 8% of builds read the lower endpoint and 2% the upper. There
+   are two causes. Per-target log of `pure` on practice, 1,322 mid builds:
+
+   | Registers | Lower endpoint held | Upper endpoint held | Lower endpoint read | Upper endpoint read |
+   |---|---:|---:|---:|---:|
+   | 48 | 0.31 | 0.33 | 0.07 | 0.02 |
+   | 128 | 0.89 | 0.85 | 0.21 | 0.11 |
+
+   - **(a) LRU eviction.** At 48 registers about two thirds of the endpoints have already been evicted when their
+     midpoint is built. Breadth first separates a midpoint in time from its interval's endpoints, and this is why
+     depth first does better.
+   - **(b) Endpoints are numerically weak operands.** Even when they are held (at 128 registers), only 21% / 11%
+     of mid builds read them.
+     - At the top levels the endpoints are orders of magnitude apart: the median span of a puzzle is 4×10⁶ to
+       3×10⁷, while the median adjacent ratio is 1.04 to 1.37.
+     - `lo·q + r` is then just a generic radix step, which any held value offers equally well.
+     - `hi − d` needs d ≤ t/2.
+     - Explicit `hi − d` / `lo + d` plans ("anchors") were adopted wherever they were locally shorter, yet the total
+       still rose by 36 instructions.
+     - Exact division `hi / k` almost never applies.
+     - Endpoints become near neighbours only at the deepest levels, where v2 gets them for free anyway: v2 picks the
+       target that is currently cheapest, typically the one next to a held value.
 2. **Building the largest target early costs about 6.6 instructions per puzzle** (17.8 against 11.2 when v2 builds
    it near the end, from the values it has accumulated by then). That explains about 23% of the +29 instructions
    per puzzle loss. `ends` pays only this cost and the first few steps (+1.7% overall).
@@ -133,6 +147,32 @@ with `path_relinking.path_relink_pool` in the last 15% of the time; the remainde
 | (i) deterministic `learned_v2_vr128` + 30 s LNS | 5,790 | −4.1% | 26 / 1 |
 | **GRASP, learned, α = 0.2** | **5,778** | **−4.3%** | 26 / 1 |
 
-ALPHA_TABLE
+**Effect of α.** First 15 of the 30 puzzles, learned constructor, 30 s per puzzle; v12 = 3,359 on these puzzles.
+
+| α | Total | Mean randomized construction (sum) | Median starts per puzzle |
+|---|---:|---:|---:|
+| deterministic + LNS (control i) | **3,199** | 3,409 (α = 0) | 1 |
+| 0.05 | 3,220 | 3,455 | 4 |
+| 0.1 | 3,211 | 3,454 | 4 |
+| 0.2 | 3,211 | 3,478 | 4 |
+| 0.3 | 3,241 | 3,539 | 4 |
+
+- Randomized constructions are 1.3–3.8% longer than the deterministic one, and the loss grows with α.
+- At about 5 s per learned vr128 construction plus 2 s of LNS, only about 4 starts fit in 30 s.
+- The diversity does not pay for the LNS time it takes away:
+  - on 30 puzzles GRASP is −0.2% against (i), within noise;
+  - on these 15 puzzles it is +0.4% to +1.3% worse at every α.
+- Elite path relinking almost never improved the best program.
+
+**GRASP verdict.**
+- Almost all of the gain comes from the constructor (`learned_v2` with virtual registers) plus LNS. A one-start
+  construction with LNS (control i) does as well as GRASP.
+- With the plain Planner, GRASP (+1.0%) beats its own control (+1.8%), but both lose to v12.
+- `grasp` is therefore **not registered**. For the time budget, run `learned_v2_vr128` and then
+  `value_lns.improve` (or `scripts/improve.py`) on it. Reconsider GRASP only with a much cheaper constructor, when
+  ≥ 20 starts fit in the budget.
 
 Runs overshoot 30 s by up to about 5 s, because a running construction is not interrupted.
+
+Raw per-puzzle JSONL and the run scripts are in the session scratchpad (`/tmp/claude-0/s/919499637705/scratchpad/`:
+`fixed.jsonl`, `prac2.jsonl`, `scored.jsonl`, `grasp.jsonl`, `alpha.jsonl`). They are not durable.

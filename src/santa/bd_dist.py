@@ -16,8 +16,10 @@ instructions so far, H(D) = Σ_d h(d | starts + smaller demands) (radices that a
 themselves demands are shared, i.e. paid once). States are deduplicated by the
 demand set; the `top` terminal states with the best f are completed.
 
-`solve(puzzle, ...)` returns the shortest verified program over the greedy
-configurations and (optionally) the beam.
+`solve(puzzle, ...)` returns the shortest verified program of bd_search plus the
+beams (h and bits cost-to-go) and, optionally, greedy / shared-replacement runs.
+Measured (report/distance_oracle.md): the beam helps, h as cost-to-go does not beat
+the cheap bits control out of sample; h as the greedy rank is worse than φ.
 """
 from __future__ import annotations
 
@@ -26,9 +28,10 @@ import time
 import numpy as np
 
 from . import bd_mitm
-from .bd_mitm import complete, promise
+from .bd_mitm import complete
 from .distance_oracle import DistanceOracle
 from .io import Program, Puzzle
+from .verify import check_program
 
 
 TIE_EPS = 0.01
@@ -375,74 +378,54 @@ def run_beam(p, H, b, top=3):
         cap -= 2
 
 
-# greedy configurations (theta, cap, xw, look, score)
-H_CONFIGS = [(4, 40, 0.25, 5, "ratio"), (4, 42, 0.5, 5, "ratio"), (6, 40, 0.5, 2, "ratio"),
-             (8, 38, 1.0, 1, "ratio"), (4, 40, 0.5, 5, "add"), (6, 40, 0.5, 2, "add")]
+# greedy h-scored configurations (theta, cap, xw, look, score); not used by default (worse than φ)
+H_CONFIGS = [(4, 40, 0.25, 5, "tie"), (6, 40, 0.5, 2, "tie")]
+# beam settings (theta, cap, xw, width, branch, w, expansion score, cost-to-go), fixed on practice[2::4]
+H_BEAMS = [(4, 40, 0.25, 10, 3, 0.5, "phi", "h"), (4, 44, 0.5, 5, 3, 0.5, "phi", "h")]
+BITS_BEAMS = [(4, 40, 0.25, 10, 3, 0.5, "phi", "bits"), (4, 44, 0.5, 5, 3, 0.5, "phi", "bits")]
+SHARE = [(4, 40, 0.25, 5, {"beta": 1.0, "helpers": True})]
 
 
-def solve(puzzle: Puzzle, time_limit: float = 60.0, configs=None, beam=None, with_phi: bool = False,
+def solve(puzzle: Puzzle, beams=None, greedy=(), share=(), c13: bool = True,
           stats: dict | None = None) -> Program:
-    """Shortest verified program over h-scored greedy configs (+ optional beam runs).
-
-    beam: list of (theta, cap, xw, width, branch, w, score) beam settings.
-    with_phi: also run bd_mitm.SEARCH_CONFIGS (the original φ ranking)."""
+    """Shortest verified program of: bd_search (`bd_mitm` with SEARCH_CONFIGS, if c13),
+    the backward beams `beams` (default H_BEAMS + BITS_BEAMS), greedy h-scored configs
+    `greedy` and shared-replacement greedy configs `share`."""
     t0 = time.perf_counter()
-    deadline = t0 + time_limit
     if stats is None:
         stats = {}
+    if beams is None:
+        beams = H_BEAMS + BITS_BEAMS
+    cands = []
+    if c13:
+        try:
+            cands.append(("c13", bd_mitm.solve(puzzle, configs=bd_mitm.SEARCH_CONFIGS, time_limit=60.0)))
+        except RuntimeError:
+            pass
     H = _H(puzzle)
-    jobs = []
-    seen = set()
-    for cfg in (H_CONFIGS if configs is None else configs):
-        th, cap, xw, lk, sc = cfg
+    for b in beams:
+        prog = run_beam(puzzle, H, b)
+        if prog is not None:
+            cands.append((("beam",) + tuple(b), prog))
+    for th, cap, xw, lk, sc in greedy:
         try:
             D, fwd, _ = backward(puzzle, th, cap, xw, lk, sc, H)
+            cands.append((("g", th, cap, xw, lk, sc), complete(puzzle, D, fwd)))
         except (AssertionError, RuntimeError, KeyError, ValueError, RecursionError):
-            continue
-        key = (frozenset(D), tuple(fwd))
-        if key not in seen:
-            seen.add(key)
-            jobs.append((("g",) + tuple(cfg), D, fwd))
-    if with_phi:
-        for cfg in bd_mitm.SEARCH_CONFIGS:
-            th, cap, jq, xw, lk = cfg
-            try:
-                D, fwd, _ = bd_mitm.backward(puzzle, th, cap, jq, xw, lk)
-            except (AssertionError, RuntimeError, KeyError, ValueError, RecursionError):
-                continue
-            key = (frozenset(D), tuple(fwd))
-            if key not in seen:
-                seen.add(key)
-                jobs.append((("phi",) + tuple(cfg), D, fwd))
-    for bcfg in (beam or []):
-        th, cap, xw, width, branch, w, sc = bcfg
-        if time.perf_counter() > deadline:
-            break
+            pass
+    for th, cap, xw, lk, sp in share:
         try:
-            res = beam_backward(puzzle, th, cap, xw, width, branch, w, sc, H)
+            D, fwd, _ = backward(puzzle, th, cap, xw, lk, "share", H, share=sp)
+            cands.append((("share", th, cap, xw, lk), complete(puzzle, D, fwd)))
         except (AssertionError, RuntimeError, KeyError, ValueError, RecursionError):
-            continue
-        for _, D, fwd in res:
-            key = (frozenset(D), tuple(fwd))
-            if key not in seen:
-                seen.add(key)
-                jobs.append((("b",) + tuple(bcfg), D, fwd))
-    best = None
-    for cfg, D, fwd in jobs:
-        if best is not None and time.perf_counter() > deadline:
-            break
-        try:
-            prog = complete(puzzle, D, fwd)
-        except (AssertionError, RuntimeError, KeyError, ValueError, RecursionError):
-            continue
-        if best is None or len(prog) < len(best):
-            best = prog
-            stats["cfg"] = cfg
-    if best is None:
+            pass
+    if not cands:
         raise RuntimeError(f"{puzzle.id}: no bd_dist configuration succeeded")
+    cfg, best = min(cands, key=lambda c: len(c[1]))
+    check_program(puzzle, best)
+    stats["cfg"] = cfg
     stats["time"] = time.perf_counter() - t0
-    stats["promise"] = None
     return best
 
 
-__all__ = ["backward", "beam_backward", "solve", "set_cost", "promise", "H_CONFIGS"]
+__all__ = ["backward", "beam_backward", "run_beam", "solve", "set_cost", "H_BEAMS", "BITS_BEAMS", "SHARE"]
