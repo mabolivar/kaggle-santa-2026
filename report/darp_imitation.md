@@ -23,9 +23,11 @@ The reasons:
    - In those regimes the exact oracle can simply be *run* at inference time, because it is cheap. Imitating it adds nothing.
    - Where a policy would matter (40–60-bit targets on independent and mixed puzzles), no exact expert exists. `exactness_analysis.md` finds no chain plan of cost ≤ 5 for 15 of 15 independent targets.
 2. **Short-horizon decisions are already ranked almost perfectly** **[measured, §5]**.
-   - On 533 held-out decisions with exact labels, the current Planner `h` already puts the exact-best first step in its beam of 3 in 95.9% of cases.
-   - Every learned ranker, DARP-style included, scores within ±2 points of it.
-   - The gain `learned_v2` gave (−9%) therefore came from *long-horizon* nodes, where no exact labels exist.
+   - On held-out decisions whose exact best cost is 3 (n = 299) or 4 (n = 178), the current Planner `h` keeps a verified-best first step in its beam of 3 in 95.0% and 97.2% of cases.
+   - No learned ranker, DARP-style included, beats that on top-3.
+   - Where the best cost is ≥ 5, the labels stop being informative: 89–94% of every ranker's top-1 picks have residuals that cannot be labelled.
+   - *Inference, not measured:* `learned_v2`'s −9% gain came mostly from these long-horizon nodes.
+   - The test is limited by its ceiling. It shows there is no headroom in the regime we can label. It does not show that DARP loses to a linear ranker in general, and our difference model g is linear, not the paper's network.
 3. **DARP's motivating failure mode is mostly absent.**
    - DARP targets compounding error from covariate shift in continuous control. It does this by smoothing the policy locally over a k-NN graph of expert states.
    - Our "policy" sits inside a search with an exact verifier, a beam and a portfolio. A bad ranking decision costs instructions; it does not drive the system into an unrecoverable state.
@@ -35,7 +37,7 @@ The reasons:
    - `public_notebooks.md` puts about 40k of the 55k gap to the public score in *construction* (wide leaves, virtual registers, dictionary beam) and value-set LNS, not in ranking.
 
 **What is worth taking from the idea:**
-- **DAgger-style relabelling with a slow expert.** The expert is beam 10 / budget 10k, or LNS-improved programs, relabelling states visited by the fast policy. Do this for the *existing* linear ranker in `pair_oracle.py`, trained with a ranking loss.
+- **DAgger-style relabelling with a slow expert that is stronger than the student**, applied to states visited by the fast policy. Candidate experts: beam 10 *with ĥ*, `mitm_fast` level sets, or LNS-improved programs. Beam 10 with hand `h` (dev 6,139) is *not* stronger than `learned_v2` (6,111). **[not verified]** Do this for the *existing* linear ranker in `pair_oracle.py`, trained with a ranking loss.
 - **Retrieval of whole sub-programs** (§4.4). Its value would come from reuse, not from a better policy.
 
 ## 1. Literature
@@ -89,10 +91,10 @@ The full text could not be opened: arxiv.org and huggingface.co do not resolve i
 
 | Decision | Current mechanism | Exact expert available? |
 |---|---|---|
-| First-step decomposition of a node n (`a·q + r`, `a·(q+1) − s`, `a ± d`, dbl, inc) | `Planner.h` / learned ĥ ranks about 100 candidates, beam 3 | Only when all residuals cost ≤ 3 (BudgetTable K = 3). **[measured: about 20k such decisions/h on 1 core]** |
+| First-step decomposition of a node n (`a·q + r`, `a·(q+1) − s`, `a ± d`, dbl, inc) | `Planner.h` / learned ĥ ranks about 40 candidates, beam 3 | Only when all residuals cost ≤ 3 (BudgetTable K = 3). **[measured: about 20k such decisions/h end-to-end on 1 core]** |
 | Which target to build next | cheapest-next pricing (v2), P5 order search | No (M2 is Held–Karp-hard, `exactness_analysis.md` §3.6) |
 | Backward demand step (which u for `v = u·q ± r`) | bd_search heuristics, 13 configs | No |
-| Value-set LNS move (which value to cut, how to regrow) | random cut, exact regrow at ≤ 3 new values | Regrow is already exact at small budget |
+| Value-set LNS move (which value to cut, how to regrow) | random cut; regrow searches ≤ 3 new values (exhaustive at b ≤ 1, sampled at b ≥ 2) | Partly: regrow is exhaustive only at b ≤ 1 |
 | Column-generation pricing | tree-sum heuristic | No; exact pricing is the original problem |
 | Whole puzzle | portfolio + LNS | Only tiny puzzles (limit ≤ 48: BFS, already optimal) |
 
@@ -102,10 +104,10 @@ The full text could not be opened: arxiv.org and huggingface.co do not resolve i
 
 | Source | Optimality | Measured / estimated throughput, 1 core |
 |---|---|---|
-| Node decisions with all residuals ≤ 3 (BudgetTable K = 3), states from `learned_v2` runs | exact within the Planner grammar and the sum-of-children cost model | **[measured]** 674 decisions (25.5k labelled candidates) in 119 s, i.e. about 20k decisions/h, about 770k candidate labels/h; 4 cores give about 4× that |
+| Node decisions with all residuals ≤ 3 (BudgetTable K = 3), states from `learned_v2` runs | exact within the Planner grammar and the sum-of-children cost model | **[measured]** 674 decisions (25.5k labelled candidates) in 119 s end-to-end, including the `learned_v2` runs that generate the states: about 20k decisions/h and 770k candidate labels/h on 1 core. Scaling to 4 cores is untested |
 | Cheapest decomposition of one target given S via MITM level sets F0–F3 (`mitm_fast`) | exact ≤ 4; upper bound at 5–7 | about 0.5–1.3 s/query after a 7–37 s F3 build per state, so about 3–5k labels/h/core **[not verified; from exactness_analysis.md timings]** |
 | Tiny / small-limit puzzles (BFS) | exact | 16 scored tiny puzzles, already optimal; the 32 puzzles with limit ≤ 10⁶ are not solvable by set BFS |
-| Deep-search expert (Planner beam 10 / budget 10k) relabelling every candidate | approximate; −10% vs beam 3 on dev | about 10 s per state → a few hundred states/h/core **[not verified]** |
+| Deep-search expert (beam 10 / budget 10k, **with ĥ**) relabelling every candidate | approximate. Beam 10 with hand `h` is −10% vs v2 but only ties `learned_v2`; beam 10 + ĥ is untested | about 10 s per state → a few hundred states/h/core **[not verified]** |
 | LNS-improved programs (v12 + value_lns) as trajectories | approximate, the strongest available | free: 1,000 programs exist. Decisions are implicit and need reverse-engineering into (state, chosen decomposition) |
 
 **The transfer risk is the key one.**
@@ -113,7 +115,7 @@ The full text could not be opened: arxiv.org and huggingface.co do not resolve i
 - The expensive decisions are the 40–60-bit top-level ones, with costs of 10–20+, and no label exists for them.
 - **DAgger-style relabelling** is the only principled bridge:
   1. Run the current policy.
-  2. At each visited node, score every candidate with the slow expert: beam 10, or MITM where it reaches.
+  2. At each visited node, score every candidate with the slow expert: beam 10 with ĥ, or MITM where it reaches. The expert must be shown to beat the student first.
   3. Add the expert's ranking to the training set and retrain.
   4. Iterate 2–3 times.
 - This is what `pair_oracle.md` §5 already proposes as "learning to rank with beam-10 winners".
@@ -133,7 +135,7 @@ Everything is scale-free; no raw values appear.
   - number of residual children;
   - for each child, its class (in S, in P, other) and, for the "other" class, rel, near and div.
   - These are summed into 19 features (implemented in `evalrank.py: build`).
-- **Difference vector** (DARP's Δ) = z(state, action)_neighbour − z(state, action)_query, in standardised feature space. It is meaningful because every coordinate is relative, so "my residual is 3 bits further from a register value than the neighbour's" carries over across puzzles.
+- **Difference vector** (DARP's Δ) = z(state, action)_query − z(state, action)_neighbour (the sign used in `evalrank.py`), in standardised feature space. It is meaningful because every coordinate is relative, so "my residual is 3 bits further from a register value than the neighbour's" carries over across puzzles.
 
 ### 3.3 Retrieval
 - **Index.** A KD-tree (`scipy.cKDTree`) over standardised (state, action) vectors. Each entry stores its exact cost label.
@@ -142,9 +144,9 @@ Everything is scale-free; no raw values appear.
 - **DARP-lite** prediction = mean_j [y_j + g(Δ_j)], where g is linear and is fitted on cross-puzzle train pairs. A neural g, with Deep Sets aggregation, is the full version.
 
 ### 3.4 Policy integration points, by expected value
-1. **`FastPlanner.h` / candidate ranking in `pair_oracle.py`.** This is a drop-in replacement for ĥ, and the only place with measured headroom (beam 10 is still −10% over beam 3).
+1. **`FastPlanner.h` / candidate ranking in `pair_oracle.py`.** This is a drop-in replacement for ĥ. Headroom is unknown: beam 10 with hand `h` only ties `learned_v2`, and beam 10 + ĥ is untested.
 2. **Backward demand search** (`bd_*`): rank the next u for `v = u·q ± r`. Same features, and it needs its own labels.
-3. **Value-set LNS move proposal** (`value_lns.py`): bias *which value to cut* towards values whose recipe a retrieval model thinks is expensive. This is low-risk because acceptance stays exact, but the kernel is numba at about 10⁴ moves/s, so a model call per move must be tiny.
+3. **Value-set LNS move proposal** (`value_lns.py`): bias *which value to cut* towards values whose recipe a retrieval model thinks is expensive. This is low-risk because acceptance is still checked exactly, but the kernel is numba at about 10⁴ moves/s, so a model call per move must be tiny.
 4. **Column-generation pricing**: not recommended. `column_generation.md` shows the gain is capped by the master and the duals, not by pricing quality.
 
 ### 3.5 Evaluation protocol
@@ -155,11 +157,13 @@ Everything is scale-free; no raw values appear.
 - Select weights on program length, not on ranking accuracy (`pair_oracle.md` §4).
 
 ### 3.6 Expected gain against effort
-| Option | Effort | Expected gain on 177,150 |
+Gains are quoted against the single policy `learned_v2_vr128` (182,171), before LNS. On the 177,150 portfolio after LNS they would be smaller, because they overlap with the portfolio and with LNS.
+
+| Option | Effort | Expected gain on `learned_v2_vr128` |
 |---|---|---|
-| DARP-lite (kNN + linear Δ) replacing ĥ | 1 day | ≈ 0, at most −0.5%. Offline it does not beat a linear ranker beyond noise (§5); kNN at every Planner node also costs CPU |
-| Full DARP (neural g, Deep Sets) + DAgger with beam-10 expert | 4–6 days | −0.5 to −2% **[not verified]**. Most of it would come from DAgger and ranking loss, which a linear ranker also gets |
-| **Improve the existing ranker:** more features + pairwise ranking loss on beam-10 / LNS-derived labels + selection on program length | 1–2 days | −1 to −3% **[not verified; pair_oracle.md §5 estimate]** |
+| DARP-lite (kNN + linear Δ) replacing ĥ | 1 day | ≈ 0, at most −0.5%. Offline it does not beat ĥ or `h` on top-3 (§5); kNN at every Planner node also costs CPU |
+| Full DARP (neural g, Deep Sets) + DAgger with a stronger expert | 4–6 days | −0.5 to −2% **[not verified]**. Most of it would come from DAgger and ranking loss, which a linear ranker also gets |
+| **Improve the existing ranker:** more features + pairwise ranking loss on labels from beam 10 + ĥ, MITM or LNS + selection on program length | 1–2 days | −1 to −3% **[not verified; pair_oracle.md §5 estimate, single-policy, pre-LNS]** |
 | For comparison: construction changes from `public_notebooks.md` (dictionary beam with wide leaves, virtual registers everywhere, faster LNS) | days | the 40k-of-55k gap lives here |
 
 **DARP adds nothing specific here.**
@@ -181,31 +185,43 @@ Everything is scale-free; no raw values appear.
 - **Labels.**
   - Label = const + the sum of the **exact** BudgetTable(K = 3) costs of each candidate's residuals.
   - A residual of cost > 3 counts as 4, a lower bound. Such a label is marked inexact.
-  - An instance is kept only if its best label is exact and the candidates are not all tied.
   - The label is exact within the Planner grammar and the sum-of-children cost model; it ignores sharing between children.
+- **Strict hit metric** (`evalrank2.py`).
+  - A pick counts as a hit only if its label is exact and equals the best exact label.
+  - Regret is reported as a lower bound, because inexact labels are lower bounds.
+  - Results are stratified by the best exact cost.
 - **Split.**
   - Train/index: practice `P[2::4]`, 674 decisions, 25,533 candidates.
-  - Eval: `P[0::4]`, 654 decisions, of which 533 are kept, with 27,098 candidates.
+  - Eval: `P[0::4]`, 614 evaluable decisions, 27,098 candidates.
   - There is no puzzle overlap, and tiny puzzles are excluded.
+- An earlier lenient metric (`evalrank.log`) counted ties with lower-bound labels as hits. It is superseded by the strict one.
 
-**Results (eval, n = 533 decisions)**
+**Results: top-1 / top-3 (the beam is 3), strict**
 
-| Ranker | top-1 | top-3 (beam) | mean regret (instr.) |
-|---|---:|---:|---:|
-| random | 13.1% | 32.1% | 1.80 |
-| Planner `h` (v2) | 81.2% | **95.9%** | 0.19 |
-| learned ĥ (`DEFAULT_W`) | 83.3% | 95.7% | 0.17 |
-| linear ranker on the 19 new features | 84.1% | 95.1% | 0.16 |
-| kNN retrieval, k = 5 | 82.4% | 93.8% | 0.18 |
-| kNN retrieval, k = 20 | 83.1% | 94.9% | 0.17 |
-| DARP-lite, k = 5 (kNN + linear Δ correction) | 82.7% | 93.8% | 0.18 |
-| **DARP-lite, k = 20** | **85.2%** | 94.2% | **0.15** |
-| kNN k = 20 + linear blend | 84.4% | 95.3% | 0.16 |
+| Ranker | best = 3 (n = 299) | best = 4 (n = 178) | best ≥ 5 (n = 137): top-1 / top-3 / share of top-1 picks that are unlabelled |
+|---|---|---|---|
+| random | 12.4 / 31.4 | 12.4 / 29.2 | 6.6 / 18.2 / 67% |
+| Planner `h` (v2) | 79.6 / **95.0** | 80.3 / **97.2** | 5.8 / 21.2 / 94% |
+| learned ĥ (`DEFAULT_W`) | 81.6 / 94.0 | 84.8 / **97.2** | 8.0 / 21.9 / 90% |
+| linear ranker, 19 new features | **83.6** / 94.3 | 82.0 / 96.1 | 7.3 / 20.4 / 92% |
+| kNN retrieval, k = 5 | 81.9 / 93.0 | 80.9 / 94.9 | 9.5 / 24.8 / 89% |
+| kNN retrieval, k = 20 | 79.3 / 93.0 | 86.5 / **97.2** | 6.6 / 25.5 / 92% |
+| DARP-lite, k = 5 (kNN + linear Δ) | 81.3 / 92.6 | 82.6 / 95.5 | 8.8 / 27.0 / 90% |
+| **DARP-lite, k = 20** | 81.6 / 93.0 | **89.3** / 96.1 | 8.8 / 24.8 / 89% |
+| kNN k = 20 + linear blend | 81.6 / 94.0 | 86.0 / **97.2** | 7.3 / 21.9 / 93% |
+
+Mean regret (a lower bound) in the best = 3 and best = 4 strata:
+- 0.11–0.21 instructions per decision for every ranker;
+- 1.8–1.9 for random.
 
 **Reading**
-- **Everything is within about 4 points top-1 and 2 points top-3** of the hand-written `h`.
-- The binomial standard error at n = 533 is about 1.6 points, so DARP-lite's lead over the linear ranker (+1.1 top-1) is not significant. Its top-3 score, which is what matters with beam 3, is *lower* than `h`'s.
-- Retrieval with the difference correction does beat plain kNN at k = 20 (+2.1 top-1). So the Δ term does what the paper says, as a local linear correction, but it only catches up with a global linear model.
-- **The labelled regime is already solved.** Labelled best costs are 3–6. In that regime `h` keeps the best action in the beam 96% of the time, and the residual regret is about 0.15–0.19 instructions per decision.
-- The gain to be had lies in nodes with no exact label. That is a long-horizon transfer problem, and it is best attacked with DAgger plus a slow expert, not with retrieval.
+- **Top-3 is what matters with beam 3, and nobody beats the hand-written `h`** (95.0% and 97.2%). The exact-best action is already in the beam almost always.
+- **Top-1:**
+  - Learned rankers gain 2–4 points at cost 3.
+  - DARP-lite at k = 20 gains 9 points at cost 4 (89.3% vs 80.3%; vs ĥ +4.5).
+  - The data cluster by puzzle (about 42 puzzles per slice), so the effective standard error is above the binomial 1.6–3 points. The cost-4 lead is suggestive, not established.
+  - The difference correction does what the paper says it does: at k = 20 it improves on plain kNN at cost 4 (+2.8). But it ties kNN at cost 3 and loses top-3 to the global models.
+- **At best cost ≥ 5, exact short-horizon labels run out.**
+  - 89–94% of every ranker's top-1 picks have a residual of cost > 3, so their true cost is unknown.
+  - This is the long-horizon transfer problem in miniature, and it is exactly where a policy would matter.
 - These are offline ranking numbers only. Nothing here is extrapolated to a score.
