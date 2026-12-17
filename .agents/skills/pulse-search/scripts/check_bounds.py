@@ -88,7 +88,19 @@ def solve(edges, order, budget, bounds, seed=None):
     return best
 
 
+def check_cycle():
+    # Without elementarity, S-A-C-A-T costs 4 instead of the legal 6.
+    edges = {"SA": (2, 1), "AC": (1, 1), "CA": (-3, 1), "AT": (4, 1)}
+    order = {v: [w for u, w in edges if u == v] for v in NODES}
+    exact = truth(edges, 4)
+    bounds = relaxed(edges)
+    audit(bounds, exact)
+    require(exact["S"] == 6, exact)
+    require(solve(edges, order, 4, bounds) == 6, "Repeated vertex accepted")
+
+
 def main():
+    check_cycle()
     bounds = relaxed(EDGES)
     wrong = dict(bounds, S=5)
     orders = list(product(*(permutations([w for u, w in EDGES if u == v])
