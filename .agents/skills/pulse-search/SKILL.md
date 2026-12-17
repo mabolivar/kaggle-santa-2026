@@ -5,6 +5,8 @@ description: Design, implement, or audit Pulse branch-and-bound for constrained 
 
 # Pulse search
 
+For a solver task, deliver the solver and a runnable correctness check. Include the four section 4 results in the final response, even for a tiny example.
+
 Use this workflow for minimization. Reverse the inequalities for maximization. Match the requested deliverable to the task. For an audit, focus on the proposed rule and produce a proof or counterexample. For implementation, start with a small reference solver and test before optimizing.
 
 Read [the playbook](references/playbook.md) for the model template, traversal pseudocode, pruning conditions, worked examples and regression checklist. Use the routing example to test resource tradeoffs and the arithmetic example to test shared work.
@@ -19,7 +21,7 @@ Read [the playbook](references/playbook.md) for the model template, traversal ps
 
 - Specify a vertex, label, resource transitions, arc costs, predecessor trail and termination argument. Try two prefixes with the same proposed key but different legal suffixes. Preserve any history needed to tell them apart.
 - Choose forward or reverse expansion based on branching and generation cost. For a reverse model, show every legal solution can be reconstructed. For a join, specify compatibility, overlapping costs and what happens when either frontier arrives last.
-- Seed a feasible incumbent U by replay. Derive a lower bound LB on remaining cost. For strict improvement prune when accumulated cost plus LB is at least U. Preserve equality when ties matter.
+- Before using any incumbent U, replay its witness under the current instance and budget and recompute its cost. Reject or ignore stale, infeasible or unverifiable seeds before pruning. Derive a lower bound LB on remaining cost. For strict improvement prune when accumulated cost plus LB is at least U. Preserve equality when ties matter.
 
 ## 3. Justify every shortcut
 
@@ -30,10 +32,17 @@ For each proposed rule, state its assumptions, why it preserves the required sol
 - Use a learned score for ordering. Keep complete coverage for a proof. If capping a beam or restricting recipes, mark the resulting scope.
 - Tighten U only with a feasible witness. Preserve unresolved branches and a valid global bound on interruption. If no global bound is known, report it as unknown.
 
-## 4. Validate and decide
+## 4. Check correctness before claiming exactness
 
-Compare with independent enumeration on tiny cases. Replay witnesses, check lower bounds against true suffix optima and test each prune individually. Include changed budgets, equality, interruptions and an infeasible instance. If execution is unavailable, identify the untested claims.
+For implementations and audits, report each check below as passed, failed or untested with evidence. For a design, specify how to run each check. If a check fails, fix or disable the rule, keep the smallest counterexample and rerun the checks. Never infer admissibility from correct final answers alone.
 
-Measure branch generation, oracle and index costs, proof count, peak memory, and final verified objective against a simpler control at equal total CPU. Separate local improvements from downstream execution costs.
+1. **Independent truth.** Enumerate tiny legal solutions without the optimized search, caches or pruning. Replay every returned witness and compare objective and feasibility. Include an infeasible budget, exact equality and changed contexts.
+2. **Every bound.** Compute bounds from the instance. If using zero for the remaining cost, explicitly justify why no legal suffix has negative cost. Derive the inequality for the general case. On tiny fixtures enumerate every reachable label, including the root, terminal and labels never visited by the optimized solver. Verify each lower bound and the combined bound against the exact remaining cost from that label, with its resources and history. Check claimed impossibility separately. Inject a deliberately excessive bound at a feasible label to show the test catches it.
+3. **Pruning and order.** Compare each shortcut alone and together against the reference. Test forward, reversed and seeded shuffled arc orders (all permutations when small). Vary the initial incumbent between absent, a replayed suboptimal witness and an optimal witness when available. Add a seed feasible only under a looser budget. Require rejection or the same answer as an unseeded run. When the reference has no solution, assert that the solver also has none after exhaustive search. Compare costs, allowing different tied witnesses. Test interruption and cache reuse where supported.
+4. **Proof scope.** State coverage, termination, the bound or exclusion argument and any unresolved work. Tests can expose mistakes. A global certificate still requires a matching valid bound or exhaustive exclusion of every better solution in the original model.
 
-Return the model, scope, pruning evidence, validation results and next bottleneck. For a solver run, give the best verified cost, certified bound, unresolved work and reproducible command. Claim global optimality only after a matching valid bound or exhaustive exclusion of all better solutions.
+Run `python3 scripts/check_bounds.py` from the skill directory for the [worked regression](references/playbook.md#regression-a-wrong-bound-can-pass-every-route-test). Adapt the checks to the actual solver. Passing the bundled example only validates that example.
+
+## 5. Report results
+
+Give the model, proof scope, validation counts, smallest failure or untested cases and reproducible command. For a solver run include the best verified cost and certified bound. For performance comparisons measure generation, oracle and index costs, proof count, memory and final objective against a simpler control at equal total CPU. Separate local improvements from downstream execution costs.
