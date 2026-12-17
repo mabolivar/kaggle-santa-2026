@@ -1,0 +1,94 @@
+{
+ "chain": {
+  "states": {
+   "states": 361,
+   "extras_present": 17,
+   "family_commit": 2,
+   "family_commit_differs": 2,
+   "strict_gain": 3,
+   "tie_flip": 0,
+   "changed": 3,
+   "local_saving": 5,
+   "n11_changed": 0,
+   "n11_gain": 0,
+   "puzzles_family_commit_differs": 2,
+   "puzzles_any_changed": 3,
+   "unique_changed_actions": 3,
+   "family_commit_tags": {
+    "diff": 2
+   },
+   "selection_frequency_given_extras": 0.1176
+  },
+  "virtual": {
+   "n": 12,
+   "sum": 7,
+   "W/T/L": "1/9/2",
+   "drop_largest_win": 9,
+   "boot95": [
+    -4,
+    23
+   ],
+   "largest_win": [
+    "practice_0129",
+    -2
+   ],
+   "largest_loss": [
+    "practice_0149",
+    7
+   ]
+  },
+  "physical": {
+   "n": 12,
+   "sum": 7,
+   "W/T/L": "1/9/2",
+   "drop_largest_win": 9,
+   "boot95": [
+    -4,
+    23
+   ],
+   "largest_win": [
+    "practice_0129",
+    -2
+   ],
+   "largest_loss": [
+    "practice_0149",
+    7
+   ]
+  },
+  "arm_cpu": 128.3,
+  "puzzles_changed": 3,
+  "first_change_local_gain_puzzles": 3,
+  "physical_reversals": 2,
+  "hindsight_min_diag": -2,
+  "gen_cpu_tail": 0.08,
+  "verify_cpu": 0.0,
+  "unverified": 0
+ },
+ "control": {
+  "virtual": 2152,
+  "physical": 2174,
+  "cpu": 128.9,
+  "hook_cpu": {
+   "base": 19.2,
+   "n11": 14.4,
+   "chain": 14.6,
+   "qr": 15.6,
+   "both": 14.4,
+   "m12": 2.5
+  }
+ },
+ "m12_coverage": {
+  "my_bundle_helpers": 29,
+  "m12_helpers": 28,
+  "both": 28,
+  "states_with_my_bundle": 6
+ },
+ "control_motifs": {
+  "targets": 363,
+  "helpers": 1789,
+  "targets_with_target_operand": 3,
+  "helpers_fanout2": 845,
+  "helpers_down2": 1093,
+  "mean_down_targets": 78.833
+ }
+}
