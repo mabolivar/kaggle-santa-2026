@@ -1,0 +1,25 @@
+{"stage":"dev:tests+setup (est.)","cpu":8,"note":"pytest runs, enumeration scripts"}
+{"stage": "warmup:practice_0038", "cpu": 0.06, "note": "a"}
+{"stage": "warmup:practice_0038", "cpu": 0.07, "note": "b"}
+{"stage": "run:practice_0052", "cpu": 32.92, "note": "b"}
+{"stage": "run:practice_0188", "cpu": 39.54, "note": "a"}
+{"stage": "run:practice_0058", "cpu": 41.42, "note": "a"}
+{"stage": "run:practice_0135", "cpu": 50.65, "note": "b"}
+{"stage": "run:practice_0127", "cpu": 28.83, "note": "b"}
+{"stage": "run:practice_0023", "cpu": 42.83, "note": "a"}
+{"stage": "run:practice_0012", "cpu": 33.55, "note": "b"}
+{"stage": "run:practice_0075", "cpu": 30.78, "note": "a"}
+{"stage": "run:practice_0028", "cpu": 52.1, "note": "b"}
+{"stage": "run:practice_0060", "cpu": 43.31, "note": "a"}
+{"stage": "run:practice_0048", "cpu": 16.45, "note": "b"}
+{"stage": "run:practice_0180", "cpu": 30.42, "note": "a"}
+{"stage": "case:practice_0121:[]", "cpu": 24.33, "note": "a"}
+{"stage": "case:practice_0121:[1]", "cpu": 9.12, "note": "a"}
+{"stage": "case:practice_0121:[0]", "cpu": 8.76, "note": "a"}
+{"stage": "case:practice_0121:[0, 0]", "cpu": 6.0, "note": "a"}
+{"stage": "case:practice_0121:[0, 0, 0]", "cpu": 3.68, "note": "a"}
+{"stage": "case:practice_0113:[]", "cpu": 27.02, "note": "b"}
+{"stage": "case:practice_0113:[0]", "cpu": 8.41, "note": "b"}
+{"stage": "case:practice_0113:[0, 0]", "cpu": 4.89, "note": "b"}
+{"stage": "case:practice_0113:[0, 0, 0]", "cpu": 1.82, "note": "b"}
+{"stage":"dev:report script + reruns (est.)","cpu":12,"note":"report.py runs, inspection"}
