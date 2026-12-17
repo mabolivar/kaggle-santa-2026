@@ -147,6 +147,7 @@ class _Search:
                     continue
                 dc, recsc = gain[c]
                 self.stats["cross_checks"] += 1
+                self.lim.tick()
                 cross = False
                 for x in d1:
                     for y in dc:
@@ -205,8 +206,7 @@ def _inv_any(mf, A1, v, lim):
 
 
 def decide(query: Query, k: int, limits: Limits | None = None, *, bound: BoundFn | None = None,
-           first_helper: int | None = None, cache: dict | None = None,
-           start_budget: int = 0) -> Decision:
+           first_helper: int | None = None, cache: dict | None = None) -> Decision:
     """See module docstring. `cache` (optional) persists failure records across calls with the
     same query semantics (starts, free, goals, limit); never share it between restricted runs."""
     limits = limits or Limits()
@@ -216,7 +216,7 @@ def decide(query: Query, k: int, limits: Limits | None = None, *, bound: BoundFn
     if cache is None or restricted:
         cache = {}
     s = _Search(query, limits, bound, cache)
-    exhausted = start_budget - 1
+    exhausted = -1
     try:
         A, pre = close(query.starts, query.free, query.limit)
         if restricted:
@@ -230,7 +230,7 @@ def decide(query: Query, k: int, limits: Limits | None = None, *, bound: BoundFn
             k_child = k - 1
         else:
             k_child = k
-        for b in range(max(0, start_budget), k_child + 1):
+        for b in range(0, k_child + 1):
             s.visit(A, b)
             exhausted = b
         st = dict(s.stats, seconds=round(time.monotonic() - t0, 4))
@@ -239,7 +239,7 @@ def decide(query: Query, k: int, limits: Limits | None = None, *, bound: BoundFn
                             f"restricted to first helper {first_helper}: budgets <= {k} excluded",
                             st)
         return Decision(INFEASIBLE, scope, k, k + 1, (), exhausted,
-                        f"budgets {start_budget}..{k} completely excluded", st)
+                        f"budgets 0..{k} completely excluded", st)
     except _Found as f:
         recs = tuple(pre) + tuple(f.recipes)
         h = sum(1 for r in recs if r.result not in query.free)

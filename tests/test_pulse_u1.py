@@ -117,7 +117,62 @@ class TestClose(unittest.TestCase):
             Query(frozenset({20}), frozenset({4}), frozenset({4}), 10)
 
 
+def appendix_search(S, T, contract, moves):
+    """Verbatim Appendix A search: (depth, distinct states)."""
+    def cl(A):
+        if contract:
+            while (hits := moves(A) & T):
+                A = A | hits
+        return A
+    level = {cl(S)}
+    seen = set(level)
+    depth = 0
+    while level:
+        if any(T <= A for A in level):
+            return depth, len(seen)
+        level = {cl(A | {z}) for A in level for z in moves(A)} - seen
+        seen.update(level)
+        depth += 1
+    return None, len(seen)
+
+
 class TestAppendixA(unittest.TestCase):
+    def test_states_and_decide(self):
+        """Appendix A: 5,430 agreements, 274,479 plain vs 17,711 closed states, and decide()
+        returns the same optimum on every case."""
+        from functools import cache
+        from collections import Counter
+        from itertools import product
+        from santa.helper_pulse import decide
+        from santa.pulse_types import FEASIBLE
+
+        @cache
+        def moves(A):
+            return frozenset(z for x, y in product(A, repeat=2)
+                             for z in (x + y, x - y, x * y, x // y if x % y == 0 else 0)
+                             if 1 <= z <= 10) - A
+        V = frozenset(range(1, 11))
+        raw = closed = 0
+        counts = Counter()
+        for k, m in product((1, 2), (1, 2, 3)):
+            for s in combinations(V, k):
+                S = frozenset(s)
+                for t in combinations(V - S, m):
+                    T = frozenset(t)
+                    d, a = appendix_search(S, T, False, moves)
+                    h, b = appendix_search(S, T, True, moves)
+                    self.assertEqual(d, None if h is None else m + h)
+                    raw += a
+                    closed += b
+                    counts[h] += 1
+                    dec = decide(Query(S, T, T, 10), 3)
+                    self.assertEqual(dec.status, FEASIBLE)
+                    self.assertEqual(dec.helper_lb, h)
+                    self.assertEqual(len(dec.recipes), m + h)
+                    self.assertTrue(T <= replay_recipes(S, dec.recipes, 10))
+        self.assertEqual(sum(counts.values()), 5430)
+        self.assertEqual((raw, closed), (274479, 17711))
+
     def test_counts(self):
         """Appendix A: contracted and plain BFS agree on 5,430 cases; helper histogram."""
         from collections import Counter

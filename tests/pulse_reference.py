@@ -72,19 +72,25 @@ def relaxed_writes(S, T, limit, max_depth=10):
     return d
 
 
-def physical_min_writes(regs, goal_regs, hits_needed, limit, max_len=6):
+def physical_min_writes(regs, goal_regs, hits_needed, limit, max_len=6, goal_values=None):
     """Brute-force physical BFS on a tiny register file.
 
     regs: tuple of initial register values (None = empty). goal_regs: dict slot -> value required
-    at the end. hits_needed: values that must be written at least once. Returns the minimum
-    program length or None if > max_len."""
+    at the end. hits_needed: values that must be written at least once. goal_values: optional
+    {value: multiplicity} that must be held in distinct registers at the end (any slots; the
+    renaming contract). Returns the minimum program length or None if > max_len."""
+    from collections import Counter
+    gv = Counter(goal_values or {})
     n = len(regs)
     start = (tuple(regs), frozenset())
     need = frozenset(hits_needed)
 
     def done(state):
         r, h = state
-        return need <= h and all(r[s] == v for s, v in goal_regs.items())
+        if not (need <= h and all(r[s] == v for s, v in goal_regs.items())):
+            return False
+        held = Counter(x for x in r if x is not None)
+        return all(held[v] >= m for v, m in gv.items())
 
     if done(start):
         return 0
