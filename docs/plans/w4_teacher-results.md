@@ -39,7 +39,7 @@ Windows (protocol tiers A suffix, B internal, C = J's four coordinates), `h` = w
 | B internal (k 4,6) | 127 | 95 (+25 with h=0 trivially EXACT) | 0 | 7 |
 | C (J coordinates, k=6) | 4 | 0 | 3 (0012, 0091, 0106) | 1 (0048, h=4) |
 Deviations: (1) 2 windows past the program end (practice_0038) were clipped by a bug and are excluded (rows kept in the files with e > control_len; the bug is fixed for new runs); (2) an extension run for h = 4 and 5 (protocol allowed only h <= 3; added after seeing that main-run CPU was tiny; 8 s cap each, 120 CPU-s per lane, not complete: lane ext_b stopped at the cap on practice_0127) gave 36 windows: 1 EXACT strict (0048 s=84, h=4, 0.2 CPU-s), 1 EXACT optimal, **20 BOUNDED/unresolved at the 8 s cap** (the helper budget 3 to 4 search explodes at 45 register values), 14 still h > 5.
-**Unbiased tiers A+B: 0 strict corrections in 142 certified windows (17 + 95 + 25 trivial + ... see counts) and 38 unresolved.** The four corrections all come from J's pre-selected coordinates.
+**Unbiased tiers A+B: 0 strict corrections in 137 certified windows (17 + 95 + 25 trivial h=0) and 38 unresolved (h > 3).** The four corrections all come from J's pre-selected coordinates.
 
 ### Corrections (strictly shorter than control, before LNS; verified through the common allocator and `check_program`)
 | puzzle | window | helpers | certificate | window saving | end-to-end vs control | vs allocator control |
@@ -51,7 +51,7 @@ Deviations: (1) 2 windows past the program end (practice_0038) were clipped by a
 These independently confirm four of J's windows (same coordinates, T's own exact certificate and rebuild); **I did not re-derive J's splices and ran no LNS**, so J's matched LNS (0106 fails after LNS; 0120 clean gate row) stands as the gate evidence; mine are pre-LNS rows only. Programs: `prog_practice_*.json`. Sign agreement local saving vs end-to-end saving: 4/4 positive and equal in size (+1 / +1); for the injected mistakes below 5/5 (local regret 1, whole program +1). No sample of disagreement exists, which is weak evidence (n=4, all from one scan family).
 
 ### Forced-action costs (episode records, contract schema)
-`forced_queries.jsonl` and `episodes_real.jsonl`: 992 rows over 127 windows (window optimum V proved EXACT): proposed = incumbent's first window write; executed = incumbent, the expert's ready first writes (strict windows), or 6 seeded random legal writes; Q = 1 + V(next) with V(next) in {V-1, V}.
+`forced_queries.jsonl` and `episodes_real.jsonl`: 992 rows over 141 windows (window optimum V proved EXACT): proposed = incumbent's first window write; executed = incumbent, the expert's ready first writes (strict windows), or 6 seeded random legal writes; Q = 1 + V(next) with V(next) in {V-1, V}.
 | executed | rows | regret 0 | regret 1 (EXACT) | unresolved (BOUNDED) |
 |---|---|---|---|---|
 | incumbent first write | 141 | 136 | 1 | 4 (strict windows, helper budget interrupted at the 8 s cap) |
@@ -69,7 +69,7 @@ Offline teacher: tiny fixture 33, audits ~40 (3 runs), tiny episodes 1, practice
 
 ## Evidence on the 15,195 goal
 * Mechanism works, magnitude small: exact relaxed windows give certified, replayable, allocator-surviving **-1** whole-program corrections (4 puzzles). Every correction found saves exactly one write; windows of 6 writes at 45 register values are the largest resolved.
-* Unbiased scan (my tiers A and B, 8 puzzles, 142 certified windows): **0** strict corrections. All 4 corrections sit in J's chosen coordinates (a windowed scan with k=6), so the hit rate is not estimable from my data.
+* Unbiased scan (my tiers A and B, 8 puzzles, 137 certified windows): **0** strict corrections. All 4 corrections sit in J's chosen coordinates (a windowed scan with k=6), so the hit rate is not estimable from my data.
 * Scenario arithmetic: even a -1 on every one of the 1,000 puzzles saves 1,000 = 6.6% of the 15,195 required. Reaching 15,195 needs about 15 saved writes per puzzle on average. The exact teacher certifies single-write gains only; solvable windows (h <= 3, <= 8 s) cannot express multi-write structural changes, and h >= 4 is mostly intractable at 45 register values (20 of 22 queried windows unresolved).
 * Whether any verified gain over v19b exists: **none shown by T** (practice_train only, no c14, no v19b rows read; savings are against the practice anchor control, pre-LNS).
 * Bottleneck: **insufficient savings per window together with exactness range** (h <= 3). Coverage of windows is not the limit (the CPU used is ~27% of the cap); proof cost grows steeply with helper budget.
