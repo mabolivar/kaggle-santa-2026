@@ -1,0 +1,82 @@
+IDs completed: 14 ['scored_0751', 'scored_0938', 'scored_0357', 'scored_0021', 'scored_0968', 'scored_0864', 'scored_0494', 'scored_0996', 'scored_0447', 'scored_0275', 'scored_0759', 'scored_0492', 'scored_0516', 'scored_0947']
+Incomplete/failed IDs: []
+re-verification failures: []; hash-entering-LNS mismatches: 0
+
+### All completed IDs
+| comparison (U7 - anchor, physical) | n | delta sum | W/T/L | 95% CI (puzzles) | drop largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| before retry (pool 128) | 14 | +20.0 | 7/5/2 | [-95.0, +167.0] | +50.0 | 0494 -30.0 / 0751 +56.0 |
+| after conditional retry | 14 | -19.0 | 7/4/3 | [-65.0, +19.0] | -2.0 | 0494 -17.0 / 0751 +6.0 |
+| after retry + 10 s LNS, seed 0 | 14 | -4.0 | 5/3/6 | [-48.0, +34.0] | +9.0 | 0494 -13.0 / 0447 +8.0 |
+| after retry + 10 s LNS, seed 1 | 14 | -2.0 | 2/5/7 | [-53.0, +39.0] | +12.0 | 0357 -14.0 / 0447 +11.0 |
+| after retry + 10 s LNS, mean of seeds (identical LNS) | 14 | -3.0 | 3/3/8 | [-51.0, +35.0] | +10.5 | 0494 -13.5 / 0447 +9.5 |
+| equal total CPU, seed 0 | 14 | -10.0 | 5/4/5 | [-57.0, +29.0] | +5.0 | 0494 -15.0 / 0447 +9.0 |
+| equal total CPU, seed 1 | 14 | -7.0 | 5/5/4 | [-55.0, +35.0] | +7.0 | 0357 -14.0 / 0447 +10.0 |
+| equal total CPU, mean of seeds | 14 | -8.5 | 7/1/6 | [-56.0, +30.0] | +5.5 | 0494 -14.0 / 0447 +9.5 |
+
+### Allocation-stressed stratum
+| comparison (U7 - anchor, physical) | n | delta sum | W/T/L | 95% CI (puzzles) | drop largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| before retry (pool 128) | 6 | +25.0 | 3/1/2 | [-92.0, +167.0] | +55.0 | 0494 -30.0 / 0751 +56.0 |
+| after conditional retry | 6 | -14.0 | 3/0/3 | [-58.0, +25.0] | +3.0 | 0494 -17.0 / 0751 +6.0 |
+| after retry + 10 s LNS, seed 0 | 6 | -8.0 | 3/0/3 | [-52.0, +30.0] | +5.0 | 0494 -13.0 / 0447 +8.0 |
+| after retry + 10 s LNS, seed 1 | 6 | -13.0 | 2/1/3 | [-56.0, +28.0] | +1.0 | 0357 -14.0 / 0447 +11.0 |
+| after retry + 10 s LNS, mean of seeds (identical LNS) | 6 | -10.5 | 2/1/3 | [-53.0, +28.0] | +3.0 | 0494 -13.5 / 0447 +9.5 |
+| equal total CPU, seed 0 | 6 | -10.0 | 3/0/3 | [-54.0, +29.0] | +5.0 | 0494 -15.0 / 0447 +9.0 |
+| equal total CPU, seed 1 | 6 | -12.0 | 2/2/2 | [-55.0, +30.0] | +2.0 | 0357 -14.0 / 0447 +10.0 |
+| equal total CPU, mean of seeds | 6 | -11.0 | 3/0/3 | [-54.0, +28.5] | +3.0 | 0494 -14.0 / 0447 +9.5 |
+
+### Both-exact stratum
+| comparison (U7 - anchor, physical) | n | delta sum | W/T/L | 95% CI (puzzles) | drop largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| before retry (pool 128) | 8 | -5.0 | 4/4/0 | [-9.0, -1.0] | -3.0 | 0947 -2.0 / 0021 +0.0 |
+| after conditional retry | 8 | -5.0 | 4/4/0 | [-9.0, -1.0] | -3.0 | 0947 -2.0 / 0021 +0.0 |
+| after retry + 10 s LNS, seed 0 | 8 | +4.0 | 2/3/3 | [-5.0, +14.0] | +6.0 | 0996 -2.0 / 0938 +3.0 |
+| after retry + 10 s LNS, seed 1 | 8 | +11.0 | 0/4/4 | [+2.0, +24.0] | +11.0 | 0864 +0.0 / 0938 +6.0 |
+| after retry + 10 s LNS, mean of seeds (identical LNS) | 8 | +7.5 | 1/2/5 | [+1.0, +17.0] | +8.0 | 0864 -0.5 / 0938 +4.5 |
+| equal total CPU, seed 0 | 8 | +0.0 | 2/4/2 | [-6.0, +7.0] | +2.0 | 0947 -2.0 / 0938 +2.0 |
+| equal total CPU, seed 1 | 8 | +5.0 | 3/3/2 | [-5.0, +21.0] | +6.0 | 0021 -1.0 / 0938 +7.0 |
+| equal total CPU, mean of seeds | 8 | +2.5 | 4/1/3 | [-5.0, +13.5] | +4.0 | 0947 -1.5 / 0938 +4.5 |
+
+### Totals (sum over completed IDs; LNS columns are means over the two seeds)
+| arm | pool128 phys | after retry | after 10 s LNS | equal-cost LNS | construct CPU | LNS CPU (10 s runs, both seeds) | extra matched LNS CPU | triggered | retry better/tie/worse/failed |
+|---|---|---|---|---|---|---|---|---|---|
+| anchor | 2495 | 2471 | 2382.0 | 2387.5 | 135.8 | 279.0 | 294.8 | 5 | 3/0/2/0 |
+| exact | 2515 | 2452 | 2379.0 | 2379.0 | 158.2 | 278.9 | 50.9 | 4 | 3/0/1/0 |
+
+Construction wall s: {'anchor': 136.3743178844452, 'exact': 158.84952974319458}. LNS wall s (identical, both seeds): {'anchor': 280.1, 'exact': 280.1}
+
+### Per ID (physical): 128 / after retry [outcome] / LNS10 seed0,seed1 / equal-cost seed0,seed1 ; construct CPU
+| id | arm | 128 (exact) | retry | selected | LNS10 s0,s1 | equal-cost s0,s1 | construct CPU s |
+|---|---|---|---|---|---|---|---|
+| scored_0751 | anchor | 238 (True) | not-triggered | 238 [128] | 235,236 | 236,234 | 11.3 |
+| scored_0751 | exact | 294 (False) | retry-better | 244 [96] | 240,239 | 240,239 | 20.8 |
+| scored_0938 | anchor | 147 (True) | not-triggered | 147 [128] | 131,134 | 132,133 | 6.8 |
+| scored_0938 | exact | 146 (True) | not-triggered | 146 [128] | 134,140 | 134,140 | 7.7 |
+| scored_0357 | anchor | 268 (False) | retry-better | 263 [96] | 260,262 | 260,262 | 18.2 |
+| scored_0357 | exact | 253 (True) | not-triggered | 253 [128] | 248,248 | 249,248 | 15.5 |
+| scored_0021 | anchor | 48 (True) | not-triggered | 48 [128] | 41,39 | 41,41 | 0.2 |
+| scored_0021 | exact | 48 (True) | not-triggered | 48 [128] | 41,40 | 41,40 | 0.3 |
+| scored_0968 | anchor | 187 (False) | retry-better | 181 [96] | 178,179 | 179,179 | 12.6 |
+| scored_0968 | exact | 187 (False) | retry-better | 184 [96] | 183,179 | 183,179 | 15.5 |
+| scored_0864 | anchor | 202 (True) | not-triggered | 202 [128] | 200,200 | 200,200 | 8.2 |
+| scored_0864 | exact | 202 (True) | not-triggered | 202 [128] | 199,200 | 199,200 | 9.5 |
+| scored_0494 | anchor | 274 (False) | retry-better | 261 [96] | 254,253 | 254,253 | 18.4 |
+| scored_0494 | exact | 244 (True) | not-triggered | 244 [128] | 241,239 | 239,240 | 15.6 |
+| scored_0996 | anchor | 158 (True) | not-triggered | 158 [128] | 153,149 | 151,153 | 8.0 |
+| scored_0996 | exact | 157 (True) | not-triggered | 157 [128] | 151,152 | 151,152 | 8.9 |
+| scored_0447 | anchor | 258 (False) | retry-worse | 258 [128] | 251,250 | 250,251 | 18.5 |
+| scored_0447 | exact | 274 (False) | retry-better | 264 [96] | 259,261 | 259,261 | 23.0 |
+| scored_0275 | anchor | 167 (True) | not-triggered | 167 [128] | 163,163 | 164,163 | 5.8 |
+| scored_0275 | exact | 167 (True) | not-triggered | 167 [128] | 164,164 | 164,164 | 7.1 |
+| scored_0759 | anchor | 224 (False) | retry-worse | 224 [128] | 215,214 | 215,215 | 15.6 |
+| scored_0759 | exact | 222 (False) | retry-worse | 222 [128] | 214,215 | 214,215 | 19.9 |
+| scored_0492 | anchor | 36 (True) | not-triggered | 36 [128] | 33,33 | 33,33 | 0.1 |
+| scored_0492 | exact | 36 (True) | not-triggered | 36 [128] | 33,33 | 33,33 | 0.1 |
+| scored_0516 | anchor | 179 (True) | not-triggered | 179 [128] | 173,176 | 175,176 | 9.3 |
+| scored_0516 | exact | 178 (True) | not-triggered | 178 [128] | 176,176 | 176,176 | 11.2 |
+| scored_0947 | anchor | 109 (True) | not-triggered | 109 [128] | 94,95 | 96,96 | 2.9 |
+| scored_0947 | exact | 107 (True) | not-triggered | 107 [128] | 94,95 | 94,95 | 3.2 |
+
+### Reference check against the earlier U7 rows (sha / length)
+mismatching builds: []

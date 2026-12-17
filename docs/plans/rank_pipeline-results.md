@@ -42,3 +42,107 @@ arm: verified `v18` program (path and sha256 in the manifest, read-only), `value
 (LA construction CPU + 10 s) wall seconds, i.e. equal total CPU. No pool-96 retry on either side. Failures counted.
 LA beats the incumbent only if its length is strictly shorter than both incumbent seeds. Budget for this screen: at
 most about 400 CPU s; the ledger below includes it.
+
+---
+# Results (appended after the runs)
+
+## Reproduce
+```
+export OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src
+taskset -c 0-1 python3 -m pytest tests/test_rank_pipeline.py          # 9 tests
+# main pairs, one ID at a time under a bench lane (IDs in the frozen order above):
+flock -n /home/user/wt3/bench2.lock taskset -c 2 python3 scripts/rank_pipeline.py run --id scored_0751   # then 3 lane fallback
+python3 scripts/rank_pipeline.py report ; python3 scripts/rank_pipeline.py ledger
+flock -n /home/user/wt3/bench2.lock taskset -c 2 python3 scripts/rank_pipeline.py m12 --id scored_0618
+```
+Commits on `pilot/c-pipeline`: 869e8fb (code, tests, first protocol), then the subset amendment, the M12 freeze and
+this report (see the branch head). Note: the first commit carries a different model name in the trailer than the later
+ones, because the session attribution instruction was applied only after review.
+
+## Data (sha256)
+- `submissions/rank_pipeline/rows.jsonl` (gitignored, with programs) 470934312d4ec48042d2efe5aa0513dae8f0d51ace68424bd7dac7c847900782
+- `docs/plans/rank_pipeline-data/rows_noprog.jsonl` 5657eb42625f9f8143c9aa3ae3762974afd98fec03e04c707fbc23829375f32f
+  (same rows with programs dropped; stages build128, build96, select, lns10, lnsmatch, done; every row has id, split,
+  manifest_hash, solver_sha; builds carry virtual, physical, exact_fit, sha, cpu split, wall; select carries the retry
+  decision and the sha entering LNS; LNS rows carry entering_sha, hash_ok, before, after, verified, cpu, wall, final_sha)
+- `m12.jsonl` 795083b2a004d3afdb0b270d6d2552ba12ebd4b3d7b1c028e44f496344978a87;
+  `report.txt` b9f8cf4412cb188ddaff475f2b9f9bc8bd00b563ff70b27fd9e34f057926f01a (report output with all per-ID rows);
+  `driver.log` 24eb4e23...
+- Manifest hash `a7aa78d8eb7b4b19`. Not recorded: peak live count and rebuilds (only exact_fit is logged).
+
+## Denominators and validation
+- 14 of the 37 dev30 IDs run, all complete pairs (2 arms x 2 seeds x identical LNS, plus the equal-total-cost LNS).
+  23 IDs not run (budget): the three costliest stressed IDs, `0856, 0239, 0446, 0992` among others, and the rest of
+  the both-exact stratum. 0 failures, 0 fallbacks, 0 invalid rows, 0 LNS errors.
+- Every selected program and every LNS output was replayed with `check_program`: 0 failures. The sha entering LNS equals
+  the selected program's sha on all 56 LNS rows (hash mismatches 0; asserted per row and reported).
+- Reference check: every 128 build (and the exact-arm 96 builds present in U7's p96 rows) matches the earlier U7 rows
+  by sha on the 14 IDs (mismatches 0), although those rows were produced on a different solver base.
+- Zero intervention: the anchor arm equals `construct` / `construct_alt nalt=1` (independent test, not `run_control`
+  against itself).
+- Selection unit tests cover exact first fit, triggered retry, failed retry, worse retry, tie, 128 failure and no valid
+  program. Observed retry outcomes: anchor triggered on 5 IDs (better 3, worse 2), U7 on 4 (better 3, worse 1).
+  Triggers differ by arm: anchor non-exact on `0357, 0968, 0494, 0447, 0759`; U7 non-exact on `0751, 0968, 0447, 0759`.
+
+## Headline (U7 minus anchor, physical length, negative = U7 shorter; puzzles as units; seeds averaged)
+Bootstrap 2000 resamples over puzzles, seed 0. LNS is wall-limited, so repeated seeds differ.
+
+| stage, all 14 IDs | delta | W/T/L | 95% CI | drop largest win | largest win / loss |
+|---|---:|---|---|---:|---|
+| before retry (pool 128) | +20 | 7/5/2 | [-95, +167] | +50 | 0494 -30 / 0751 +56 |
+| after conditional retry | -19 | 7/4/3 | [-65, +19] | -2 | 0494 -17 / 0751 +6 |
+| + identical 10 s LNS, mean of seeds 0,1 | -3.0 | 3/3/8 | [-51, +35] | +10.5 | 0494 -13.5 / 0447 +9.5 |
+| + equal total CPU (cheaper arm gets the cost gap as LNS) | -8.5 | 7/1/6 | [-56, +30] | +5.5 | 0494 -14 / 0447 +9.5 |
+
+By stratum (equal total CPU, mean of seeds): stressed (6 IDs) -11.0, 3/0/3, drop largest win +3.0; both-exact (8 IDs)
++2.5, 4/1/3. Identical LNS: stressed -10.5, both-exact +7.5, 1/2/5, CI [+1, +17] (U7 worse). Seed 0 and seed 1 equal-cost
+deltas are -10 and -7. The full per-stage, per-seed and per-stratum tables are in `rank_pipeline-data/report.txt`.
+The subset over-represents stressed IDs (6 of 14 versus 9 of 37), so these sums are not a dev30 estimate.
+
+Totals over the 14 IDs (physical): anchor 2495 at pool 128, 2471 after retry, 2382.0 after 10 s LNS (2387.5 equal-cost
+run); U7 2515, 2452, 2379.0 (2379.0). The anchor equal-cost run is longer than its 10 s run, which shows the LNS noise
+level (about 5 on the total) is as large as the effect.
+
+CPU (s, whole process incl. imports and warmup: 1,204.5 for the main run): construction anchor 135.8 (incl. 5 retries),
+U7 158.2 (incl. 4 retries), i.e. U7 costs 1.17x. LNS 10 s runs 279 per arm over both seeds. Matched LNS extra: anchor
+294.8, U7 50.9. Wall equals CPU within 1%. M12 screen 288.2. Development (tests, smokes, reports) about 60. Estimated
+total about 1,550 of 1,800.
+
+## Reading
+- Retry does help the raw U7 arm: the 128-pool loss on `0751` (+56) is mostly recovered (+6) and the combined result
+  after retry is -19 (7/4/3), as in the earlier post hoc retry. The earlier sign is reproduced before LNS.
+- After identical 10 s LNS the gap shrinks to -3 with 3 wins and 8 losses: most of the construction advantage is
+  absorbed by LNS (it re-optimises those local differences), and in the both-exact stratum U7 is worse (+7.5).
+- Giving the anchor the extra cost as LNS time is a stronger control than the identical-LNS table: the delta is -8.5,
+  but it becomes +5.5 after removing the one big win (`0494`, an anchor non-exact allocation where U7 fits exactly),
+  and the CI includes zero. The pattern is a few allocation-stress IDs, not a broad shift.
+- Strongest cost-matched control is the anchor with conditional retry and the extra LNS time.
+
+## M12 secondary screen (exploratory, 6 IDs, frozen above; LA is `construct_la` K=128 + 10 s LNS seed 0)
+| id | v18 incumbent | LA build | LA + LNS | incumbent LNS seed 0 / 1 (same total CPU) | LA CPU build |
+|---|---|---|---|---|---|
+| 0618 | 110 | 121 | 113 | 110 / 110 | 7.6 |
+| 0930 | 80 | 100 | 84 | 80 / 80 | 4.1 |
+| 0578 | 124 | 140 | 132 | 124 / 118 | 11.3 |
+| 0136 | 142 | 152 | 140 | 142 / 142 | 11.9 |
+| 0134 | 26 | 35 | 27 | 26 / 26 | 0.2 |
+| 0461 | 28 | 37 | 28 | 28 / 28 | 0.2 |
+LA + LNS is strictly shorter than both incumbent seeds on 1 of 6 (0136, 142 -> 140, verified), ties 1, loses 4.
+Incumbent LNS (read-only v18) also gained 6 on 0578 seed 1. All incumbents are the already-optimised v18 programs, so this is
+a hard control and the 10 s budgets are tiny. One win in six is not a signal. No fresh evidence, 0 failures.
+CPU 288 s (including 43 s of numba warmup and imports across the six runs).
+
+## Decision: DEFER (do not advance)
+Against the strongest cost-matched control (anchor + conditional retry + equal-cost LNS), U7 is -8.5 on 14 IDs, but
++5.5 after dropping the largest win, with a bootstrap interval spanning zero and 6 losses to 7 wins; the identical-LNS
+comparison is flat to negative. The gain is concentrated in allocation-stress IDs (`0494`, `0357`, `0751` recovery),
+which suggests the value is in allocation, not in the selection step. No fresh confirmation is recommended from this
+evidence. M12 does not beat the incumbent portfolio at equal CPU (1 of 6).
+
+## Limitations and next steps (recommendations only)
+- 14 of 37 IDs, two seeds, wall-limited LNS noise of a few writes per ID; exploratory. The stressed stratum is
+  over-represented. Peak live and rebuilds are not logged. The `both` (always 96) control was not run.
+- The equal-cost LNS is a fresh, longer run that can come out worse (it did on two IDs); it is not a min of two runs.
+- Next, if the coordinator wants it: run the remaining 23 IDs (about 2,000 CPU s) to settle the sign; add peak-live and
+  rebuild logging for the retried IDs; compare the stressed IDs against R8's allocation results before any
+  confirmation set is frozen.
