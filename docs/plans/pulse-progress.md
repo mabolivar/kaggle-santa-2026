@@ -346,6 +346,8 @@ table. **Relabelled in Milestone 9:** `join=j` passes j to U2 directly, so it is
 ≤ |R| + j writes), not the total-write bridge r − |M| described in the plan; join4 is not that bridge. Both are
 start-pool joins, not live two-frontier joins:
 
+Sums in this table cover all 37 IDs; Milestone 9 compares the same arms on 36 IDs.
+
 | arm | raw sum | W/T/L vs tf_beam_t8 | join hit rate |
 |---|---:|---|---|
 | tf_beam (θ = 4) | 7,505 | 21/5/11 | — |
@@ -496,6 +498,23 @@ in every arm.
 | join4 (extra helpers 4) | 7,286 | 14/15/7 | 44,765 | 44,484 | 1 | 280 | — | 75.5 |
 | total4 (≤ 4 prefix writes) | 7,231 | 2/34/0 | 42,086 | 42,086 | 0 | 0 | 4,392 | 75.5 |
 | total6 (≤ 6 prefix writes) | 7,241 | 2/33/1 | 29,104 | 29,104 | 0 | 0 | 4,405 | 74.8 |
+
+**Comparing with Milestone 8.** Milestone 8 reported tf_beam_t8 = 7,612. That sum covers all 37 IDs, including
+scored_0992 at 391. The table above covers the 36 IDs valid in every arm, because scored_0992 failed here. On
+the same 36 IDs, the Milestone 8 run gives 7,221 and this run gives 7,247. This run is 26 worse, as expected
+under 4-way contention; six IDs moved, net +26.
+
+| arm | Milestone 8, 36 IDs | Milestone 9, 36 IDs |
+|---|---:|---:|
+| tf_beam | 7,141 | 7,133 |
+| join2 | 7,221 | 7,253 |
+| join4 | 7,232 | 7,286 |
+
+The no-join beam path is unchanged between daee8d7 and 94356db. The diff touches only the join budget, the
+queue switches and a best-found timestamp. Config is unchanged: θ, width, seed 1, 2 s, watchdog 13 s.
+
+scored_0992 failed because its first verified program came late. In Milestone 8 it arrived after 1.41 s; under
+contention it did not arrive within 2 s. No conclusion changes: both runs give the join no length gain.
 
 With the corrected total-write budget, every query whose residual set fits the budget is a hit (|R| ≤ 4 or ≤ 6 at
 θ = 8). The rest fall back to `complete`. The effect is within noise: −16 and −6 on 7,247, with 2 wins each.
