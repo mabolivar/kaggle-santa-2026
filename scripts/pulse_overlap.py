@@ -232,9 +232,41 @@ def _count(events, status):
     return out
 
 
+# --------------------------------------------------------------------------- summarize
+def cmd_summarize(args):
+    """Aggregate a screen JSONL: raw lengths, paired W/T/L vs each other arm, CPU, overruns."""
+    rows = [json.loads(l) for l in open(args.out)]
+    arms = list(dict.fromkeys(r["arm"] for r in rows))
+    by = {(r["arm"], r["id"]): r for r in rows}
+    ids = list(dict.fromkeys(r["id"] for r in rows))
+    print("| arm | valid | invalid/missing | raw len | saved vs base | IDs improved | CPU s (sum) "
+          "| CPU max | wall s (sum) | overruns >5% |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    for a in arms:
+        rs = [by[(a, i)] for i in ids if (a, i) in by]
+        ok = [r for r in rs if r["valid"]]
+        bad = [r["id"] for r in rs if not r["valid"]] + [i for i in ids if (a, i) not in by]
+        print(f"| {a} | {len(ok)} | {bad or 0} | {sum(r['len'] for r in ok)} | "
+              f"{sum(r['base_len'] - r['len'] for r in ok)} | "
+              f"{sum(r['len'] < r['base_len'] for r in ok)} | {sum(r['cpu'] for r in rs):.1f} | "
+              f"{max(r['cpu'] for r in rs):.2f} | {sum(r['wall'] for r in rs):.1f} | "
+              f"{[r['id'] for r in rs if r['overrun']] or 0} |")
+    print()
+    print("| arm A | arm B | common valid | W/T/L (A shorter / equal / longer) |")
+    print("|---|---|---|---|")
+    for a in arms:
+        for b in arms:
+            if a >= b:
+                continue
+            com = [i for i in ids if by.get((a, i), {}).get("valid") and by.get((b, i), {}).get("valid")]
+            w = sum(by[(a, i)]["len"] < by[(b, i)]["len"] for i in com)
+            l_ = sum(by[(a, i)]["len"] > by[(b, i)]["len"] for i in com)
+            print(f"| {a} | {b} | {len(com)} | {w}/{len(com) - w - l_}/{l_} |")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["export", "screen", "diag"])
+    ap.add_argument("cmd", choices=["export", "screen", "diag", "summarize"])
     ap.add_argument("--base", default=str(ROOT / "submissions/v18.csv"))
     ap.add_argument("--ids", nargs="*")
     ap.add_argument("--cap", type=int, default=12)
@@ -250,7 +282,8 @@ def main(argv=None):
     ap.add_argument("--max-nodes", type=int, default=200_000)
     ap.add_argument("--id-seconds", type=float, default=30.0)
     args = ap.parse_args(argv)
-    {"export": cmd_export, "screen": cmd_screen, "diag": cmd_diag}[args.cmd](args)
+    {"export": cmd_export, "screen": cmd_screen, "diag": cmd_diag,
+     "summarize": cmd_summarize}[args.cmd](args)
 
 
 if __name__ == "__main__":
