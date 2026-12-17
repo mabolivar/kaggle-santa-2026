@@ -24,7 +24,7 @@ The `imitation` 1.0.1 library was used as is (DAggerTrainer, InteractiveTrajecto
 
 ## Environment and expert (as built, with deviations forced by the cap)
 * One episode = one puzzle, built by split_beam's anchor loop (K=128). A profile showed one construct costs 10-30 CPU-s with cost growing per round, so a labelled decision with two full continuations is about 10 s early in an episode. Per the plan I **reduced the sample**: the student decides only at decision rounds `CTRL = (6, 12, 18, 24)` (rounds with price c > 1, numbered as in `rank_manifest.run_loop`); all other rounds are executed by the frozen builder exactly as the anchor does. Two legal actions per decision: A = cheapest narrow-price target's refined plan (anchor), B = distinct runner-up target with its own plan; singleton cases are auto-executed (none occurred at these indices on the used puzzles beyond the stat counter) and excluded. No padded slots. Action 0 everywhere reproduces the anchor (tested; also the anchor arm equals the committed R1 `rank_baseline` k128 control on all 12 validation puzzles).
-* Observation (15 floats, never rollout costs): per candidate [price, writes, side-covered targets, helper writes, operand reuse, target bits], remaining fraction, pool pressure, decision position. Observation collisions over all labelled training states: counted in `round*_pairs.jsonl` obs; no state pair with identical rounded obs was checked beyond identical hashes (see limitations).
+* Observation (15 floats, never rollout costs): per candidate [price, writes, side-covered targets, helper writes, operand reuse, target bits], remaining fraction, pool pressure, decision position. Observation collisions (distinct states with identical observations) were not tabulated; all labelled states carry their obs in the round JSONs for later checking.
 * Expert: force each action from the identical snapshot, finish both continuations with the frozen builder + squeeze + `check_program`; smaller verified length wins, ties to the anchor. Cache by (state hash, candidates hash, continuation). Costs empirical, not optimal: the expert is a one-step lookahead (on practice_0113 DAgger's 277 beat the direct expert's 279).
 * **Rejected design (negative result):** a bounded-horizon proxy expert (virtual length + sum of remaining narrow prices at the next decision, 6 student decisions at 2,6,...,22). On 4 train puzzles its full path was worse than the anchor on 2 (+3, +2), better on 1 (-7), equal on 1, and 6 of 9 late labels agreed with the full-completion label. Judged unreliable and abandoned; ~190 CPU-s of the budget went to this survey.
 * Direct expert is guaranteed <= anchor by construction (asserted in code, held on all 4 puzzles).
@@ -52,7 +52,7 @@ Training puzzles in frozen manifest order, excluding practice_0038 (8 targets, n
 | BC (common checkpoint) | 2196 | +17 |
 | Static | 2195 | +16 |
 | **DAgger** | **2170** | **-9** |
-Direct expert on the first 4 validation puzzles (0013, 0113, 0121, 0041): anchor 931, BC 946, Static 947, DAgger 924, expert 907 (expert W/T/L vs anchor 4/0/0 of which one 1-instruction loss: see `analysis.json`; savings 24).
+Direct expert on the first 4 validation puzzles (0013, 0113, 0121, 0041): anchor 931, BC 946, Static 947, DAgger 924, expert 907 (expert W/T/L vs anchor 4/0/0, no loss, savings 24, bootstrap [4, 61]).
 
 Paired (savings = comparator minus arm, positive = arm shorter; bootstrap resampling puzzles, 5000, 95%):
 | comparison | W/T/L | savings | drop largest win | bootstrap | largest win | largest loss |
