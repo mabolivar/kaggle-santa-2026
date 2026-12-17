@@ -75,7 +75,7 @@ ones, because the session attribution instruction was applied only after review.
   23 IDs not run (budget): the three costliest stressed IDs, `0856, 0239, 0446, 0992` among others, and the rest of
   the both-exact stratum. 0 failures, 0 fallbacks, 0 invalid rows, 0 LNS errors.
 - Every selected program and every LNS output was replayed with `check_program`: 0 failures. The sha entering LNS equals
-  the selected program's sha on all 56 LNS rows (hash mismatches 0; asserted per row and reported).
+  the selected program's sha on all 84 LNS rows (hash mismatches 0; asserted per row and reported).
 - Reference check: every 128 build (and the exact-arm 96 builds present in U7's p96 rows) matches the earlier U7 rows
   by sha on the 14 IDs (mismatches 0), although those rows were produced on a different solver base.
 - Zero intervention: the anchor arm equals `construct` / `construct_alt nalt=1` (independent test, not `run_control`
@@ -130,7 +130,7 @@ total about 1,550 of 1,800.
 LA + LNS is strictly shorter than both incumbent seeds on 1 of 6 (0136, 142 -> 140, verified), ties 1, loses 4.
 Incumbent LNS (read-only v18) also gained 6 on 0578 seed 1. All incumbents are the already-optimised v18 programs, so this is
 a hard control and the 10 s budgets are tiny. One win in six is not a signal. No fresh evidence, 0 failures.
-CPU 288 s (including 43 s of numba warmup and imports across the six runs).
+CPU 288 s (whole process, including imports and warmup).
 
 ## Decision: DEFER (do not advance)
 Against the strongest cost-matched control (anchor + conditional retry + equal-cost LNS), U7 is -8.5 on 14 IDs, but
@@ -142,7 +142,7 @@ evidence. M12 does not beat the incumbent portfolio at equal CPU (1 of 6).
 ## Limitations and next steps (recommendations only)
 - 14 of 37 IDs, two seeds, wall-limited LNS noise of a few writes per ID; exploratory. The stressed stratum is
   over-represented. Peak live and rebuilds are not logged. The `both` (always 96) control was not run.
-- The equal-cost LNS is a fresh, longer run that can come out worse (it did on two IDs); it is not a min of two runs.
+- The equal-cost LNS is a fresh, longer run that can come out worse (the longer run was worse than the 10 s run in 13 of 28 matched runs); it is not a min of two runs.
 - Next, if the coordinator wants it: run the remaining 23 IDs (about 2,000 CPU s) to settle the sign; add peak-live and
   rebuild logging for the retried IDs; compare the stressed IDs against R8's allocation results before any
   confirmation set is frozen.
