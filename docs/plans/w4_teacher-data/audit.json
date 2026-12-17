@@ -1,0 +1,86 @@
+{
+ "contract_fixture": {
+  "goals": [
+   3,
+   4
+  ],
+  "limit": 8,
+  "optimal_values": [
+   2,
+   3,
+   4
+  ],
+  "optimum": 3,
+  "starts": [
+   1
+  ],
+  "teacher": 3
+ },
+ "physical_reference": {
+  "R2": {
+   "dead_states": 0,
+   "parents": 84,
+   "phys_lt_relaxed": 0,
+   "root_equal": 84,
+   "root_gap": 0,
+   "states": 8842,
+   "witness_fail": 0
+  },
+  "R3": {
+   "dead_states": 0,
+   "parents": 84,
+   "phys_lt_relaxed": 0,
+   "root_equal": 84,
+   "root_gap": 0,
+   "states": 72734,
+   "witness_fail": 0
+  },
+  "differential_random_programs": {
+   "disagreements": 0,
+   "tried": 4000
+  }
+ },
+ "status_samples": {
+  "cap2_for_7": [
+   "BOUNDED",
+   3,
+   "clean failed cap 2: optimum > cap (not global impossibility)"
+  ],
+  "node_cap": [
+   "UNKNOWN",
+   "interrupted: BudgetExceeded nodes"
+  ],
+  "odd_unreachable": [
+   "INFEASIBLE_PROVEN",
+   "goals [9] outside the value closure of the available values"
+  ]
+ },
+ "suite_5430": {
+  "arms": 3,
+  "cases": 5430,
+  "discrepancies": 0,
+  "false_certificates": 0,
+  "status_counts": {
+   "EXACT": 16290
+  }
+ },
+ "tiny_exhaustive": {
+  "counters": {
+   "aborted": 0,
+   "bounded": 0,
+   "cpu": 0.04786604200000699,
+   "disproven_witness": 0,
+   "exact": 1198,
+   "false_certificates": 0,
+   "infeasible_proven": 0,
+   "solves": 1198,
+   "unknown_interrupted": 0
+  },
+  "discrepancies": 0,
+  "nonterminal_without_minimiser": 0,
+  "off_optimal_prefix_states": 1668,
+  "parents": 84,
+  "q_rows": 77832,
+  "states": 2123
+ }
+}

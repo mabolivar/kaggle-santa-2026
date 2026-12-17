@@ -1,0 +1,7 @@
+{"step": "fixture_export", "cpu_s": 32.457, "note": "", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "audit", "cpu_s": 12.325, "note": "", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "audit", "cpu_s": 12.235, "note": "", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "audit", "cpu_s": 12.245, "note": "", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "backfill_incumbent_build_practice_0188", "cpu_s": 10.0, "note": "rank_baseline.run_control anchor K=128 (sha reproduced), exploratory", "solver": "n/a"}
+{"step": "backfill_probe1_suffix_decide_practice_0188", "cpu_s": 72.0, "note": "exploratory suffix windows k=3..8 decide(); known at freeze", "solver": "n/a"}
+{"step": "backfill_pytest_5430", "cpu_s": 6.0, "note": "existing bidir suite timing", "solver": "n/a"}
