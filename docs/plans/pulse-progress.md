@@ -13,11 +13,11 @@ work keeps its evaluation log here instead (independent take; `report/` is not t
 |---|---|---|
 | U1 arithmetic + references | done, tests pass | `src/santa/arithmetic.py`, `src/santa/pulse_types.py`, `tests/pulse_reference.py`, `tests/test_pulse_u1.py` |
 | U2 helper decision oracle | done, tests pass | `src/santa/helper_pulse.py`, `tests/test_pulse_u2.py` |
-| U3 fixed-window repair | done, tests pass; no savings on v18 (kept as proof tool, opt-in) | `src/santa/pulse_repair.py`, `scripts/improve.py` (`--method pulse/pulse_hybrid`), `tests/test_pulse_u3.py` |
+| U3 fixed-window repair | forward part done: relaxed oracle + greedy scheduling + suffix renaming, tests pass; no savings on v18 (kept as proof tool, opt-in). **Not implemented:** backward labels, reverse frontier, direct joins and bridges | `src/santa/pulse_repair.py`, `scripts/improve.py` (`--method pulse/pulse_hybrid`), `tests/test_pulse_u3.py` |
 | U3+ DAG-neighbourhood regrowth (addition, plan U3 exit clause) | done, tests pass; no savings on v18 | `src/santa/pulse_dag.py` |
 | U5a/U5b driver + evaluation | done; log kept in this file | `scripts/bench_pulse.py`, `tests/test_pulse_u5.py` |
-| Certification (R2) | done (see Milestone 6) | `scripts/pulse_prove.py` |
-| U4 shared-helper construction | descoped at the gate (evidence in Milestone 4) | |
+| Certification (R2) | done: certified sum L = 31,555 over 1000 puzzles, 16 proved optimal (Milestone 6) | `scripts/pulse_prove.py` |
+| U4 shared-helper construction | deferred on cost grounds; explicit joint-helper proposals untested (Milestone 4, revised after review) | |
 | U6 CP-SAT arithmetic DAG | fixtures only (gate failed) | `src/santa/arithmetic_dag.py`, `requirements-pulse-dag.txt`, `tests/test_pulse_u6.py` |
 | U7 helper bounds | implemented, ablation negative, disabled | `src/santa/pulse_bounds.py`, `tests/test_pulse_u7.py` |
 | U8 parallel Pulse | descoped (arithmetic below) | |
@@ -87,6 +87,12 @@ as a proof/correctness tool (it certifies local optimality), not as a score meth
 
 ## Milestone 3 — dev30 screen (V3), all arms at 2 s/puzzle, seed 1, 1 worker
 
+**Soft wall-time screen.** Budgets are advisory wall seconds per job (the original driver had no
+watchdog; the fixed driver kills a job at 1.5 x budget + 10 s and counts overruns). This first
+run (driver at a4edeef) reported retained lengths as "raw"; re-audit of its JSONL shows the
+numbers stand: 37/37 valid outcomes in every arm, raw losses 0, no swallowed stage errors, max
+wall 2.06 s. A clean rerun with the fixed driver is in Milestone 7.
+
 `bench_pulse.py --set subsets/dev30.csv --arms baseline lns pulse pulse_hybrid dag dag_hybrid
 --seconds 2` (run 20261217T024013-8c530fdb6a, sha a4edeef). Weighted = dev30 weights x length,
 i.e. the full-set estimate. Every row verified, 0 errors, 0 fallbacks.
@@ -130,10 +136,18 @@ proved. Positive control on the unpolished sample submission: 306 -> 79, 614 -> 
    `split_beam.expand` already prices products A*B with A from the pool and B near r/A, i.e. the
    route b = c*a + e once a is built, so relation-driven helpers are inside the existing
    constructor; the DAG oracle (Milestone 3) finds no cheaper regrowth of v18 cones at k <= 2.
-3. **The bar is high.** split_beam (K = 128/96) + 30 s LNS on 9 class-stratified dev30 puzzles:
-   582 raw -> 507 after LNS vs v18 496 (+2.2%, never below v18 on any puzzle). A constructor
-   variant would need > 2% better post-LNS lengths at matched CPU to change a portfolio minimum.
-   Given 1 and 2, a new shared-helper constructor was not built.
+3. **split_beam + LNS vs v18.** split_beam (K = 128/96) + 30 s LNS on 9 class-stratified dev30
+   puzzles: 582 raw -> 507 after LNS vs v18 496 (+2.2%, never below v18 on any of the 9).
+
+**Revised after review (superseded reasoning).** The original note said a constructor variant
+would need a > 2% aggregate gain to matter. That is wrong for a portfolio: one shorter program on
+one puzzle already changes the minimum, so the 2.2% aggregate deficit sets no threshold. Also,
+`split_beam_la` re-prices remaining targets after shortlisted *single-target* plans, so a helper
+absent from every shortlist is never proposed; points 1-3 therefore do not test explicit joint
+helper proposals. U4 is **deferred on cost grounds** (construction 0.2-27 s/puzzle + equal LNS per
+arm), not refuted. Cheap screen proposed for the next round: log helpers shared by 2-4 targets
+absent from every shortlisted plan, schedule the top few bundles against an equal-time
+look-ahead control, and count per-ID wins after identical LNS.
 
 ## Milestone 5 — U6, U7, U8 gates
 
@@ -169,3 +183,97 @@ with the independent BFS on real puzzles (starts from scored puzzles, goals draw
 v18 DAG values of 40-60 bits plus real targets as free values): 24 cases at budget <= 3 and 18
 at budget <= 4, optima 1-4 helpers and exclusions, **0 mismatches**. A data-gated version is in
 `tests/test_pulse_u2.py`.
+
+## Milestone 6 — whole-puzzle certified lower bounds (R2), all 1000 puzzles
+
+Command (one process, 5 s per puzzle, oracle at 1709856 = legacy depth-two candidates, fresh
+failure cache per puzzle):
+`PYTHONPATH=src python scripts/pulse_prove.py --seconds 5 --out submissions/pulse/prove_v18_5s.jsonl`
+
+L = n + (largest completely excluded helper budget + 1), n = distinct targets absent from starts.
+
+| quantity | value |
+|---|---|
+| mandatory target writes (sum n) | 26,898 |
+| **certified lower bound (sum L)** | **31,555** (+4,657 over the mandatory count) |
+| incumbent v18 (sum U) | 152,146 |
+| puzzles proved optimal (L = U) | 16 (all 16 puzzles with <= 3 helpers in v18) |
+| relaxed witnesses shorter than v18 | 0 |
+| rows with L > U | 0 |
+| excluded helper budgets (count of puzzles) | -1: 5, 0: 7, 1: 3, 2: 1, 3: 378, 4: 513, 5: 87, 6: 6 |
+| decision wall time | 4,940 s in total |
+
+Proved optimal: scored_0061, 0126, 0301, 0348, 0365, 0485, 0490, 0537, 0597, 0600, 0676, 0721,
+0798, 0883, 0887, 0931. The gap 152,146 - 31,555 measures uncertainty, not achievable savings;
+nothing here establishes optimality of any other puzzle. Validity after the review fixes: this
+run used a fresh cache per puzzle (the shared-cache bug cannot occur) and produced no witness
+(the post-replay certificate bug cannot occur), so the totals stand. With the faster depth-two
+oracle (034fde3) dev30 at 3 s certifies more: excluded budgets 127 -> 144, L 1,157 -> 1,174; a
+full rerun would raise sum L further (not run, to save shared CPU).
+
+## Milestone 7 — review fixes (PR #1 review on f52c154)
+
+| thread | fix | commit |
+|---|---|---|
+| High: false exclusion with a reused cache | failure records keyed by (free, goals, limit) + closed set; regression with one shared dict ({7} then {3}); old code reproduced the false `infeasible` | 6d5e305 |
+| pulse_prove certificate after improvement | U recomputed after replay, proved = (L == best U), CertificateError on L > U; test closes 4,6,8 -> 4,8 at L = U = 2 | 6d5e305 |
+| bench: losses/failures turned into ties | raw W/T/L over valid pairs with denominator, fallback counts, retained savings separately | 6d5e305 |
+| bench: Numba required for baseline/pulse | warm-up only for LNS arms; clear exit when no arm survives; tested via `main` with `santa.value_lns` blocked | 6d5e305 |
+| bench: replay vs search success | per-stage in/out length, CPU and swallowed errors (`status = stage_error`); dag_hybrid keeps both stages | 6d5e305 |
+| bench: matched-compute gate | each job in its own killable process with a parent watchdog; timeout keeps the incumbent; per-job peak RSS; screens labelled soft wall-time | 6d5e305 |
+| depth-two inverse union (experiment) | adopted after benchmarking real cases: 62 k=2 cases, 0 disagreements; windows 5.91 vs 2.10 decisions/CPU-s; DAG 9 vs 2 of 14 completed in 10 s; same peak memory (61 MB) | 034fde3 |
+| U4 stopping argument | reasoning corrected (Milestone 4); U4 deferred on cost, not refuted | this commit |
+
+Clean dev30 rerun with the fixed driver and oracle (run 20261217T034833-8c530fdb6a, sha 034fde3,
+2 s soft wall budget, watchdog 13 s, seed 1, 1 worker):
+
+| arm | valid | raw W/T/L | raw sum | retained sum | weighted est. | saved (weighted) | fallbacks |
+|---|---|---|---|---|---|---|---|
+| baseline | 37/37 | 0/37/0 | 5957 | 5957 | 152,146 | 0 | none |
+| lns | 37/37 | 2/35/0 | 5954 | 5954 | 152,114 | 32 | none |
+| pulse | 37/37 | 0/37/0 | 5957 | 5957 | 152,146 | 0 | none |
+| pulse_hybrid | 37/37 | 0/37/0 | 5957 | 5957 | 152,146 | 0 | none |
+| dag | 37/37 | 0/37/0 | 5957 | 5957 | 152,146 | 0 | none |
+| dag_hybrid | 37/37 | 0/37/0 | 5957 | 5957 | 152,146 | 0 | none |
+
+LNS single wins move between runs (first run: hybrid 3, lns 1; this run: lns 2, hybrid 0), and
+every win is attributed to an LNS stage. Pulse stages: 0 verified savings in both runs.
+
+## Final summary
+
+**What was implemented.**
+
+| unit | result |
+|---|---|
+| U1 | exact unordered-pair enumerator with witnesses, incremental `extend`, target closure, inverse candidates; independent ordered-pair reference; Appendix A reproduced exactly (5,430 cases; 274,479 vs 17,711 states) |
+| U2 | exact helper decision oracle (iterative deepening, complete specialised last two levels, failure cache bound to query semantics, restricted first-helper mode); agrees with independent BFS on 5,430 + 400 synthetic and 42 real-scale cases (optima up to 4 helpers) |
+| U3 | forward window repair: relaxed oracle, greedy scheduling, suffix register renaming, full replay; bound B + h checked against physical BFS on 360 tiny windows. Plus DAG-neighbourhood joint regrowth (`pulse_dag.py`). Backward labels, joins and bridges **not** implemented |
+| U5 | `bench_pulse.py` (preflight, per-job watchdog, raw vs retained, per-stage attribution, JSONL), `pulse_prove.py` certification; evaluation log is this file |
+| U6 | CP-SAT complete-envelope and restricted models; agree with U2; ~500x slower on small queries; restricted headroom on v18 is nil; stopped at fixtures |
+| U7 | layers and pair-subset callbacks, admissible; no gain in certification depth at matched time; disabled |
+| U4, U8 | U4 deferred on cost (joint-helper proposals untested); U8 descoped (two workers cannot buy a budget level) |
+
+**Results.**
+- Score: no verified improvement over v18 from any Pulse stage. v18 is locally optimal for every
+  contiguous window and DAG neighbourhood that the oracle could decide (thousands of k <= 1
+  decisions, all completed k = 2 decisions). Positive controls on unpolished programs confirm
+  the improvement path works (sample submission 306 -> 79 on scored_0021).
+- Proof: certified sum L = 31,555 over the 1000 puzzles (mandatory count 26,898); 16 puzzles
+  proved optimal. Score and proof are reported separately; the gap is uncertainty.
+
+**Comments on the plan.**
+- The U5 gate (slack 0-2 windows are common) correctly sent U3 first, but on an LNS-polished
+  incumbent the slack is already exhausted: every decided window is optimal.
+- The relaxed whole-puzzle search is the most productive use of the oracle: it is cheap at the
+  root (small pools) and turns directly into certified lower bounds.
+- Depth two dominates the cost; the full parent inverse union made it 2.8x faster on real windows.
+- U6/U7 add cost without new decisions on this data; their tests remain as references.
+
+**Recommended next steps.**
+1. Rerun `pulse_prove.py` on all 1000 puzzles with the faster oracle (dev30 suggests about +3%
+   on L) and, for proof progress, port `_level2` to a compiled kernel: each extra excluded level
+   adds about 1,000 to the certified total.
+2. If score is the goal, spend compute on LNS diversity (seeds, longer runs) rather than on Pulse
+   repair of v18; keep Pulse as the certificate and correctness tool for the windows LNS touches.
+3. The cheap U4 joint-helper screen in Milestone 4, and forward vs backward joins/bridges on the
+   unresolved larger DAG cones, with total CPU and per-ID wins reported.
