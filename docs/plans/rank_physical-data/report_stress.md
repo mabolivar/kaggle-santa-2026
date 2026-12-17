@@ -24,6 +24,10 @@ Per puzzle (closure/physical, peak live):
 | cond96 | 2 (missing 0) | 517 | 499 | -18 | 2/0/0 | [-28, -8] | 45.3 | 31.1 | 2/0 |
 | P46 | 0 (missing 2) | 0 | 0 | +0 | 0/0/0 | [None, None] | 0.0 | 0.0 | 0/0 |
 | both | 0 (missing 2) | 0 | 0 | +0 | 0/0/0 | [None, None] | 0.0 | 0.0 | 0/0 |
+| K128@common | 0 (missing 0) | 0 | 0 | +0 | 0/0/0 | [None, None] | 0.0 | 0.0 | 0/0 |
+| cond96@common | 0 (missing 0) | 0 | 0 | +0 | 0/0/0 | [None, None] | 0.0 | 0.0 | 0/0 |
+| P46@common | 0 (missing 0) | 0 | 0 | +0 | 0/0/0 | [None, None] | 0.0 | 0.0 | 0/0 |
+| both@common | 0 (missing 0) | 0 | 0 | +0 | 0/0/0 | [None, None] | 0.0 | 0.0 | 0/0 |
 
 Width effect alone (anchor128 vs anchor96, both exact squeezes unless marked), per puzzle physical delta 96-128:
 sum physical delta -32, sum closure delta +25, W/T/L(96 better) (2, 0, 0), allocation part -57
@@ -69,6 +73,10 @@ Cross-fitted linear probe (leave-one-puzzle-out, pre-decision features, pairwise
 | U7 | 0 | 0 | +0 | +0 | +0 | 0/2/0 | [0, 0] | 0 (practice_0002) / 0 (practice_0002) | +0 |
 | PR | 1 | 1 | -14 | +0 | -14 | 1/1/0 | [-28, 0] | -14 (practice_0002) / 0 (practice_0003) | +0 |
 | ORACLE (hindsight; upper estimate) | 7 | 2 | -179 | +6 | -185 | 2/0/0 | [-228, -130] | -114 (practice_0002) / -65 (practice_0003) | -65 |
+
+Hindsight per state: mean Δ -22.38 over 8 states (7 states improvable); best single fork per puzzle: sum -60 over 2 puzzles, {'practice_0002': -36, 'practice_0003': -24}; without the largest: -24.
+
+PR armed (anchor prefix_peak_after >= 44) at 2/8 states.
 
 Anchor prefix peak after action at sampled states: min 13, median 39, max 52 (PR threshold 44).
 

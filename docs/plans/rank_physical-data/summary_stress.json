@@ -95,6 +95,78 @@
    ],
    "cpu_anchor": 0.0,
    "cpu_u7": 0.0
+  },
+  "K128@common": {
+   "n": 0,
+   "missing": 0,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  },
+  "cond96@common": {
+   "n": 0,
+   "missing": 0,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  },
+  "P46@common": {
+   "n": 0,
+   "missing": 0,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  },
+  "both@common": {
+   "n": 0,
+   "missing": 0,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
   }
  },
  "width_anchor": {
@@ -374,6 +446,17 @@
    }
   }
  },
+ "hindsight": {
+  "mean_per_state": -22.375,
+  "states": 8,
+  "best_fork_per_puzzle": {
+   "practice_0002": -36,
+   "practice_0003": -24
+  },
+  "best_fork_sum": -60,
+  "best_fork_sum_wo_largest": -24
+ },
+ "pr_armed": 2,
  "prefix_peak_max": 52,
  "cpu": {},
  "cpu_total": 0

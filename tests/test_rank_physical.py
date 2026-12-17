@@ -173,3 +173,33 @@ class OnlineContract(unittest.TestCase):
         self.assertEqual(len(seen), 2)
         defs = lambda pool: [(v, *d) for v, d in sorted(pool.defs.items(), key=lambda kv: pool.pos[kv[0]])]
         self.assertEqual(defs(ctl), defs(full))
+
+
+ROWS = ROOT / "docs" / "plans" / "rank_physical-data" / "rows.jsonl"
+
+
+@unittest.skipUnless(DATA.exists() and ROWS.exists(), "practice data or committed rows not present")
+class RowsReplay(unittest.TestCase):
+    def test_candidates_phi_equals_committed_rows_by_state_hash(self):
+        pid = "practice_0094"                      # a pilot puzzle with all four states forked (cheap: ~5 s)
+        rows = [r for r in rm.read_rows(ROWS) if r["puzzle"] == pid]
+        by = {}
+        for r in rows:
+            by.setdefault(r["state"], []).append(r)
+        p = next(x for x in load_puzzles(DATA) if x.id == pid)
+        hit = []
+
+        def hook(dec):
+            h = rm.state_hash(dec.pool, dec.rem)
+            if h in by:
+                acts, phi, base = rp.candidates(dec)
+                rr = sorted(by[h], key=lambda r: r["base"])
+                self.assertEqual([r["base"] for r in rr], base)
+                self.assertEqual([r["features"] for r in rr], phi)
+                self.assertEqual([r["action"] for r in rr],
+                                 [rm.chash(rm.action_defs(dec.pool, **({"steps": a["steps"]} if "steps" in a
+                                                                       else {"defs": a["defs"]}))) for a in acts])
+                hit.append(h)
+            return None
+        rm.run_loop(p, K=128, nalt=1, hook=hook)
+        self.assertEqual(sorted(hit), sorted(by))

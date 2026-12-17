@@ -103,6 +103,78 @@
    ],
    "cpu_anchor": 252.1,
    "cpu_u7": 306.3
+  },
+  "K128@common": {
+   "n": 17,
+   "missing": 0,
+   "anchor": 2937,
+   "u7": 3010,
+   "delta": 73,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    208
+   ],
+   "cpu_anchor": 152.5,
+   "cpu_u7": 185.1
+  },
+  "cond96@common": {
+   "n": 17,
+   "missing": 0,
+   "anchor": 2937,
+   "u7": 2952,
+   "delta": 15,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    35
+   ],
+   "cpu_anchor": 152.5,
+   "cpu_u7": 196.2
+  },
+  "P46@common": {
+   "n": 17,
+   "missing": 0,
+   "anchor": 2937,
+   "u7": 2952,
+   "delta": 15,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    35
+   ],
+   "cpu_anchor": 174.1,
+   "cpu_u7": 205.0
+  },
+  "both@common": {
+   "n": 17,
+   "missing": 0,
+   "anchor": 2937,
+   "u7": 2952,
+   "delta": 15,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    35
+   ],
+   "cpu_anchor": 252.1,
+   "cpu_u7": 306.3
   }
  },
  "width_anchor": {
@@ -496,6 +568,27 @@
    }
   }
  },
+ "hindsight": {
+  "mean_per_state": -1.1395348837209303,
+  "states": 43,
+  "best_fork_per_puzzle": {
+   "practice_0188": -1,
+   "practice_0046": -5,
+   "practice_0023": -1,
+   "practice_0012": 0,
+   "practice_0180": -5,
+   "practice_0094": 0,
+   "practice_0120": -1,
+   "practice_0158": -4,
+   "practice_0052": -2,
+   "practice_0058": -7,
+   "practice_0127": -3,
+   "practice_0048": -6
+  },
+  "best_fork_sum": -35,
+  "best_fork_sum_wo_largest": -28
+ },
+ "pr_armed": 3,
  "prefix_peak_max": 46,
  "stress": {
   "n": 15,
