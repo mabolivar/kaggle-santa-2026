@@ -33,3 +33,12 @@ Manifest hash `a7aa78d8eb7b4b19`. Base solver `2c0e60a4e9a410a10a0bfc128d4fbc588
   tests and smoke run on the dev cores.
 - Lanes: LNS is wall-limited, so every ID runs under `flock -n` on bench lane 2 or 3. Dev and tests on cores 0-1.
 - Verified: every stored program is replayed with `verify.check_program`. Reserved IDs are never loaded.
+
+## Frozen secondary screen (written after the main run finished, before any M12 timing)
+Subcommand `m12`. IDs: the next outcome-blind both-exact IDs from the same seeded shuffle with construction CPU
+<= 10 s that are not in the main subset: `scored_0618, 0930, 0578, 0136, 0134, 0461` (no result on them seen).
+Arm LA: `split_beam_la.construct_la(K=128)` + squeeze + `check_program`, then 10 s `value_lns` seed 0. Incumbent
+arm: verified `v18` program (path and sha256 in the manifest, read-only), `value_lns` seeds 0 and 1, each for
+(LA construction CPU + 10 s) wall seconds, i.e. equal total CPU. No pool-96 retry on either side. Failures counted.
+LA beats the incumbent only if its length is strictly shorter than both incumbent seeds. Budget for this screen: at
+most about 400 CPU s; the ledger below includes it.
