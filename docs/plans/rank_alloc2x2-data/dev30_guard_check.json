@@ -1,0 +1,20 @@
+{
+ "rows_old": 81,
+ "rows_new": 81,
+ "fields_compared": [
+  "dag",
+  "closure",
+  "exact_cur",
+  "len_cur",
+  "exact_new",
+  "len_new",
+  "rebuilds_new",
+  "peak_new",
+  "order_new",
+  "used",
+  "prog_cur",
+  "prog_new"
+ ],
+ "rows_with_differences": 0,
+ "non_exact_cases": 15
+}

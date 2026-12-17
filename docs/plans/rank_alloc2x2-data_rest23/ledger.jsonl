@@ -1,0 +1,64 @@
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 0.22, "core": [2], "t": 1797539693.758067}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 0.76, "core": [3], "t": 1797539694.2975376}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 20.998, "core": [2], "t": 1797539714.9268546}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 0.735, "core": [2], "t": 1797539715.7284927}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 39.052, "core": [3], "t": 1797539733.5237238}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 25.062, "core": [2], "t": 1797539740.9502356}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 18.911, "core": [3], "t": 1797539752.5420537}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 26.876, "core": [2], "t": 1797539768.0237906}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 16.496, "core": [3], "t": 1797539769.2025774}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 56.849, "core": [3], "t": 1797539826.312342}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 17.758, "core": [3], "t": 1797539844.178649}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 386.916, "core": [2], "t": 1797540155.8258832}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 88.812, "core": [2], "t": 1797540244.947663}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 6.14, "core": [2], "t": 1797540251.1962478}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 84.207, "core": [2], "t": 1797540335.6995676}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 20.196, "core": [2], "t": 1797540355.9843428}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 52.281, "core": [2], "t": 1797540408.4003963}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 648.312, "core": [3], "t": 1797540494.4426053}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 14.045, "core": [2], "t": 1797540508.5740528}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 19.64, "core": [2], "t": 1797540528.3040266}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 24.809, "core": [2], "t": 1797540553.2430236}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 5.669, "core": [2], "t": 1797540559.0056908}
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 48.005, "core": [2], "t": 1797540607.2473469}
+{"phase": "lns-job", "id": "scored_0856", "what": "56800545c5ed|10.0|0", "cpu_s": 9.938, "core": [3], "t": 1797540691.3857954}
+{"phase": "lns-job", "id": "scored_0446", "what": "071b51e00221|10.0|0", "cpu_s": 9.903, "core": [2], "t": 1797540691.3931007}
+{"phase": "lns-job", "id": "scored_0856", "what": "bc1d25ada516|10.0|0", "cpu_s": 9.963, "core": [3], "t": 1797540701.3909645}
+{"phase": "lns-job", "id": "scored_0446", "what": "a50ee82f8299|10.0|0", "cpu_s": 9.986, "core": [2], "t": 1797540701.3959057}
+{"phase": "lns-job", "id": "scored_0446", "what": "b1303bc90560|10.0|0", "cpu_s": 9.974, "core": [2], "t": 1797540711.399183}
+{"phase": "lns-job", "id": "scored_0856", "what": "56800545c5ed|14.0|0", "cpu_s": 13.914, "core": [3], "t": 1797540715.395842}
+{"phase": "lns-job", "id": "scored_0446", "what": "fc486cfea10b|10.0|0", "cpu_s": 9.917, "core": [2], "t": 1797540721.4015071}
+{"phase": "lns-job", "id": "scored_0446", "what": "a50ee82f8299|14.5|0", "cpu_s": 14.411, "core": [2], "t": 1797540735.9095547}
+{"phase": "lns-job", "id": "scored_0856", "what": "bc1d25ada516|39.0|0", "cpu_s": 38.843, "core": [3], "t": 1797540754.39801}
+{"phase": "lns-job", "id": "scored_0446", "what": "b1303bc90560|20.5|0", "cpu_s": 20.452, "core": [2], "t": 1797540756.4145138}
+{"phase": "lns-job", "id": "scored_0446", "what": "fc486cfea10b|23.0|0", "cpu_s": 22.88, "core": [2], "t": 1797540779.417915}
+{"phase": "lns-job", "id": "scored_0446", "what": "071b51e00221|10.0|1", "cpu_s": 9.97, "core": [2], "t": 1797540789.4219022}
+{"phase": "lns-job", "id": "scored_0856", "what": "bc1d25ada516|40.0|0", "cpu_s": 39.843, "core": [3], "t": 1797540794.4013705}
+{"phase": "lns-job", "id": "scored_0446", "what": "a50ee82f8299|10.0|1", "cpu_s": 9.984, "core": [2], "t": 1797540799.4250793}
+{"phase": "lns-job", "id": "scored_0856", "what": "56800545c5ed|10.0|1", "cpu_s": 9.997, "core": [3], "t": 1797540804.4048665}
+{"phase": "lns-job", "id": "scored_0446", "what": "b1303bc90560|10.0|1", "cpu_s": 9.953, "core": [2], "t": 1797540809.4290683}
+{"phase": "lns-job", "id": "scored_0856", "what": "bc1d25ada516|10.0|1", "cpu_s": 9.974, "core": [3], "t": 1797540814.4110837}
+{"phase": "lns-job", "id": "scored_0446", "what": "fc486cfea10b|10.0|1", "cpu_s": 9.974, "core": [2], "t": 1797540819.4319215}
+{"phase": "lns-job", "id": "scored_0856", "what": "56800545c5ed|14.0|1", "cpu_s": 13.962, "core": [3], "t": 1797540828.41515}
+{"phase": "lns-job", "id": "scored_0446", "what": "a50ee82f8299|14.5|1", "cpu_s": 14.474, "core": [2], "t": 1797540833.9357522}
+{"phase": "lns-job", "id": "scored_0446", "what": "b1303bc90560|20.5|1", "cpu_s": 20.435, "core": [2], "t": 1797540854.438109}
+{"phase": "lns-job", "id": "scored_0856", "what": "bc1d25ada516|39.0|1", "cpu_s": 38.847, "core": [3], "t": 1797540867.4177177}
+{"phase": "lns-job", "id": "scored_0446", "what": "fc486cfea10b|23.0|1", "cpu_s": 22.927, "core": [2], "t": 1797540877.4404614}
+{"phase": "lns-overhead", "id": "scored_0446", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.417, "core": [2], "t": 1797540877.4407828}
+{"phase": "lns-job", "id": "scored_0992", "what": "0b0ce799d1ee|10.0|0", "cpu_s": 9.988, "core": [2], "t": 1797540888.028431}
+{"phase": "lns-job", "id": "scored_0992", "what": "165b4e370610|10.0|0", "cpu_s": 9.998, "core": [2], "t": 1797540898.0339062}
+{"phase": "lns-job", "id": "scored_0856", "what": "bc1d25ada516|40.0|1", "cpu_s": 39.989, "core": [3], "t": 1797540907.4206965}
+{"phase": "lns-overhead", "id": "scored_0856", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.404, "core": [3], "t": 1797540907.4209652}
+{"phase": "lns-job", "id": "scored_0992", "what": "a8772b708941|10.0|0", "cpu_s": 9.957, "core": [2], "t": 1797540908.0409737}
+{"phase": "lns-job", "id": "scored_0992", "what": "e43966e7228b|10.0|0", "cpu_s": 9.972, "core": [2], "t": 1797540918.0470908}
+{"phase": "lns-job", "id": "scored_0992", "what": "165b4e370610|13.5|0", "cpu_s": 13.43, "core": [2], "t": 1797540931.5496676}
+{"phase": "lns-job", "id": "scored_0992", "what": "a8772b708941|18.5|0", "cpu_s": 18.344, "core": [2], "t": 1797540950.0531096}
+{"phase": "lns-job", "id": "scored_0992", "what": "0b0ce799d1ee|21.0|0", "cpu_s": 20.85, "core": [2], "t": 1797540971.055763}
+{"phase": "lns-job", "id": "scored_0992", "what": "0b0ce799d1ee|10.0|1", "cpu_s": 9.955, "core": [2], "t": 1797540981.0587208}
+{"phase": "lns-job", "id": "scored_0992", "what": "165b4e370610|10.0|1", "cpu_s": 9.983, "core": [2], "t": 1797540991.0617185}
+{"phase": "lns-job", "id": "scored_0992", "what": "a8772b708941|10.0|1", "cpu_s": 9.979, "core": [2], "t": 1797541001.065949}
+{"phase": "lns-job", "id": "scored_0992", "what": "e43966e7228b|10.0|1", "cpu_s": 9.953, "core": [2], "t": 1797541011.0689797}
+{"phase": "lns-job", "id": "scored_0992", "what": "165b4e370610|13.5|1", "cpu_s": 13.399, "core": [2], "t": 1797541024.5723429}
+{"phase": "lns-job", "id": "scored_0992", "what": "a8772b708941|18.5|1", "cpu_s": 18.428, "core": [2], "t": 1797541043.075849}
+{"phase": "lns-job", "id": "scored_0992", "what": "0b0ce799d1ee|21.0|1", "cpu_s": 20.92, "core": [2], "t": 1797541064.0798502}
+{"phase": "lns-overhead", "id": "scored_0992", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.446, "core": [2], "t": 1797541064.080344}

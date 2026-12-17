@@ -1,0 +1,119 @@
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 304.403, "core": [3], "t": 1797538480.078493}
+{"phase": "dev", "id": "-", "what": "guards+tests+dev30 rerun+smoke on cores 0-1 (estimate from wall)", "cpu_s": 20.0, "core": [0, 1], "t": 1797538557.3581781}
+{"phase": "lns-job", "id": "scored_0759", "what": "01dac6d6eaae|10.0|0", "cpu_s": 9.976, "core": [2], "t": 1797538796.4914033}
+{"phase": "lns-job", "id": "scored_0447", "what": "17a672221b71|10.0|0", "cpu_s": 9.985, "core": [3], "t": 1797538796.8054755}
+{"phase": "lns-job", "id": "scored_0759", "what": "25eabdc9e3ee|10.0|0", "cpu_s": 9.956, "core": [2], "t": 1797538806.4975085}
+{"phase": "lns-job", "id": "scored_0447", "what": "48ac41695b86|10.0|0", "cpu_s": 9.983, "core": [3], "t": 1797538806.8082404}
+{"phase": "lns-job", "id": "scored_0759", "what": "b51db63c31b2|10.0|0", "cpu_s": 9.995, "core": [2], "t": 1797538816.5017161}
+{"phase": "lns-job", "id": "scored_0447", "what": "d7b4c9ea07e9|10.0|0", "cpu_s": 9.965, "core": [3], "t": 1797538816.810931}
+{"phase": "lns-job", "id": "scored_0759", "what": "ddf9a5ddcee5|10.0|0", "cpu_s": 9.943, "core": [2], "t": 1797538826.5063176}
+{"phase": "lns-job", "id": "scored_0447", "what": "f7e76ba2a07f|10.0|0", "cpu_s": 9.961, "core": [3], "t": 1797538826.8206782}
+{"phase": "lns-job", "id": "scored_0759", "what": "25eabdc9e3ee|13.0|0", "cpu_s": 12.956, "core": [2], "t": 1797538839.5121393}
+{"phase": "lns-job", "id": "scored_0447", "what": "48ac41695b86|13.5|0", "cpu_s": 13.444, "core": [3], "t": 1797538840.3229754}
+{"phase": "lns-job", "id": "scored_0759", "what": "01dac6d6eaae|17.5|0", "cpu_s": 17.483, "core": [2], "t": 1797538857.0163293}
+{"phase": "lns-job", "id": "scored_0447", "what": "f7e76ba2a07f|17.5|0", "cpu_s": 17.404, "core": [3], "t": 1797538857.8264742}
+{"phase": "lns-job", "id": "scored_0759", "what": "b51db63c31b2|20.0|0", "cpu_s": 19.949, "core": [2], "t": 1797538877.02183}
+{"phase": "lns-job", "id": "scored_0447", "what": "d7b4c9ea07e9|20.5|0", "cpu_s": 20.428, "core": [3], "t": 1797538878.3284702}
+{"phase": "lns-job", "id": "scored_0759", "what": "01dac6d6eaae|10.0|1", "cpu_s": 9.915, "core": [2], "t": 1797538887.0245094}
+{"phase": "lns-job", "id": "scored_0447", "what": "17a672221b71|10.0|1", "cpu_s": 9.985, "core": [3], "t": 1797538888.3315675}
+{"phase": "lns-job", "id": "scored_0759", "what": "25eabdc9e3ee|10.0|1", "cpu_s": 9.973, "core": [2], "t": 1797538897.0316637}
+{"phase": "lns-job", "id": "scored_0447", "what": "48ac41695b86|10.0|1", "cpu_s": 9.984, "core": [3], "t": 1797538898.3338745}
+{"phase": "lns-job", "id": "scored_0759", "what": "b51db63c31b2|10.0|1", "cpu_s": 10.0, "core": [2], "t": 1797538907.034274}
+{"phase": "lns-job", "id": "scored_0447", "what": "d7b4c9ea07e9|10.0|1", "cpu_s": 9.973, "core": [3], "t": 1797538908.3376856}
+{"phase": "lns-job", "id": "scored_0759", "what": "ddf9a5ddcee5|10.0|1", "cpu_s": 10.002, "core": [2], "t": 1797538917.0375977}
+{"phase": "lns-job", "id": "scored_0447", "what": "f7e76ba2a07f|10.0|1", "cpu_s": 9.963, "core": [3], "t": 1797538918.3401387}
+{"phase": "lns-job", "id": "scored_0759", "what": "25eabdc9e3ee|13.0|1", "cpu_s": 13.0, "core": [2], "t": 1797538930.0401347}
+{"phase": "lns-job", "id": "scored_0447", "what": "48ac41695b86|13.5|1", "cpu_s": 13.431, "core": [3], "t": 1797538931.8427637}
+{"phase": "lns-job", "id": "scored_0759", "what": "01dac6d6eaae|17.5|1", "cpu_s": 17.502, "core": [2], "t": 1797538947.5453424}
+{"phase": "lns-job", "id": "scored_0447", "what": "f7e76ba2a07f|17.5|1", "cpu_s": 17.423, "core": [3], "t": 1797538949.3458903}
+{"phase": "lns-job", "id": "scored_0759", "what": "b51db63c31b2|20.0|1", "cpu_s": 19.984, "core": [2], "t": 1797538967.5488763}
+{"phase": "lns-overhead", "id": "scored_0759", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 10.897, "core": [2], "t": 1797538967.5491369}
+{"phase": "lns-job", "id": "scored_0447", "what": "d7b4c9ea07e9|20.5|1", "cpu_s": 20.443, "core": [3], "t": 1797538969.8481936}
+{"phase": "lns-overhead", "id": "scored_0447", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 11.201, "core": [3], "t": 1797538969.8484464}
+{"phase": "lns-job", "id": "scored_0357", "what": "24e734d85134|10.0|0", "cpu_s": 9.984, "core": [2], "t": 1797538978.2869856}
+{"phase": "lns-job", "id": "scored_0751", "what": "1eb0e807b648|10.0|0", "cpu_s": 9.967, "core": [3], "t": 1797538980.5971649}
+{"phase": "lns-job", "id": "scored_0357", "what": "34918092ad12|10.0|0", "cpu_s": 9.991, "core": [2], "t": 1797538988.2927747}
+{"phase": "lns-job", "id": "scored_0751", "what": "5dd940872637|10.0|0", "cpu_s": 9.969, "core": [3], "t": 1797538990.600148}
+{"phase": "lns-job", "id": "scored_0357", "what": "6767faabace6|10.0|0", "cpu_s": 9.98, "core": [2], "t": 1797538998.295607}
+{"phase": "lns-job", "id": "scored_0751", "what": "84768d7ad54a|10.0|0", "cpu_s": 9.976, "core": [3], "t": 1797539000.606551}
+{"phase": "lns-job", "id": "scored_0357", "what": "34918092ad12|16.0|0", "cpu_s": 15.946, "core": [2], "t": 1797539014.301323}
+{"phase": "lns-job", "id": "scored_0751", "what": "1eb0e807b648|17.0|0", "cpu_s": 16.961, "core": [3], "t": 1797539017.6098254}
+{"phase": "lns-job", "id": "scored_0357", "what": "6767faabace6|17.5|0", "cpu_s": 17.457, "core": [2], "t": 1797539031.804873}
+{"phase": "lns-job", "id": "scored_0751", "what": "5dd940872637|19.5|0", "cpu_s": 19.475, "core": [3], "t": 1797539037.1140127}
+{"phase": "lns-job", "id": "scored_0357", "what": "24e734d85134|10.0|1", "cpu_s": 9.998, "core": [2], "t": 1797539041.809987}
+{"phase": "lns-job", "id": "scored_0751", "what": "1eb0e807b648|10.0|1", "cpu_s": 9.999, "core": [3], "t": 1797539047.1166503}
+{"phase": "lns-job", "id": "scored_0357", "what": "34918092ad12|10.0|1", "cpu_s": 9.997, "core": [2], "t": 1797539051.8124688}
+{"phase": "lns-job", "id": "scored_0751", "what": "5dd940872637|10.0|1", "cpu_s": 9.986, "core": [3], "t": 1797539057.1230142}
+{"phase": "lns-job", "id": "scored_0357", "what": "6767faabace6|10.0|1", "cpu_s": 9.997, "core": [2], "t": 1797539061.8154213}
+{"phase": "lns-job", "id": "scored_0751", "what": "84768d7ad54a|10.0|1", "cpu_s": 9.97, "core": [3], "t": 1797539067.1258905}
+{"phase": "lns-job", "id": "scored_0357", "what": "34918092ad12|16.0|1", "cpu_s": 16.001, "core": [2], "t": 1797539077.8192189}
+{"phase": "lns-job", "id": "scored_0751", "what": "1eb0e807b648|17.0|1", "cpu_s": 16.964, "core": [3], "t": 1797539084.1281993}
+{"phase": "lns-job", "id": "scored_0357", "what": "6767faabace6|17.5|1", "cpu_s": 17.5, "core": [2], "t": 1797539095.324473}
+{"phase": "lns-overhead", "id": "scored_0357", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.423, "core": [2], "t": 1797539095.3248067}
+{"phase": "lns-job", "id": "scored_0751", "what": "5dd940872637|19.5|1", "cpu_s": 19.458, "core": [3], "t": 1797539103.6307464}
+{"phase": "lns-overhead", "id": "scored_0751", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.42, "core": [3], "t": 1797539103.631024}
+{"phase": "lns-job", "id": "scored_0494", "what": "524574050f6d|10.0|0", "cpu_s": 10.003, "core": [2], "t": 1797539105.973439}
+{"phase": "lns-job", "id": "scored_0968", "what": "75045f396447|10.0|0", "cpu_s": 9.998, "core": [3], "t": 1797539114.266346}
+{"phase": "lns-job", "id": "scored_0494", "what": "d7e36a0fe8fa|10.0|0", "cpu_s": 9.998, "core": [2], "t": 1797539115.9768794}
+{"phase": "lns-job", "id": "scored_0968", "what": "83a3338c8319|10.0|0", "cpu_s": 9.915, "core": [3], "t": 1797539124.2684526}
+{"phase": "lns-job", "id": "scored_0494", "what": "f06ebdf909b0|10.0|0", "cpu_s": 9.995, "core": [2], "t": 1797539125.97974}
+{"phase": "lns-job", "id": "scored_0968", "what": "9fcf445eb29e|10.0|0", "cpu_s": 10.004, "core": [3], "t": 1797539134.2743475}
+{"phase": "lns-job", "id": "scored_0494", "what": "f06ebdf909b0|12.5|0", "cpu_s": 12.452, "core": [2], "t": 1797539138.4820044}
+{"phase": "lns-job", "id": "scored_0968", "what": "75045f396447|13.5|0", "cpu_s": 13.486, "core": [3], "t": 1797539147.7780685}
+{"phase": "lns-job", "id": "scored_0494", "what": "d7e36a0fe8fa|15.5|0", "cpu_s": 15.475, "core": [2], "t": 1797539153.984719}
+{"phase": "lns-job", "id": "scored_0968", "what": "83a3338c8319|15.0|0", "cpu_s": 14.96, "core": [3], "t": 1797539162.7802346}
+{"phase": "lns-job", "id": "scored_0494", "what": "524574050f6d|10.0|1", "cpu_s": 10.004, "core": [2], "t": 1797539163.9933047}
+{"phase": "lns-job", "id": "scored_0494", "what": "d7e36a0fe8fa|10.0|1", "cpu_s": 9.994, "core": [2], "t": 1797539173.996261}
+{"phase": "lns-job", "id": "scored_0968", "what": "83a3338c8319|17.5|0", "cpu_s": 17.492, "core": [3], "t": 1797539180.2833526}
+{"phase": "lns-job", "id": "scored_0494", "what": "f06ebdf909b0|10.0|1", "cpu_s": 9.982, "core": [2], "t": 1797539184.000751}
+{"phase": "lns-job", "id": "scored_0968", "what": "75045f396447|10.0|1", "cpu_s": 10.002, "core": [3], "t": 1797539190.290286}
+{"phase": "lns-job", "id": "scored_0494", "what": "f06ebdf909b0|12.5|1", "cpu_s": 12.425, "core": [2], "t": 1797539196.503296}
+{"phase": "lns-job", "id": "scored_0968", "what": "83a3338c8319|10.0|1", "cpu_s": 9.983, "core": [3], "t": 1797539200.2923474}
+{"phase": "lns-job", "id": "scored_0968", "what": "9fcf445eb29e|10.0|1", "cpu_s": 9.968, "core": [3], "t": 1797539210.2945461}
+{"phase": "lns-job", "id": "scored_0494", "what": "d7e36a0fe8fa|15.5|1", "cpu_s": 15.468, "core": [2], "t": 1797539212.0217743}
+{"phase": "lns-overhead", "id": "scored_0494", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.461, "core": [2], "t": 1797539212.0220933}
+{"phase": "lns-job", "id": "scored_0938", "what": "553453f810a2|10.0|0", "cpu_s": 9.935, "core": [2], "t": 1797539222.6663604}
+{"phase": "lns-job", "id": "scored_0968", "what": "75045f396447|13.5|1", "cpu_s": 13.485, "core": [3], "t": 1797539223.805222}
+{"phase": "lns-job", "id": "scored_0938", "what": "86ec37decd8b|10.0|0", "cpu_s": 9.993, "core": [2], "t": 1797539232.668363}
+{"phase": "lns-job", "id": "scored_0968", "what": "83a3338c8319|15.0|1", "cpu_s": 14.998, "core": [3], "t": 1797539238.8083699}
+{"phase": "lns-job", "id": "scored_0938", "what": "553453f810a2|10.0|1", "cpu_s": 9.983, "core": [2], "t": 1797539242.6707222}
+{"phase": "lns-job", "id": "scored_0938", "what": "86ec37decd8b|10.0|1", "cpu_s": 9.993, "core": [2], "t": 1797539252.6735332}
+{"phase": "lns-overhead", "id": "scored_0938", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.449, "core": [2], "t": 1797539252.673859}
+{"phase": "lns-job", "id": "scored_0968", "what": "83a3338c8319|17.5|1", "cpu_s": 17.493, "core": [3], "t": 1797539256.3118267}
+{"phase": "lns-overhead", "id": "scored_0968", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.449, "core": [3], "t": 1797539256.3121865}
+{"phase": "lns-job", "id": "scored_0275", "what": "8d5a95a52863|10.0|0", "cpu_s": 10.0, "core": [2], "t": 1797539263.32143}
+{"phase": "lns-job", "id": "scored_0996", "what": "d2192c001488|10.0|0", "cpu_s": 10.001, "core": [3], "t": 1797539266.949339}
+{"phase": "lns-job", "id": "scored_0275", "what": "8d5a95a52863|12.0|0", "cpu_s": 11.998, "core": [2], "t": 1797539275.323295}
+{"phase": "lns-job", "id": "scored_0996", "what": "fb6fda8ce4c1|10.0|0", "cpu_s": 10.001, "core": [3], "t": 1797539276.9535213}
+{"phase": "lns-job", "id": "scored_0275", "what": "8d5a95a52863|10.0|1", "cpu_s": 10.003, "core": [2], "t": 1797539285.329063}
+{"phase": "lns-job", "id": "scored_0996", "what": "d2192c001488|12.0|0", "cpu_s": 11.998, "core": [3], "t": 1797539288.956667}
+{"phase": "lns-job", "id": "scored_0275", "what": "8d5a95a52863|12.0|1", "cpu_s": 11.996, "core": [2], "t": 1797539297.3328598}
+{"phase": "lns-overhead", "id": "scored_0275", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.45, "core": [2], "t": 1797539297.3332083}
+{"phase": "lns-job", "id": "scored_0996", "what": "d2192c001488|10.0|1", "cpu_s": 10.0, "core": [3], "t": 1797539298.958564}
+{"phase": "lns-job", "id": "scored_0947", "what": "836b5195faea|10.0|0", "cpu_s": 9.943, "core": [2], "t": 1797539307.8762999}
+{"phase": "lns-job", "id": "scored_0996", "what": "fb6fda8ce4c1|10.0|1", "cpu_s": 9.999, "core": [3], "t": 1797539308.9603107}
+{"phase": "lns-job", "id": "scored_0947", "what": "baea915c4c61|10.0|0", "cpu_s": 9.951, "core": [2], "t": 1797539317.8778262}
+{"phase": "lns-job", "id": "scored_0996", "what": "d2192c001488|12.0|1", "cpu_s": 11.963, "core": [3], "t": 1797539320.9625664}
+{"phase": "lns-overhead", "id": "scored_0996", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.449, "core": [3], "t": 1797539320.9629378}
+{"phase": "lns-job", "id": "scored_0947", "what": "836b5195faea|10.0|1", "cpu_s": 9.995, "core": [2], "t": 1797539327.8831067}
+{"phase": "lns-job", "id": "scored_0516", "what": "818c85a06220|10.0|0", "cpu_s": 9.993, "core": [3], "t": 1797539331.5302863}
+{"phase": "lns-job", "id": "scored_0947", "what": "baea915c4c61|10.0|1", "cpu_s": 9.999, "core": [2], "t": 1797539337.8863423}
+{"phase": "lns-overhead", "id": "scored_0947", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.401, "core": [2], "t": 1797539337.8866935}
+{"phase": "lns-job", "id": "scored_0516", "what": "a1c4d7ff7cf4|10.0|0", "cpu_s": 10.002, "core": [3], "t": 1797539341.5355508}
+{"phase": "lns-job", "id": "scored_0021", "what": "f525b7d03fc6|10.0|0", "cpu_s": 9.999, "core": [2], "t": 1797539348.5086322}
+{"phase": "lns-job", "id": "scored_0516", "what": "818c85a06220|12.0|0", "cpu_s": 12.002, "core": [3], "t": 1797539353.5385027}
+{"phase": "lns-job", "id": "scored_0021", "what": "f525b7d03fc6|10.0|1", "cpu_s": 9.989, "core": [2], "t": 1797539358.510857}
+{"phase": "lns-overhead", "id": "scored_0021", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.434, "core": [2], "t": 1797539358.511289}
+{"phase": "lns-job", "id": "scored_0516", "what": "818c85a06220|10.0|1", "cpu_s": 10.002, "core": [3], "t": 1797539363.5413425}
+{"phase": "lns-job", "id": "scored_0516", "what": "a1c4d7ff7cf4|10.0|1", "cpu_s": 10.001, "core": [3], "t": 1797539373.543557}
+{"phase": "lns-job", "id": "scored_0516", "what": "818c85a06220|12.0|1", "cpu_s": 11.956, "core": [3], "t": 1797539385.551529}
+{"phase": "lns-overhead", "id": "scored_0516", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.417, "core": [3], "t": 1797539385.5518975}
+{"phase": "lns-job", "id": "scored_0864", "what": "b694672f958a|10.0|0", "cpu_s": 9.967, "core": [2], "t": 1797539396.1708722}
+{"phase": "lns-job", "id": "scored_0864", "what": "b694672f958a|12.5|0", "cpu_s": 12.471, "core": [2], "t": 1797539408.674491}
+{"phase": "lns-job", "id": "scored_0864", "what": "b694672f958a|10.0|1", "cpu_s": 9.971, "core": [2], "t": 1797539418.676706}
+{"phase": "lns-job", "id": "scored_0864", "what": "b694672f958a|12.5|1", "cpu_s": 12.469, "core": [2], "t": 1797539431.1805305}
+{"phase": "lns-overhead", "id": "scored_0864", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.464, "core": [2], "t": 1797539431.1809475}
+{"phase": "lns-job", "id": "scored_0492", "what": "102a2b02baae|10.0|0", "cpu_s": 9.982, "core": [2], "t": 1797539441.7083633}
+{"phase": "lns-job", "id": "scored_0492", "what": "102a2b02baae|10.0|1", "cpu_s": 9.967, "core": [2], "t": 1797539451.7315526}
+{"phase": "lns-overhead", "id": "scored_0492", "what": "whole process minus the per-job charges: imports, numba load, warm-up", "cpu_s": 0.415, "core": [2], "t": 1797539451.7319503}
+{"phase": "dev", "id": "-", "what": "full pytest run (239 tests) on cores 0-1, approx wall 141 s", "cpu_s": 145.0, "core": [0, 1], "t": 1797539690.582944}

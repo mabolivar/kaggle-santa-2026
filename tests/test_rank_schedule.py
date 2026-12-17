@@ -1,6 +1,7 @@
 import itertools
 import random
 import unittest
+from unittest import mock
 
 from santa import rank_schedule as rs
 from santa.io import Puzzle
@@ -191,6 +192,93 @@ class Scheduling(unittest.TestCase):
             self.assertLessEqual(best, rs.pressure_orders(p, nd, {v: i for i, v in enumerate(need)}, 5)[0][2])
             checked += 1
         self.assertGreater(checked, 20)
+
+
+class Guards(unittest.TestCase):
+    """pressure_orders / schedule_squeeze must not raise on incomplete or empty candidate lists or a failed
+    emission/replay (spec guard); the verified squeeze baseline is kept and flagged."""
+
+    def stressed(self):
+        rng = random.Random(7)
+        for trial in range(400):
+            vals = [1, 2, 3]
+            defs = {}
+            for _ in range(rng.randint(8, 40)):
+                a, b = rng.choice(vals), rng.choice(vals)
+                v = a + b
+                if v in defs or v in (1, 2, 3):
+                    continue
+                defs[v] = ("+", a, b)
+                vals.append(v)
+            if len(defs) < 4:
+                continue
+            targets = tuple(rng.sample(sorted(defs), min(len(defs), rng.randint(1, 6))))
+            for regs in (4, 5, 6):
+                p = puzzle((1, 2, 3), targets, regs=regs)
+                need = closure(defs, [t for t in targets if t not in {1, 2, 3}], {1, 2, 3})
+                nd = {v: defs[v] for v in need}
+                pos = {v: i for i, v in enumerate(need)}
+                info = {}
+                base = squeeze(p, nd, pos)
+                new = rs.schedule_squeeze(p, nd, pos, info)
+                if base is not None and not info["base_exact"] and info["new_exact"]:
+                    return p, nd, pos, base
+        self.fail("no stressed DAG found")
+
+    def test_empty_dag(self):
+        p = puzzle((1,), (1,), regs=4)
+        self.assertEqual(rs.pressure_orders(p, {}, {}, restarts=3, stop_peak=4) is not None, True)
+        rs.pressure_orders(p, {}, {}, restarts=3)
+
+    def test_incomplete_orders_dropped_and_empty_list(self):
+        p, nd, pos, base = self.stressed()
+        short = lambda *a, **k: list(nd)[:-1]
+        with mock.patch.object(rs, "list_schedule", short), mock.patch.object(rs, "dfs_schedule", short):
+            self.assertEqual(rs.pressure_orders(p, nd, pos, restarts=4), [])
+            self.assertEqual(rs.pressure_orders(p, nd, pos, restarts=4, stop_peak=p.registers), [])
+            info = {}
+            out = rs.schedule_squeeze(p, nd, pos, info)
+        self.assertTrue(info["failed"])
+        self.assertEqual(out, base)
+        self.assertEqual(info["new_len"], len(base))
+        self.assertFalse(info["new_exact"])
+
+    def test_empty_order_lists(self):
+        p, nd, pos, base = self.stressed()
+        with mock.patch.object(rs, "list_schedule", lambda *a, **k: []), \
+                mock.patch.object(rs, "dfs_schedule", lambda *a, **k: []):
+            self.assertEqual(rs.pressure_orders(p, nd, pos, restarts=2), [])
+            info = {}
+            self.assertEqual(rs.schedule_squeeze(p, nd, pos, info), base)
+        self.assertTrue(info["failed"])
+
+    def test_failed_emission_and_replay_keep_baseline(self):
+        p, nd, pos, base = self.stressed()
+        for patch in (mock.patch.object(rs, "emit", lambda *a, **k: None),
+                      mock.patch.object(rs, "emit", mock.Mock(side_effect=RuntimeError("boom"))),
+                      mock.patch.object(rs, "check_program", mock.Mock(side_effect=ValueError("replay")))):
+            info = {}
+            if patch.attribute == "check_program":
+                # baseline was verified by squeeze (its own module), so only the new path is affected
+                pass
+            with patch:
+                out = rs.schedule_squeeze(p, nd, pos, info)
+            self.assertTrue(info["failed"], info)
+            self.assertEqual(out, base)
+            self.assertEqual(info["used"], "squeeze-after-failure")
+            self.assertEqual(info["new_len"], len(base))
+        info = {}
+        rs.schedule_squeeze(p, nd, pos, info)
+        self.assertFalse(info["failed"])
+        self.assertTrue(info["new_exact"])
+
+    def test_exact_baseline_never_flagged(self):
+        p = puzzle((1,), (4,), regs=4)
+        nd = {2: ("+", 1, 1), 4: ("+", 2, 2)}
+        info = {}
+        out = rs.schedule_squeeze(p, nd, {2: 0, 4: 1}, info)
+        self.assertEqual(len(out), 2)
+        self.assertNotIn("failed", info)
 
 
 if __name__ == "__main__":

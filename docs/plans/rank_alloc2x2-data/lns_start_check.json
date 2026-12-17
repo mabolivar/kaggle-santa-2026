@@ -1,0 +1,32 @@
+[
+ {
+  "id": "scored_0447",
+  "cell": "A",
+  "len": 258,
+  "closure": 255,
+  "best_len": 255,
+  "t0_program": null,
+  "chosen": "128",
+  "exact128": false
+ },
+ {
+  "id": "scored_0759",
+  "cell": "A",
+  "len": 224,
+  "closure": 217,
+  "best_len": 217,
+  "t0_program": null,
+  "chosen": "128",
+  "exact128": false
+ },
+ {
+  "id": "scored_0759",
+  "cell": "C",
+  "len": 222,
+  "closure": 216,
+  "best_len": 216,
+  "t0_program": null,
+  "chosen": "128",
+  "exact128": false
+ }
+]
