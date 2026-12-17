@@ -26,5 +26,21 @@ Manifest hash `39b05cb02807b42c`. Base solver `4f6f26a` (`pilot2/integration`), 
 - CPU: hard cap 900 CPU-s in `ledger.jsonl` (warm-up, profile, dev, tests, train, validation, R8, failed runs). Lanes: bench 2 and 3 via `flock -n` + `taskset`, chunks < 15 min. Seeds 0/1 only enter R8; everything else is deterministic.
 - Mathematical motifs worth a future LLM-assisted generator will be listed at the end (no paid calls, no execution of generated code, no evolutionary search).
 
+## Train novelty gate (24 practice-train puzzles; first-commitment screen on the control trajectory; no downstream lengths)
+Command: `flock -n bench<2|3>.lock taskset -c <2|3> python3 scripts/pilot3_generators.py run --split train --arms A,S,P --cpu-chunk 550` (one chunk, lane 2). Control reproduces the pilot-wave control on all 24 puzzles: per-decision state hashes, base-action hashes and virtual lengths identical. CPU for the whole train screen 283 CPU-s (construct 243, control window selection 39, P generation+selection 30, S lookahead 10, A 0.1; the arm overhead is small because the lists are extended at only 35 of 710 states and the partner is eligible at 17).
+
+| arm | puzzles with a changed first commitment (value set) | changed states | gate (>= 5) |
+|---|---|---|---|
+| A partner window | **3** (0075, 0091, 0143) | 3 | **FAIL: A stops, no downstream test** |
+| S one-step price | **13** | 26 | pass |
+| P extended lists, window cost (reference, no gate) | 9 | 10 | n/a |
+
+- A: partner eligible at 17 of 710 states (8 puzzles), window changed at all 17, committed action changed at 3. The cheap target difference exists rarely; where it exists, a base-list window almost never changes t's plan. Idea A is reported negative at the novelty gate.
+- S: 36 states have more than one distinct executable candidate (distinct first actions per state: 1 at 681, 2 at 26, 3 at 3); the lookahead price prefers a non-control candidate strictly at 26 of them (F 20, P 6, control kept 10: 8 of these are ties). 75 lookahead evaluations, 10 CPU-s. All 2,840 candidate actions passed `legal_witness` (0 violations).
+- Data: `docs/plans/pilot3_generators-data/rows_train.jsonl` (sha256 `caa21ea42173a8c22a8e3df833fdfe8901c6f216eefbf3602af996ed41aec89d`), `summary_gate_train.json`.
+
+## Second freeze (before any validation outcome): decision to proceed
+Idea S passes the gate and is run on practice validation **unchanged** (rule exactly as defined above; no retuning after the train screen). Idea A is dropped by the stop rule. P is run on the same validation puzzles as the one-factor reference (extended lists with window-cost scoring); it carries no gate and is not a candidate. Outcomes known at this freeze: train first-commitment counts above only; no length of any arm on any split from this wave. S's committed action on 0007 produced a final +2 in the profiling run (disclosed earlier).
+
 ## Results
-(not yet run)
+(validation pending)
