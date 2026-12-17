@@ -145,3 +145,31 @@ class Candidates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(DATA.exists() and MAN.exists(), "practice data not present")
+class OnlineContract(unittest.TestCase):
+    def test_candidates_phi_and_base_reproduce_control(self):
+        s = json.loads(MAN.read_text())["splits"]
+        prac = {p.id: p for p in load_puzzles(DATA)}
+        excl = set(s["pilot_train"]) | set(s["pilot_val"])
+        pid = next(i for i in s["train_pool"] if i not in excl and prac[i].family == "shared")
+        p = prac[pid]
+        full, _, _ = rm.run_loop(p, K=128, nalt=1)
+        seen = {}
+
+        def hook(dec):
+            if dec.index in (2, 5):
+                acts, phi, base = rp.candidates(dec)
+                cands, _ = rp.candidate_actions(dec)
+                # phi equals the row features (same function, same state), fixed length
+                self.assertEqual(phi, [[rp.features(p, dec.pool, dec.rem, ad)[n] for n in rp.FEATURE_NAMES]
+                                       for _, _, ad in cands])
+                self.assertTrue(all(len(f) == len(rp.FEATURE_NAMES) for f in phi))
+                seen[dec.index] = (rm.state_hash(dec.pool, dec.rem), acts[min(range(len(base)), key=base.__getitem__)])
+                return seen[dec.index][1]                       # follow argmin(base) = control
+            return None
+        ctl, _, _ = rm.run_loop(p, K=128, nalt=1, hook=hook)
+        self.assertEqual(len(seen), 2)
+        defs = lambda pool: [(v, *d) for v, d in sorted(pool.defs.items(), key=lambda kv: pool.pos[kv[0]])]
+        self.assertEqual(defs(ctl), defs(full))

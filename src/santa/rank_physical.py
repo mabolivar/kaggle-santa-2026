@@ -270,3 +270,19 @@ def pressure_choice(cands: list[tuple[str, dict]], threshold: int = PR_THRESHOLD
 def with_registers(puzzle: Puzzle, n: int) -> Puzzle:
     """Synthetic register-count variant (sensitivity only; never a 48-slot result)."""
     return replace(puzzle, registers=n)
+
+
+def candidates(dec: rm.Decision):
+    """Online interface for R6: (actions, phi, base) at a run_loop decision.
+
+    actions: forced dicts for run_loop's hook (anchor = {"steps": dec.steps}); phi: pre-decision feature vectors
+    in FEATURE_NAMES order; base: candidate slot index (anchor = 0, then u7, alt1, alt2 after recipe
+    deduplication), so argmin(base) is the control (anchor) action. Lower wins."""
+    cands, _ = candidate_actions(dec)
+    actions, phi, base = [], [], []
+    for k, (name, forced, adefs) in enumerate(cands):
+        actions.append(forced if forced is not None else {"steps": dec.steps})
+        f = features(dec.puzzle, dec.pool, dec.rem, adefs)
+        phi.append([f[n] for n in FEATURE_NAMES])
+        base.append(float(k))
+    return actions, phi, base

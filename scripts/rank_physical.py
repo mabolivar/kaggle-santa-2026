@@ -205,7 +205,7 @@ def forks(args):
                             "PR": rp.pressure_choice([(n, feats[n]) for n, _, _ in cands]),
                             "U7": info["alias"]["u7"]}
             append(OUT / "forks.jsonl", rec)
-            for name, forced, ad in cands:
+            for slot, (name, forced, ad) in enumerate(cands):
                 o = outs[name]
                 status = "observed" if o["valid"] else "invalid"
                 row = rm.make_row(
@@ -215,7 +215,7 @@ def forks(args):
                     features=[feats[name][k] for k in rp.FEATURE_NAMES], teacher="R5", scope="rollout",
                     units="physical_len", lb=None, ub=o["physical"] if o["valid"] else None, status=status,
                     continuation="anchor", cpu_s=o["cpu_s"], seed=0, verified=bool(o["valid"]))
-                row.update(feature_names=list(rp.FEATURE_NAMES), action_name=name, decision=d,
+                row.update(base=float(slot), feature_names=list(rp.FEATURE_NAMES), action_name=name, decision=d,
                            labels={k: o[k] for k in ("closure", "exact_fit", "physical", "extra", "rebuilds",
                                                      "peak_min", "virtual", "defs")},
                            local_writes=len(ad), stress_selected=bool(args.stress))
