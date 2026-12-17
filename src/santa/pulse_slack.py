@@ -266,3 +266,45 @@ def slack_search(starts, goals, limit, cap, *, switches=None, slack=None, limits
 def run_arm(name, starts, goals, limit, cap, **kw):
     switches, slack = ARMS[name]
     return slack_search(starts, goals, limit, cap, switches=switches, slack=slack, **kw)
+
+
+def project_query(query: Query, k: int, limits: Limits | None = None, qmax: int = 2,
+                  reuse: ProjectionCache | None = None):
+    """Projection screen for a helper query (starts S, goals G = free, allowance k): ask every
+    Q <= G with 1 <= |Q| <= qmax (and Q != G), sorted, whether Q can be built from S | (G - Q)
+    with <= k helpers. A certified INFEASIBLE projection certifies the query INFEASIBLE (same
+    argument as in exact search: skip the granted writes). Returns (status, Q | None, stats)
+    with status 'infeasible' (proof), 'open' (every projection feasible) or 'unknown'."""
+    st = Counter()
+    S, G = query.starts, query.goals
+    if query.free != G:
+        raise ValueError("projection screen expects free == goals")
+    vals = sorted(G)
+    unknown = False
+    for m in range(1, min(qmax, len(vals) - 1) + 1):
+        for q in combinations(vals, m):
+            Q = frozenset(q)
+            granted = G - Q
+            status = None
+            key = None
+            if reuse is not None:
+                key = ProjectionCache.key(S, granted, Q, query.limit)
+                status = reuse.lookup(key, k)
+            if status is None:
+                dec = decide(Query(S | granted, Q, Q, query.limit), k, limits)
+                st["oracle_calls"] += 1
+                st["oracle_nodes"] += dec.stats.get("nodes", 0)
+                status = dec.status
+                if key is not None and status != "unknown":
+                    reuse.store(key, dec, Q)
+            st["q_" + status] += 1
+            if status == INFEASIBLE:
+                return INFEASIBLE, Q, st
+            if status == "unknown":
+                unknown = True
+                if limits is not None:
+                    try:
+                        limits.check()
+                    except BudgetExceeded:
+                        return "unknown", None, st
+    return ("unknown" if unknown else "open"), None, st
