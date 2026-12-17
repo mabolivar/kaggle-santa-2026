@@ -1,0 +1,10 @@
+[
+ {"item": "full test suite after T+J merge (system Python)", "cpu_s_estimate": 157, "basis": "pytest wall time, single-threaded"},
+ {"item": "full test suite after L merge (system Python)", "cpu_s_estimate": 150, "basis": "pytest wall time"},
+ {"item": "failed venv full-suite collection attempts (2)", "cpu_s_estimate": 5},
+ {"item": "venv DAgger + w4_rank tests", "cpu_s_estimate": 13},
+ {"item": "worker-branch test reruns (J, T, L, contract)", "cpu_s_estimate": 5},
+ {"item": "check_program replays: J 30 pre-LNS + 51 post-LNS, T 4 programs; key and probe recomputation", "cpu_s_estimate": 30},
+ {"item": "earlier full-suite runs while preparing wave4/integration", "cpu_s_estimate": 160},
+ {"total_cpu_s_estimate": 520, "cap": 1200, "note": "estimates from wall time; no LNS or search run by the coordinator"}
+]
