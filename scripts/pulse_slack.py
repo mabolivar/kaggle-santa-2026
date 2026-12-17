@@ -38,7 +38,7 @@ from target_pulse_tiny import cases  # noqa: E402
 
 LIMIT = 10
 OUT = ROOT / "submissions" / "pulse_slack"
-DEFAULT_ARMS = list(ARMS)
+DEFAULT_ARMS = [a for a in ARMS if not a.startswith(("join3", "join4"))]  # the 18 ablation arms
 
 
 def truth():

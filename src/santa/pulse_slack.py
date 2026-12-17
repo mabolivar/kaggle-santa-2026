@@ -203,6 +203,8 @@ class SlackIndex:
 
 
 BASES = {"ordered": (dict(order=True), 0), "join2_bound": (dict(order=True, join=2, bound=True), 2)}
+# controls for the zero cut: a larger join already asks Q = D (k = s) whenever left <= join
+CONTROL_BASES = {f"join{j}_bound": (dict(order=True, join=j, bound=True), j) for j in (3, 4)}
 VARIANTS = {
     # suffix: SlackIndex options (None = plain exact_search); skip_full_upto is set per base
     "": None,
@@ -227,6 +229,9 @@ for _b, (_sw, _skip) in BASES.items():
             if o.get("project", True):
                 o["skip_full_upto"] = _skip
             ARMS[_b + _suf] = (_sw, o)
+for _b, (_sw, _skip) in CONTROL_BASES.items():
+    ARMS[_b] = (_sw, None)
+    ARMS[_b + "_zero"] = (_sw, dict(zero_closure=True, smax=0, skip_full_upto=_skip))
 
 
 def slack_search(starts, goals, limit, cap, *, switches=None, slack=None, limits=None, log=None,

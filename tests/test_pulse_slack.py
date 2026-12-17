@@ -149,6 +149,24 @@ class TestProjectionSemantics(unittest.TestCase):
         self.assertIsNotNone(unsafe)
 
 
+class TestProjectQuery(unittest.TestCase):
+    def test_screen_against_bfs(self):
+        """project_query proofs vs the independent BFS on tiny helper queries (|G| = 2, 3)."""
+        from santa.pulse_slack import project_query
+        proofs = 0
+        for S, T in tiny_cases():
+            if len(T) < 2 or len(S) != 1:
+                continue
+            h = relaxed_helpers(S, T, L, contract=True)
+            for k in (0, 1):
+                st, Q, _ = project_query(Query(S, T, T, L), k, qmax=2)
+                self.assertNotEqual(st, UNKNOWN)
+                if st == INFEASIBLE:
+                    self.assertTrue(h is None or h > k, (S, T, k, Q))
+                    proofs += 1
+        self.assertGreater(proofs, 50)
+
+
 class TestReuse(unittest.TestCase):
     def test_converse_and_grants(self):
         c = ProjectionCache()

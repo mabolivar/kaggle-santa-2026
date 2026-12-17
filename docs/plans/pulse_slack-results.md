@@ -6,55 +6,76 @@ default, shared log or submission was changed.
 
 ## Summary
 
-- **The kept piece is the zero-slack closure cut.** At s = 0 the projection Q = D is a single zero-helper closure.
-  - It cuts 10,397 states beyond `join2_bound` and gives −41% expansions and **−11.5% CPU**: 7,818 against 6,918
-    decisions per CPU second (locked, min of 9 passes).
-  - It also beats M10 dominance on the same base (6,942/s).
-  - On the weaker `ordered` base it gives −64% expansions and −33% CPU.
-  - Every cut was checked against independent BFS, with 0 discrepancies.
-- **Negative result: oracle projections at s = 1, 2 (singletons and pairs) do not pay.**
+**Decision: defer U3.** The projection rule and the slack identity are proved, and every cut is correct
+(330,665 cuts checked against independent BFS, 0 discrepancies). No variant pays for itself against the strongest
+existing control.
+
+- **Zero-slack closure cut: a gain over `join2_bound` that a larger join subsumes.**
+  - At s = 0 the projection Q = D is a single zero-helper closure.
+  - On top of `join2_bound` it gives −41% expansions and −11.5% CPU: 7,818 against 6,918 decisions per CPU second
+    (locked, min of 9).
+  - But it is the existing join bound's own query (Q = D, k = s) asked at left > join. Raising the existing join is the
+    matched control, and it wins by far, with the zero cut adding nothing on top:
+
+    | control | decisions per CPU second (locked) | zero cuts on top |
+    |---|---:|---:|
+    | `join3_bound` | 13,970 | 0 (CPU +15%) |
+    | `join4_bound` | 21,980 | 0 (CPU +21%) |
+
+  - On the tiny suite, then, the gain is a retuning of the join budget, not a new bound.
+- **Oracle projections at s = 1, 2 (singletons and pairs) do not pay.**
   - They remove up to 71% of expansions and 92% of calls.
   - They cost 1.4–1.8 s of oracle CPU, so total CPU rises 69–120% against the same base (77–87% on top of the zero
     cut), even with exact-context reuse.
-- **Negative result: projections do not pay on real repair queries either.**
+- **Real repair queries (diagnostic).**
   - Sample: 288 frozen window-repair queries from v18 on the dev30 manifest.
   - Singleton projections prove 108 of the 285 windows that the full oracle proves.
-  - On exactly those 108 they cost the same CPU as the full oracle (1.25 s against 1.24 s).
-  - They waste 2.5 s on the 180 misses and prove none of the 3 windows the full oracle leaves unknown.
-  - Pairs: see the repair table (qmax = 2).
+  - On those 108 they cost the same CPU as the full oracle (1.25 s against 1.24 s).
+  - They waste 2.5 s on the misses and prove none of the 3 windows the full oracle leaves unknown.
 - **Result categories:**
   - verified solution quality: none (no program changes; no score claim);
-  - exact proof capability: none at real scale;
-  - computational efficiency: a tiny-scale gain for the exact reverse engine only.
+  - exact proof capability: none;
+  - computational efficiency: none beyond what retuning the existing join gives.
+- **Side finding for U6, tiny suite only.**
+  - `exact_search(order, join=4, bound)` decides 21,980 cases per CPU second.
+  - That is 3.2× `join2_bound` and above M11 `bidir_exact` with bridges (12,325/s, measured in a different run).
+  - On these instances (≤ 3 targets, limit 10), a join of 4 is close to solving the case with the forward U2 oracle
+    directly, so this does not transfer to real proofs by itself.
 
 ## 1. Branch, commits, commands
 
-Commits on `pulse/u3-slack` (pushed): see `git log a55465e..pulse/u3-slack`. Code:
+Commits on `pulse/u3-slack` (pushed): 8ef007c (hook, tests, driver), 958a3bf (repair screen), 12698bd (results draft and data), and the final commit that adds the join controls and this text (the branch head). Code:
 
 - `src/santa/pulse_slack.py`: `SlackIndex`, a hook into `exact_search`'s existing `index=` protocol; `ProjectionCache`;
   `slack_step`; `project_query`; and the `ARMS` table.
 - `scripts/pulse_slack.py`: the `tiny`, `caps` and `repair` subcommands.
-- `tests/test_pulse_slack.py`: 13 tests, about 9 s.
+- `tests/test_pulse_slack.py`: 14 tests, about 8 s.
 
 No core patch was needed. `exact_search` already calls `index.dominated(D, left)` on every state, after its cardinality,
 elementarity and memo checks, and treats a non-None return as a clean cut. So the search order, recipes, joins, memo and
 caps are `exact_search`'s own.
 
-Gate: with the hook passing through, the expansion counts equal the documented controls exactly (72,099 / 64,479 /
-17,540; M10 58,045 / 14,927).
+Gate: with the hook passing through, the expansion counts equal the documented controls exactly:
+- `ordered` 64,479 and `join2_bound` 17,540;
+- with M10, 58,045 and 14,927.
 
 ```bash
 cd /home/user/wt/u3
-PYTHONPATH=src python3 -m unittest tests.test_pulse_slack                      # 13 tests
+PYTHONPATH=src python3 -m unittest tests.test_pulse_slack                      # 14 tests
 # correctness + cut verification + timing (all 18 arms, min of 5 passes)
 flock /home/user/wt/bench.lock taskset -c 3 env PYTHONPATH=src python3 scripts/pulse_slack.py tiny --repeat 5 --verify-cuts
 # timing confirmation (min of 9)
 flock /home/user/wt/bench.lock taskset -c 3 env PYTHONPATH=src python3 scripts/pulse_slack.py tiny --repeat 9 --tag _confirm \
   --arms join2_bound join2_bound_acct join2_bound_zero join2_bound_dom join2_bound_dom_zero ordered ordered_zero ordered_dom
+# matched control: larger join budgets (min of 5)
+flock /home/user/wt/bench.lock taskset -c 3 env PYTHONPATH=src python3 scripts/pulse_slack.py tiny --repeat 5 --tag _joinctl_locked \
+  --arms join2_bound join2_bound_zero join3_bound join3_bound_zero join4_bound join4_bound_zero join2_bound_dom
 # deterministic node-cap sweep (counts only; development cores)
-taskset -c 0-2 env PYTHONPATH=src python3 scripts/pulse_slack.py caps --caps 25 50 100 200 400 --arms <14 arms, see caps.json>
-# real repair queries (frozen sample, 0.5 s per query and arm)
-for q in 1 2; do flock /home/user/wt/bench.lock taskset -c 3 env PYTHONPATH=src python3 scripts/pulse_slack.py repair --per-id 8 --cap 0.5 --qmax $q --tag _q$q; done
+taskset -c 0-2 env PYTHONPATH=src python3 scripts/pulse_slack.py caps --caps 25 50 100 200 400 --arms ordered ordered_proj \
+  ordered_proj_reuse ordered_zero ordered_zero_proj_reuse ordered_dom ordered_dom_zero join2_bound join2_bound_proj \
+  join2_bound_proj_reuse join2_bound_zero join2_bound_zero_proj_reuse join2_bound_dom join2_bound_dom_zero
+# real repair queries (frozen sample, 0.5 s wall per query and arm), diagnostic
+flock /home/user/wt/bench.lock taskset -c 3 env PYTHONPATH=src python3 scripts/pulse_slack.py repair --per-id 8 --cap 0.5 --qmax 1 --tag _q1
 ```
 
 ## 2. Configuration and raw results
@@ -75,7 +96,12 @@ under `bench.lock`.
 | `tiny_cases_confirm.jsonl` (8 MB, not committed) | 21a9d821e07e8c004739a52eec4ee6e384dce06830277b0ad3eb671fdd98b0f2 |
 | `repair_sample_q1.jsonl` (the frozen query sample) | 0b240220d66719758b77dd0927675f47c043e71fa392d2d13fc85d343d30828a |
 | `repair_rows_q1.jsonl` | 09e040addf0df72aadf46c6dfaa31971efd824ee628a2d371e8c6c54b1d08233 |
-| `repair_rows_q2.jsonl` | see below |
+| `tiny_cases_joinctl_locked.jsonl` (not committed) | 8398182e0f25d101ba2bb188882b2afdac7d215366035e24d18b9a1fc6b5a3f5 |
+| `caps.json` | a63ffdc6bd604c742b7dde68dd233c40d4d6e9312b367b46e1a3f05043ab3d25 |
+| `tiny_summary.json` | a3f77ec621bd0646a83ecce1afce9c6bffc6091c78e9e8456bd2f7dd427de13f |
+| `tiny_summary_confirm.json` | 98ea9066e7bf87a4d430b87595f438757fdfbcb888d7059fd55db48d87d2df24 |
+| `tiny_summary_joinctl_locked.json` | 4ad11e3de52562f9d27cec4ed3723012df4c134a00c6c6a3cb41d23bada948f9 |
+| `repair_summary_q1.json` | 8bd12a864f8fefb1fb4d655f8a1d3dbfd0ee6c10f42638a1063a0a6c75605ed1 |
 
 The summaries (`tiny_summary*.json`, `caps.json`, `repair_summary_*.json`) and the repair sample and rows are committed
 under `docs/plans/pulse_slack-data/`.
@@ -139,6 +165,9 @@ under `docs/plans/pulse_slack-data/`.
   - (b) the projection Q needs more than s helpers from S ∪ (D ∖ Q).
   - Result: **0 discrepancies**.
 - **Oracle.** `decide` on projected queries matches the BFS at k = 0, 1, 2 for every |Q| ≤ 3 on six fixtures.
+- **Projection screen.** `project_query` proofs were checked against the BFS on every tiny helper query with |S| = 1,
+  |G| = 2–3 and k = 0, 1 (a unit test). On the real sample its verdicts were compared with `decide`, which is the same
+  oracle and therefore not an independent check.
 - **Interrupts.** Interrupted searches return status `unknown`, both in the unit test and in the caps sweep: 0 wrong
   answers among the decided ones.
 - **Real repair screen.** The projection screen's verdict was compared with the full oracle on every query where both
@@ -203,11 +232,36 @@ bidirectional engine on tiny cases.
   projection arms look better here than in CPU. The CPU table is the decision basis.
 - Every decided answer equals BFS. All tiny cases are feasible, so "decided" means a certified optimum length.
 
-### Real window-repair queries (frozen sample)
+### Matched control: larger join budgets (locked core 3, min of 5)
+
+| arm | expanded | calls | zero cuts | CPU s | decisions / CPU s |
+|---|---:|---:|---:|---:|---:|
+| join2_bound | 17,540 | 336,125 | — | 0.804 | 6,750 |
+| join2_bound + zero closure | 10,393 | 104,070 | 10,397 | 0.717 | 7,568 |
+| join2_bound + M10 dominance | 14,927 | 252,142 | — | 0.766 | 7,089 |
+| **join3_bound** | 3,196 | 32,301 | — | **0.389** | **13,970** |
+| join3_bound + zero closure | 3,196 | 32,301 | 0 | 0.446 | 12,183 |
+| **join4_bound** | 348 | 10,259 | — | **0.247** | **21,980** |
+| join4_bound + zero closure | 348 | 10,259 | 0 | 0.300 | 18,105 |
+
+- With join ≥ 3, every zero-slack state that the closure would test is already decided by the join (with a witness) or
+  by the bound. The zero cut finds nothing and only adds hook overhead.
+- Every answer matches BFS (0 discrepancies).
+- The zero cut would matter only where |D| exceeds the affordable join, which these tiny cases never exercise.
+
+### Real window-repair queries (frozen sample, diagnostic)
+
+This screen was run although oracle projections had already failed the plan's "correct and cheaper" gate on the tiny
+suite. Read it as a diagnostic of the hit rate on real queries, not as a gated step.
 
 - **Sample.** For each of the 37 dev30 manifest IDs and its v18 program: every window `pulse_repair.improve` would ask
   (sizes 2..24, allowance k = w − 1 − B ∈ {0, 1, 2}, schedulable exits), then 8 drawn with seed 0. That gives
   288 queries, with |G| median 6 and maximum 21.
+- **Coverage.** 36 IDs contribute queries. `scored_0061`, a 4-instruction program, has no window with k ≥ 0.
+- **Cap.** The cap is 0.5 s of wall time per query and arm on the isolated core. This is a query-level screen, not the
+  brief's 2 CPU-s per ID: the largest per-ID sum is 1.34 CPU-s for full decide, 0.29 for the screen and 1.51 for the
+  screen then full, so no ID exceeds 2 CPU-s in any arm. Per-query overruns past 0.5 s: 1 full decide (0.502 s) and 4
+  screen-then-full (≤ 0.524 s).
 - **Arms.** Each arm gets 0.5 s per query on core 3:
   - full `decide` (the control);
   - the projection screen alone (Q ≠ G, sorted, |Q| ≤ qmax);
@@ -218,7 +272,6 @@ bidirectional engine on tiny cases.
 | — | full decide (control) | 285 (k0 104, k1 92, k2 89) | 3 | — | 15.76 |
 | 1 | screen alone | 108 (k0 77, k1 23, k2 8) | 0 | 180 | 3.74 |
 | 1 | screen then full | 283 | 5 | — | 17.93 |
-| 2 | see `repair_summary_q2.json` | | | | |
 
 On the 108 windows the singleton screen proves, its CPU equals the full oracle's (1.248 s against 1.244 s). Grants make
 the projections nearly as hard as the full query once k ≥ 1, and at k = 0 both are a single closure. The screen proves
@@ -236,34 +289,38 @@ stays unknown in all three arms: the screen finds every singleton feasible, and 
 2. **Exact proof capability:** none at real scale. On the tiny suite every arm decides every case without caps. Under
    node caps the projection arms decide more cases, but that proxy undercharges the oracle. On real repair queries
    projections add 0 proofs.
-3. **Computational efficiency:** the zero-slack closure cut makes the exact reverse engine (`exact_search`) faster on
-   the tiny suite:
-   - `join2_bound`: −11.5% CPU (−13.6% in the first run), −41% expansions, −69% calls;
-   - `ordered`: −33% to −37% CPU;
-   - combining it with M10 dominance is slightly slower than the zero cut alone (0.739 s against 0.695 s).
-   Slack accounting alone costs 6–20% CPU in hook overhead and cuts nothing, as the identity predicts.
+3. **Computational efficiency:** none against the matched control.
+   - The zero-slack closure cut speeds up `join2_bound` (−11.5% CPU, −41% expansions, −69% calls) and `ordered`
+     (−33% to −37% CPU).
+   - But `join3_bound` alone is 1.8× faster than `join2_bound` + zero, and `join4_bound` 3.2× faster.
+   - The zero cut adds 0 cuts on either and costs 15–21% hook overhead.
+   - Slack accounting alone costs 6–20% CPU in hook overhead and cuts nothing, as the identity predicts.
 4. **Negative results and likely explanations:**
    - **Oracle projections at s ≥ 1.** Each `decide` call costs about 10–15 µs of Python (Query validation, closure,
      recipe enumeration, Decision), against about 2 µs per reverse call. A cut must save more than about 5 calls to
      pay; most s ≥ 1 cuts remove a subtree that the cardinality bound plus memo would kill in a few calls anyway.
-   - **Reuse.** Exact-context reuse hits 28%, but it mostly skips cheap feasible singletons.
+   - **Reuse.** Exact-context reuse hits 28%, but it mostly skips cheap feasible singletons. The cache lived for one
+     search call only. Reuse across queries with the same S (for example across budgets of a repair scan) is untested.
+   - **Zero closure.** It re-asks the join bound's query at a larger `left`. A larger join asks the same query earlier,
+     with a witness on success, so the "new" bound is a join-budget retuning on this suite.
    - **Real repair queries.** Granting D ∖ Q makes a projection nearly as informative and as expensive as the full query
      when it fails, and uninformative (open) when the obstruction is joint. 62% (177 of 285) of the proved windows need the joint
      query.
 
 ## 7. Recommendation
 
-- **Keep, opt-in, in the exact engine only:** the zero-slack closure cut (`SlackIndex(zero_closure=True, smax=0)` via
-  `index=`). It is correct on every tiny case, needs no new oracle, and pays for itself against both bases and against
-  M10. It is a proof-throughput gain for the iterative-deepening reverse engine, not a score lever.
-- **Defer:** oracle projections at s ≥ 1 and projection reuse. They are correct but cannot pay for themselves in CPU at
-  either scale, which is the plan's stop condition.
-- **Defer:** projection screening of repair windows. On real repair queries it is a hit rate without savings.
+- **Defer U3 as a whole.** All projection variants are correct, but none pays for itself against the strongest matched
+  control. That is the plan's stop condition.
+  - The zero-slack closure cut is subsumed on tiny cases by a larger existing join.
+  - Oracle projections at s ≥ 1 cost more CPU than they save at both scales.
+  - Repair-window projections produce a hit rate without savings.
+- **Keep as an opt-in research hook only:** `SlackIndex` plugs into `exact_search(index=...)` with no core change, plus
+  the slack identity and projection tests, for future reverse-engine work.
+- **Carry-forward rule (U6):** U3 completes no more certified decisions at fixed cost, and does not complete the same
+  decisions faster than the best matched control. Do not carry it forward.
 - **Next steps, if exact-engine work resumes:**
-  1. At s = 0 the closure is exact. Turn a successful closure into a zero-slack *join* that returns its witness instead
-     of only failing to cut. That needs a small hook in `exact_search`, since the index protocol can only cut.
-  2. Store hook cuts in the failure memo. Today `exact_search` does not memoise a hook cut, so a re-visited state
-     re-queries.
-  3. Test the zero cut inside `bidir_exact`'s reverse side, which is the stronger M11 engine.
-- **Carry-forward rule (U6):** this arm completes the same decisions faster on tiny cases, with no discrepancies. It
-  adds no certified decision at real scale.
+  1. The join budget is the real lever on tiny cases. Re-measure `join` 3–4 for `exact_search` on small real proof
+     queries before any new bound. A larger join may not scale, because U2 with more helpers is expensive.
+  2. Test the zero cut only where |D| routinely exceeds the affordable join, for example deep reverse states of real
+     puzzles.
+  3. Store hook cuts in the failure memo; today `exact_search` does not memoise them.
