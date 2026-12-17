@@ -1,0 +1,57 @@
+0357 A sel sha vs pilot2 A OK
+0357 A chosen OK
+0357 N sha vs pilot2 squeeze128 OK
+0357 R sha vs pilot2 R8 128 (B) OK
+0494 A sel sha vs pilot2 A OK
+0494 A chosen OK
+0494 N sha vs pilot2 squeeze128 OK
+0494 R sha vs pilot2 R8 128 (B) OK
+0751 A sel sha vs pilot2 A OK
+0751 A chosen OK
+0751 N sha vs pilot2 squeeze128 OK
+0751 R sha vs pilot2 R8 128 (B) OK
+0968 A sel sha vs pilot2 A OK
+0968 A chosen OK
+0968 N sha vs pilot2 squeeze128 OK
+0968 R sha vs pilot2 R8 128 (B) OK
+0447 A sel sha vs pilot2 A OK
+0447 A chosen OK
+0447 N sha vs pilot2 squeeze128 OK
+0447 R sha vs pilot2 R8 128 (B) OK
+0759 A sel sha vs pilot2 A OK
+0759 A chosen OK
+0759 N sha vs pilot2 squeeze128 OK
+0759 R sha vs pilot2 R8 128 (B) OK
+0938 A sel sha vs pilot2 A OK
+0938 A chosen OK
+0938 N sha vs pilot2 squeeze128 OK
+0938 R sha vs pilot2 R8 128 (B) OK
+0021 A sel sha vs pilot2 A OK
+0021 A chosen OK
+0021 N sha vs pilot2 squeeze128 OK
+0021 R sha vs pilot2 R8 128 (B) OK
+0864 A sel sha vs pilot2 A OK
+0864 A chosen OK
+0864 N sha vs pilot2 squeeze128 OK
+0864 R sha vs pilot2 R8 128 (B) OK
+0996 A sel sha vs pilot2 A OK
+0996 A chosen OK
+0996 N sha vs pilot2 squeeze128 OK
+0996 R sha vs pilot2 R8 128 (B) OK
+0275 A sel sha vs pilot2 A OK
+0275 A chosen OK
+0275 N sha vs pilot2 squeeze128 OK
+0275 R sha vs pilot2 R8 128 (B) OK
+0492 A sel sha vs pilot2 A OK
+0492 A chosen OK
+0492 N sha vs pilot2 squeeze128 OK
+0492 R sha vs pilot2 R8 128 (B) OK
+0516 A sel sha vs pilot2 A OK
+0516 A chosen OK
+0516 N sha vs pilot2 squeeze128 OK
+0516 R sha vs pilot2 R8 128 (B) OK
+0947 A sel sha vs pilot2 A OK
+0947 A chosen OK
+0947 N sha vs pilot2 squeeze128 OK
+0947 R sha vs pilot2 R8 128 (B) OK
+checks 56 mismatches 0

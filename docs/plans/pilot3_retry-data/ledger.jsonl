@@ -1,0 +1,33 @@
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation, verification", "cpu_s": 133.11, "core": [0, 1], "t": 1797543567.1179466}
+{"phase": "lns-job", "id": "scored_0357", "what": "ef5eef65c051|10.0|0", "cpu_s": 9.983, "core": [3], "t": 1797543673.6672235}
+{"phase": "lns-job", "id": "scored_0357", "what": "6767faabace6|17.0|0", "cpu_s": 16.989, "core": [3], "t": 1797543690.6697214}
+{"phase": "lns-job", "id": "scored_0357", "what": "ef5eef65c051|17.0|0", "cpu_s": 16.953, "core": [3], "t": 1797543707.6755466}
+{"phase": "lns-job", "id": "scored_0357", "what": "ef5eef65c051|10.0|1", "cpu_s": 9.974, "core": [3], "t": 1797543717.6783924}
+{"phase": "lns-job", "id": "scored_0357", "what": "6767faabace6|17.0|1", "cpu_s": 16.965, "core": [3], "t": 1797543734.6825044}
+{"phase": "lns-job", "id": "scored_0357", "what": "ef5eef65c051|17.0|1", "cpu_s": 16.971, "core": [3], "t": 1797543751.6846156}
+{"phase": "lns-overhead", "id": "scored_0357", "what": "numba warm-up, process work outside jobs", "cpu_s": 12.212, "core": [3], "t": 1797543751.6846955}
+{"phase": "lns-job", "id": "scored_0494", "what": "7408709412cc|10.0|0", "cpu_s": 9.999, "core": [3], "t": 1797543761.6874895}
+{"phase": "lns-job", "id": "scored_0494", "what": "7408709412cc|16.0|0", "cpu_s": 15.974, "core": [3], "t": 1797543777.6902463}
+{"phase": "lns-job", "id": "scored_0494", "what": "d7e36a0fe8fa|16.0|0", "cpu_s": 15.908, "core": [3], "t": 1797543793.6930928}
+{"phase": "lns-job", "id": "scored_0494", "what": "7408709412cc|10.0|1", "cpu_s": 9.971, "core": [3], "t": 1797543803.6979902}
+{"phase": "lns-job", "id": "scored_0494", "what": "7408709412cc|16.0|1", "cpu_s": 15.998, "core": [3], "t": 1797543819.7011433}
+{"phase": "lns-job", "id": "scored_0494", "what": "d7e36a0fe8fa|16.0|1", "cpu_s": 15.999, "core": [3], "t": 1797543835.705725}
+{"phase": "lns-overhead", "id": "scored_0494", "what": "numba warm-up, process work outside jobs", "cpu_s": 0.005, "core": [3], "t": 1797543835.7058036}
+{"phase": "lns-job", "id": "scored_0968", "what": "3653fb7b3618|10.0|0", "cpu_s": 9.967, "core": [3], "t": 1797543845.7091687}
+{"phase": "lns-job", "id": "scored_0968", "what": "3653fb7b3618|14.5|0", "cpu_s": 14.459, "core": [3], "t": 1797543860.2118623}
+{"phase": "lns-job", "id": "scored_0968", "what": "83a3338c8319|14.5|0", "cpu_s": 14.45, "core": [3], "t": 1797543874.7164805}
+{"phase": "lns-job", "id": "scored_0968", "what": "3653fb7b3618|10.0|1", "cpu_s": 9.999, "core": [3], "t": 1797543884.7178252}
+{"phase": "lns-job", "id": "scored_0968", "what": "3653fb7b3618|14.5|1", "cpu_s": 14.457, "core": [3], "t": 1797543899.2195199}
+{"phase": "lns-job", "id": "scored_0968", "what": "83a3338c8319|14.5|1", "cpu_s": 14.474, "core": [3], "t": 1797543913.7235322}
+{"phase": "lns-overhead", "id": "scored_0968", "what": "numba warm-up, process work outside jobs", "cpu_s": 0.004, "core": [3], "t": 1797543913.7236314}
+{"phase": "lns-job", "id": "scored_0447", "what": "48ac41695b86|16.5|0", "cpu_s": 16.463, "core": [3], "t": 1797543930.232918}
+{"phase": "lns-job", "id": "scored_0447", "what": "d7b4c9ea07e9|16.5|0", "cpu_s": 16.417, "core": [3], "t": 1797543946.73742}
+{"phase": "lns-job", "id": "scored_0447", "what": "48ac41695b86|16.5|1", "cpu_s": 16.462, "core": [3], "t": 1797543963.242266}
+{"phase": "lns-job", "id": "scored_0447", "what": "d7b4c9ea07e9|16.5|1", "cpu_s": 16.449, "core": [3], "t": 1797543979.744473}
+{"phase": "lns-overhead", "id": "scored_0447", "what": "numba warm-up, process work outside jobs", "cpu_s": 0.004, "core": [3], "t": 1797543979.7445443}
+{"phase": "lns-job", "id": "scored_0759", "what": "25eabdc9e3ee|16.0|0", "cpu_s": 15.984, "core": [3], "t": 1797543995.749362}
+{"phase": "lns-job", "id": "scored_0759", "what": "b51db63c31b2|16.0|0", "cpu_s": 15.971, "core": [3], "t": 1797544011.7526274}
+{"phase": "lns-job", "id": "scored_0759", "what": "25eabdc9e3ee|16.0|1", "cpu_s": 15.913, "core": [3], "t": 1797544027.7550285}
+{"phase": "lns-job", "id": "scored_0759", "what": "b51db63c31b2|16.0|1", "cpu_s": 15.938, "core": [3], "t": 1797544043.7568471}
+{"phase": "lns-overhead", "id": "scored_0759", "what": "numba warm-up, process work outside jobs", "cpu_s": 0.003, "core": [3], "t": 1797544043.756915}
+{"phase": "dev-tests", "id": "-", "what": "tests, plan, repro, report (estimate)", "cpu_s": 15.0, "core": [0, 1, 2, 3], "t": 1797544055.022176}
