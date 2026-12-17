@@ -24,7 +24,7 @@ physical total.
 |---|---|
 | Planned values (virtual) | Fewer on 18 of 37 IDs, more on 2 or 3 (−33 to −36 in total) |
 | Physical length, IDs where both plans fit exactly | 13–14 wins, 1 loss (net −24 to −29) |
-| Physical length, raw sum | Not better (+9 for K=8) |
+| Physical length, raw sum | Not reliably better: −7 / +9 / +6 for K = 4 / 8 / 16 |
 | What drives the raw sum | Three IDs where the 48-register squeeze fell back to Belady with rebuilds |
 
 With split_beam.solve's own pool-96 retry on non-exact squeezes applied to both sides (post hoc), alt-exact-K8 is
@@ -46,7 +46,15 @@ python3 scripts/pulse_sbalt.py report        # tables below; re-verifies every s
 Environment for all runs: `OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`.
 
 The chunk lists are the dev30 IDs in manifest order, split greedily so that each chunk's control CPU is at most
-55 s. There are 8 chunks. Commits: ab26e96 (code), then the results commit that adds this file.
+55 s. There are 8 chunks; the exact lists are in `docs/plans/pulse_sbalt-data/chunks.txt`.
+Commits: ab26e96 (code), 9f7e78c (results), then the reproducibility fix that adds the `diag` and `wsens`
+subcommands.
+
+Unlocked diagnostics (deterministic lengths and counts only; no CPU is reported from them):
+```
+taskset -c 0-2 python3 scripts/pulse_sbalt.py diag  --nalt 16 --out submissions/pulse_sbalt/diag.json
+taskset -c 0-2 python3 scripts/pulse_sbalt.py wsens --nalt 8 --windows 2,4 --out submissions/pulse_sbalt/window_sens.jsonl
+```
 
 ## Data (sha256)
 Raw rows are in `submissions/pulse_sbalt/` (gitignored). The full rows file is 1.07 MB because it stores the
@@ -58,7 +66,7 @@ programs, so the committed copy drops `prog` and keeps the program sha.
 | `docs/plans/pulse_sbalt-data/rows_noprog.jsonl` | be784e0f8e5675133208f89fda84448fadec411a338619de09b33d8862a17184 | Committed copy of `rows.jsonl` without programs |
 | `lns.jsonl` | f7ad45c6929da5209cd0ce48f65e96cb47737b13a9de8de0b5517a238add2944 | 74 rows |
 | `window_sens.jsonl` | 47a7099d26eda455d7a25f7d3ef4cc172c6fdf2164d143525e6f7d18bf1f8824 | Unlocked; lengths only; no programs stored |
-| `diag.json` | 2bd553159baebe36a9f5aea0bea09eb101b2b3dbef6e48c8dec28d8e94a95e99 | |
+| `diag.json` | f94032521a075da4594202f7c1394d8797adaf53d79623ac346475a881986593 | Regenerated with the `diag` subcommand; includes the selector-vs-brute-force check |
 | `report.txt` | eb17112441582322fafda2a4bb92855d4be476ef25010126b49c6bc93cb50675 | Full report output |
 
 All files except the committed rows copy are copied as-is under `docs/plans/pulse_sbalt-data/`.
@@ -187,6 +195,11 @@ for fresh-ID confirmation.
 | alt-exact K=8 | 37 → 36 → 24 → 18 → 18 → 15 | 988 | 7.4 | 45 | 48 (57) | 75 | 0 |
 | alt-exact K=16 | 37 → 36 → 24 → 18 → 18 → 15 | 988 | 11.8 | 47 | 49 (57) | 273 | 0 |
 
+The funnel ends at 14 / 15 / 15 shorter programs, while the W column of the main table says 15 / 17 / 17. The extra
+wins skip the "virtual < control" stage: scored_0357 at every K (same value count, fits exactly where the control
+does not) and scored_0446 at K = 8 and 16 (more values, shorter Belady program). This supports the reading that allocation, not
+value count, drives much of the physical difference.
+
 For greedy, the mean options for t are given for K = 4 / 8 / 16 in that order. The exact selector always finished
 with a restricted optimum.
 
@@ -201,7 +214,9 @@ distributed as follows.
 The window union with t pinned to its anchor exceeded the free optimum in 46 of 982 rounds (by 1 write in 40, by
 2 in 5, by 3 in 1).
 
-So split_beam's anchor is already the fewest-writes plan in more than 99% of cases. Joint selection pays only when
+So split_beam's anchor already has the fewest writes against more than 99% of the alternatives generated (only 30
+of 10,705 have fewer). Per round, the greedy arm's fewest-writes rule deviates from the anchor in 17 of 987
+rounds. Joint selection pays only when
 a plan that costs one or two more writes shares helpers with a window-mate. Window-mates are planned against the
 same pre-commit pool, so they can share only E1/E2 intermediates, not each other's outputs.
 
@@ -214,6 +229,9 @@ grid; w=3 remains the reported configuration.
 | w=3 (main grid) | 6,238 | 6,376 | 45 |
 | w=4 | 6,228 | 6,354 | 53 |
 
+A partial rerun of `wsens` from the committed script (30 of 74 rows, stopped early to save time) matched the
+original rows exactly; the full rerun was not completed.
+
 Virtual length falls steadily as w grows. Physical length does not follow, which is squeeze noise.
 
 **Identical value_lns, 10 s (wall-time limited, seed 0), after control and after alt-exact-K8 raw, all 37 IDs.**
@@ -225,7 +243,8 @@ Virtual length falls steadily as w grows. Physical length does not follow, which
 
 alt-exact-K8 vs control after LNS: W/T/L 16/8/13. Because LNS is wall-time limited, these after-LNS lengths carry
 run-to-run noise and are not exactly reproducible. They show that the raw differences largely wash out under LNS
-(per-ID swings of −7 to +6).
+(per-ID swings of −7 to +6). The comparison is not total-CPU matched: the alt arm had about 77 s more
+construction CPU over 37 IDs before the identical 10 s of LNS.
 
 ### Worst counterexamples
 In each case alt-exact-K8 has fewer virtual values than the control but a much longer physical program, because
@@ -238,7 +257,8 @@ its squeeze fell back to Belady with rebuilds.
 | scored_0992 | 296 / 307 | 293 / 317 | 293 | 293 vs 301, a win |
 
 Two further notes:
-- Greedy's worst ID is scored_0864: 207 vs 202, with an exact fit on both sides. Fewest-writes commits are myopic.
+- Greedy's worst ID is scored_0447: 274 vs 258, a non-exact squeeze. Its worst exact-fit loss is scored_0864:
+  207 vs 202. Fewest-writes commits are myopic.
 - The worst exact-fit loss for alt-exact-K8 is scored_0134: 32 vs 31.
 
 ### Marginal over v18 (information only; the decision is against the matched control)
@@ -266,11 +286,14 @@ Two further notes:
   | scored_0494 | 11 |
   | scored_0864 | 1 |
 
-  These figures are noisy (wall-time LNS), and the LNS programs were not stored, only their sha.
+  These figures are noisy (wall-time LNS). The LNS programs were verified with `check_program` when they were
+  produced, but only their sha was stored, so they cannot be re-verified from the rows, and a rerun of the
+  wall-limited LNS will not reproduce them exactly.
 
 ## Correctness validation
-- **nalt=1 reproduces the control.** For `scored_0134`, `0492`, `0021`, `0061` and `0461`, in both modes, `defs`,
-  `pos` and the squeezed program are identical to `split_beam.construct(p, 128)`.
+- **nalt=1 reproduces the control.** For `scored_0134`, `0492`, `0021`, `0061` and `0461` (unit tests, both
+  modes), and for `scored_0930` and `0275` (development gate, exact mode), `defs`, `pos` and the squeezed program
+  are identical to `split_beam.construct(p, 128)`.
 - **Every output verifies.** All arms in the screen were re-verified at report time, and the tests check K = 4
   and 16 in both modes on the 5 small IDs.
 - **A hand-made window where joint selection beats greedy.** Greedy takes A with union 5; exact takes B+C with
@@ -280,9 +303,9 @@ Two further notes:
 - **Determinism.** Two runs give identical `defs`, `pos` and stats.
 - **Fixture validation.** Every selection round's fixture was validated and replayed by `load_fixture`, about
   1,000 rounds per arm, with no error.
-- **Independent check of the window union.** The diagnostic computed the window union by a separate
-  itertools brute force. It agrees with the selector: the 46 rounds where pinned > free correspond to the exact
-  arm's joint gains, plus first-target fewest-writes deviations.
+- **Independent check of the window union.** `diag` recomputes every exact-mode selection round's optimum window
+  union by an itertools brute force over the raw value sets (no U2 code) and compares it with the selector's
+  result. There were 0 mismatches in 982 rounds (alt-exact-K16 trajectory, 37 IDs).
 - No discrepancy was found.
 
 ## Result categories

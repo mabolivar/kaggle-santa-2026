@@ -284,6 +284,65 @@ def report_solve_style(rows, ids):
               f"{sum(v[1] for v in x.values()):.0f} |")
 
 
+def cmd_wsens(a):
+    """Unlocked, lengths only: alt-exact at other window sizes (not part of the declared w=3 grid)."""
+    P = {p.id: p for p in load_puzzles("data/puzzles.csv")}
+    ids = json.load(open(MANIFEST))["dev30_ids"]
+    with open(a.out, "a") as out:
+        for i in ids:
+            for w in map(int, a.windows.split(",")):
+                st: dict = {}
+                pool = construct_alt(P[i], POOL_K, nalt=a.nalt, mode="exact", window=w, stats=st)
+                prog, info = program_of(P[i], pool)
+                out.write(json.dumps({"id": i, "arm": f"alt-exact-K{a.nalt}-w{w}", "window": w,
+                                      "values": info["values"], "exact_fit": info["exact_fit"],
+                                      "len": None if prog is None else len(prog), "stats": st}) + "\n")
+                out.flush()
+
+
+def cmd_diag(a):
+    """Unlocked diagnostic on the alt-exact trajectory: write deltas of t's alternatives vs the anchor, and the
+    window union with t pinned to its anchor minus the free optimum, both by an itertools brute force over raw
+    value sets; the free optimum is checked against the selector's own result every round."""
+    import collections
+    import itertools
+    import santa.pulse_sbalt as M
+    P = {p.id: p for p in load_puzzles("data/puzzles.csv")}
+    ids = json.load(open(MANIFEST))["dev30_ids"]
+    H, gap, n, mism = collections.Counter(), collections.Counter(), [0], []
+    orig = M.select_window
+
+    def sel(fx_obj, order, mode, node_cap=200_000):
+        n[0] += 1
+        sets = collections.defaultdict(list)
+        for p in fx_obj["plans"]:
+            sets[p["goal"]].append(frozenset(s[0] for s in p["steps"]))
+        t = order[0]
+        for x in sets[t][1:]:
+            H[len(x) - len(sets[t][0])] += 1
+        free = min(len(frozenset().union(*c)) for c in itertools.product(*[sets[g] for g in order]))
+        others = [sets[g] for g in order[1:]]
+        pin = min(len(frozenset().union(sets[t][0], *c)) for c in itertools.product(*others)) if others \
+            else len(sets[t][0])
+        gap[pin - free] += 1
+        opt, info = orig(fx_obj, order, mode, node_cap)
+        if info["chosen"] != free:
+            mism.append((fx_obj["D"], info["chosen"], free))
+        return opt, info
+    M.select_window = sel
+    try:
+        for i in ids:
+            M.construct_alt(P[i], POOL_K, nalt=a.nalt, mode="exact", window=WINDOW)
+    finally:
+        M.select_window = orig
+    res = {"ids": len(ids), "nalt": a.nalt, "rounds_with_selection": n[0],
+           "t1_alt_minus_anchor_writes": dict(sorted(H.items())),
+           "window_union_pinned_minus_free": dict(sorted(gap.items())),
+           "selector_vs_bruteforce_mismatches": len(mism), "mismatch_examples": mism[:5]}
+    Path(a.out).write_text(json.dumps(res) + "\n")
+    print(json.dumps(res))
+
+
 def cmd_lns(a):
     from santa.value_lns import improve
     P = {p.id: p for p in load_puzzles("data/puzzles.csv")}
@@ -320,6 +379,13 @@ def main():
     r4 = sp.add_parser("p96")
     r4.add_argument("--rows", default="submissions/pulse_sbalt/rows.jsonl")
     r4.add_argument("--arm", default="alt-exact-K8")
+    r5 = sp.add_parser("wsens")
+    r5.add_argument("--nalt", type=int, default=8)
+    r5.add_argument("--windows", default="2,4")
+    r5.add_argument("--out", default="submissions/pulse_sbalt/window_sens.jsonl")
+    r6 = sp.add_parser("diag")
+    r6.add_argument("--nalt", type=int, default=16)
+    r6.add_argument("--out", default="submissions/pulse_sbalt/diag.json")
     r3 = sp.add_parser("lns")
     r3.add_argument("--rows", default="submissions/pulse_sbalt/rows.jsonl")
     r3.add_argument("--ids", default="")
@@ -327,7 +393,7 @@ def main():
     r3.add_argument("--secs", type=float, default=10.0)
     r3.add_argument("--out", default="submissions/pulse_sbalt/lns.jsonl")
     a = ap.parse_args()
-    {"run": cmd_run, "report": cmd_report, "lns": cmd_lns, "p96": cmd_p96}[a.cmd](a)
+    {"run": cmd_run, "report": cmd_report, "lns": cmd_lns, "p96": cmd_p96, "wsens": cmd_wsens, "diag": cmd_diag}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+scored_0021,scored_0276,scored_0968,scored_0239,scored_0832
+scored_0912,scored_0856
+scored_0447,scored_0357,scored_0446
+scored_0992,scored_0255,scored_0134,scored_0492,scored_0275
+scored_0516,scored_0440,scored_0759,scored_0751
+scored_0494,scored_0930,scored_0947,scored_0618,scored_0907,scored_0127,scored_0938,scored_0461,scored_0835
+scored_0578,scored_0996,scored_0174,scored_0517,scored_0136,scored_0909
+scored_0864,scored_0424,scored_0061
