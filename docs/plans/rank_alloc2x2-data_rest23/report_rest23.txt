@@ -1,0 +1,190 @@
+IDs built: 23; LNS rows: 38; re-verification failures: 0; entering-hash mismatches: 0; LNS errors: 0; allocation failures (R8 failed flag or not ok): 0
+
+## Pre-LNS (per puzzle; len128 = width-128 allocation, sel = selected after conditional 96 retry)
+
+| id | stratum | cell | len128 | exact128 | chosen | outcome | sel len | sel sha | rebuilds | peak | pre-LNS CPU | equal-CPU LNS s | LNS start cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0061 | both_exact | A | 4 | True | 128 | not-triggered | 4 | 1b26ca92 | 0 | 3 | 0.0 | 10.0 | 4 |
+| 0061 | both_exact | B | 4 | True | 128 | not-triggered | 4 | 1b26ca92 | 0 | 3 | 0.0 | 10.0 | 4 |
+| 0061 | both_exact | C | 4 | True | 128 | not-triggered | 4 | 1b26ca92 | 0 | 3 | 0.0 | 10.0 | 4 |
+| 0061 | both_exact | D | 4 | True | 128 | not-triggered | 4 | 1b26ca92 | 0 | 3 | 0.0 | 10.0 | 4 |
+| 0461 | both_exact | A | 34 | True | 128 | not-triggered | 34 | 81ed6943 | 0 | 13 | 0.1 | 10.0 | 34 |
+| 0461 | both_exact | B | 34 | True | 128 | not-triggered | 34 | 81ed6943 | 0 | 13 | 0.1 | 10.0 | 34 |
+| 0461 | both_exact | C | 34 | True | 128 | not-triggered | 34 | 81ed6943 | 0 | 13 | 0.2 | 10.0 | 34 |
+| 0461 | both_exact | D | 34 | True | 128 | not-triggered | 34 | 81ed6943 | 0 | 13 | 0.2 | 10.0 | 34 |
+| 0127 | both_exact | A | 138 | True | 128 | not-triggered | 138 | 2a3bdf85 | 0 | 33 | 5.9 | 10.5 | 138 |
+| 0127 | both_exact | B | 138 | True | 128 | not-triggered | 138 | 2a3bdf85 | 0 | 33 | 5.9 | 10.5 | 138 |
+| 0127 | both_exact | C | 138 | True | 128 | not-triggered | 138 | 2a3bdf85 | 0 | 33 | 6.6 | 10.0 | 138 |
+| 0127 | both_exact | D | 138 | True | 128 | not-triggered | 138 | 2a3bdf85 | 0 | 33 | 6.6 | 10.0 | 138 |
+| 0134 | both_exact | A | 31 | True | 128 | not-triggered | 31 | 203a889f | 0 | 11 | 0.1 | 10.0 | 31 |
+| 0134 | both_exact | B | 31 | True | 128 | not-triggered | 31 | 203a889f | 0 | 11 | 0.1 | 10.0 | 31 |
+| 0134 | both_exact | C | 32 | True | 128 | not-triggered | 32 | fc537ac4 | 0 | 13 | 0.1 | 10.0 | 32 |
+| 0134 | both_exact | D | 32 | True | 128 | not-triggered | 32 | fc537ac4 | 0 | 13 | 0.1 | 10.0 | 32 |
+| 0517 | both_exact | A | 183 | True | 128 | not-triggered | 183 | c45a4800 | 0 | 43 | 9.6 | 11.5 | 183 |
+| 0517 | both_exact | B | 183 | True | 128 | not-triggered | 183 | c45a4800 | 0 | 43 | 9.6 | 11.5 | 183 |
+| 0517 | both_exact | C | 178 | True | 128 | not-triggered | 178 | f3371355 | 0 | 42 | 11.0 | 10.0 | 178 |
+| 0517 | both_exact | D | 178 | True | 128 | not-triggered | 178 | f3371355 | 0 | 42 | 11.0 | 10.0 | 178 |
+| 0136 | both_exact | A | 158 | True | 128 | not-triggered | 158 | 00d0197a | 0 | 39 | 6.9 | 10.0 | 158 |
+| 0136 | both_exact | B | 158 | True | 128 | not-triggered | 158 | 00d0197a | 0 | 39 | 6.9 | 10.0 | 158 |
+| 0136 | both_exact | C | 154 | True | 128 | not-triggered | 154 | 1cbc500f | 0 | 38 | 6.7 | 10.0 | 154 |
+| 0136 | both_exact | D | 154 | True | 128 | not-triggered | 154 | 1cbc500f | 0 | 38 | 6.7 | 10.0 | 154 |
+| 0578 | both_exact | A | 145 | True | 128 | not-triggered | 145 | d77641ad | 0 | 32 | 5.4 | 11.0 | 145 |
+| 0578 | both_exact | B | 145 | True | 128 | not-triggered | 145 | d77641ad | 0 | 32 | 5.4 | 11.0 | 145 |
+| 0578 | both_exact | C | 144 | True | 128 | not-triggered | 144 | 45f84e16 | 0 | 33 | 6.5 | 10.0 | 144 |
+| 0578 | both_exact | D | 144 | True | 128 | not-triggered | 144 | 45f84e16 | 0 | 33 | 6.5 | 10.0 | 144 |
+| 0174 | both_exact | A | 163 | True | 128 | not-triggered | 163 | 7160c492 | 0 | 45 | 7.9 | 11.5 | 163 |
+| 0174 | both_exact | B | 163 | True | 128 | not-triggered | 163 | 7160c492 | 0 | 45 | 7.9 | 11.5 | 163 |
+| 0174 | both_exact | C | 163 | True | 128 | not-triggered | 163 | f116dea3 | 0 | 43 | 9.2 | 10.0 | 163 |
+| 0174 | both_exact | D | 163 | True | 128 | not-triggered | 163 | f116dea3 | 0 | 43 | 9.2 | 10.0 | 163 |
+| 0618 | both_exact | A | 125 | True | 128 | not-triggered | 125 | 1ffcab51 | 0 | 36 | 4.2 | 11.0 | 125 |
+| 0618 | both_exact | B | 125 | True | 128 | not-triggered | 125 | 1ffcab51 | 0 | 36 | 4.2 | 11.0 | 125 |
+| 0618 | both_exact | C | 124 | True | 128 | not-triggered | 124 | b60a6371 | 0 | 41 | 5.1 | 10.0 | 124 |
+| 0618 | both_exact | D | 124 | True | 128 | not-triggered | 124 | b60a6371 | 0 | 41 | 5.1 | 10.0 | 124 |
+| 0832 | both_exact | A | 203 | True | 128 | not-triggered | 203 | 95d11862 | 0 | 45 | 9.0 | 11.0 | 203 |
+| 0832 | both_exact | B | 203 | True | 128 | not-triggered | 203 | 95d11862 | 0 | 45 | 9.0 | 11.0 | 203 |
+| 0832 | both_exact | C | 203 | True | 128 | not-triggered | 203 | 95d11862 | 0 | 45 | 10.2 | 10.0 | 203 |
+| 0832 | both_exact | D | 203 | True | 128 | not-triggered | 203 | 95d11862 | 0 | 45 | 10.2 | 10.0 | 203 |
+| 0835 | both_exact | A | 133 | True | 128 | not-triggered | 133 | f91cc2df | 0 | 37 | 5.3 | 11.0 | 133 |
+| 0835 | both_exact | B | 133 | True | 128 | not-triggered | 133 | f91cc2df | 0 | 37 | 5.3 | 11.0 | 133 |
+| 0835 | both_exact | C | 133 | True | 128 | not-triggered | 133 | f91cc2df | 0 | 37 | 6.1 | 10.0 | 133 |
+| 0835 | both_exact | D | 133 | True | 128 | not-triggered | 133 | f91cc2df | 0 | 37 | 6.1 | 10.0 | 133 |
+| 0239 | both_exact | A | 197 | True | 128 | not-triggered | 197 | 969fcaee | 0 | 45 | 27.5 | 12.5 | 197 |
+| 0239 | both_exact | B | 197 | True | 128 | not-triggered | 197 | 969fcaee | 0 | 45 | 27.5 | 12.5 | 197 |
+| 0239 | both_exact | C | 197 | True | 128 | not-triggered | 197 | 969fcaee | 0 | 45 | 30.3 | 10.0 | 197 |
+| 0239 | both_exact | D | 197 | True | 128 | not-triggered | 197 | 969fcaee | 0 | 45 | 30.3 | 10.0 | 197 |
+| 0255 | both_exact | A | 310 | True | 128 | not-triggered | 310 | 5b1fd7be | 0 | 47 | 15.6 | 13.0 | 310 |
+| 0255 | both_exact | B | 310 | True | 128 | not-triggered | 310 | 5b1fd7be | 0 | 47 | 15.6 | 13.0 | 310 |
+| 0255 | both_exact | C | 308 | True | 128 | not-triggered | 308 | 6e6097bd | 0 | 48 | 18.5 | 10.0 | 308 |
+| 0255 | both_exact | D | 308 | True | 128 | not-triggered | 308 | 6e6097bd | 0 | 48 | 18.5 | 10.0 | 308 |
+| 0276 | both_exact | A | 86 | True | 128 | not-triggered | 86 | bf048cb7 | 0 | 27 | 1.0 | 10.0 | 86 |
+| 0276 | both_exact | B | 86 | True | 128 | not-triggered | 86 | bf048cb7 | 0 | 27 | 1.0 | 10.0 | 86 |
+| 0276 | both_exact | C | 85 | True | 128 | not-triggered | 85 | ca9bae03 | 0 | 25 | 1.2 | 10.0 | 85 |
+| 0276 | both_exact | D | 85 | True | 128 | not-triggered | 85 | ca9bae03 | 0 | 25 | 1.2 | 10.0 | 85 |
+| 0424 | both_exact | A | 252 | True | 128 | not-triggered | 252 | 5ebee75f | 0 | 46 | 11.2 | 12.5 | 252 |
+| 0424 | both_exact | B | 252 | True | 128 | not-triggered | 252 | 5ebee75f | 0 | 46 | 11.2 | 12.5 | 252 |
+| 0424 | both_exact | C | 251 | True | 128 | not-triggered | 251 | f1d0d093 | 0 | 45 | 13.7 | 10.0 | 251 |
+| 0424 | both_exact | D | 251 | True | 128 | not-triggered | 251 | f1d0d093 | 0 | 45 | 13.7 | 10.0 | 251 |
+| 0440 | both_exact | A | 199 | True | 128 | not-triggered | 199 | c5eeb149 | 0 | 45 | 8.8 | 12.0 | 199 |
+| 0440 | both_exact | B | 199 | True | 128 | not-triggered | 199 | c5eeb149 | 0 | 45 | 8.8 | 12.0 | 199 |
+| 0440 | both_exact | C | 197 | True | 128 | not-triggered | 197 | 1001420a | 0 | 47 | 10.6 | 10.0 | 197 |
+| 0440 | both_exact | D | 197 | True | 128 | not-triggered | 197 | 1001420a | 0 | 47 | 10.6 | 10.0 | 197 |
+| 0446 | stressed | A | 296 | False | 128 | retry-worse | 296 | a50ee82f | 16 | 47 | 23.4 | 14.5 | 280 |
+| 0446 | stressed | B | 280 | True | 128 | not-triggered | 280 | fc486cfe | 0 | 45 | 14.9 | 23.0 | 280 |
+| 0446 | stressed | C | 294 | False | 96 | retry-better | 292 | 071b51e0 | 0 | 40 | 28.0 | 10.0 | 292 |
+| 0446 | stressed | D | 283 | True | 128 | not-triggered | 283 | b1303bc9 | 0 | 44 | 17.5 | 20.5 | 283 |
+| 0856 | stressed | A | 255 | False | 128 | retry-worse | 255 | 56800545 | 12 | 47 | 60.1 | 14.0 | 243 |
+| 0856 | stressed | B | 243 | True | 128 | not-triggered | 243 | bc1d25ad | 0 | 47 | 32.7 | 40.0 | 243 |
+| 0856 | stressed | C | 255 | False | 128 | retry-tie | 255 | 56800545 | 12 | 47 | 64.1 | 10.0 | 243 |
+| 0856 | stressed | D | 243 | True | 128 | not-triggered | 243 | bc1d25ad | 0 | 47 | 35.2 | 39.0 | 243 |
+| 0907 | both_exact | A | 138 | True | 128 | not-triggered | 138 | 29b2a5e3 | 0 | 38 | 6.2 | 11.0 | 138 |
+| 0907 | both_exact | B | 138 | True | 128 | not-triggered | 138 | 29b2a5e3 | 0 | 38 | 6.2 | 11.0 | 138 |
+| 0907 | both_exact | C | 138 | True | 128 | not-triggered | 138 | 9c5a874e | 0 | 41 | 7.1 | 10.0 | 138 |
+| 0907 | both_exact | D | 138 | True | 128 | not-triggered | 138 | 9c5a874e | 0 | 41 | 7.1 | 10.0 | 138 |
+| 0909 | both_exact | A | 181 | True | 128 | not-triggered | 181 | 905290ea | 0 | 39 | 8.7 | 11.5 | 181 |
+| 0909 | both_exact | B | 181 | True | 128 | not-triggered | 181 | 905290ea | 0 | 39 | 8.7 | 11.5 | 181 |
+| 0909 | both_exact | C | 178 | True | 128 | not-triggered | 178 | 615d40ac | 0 | 37 | 10.1 | 10.0 | 178 |
+| 0909 | both_exact | D | 178 | True | 128 | not-triggered | 178 | 615d40ac | 0 | 37 | 10.1 | 10.0 | 178 |
+| 0912 | both_exact | A | 233 | True | 128 | not-triggered | 233 | c9bc346c | 0 | 45 | 11.5 | 11.0 | 233 |
+| 0912 | both_exact | B | 233 | True | 128 | not-triggered | 233 | c9bc346c | 0 | 45 | 11.5 | 11.0 | 233 |
+| 0912 | both_exact | C | 233 | True | 128 | not-triggered | 233 | c9bc346c | 0 | 45 | 12.6 | 10.0 | 233 |
+| 0912 | both_exact | D | 233 | True | 128 | not-triggered | 233 | c9bc346c | 0 | 45 | 12.6 | 10.0 | 233 |
+| 0930 | both_exact | A | 101 | True | 128 | not-triggered | 101 | de93786a | 0 | 32 | 2.2 | 10.5 | 101 |
+| 0930 | both_exact | B | 101 | True | 128 | not-triggered | 101 | de93786a | 0 | 32 | 2.2 | 10.5 | 101 |
+| 0930 | both_exact | C | 101 | True | 128 | not-triggered | 101 | 42e5ee20 | 0 | 36 | 2.7 | 10.0 | 101 |
+| 0930 | both_exact | D | 101 | True | 128 | not-triggered | 101 | 42e5ee20 | 0 | 36 | 2.7 | 10.0 | 101 |
+| 0992 | stressed | A | 307 | False | 96 | retry-better | 301 | 165b4e37 | 0 | 40 | 21.8 | 13.5 | 301 |
+| 0992 | stressed | B | 296 | True | 128 | not-triggered | 296 | 0b0ce799 | 0 | 47 | 14.3 | 21.0 | 296 |
+| 0992 | stressed | C | 317 | False | 96 | retry-better | 293 | e43966e7 | 0 | 40 | 25.4 | 10.0 | 293 |
+| 0992 | stressed | D | 293 | True | 128 | not-triggered | 293 | a8772b70 | 0 | 45 | 16.7 | 18.5 | 293 |
+
+Pre-LNS totals over the puzzles (never summed across constructors): A: 128=3872, selected=3866, CPU=252.3; B: 128=3833, selected=3833, CPU=209.0; C: 128=3861, selected=3835, CPU=286.0; D: 128=3814, selected=3814, CPU=237.9
+
+| comparison | n | sum | W/T/L | 95% CI (puzzle bootstrap) | sum without largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| scheduling alone, width-128, B-A | 23 | -39.0 | 3/20/0 | [-85.0, +0.0] | -23.0 | 0446 -16.0 / 0061 +0.0 |
+| scheduling alone, width-128, D-C | 23 | -47.0 | 3/20/0 | [-107.0, +0.0] | -23.0 | 0992 -24.0 / 0061 +0.0 |
+| scheduling alone, width-128, D-B (U7 under R8) | 23 | -19.0 | 10/11/2 | [-35.0, -3.0] | -14.0 | 0517 -5.0 / 0446 +3.0 |
+| after retry, pre-LNS B-A | 23 | -33.0 | 3/20/0 | [-76.0, +0.0] | -17.0 | 0446 -16.0 / 0061 +0.0 |
+| after retry, pre-LNS D-C | 23 | -21.0 | 2/21/0 | [-51.0, +0.0] | -9.0 | 0856 -12.0 / 0061 +0.0 |
+| after retry, pre-LNS D-B | 23 | -19.0 | 10/11/2 | [-35.0, -3.0] | -14.0 | 0517 -5.0 / 0446 +3.0 |
+
+Structural ties (same program hash entering LNS): {'B=A': 20, 'D=C': 20, 'D=B': 8} of 23
+
+## After LNS (3 of 23 puzzles complete)
+
+### identical 10 s LNS, mean of seeds 0 and 1, retained lengths; puzzles are the unit
+
+| comparison | n | sum | W/T/L | 95% CI (puzzle bootstrap) | sum without largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| B-A retained all | 3 | +0.5 | 1/1/1 | [-1.5, +3.0] | +1.0 | 0992 -0.5 / 0856 +1.0 |
+| B-A retained stressed | 3 | +0.5 | 1/1/1 | [-1.5, +3.0] | +1.0 | 0992 -0.5 / 0856 +1.0 |
+| B-A retained both_exact | 0 | - |
+| D-C retained all | 3 | -1.5 | 1/0/2 | [-15.0, +7.5] | +3.5 | 0446 -5.0 / 0992 +2.5 |
+| D-C retained stressed | 3 | -1.5 | 1/0/2 | [-15.0, +7.5] | +3.5 | 0446 -5.0 / 0992 +2.5 |
+| D-C retained both_exact | 0 | - |
+| D-B retained all | 3 | +2.0 | 1/1/1 | [-4.5, +10.5] | +3.5 | 0992 -1.5 / 0446 +3.5 |
+| D-B retained stressed | 3 | +2.0 | 1/1/1 | [-4.5, +10.5] | +3.5 | 0992 -1.5 / 0446 +3.5 |
+| D-B retained both_exact | 0 | - |
+| B-A raw all | 3 | +0.5 | 1/1/1 | [-1.5, +3.0] | +1.0 | 0992 -0.5 / 0856 +1.0 |
+| D-C raw all | 3 | -1.5 | 1/0/2 | [-15.0, +7.5] | +3.5 | 0446 -5.0 / 0992 +2.5 |
+| D-B raw all | 3 | +2.0 | 1/1/1 | [-4.5, +10.5] | +3.5 | 0992 -1.5 / 0446 +3.5 |
+| B-A retained seed 0 only | 3 | +2.0 | 0/1/2 | [+0.0, +3.0] | +2.0 | 0992 +0.0 / 0446 +1.0 |
+| B-A retained seed 1 only | 3 | -1.0 | 2/0/1 | [-3.0, +3.0] | +0.0 | 0446 -1.0 / 0856 +1.0 |
+| D-C retained seed 0 only | 3 | -2.0 | 1/0/2 | [-18.0, +9.0] | +4.0 | 0446 -6.0 / 0992 +3.0 |
+| D-C retained seed 1 only | 3 | -1.0 | 1/0/2 | [-12.0, +6.0] | +3.0 | 0446 -4.0 / 0992 +2.0 |
+| D-B retained seed 0 only | 3 | +1.0 | 1/1/1 | [-6.0, +9.0] | +3.0 | 0992 -2.0 / 0446 +3.0 |
+| D-B retained seed 1 only | 3 | +3.0 | 1/1/1 | [-3.0, +12.0] | +4.0 | 0992 -1.0 / 0446 +4.0 |
+
+### equal end-to-end CPU, mean of seeds 0 and 1, retained lengths; puzzles are the unit
+
+| comparison | n | sum | W/T/L | 95% CI (puzzle bootstrap) | sum without largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| B-A retained all | 3 | -1.5 | 1/2/0 | [-4.5, +0.0] | +0.0 | 0992 -1.5 / 0446 +0.0 |
+| B-A retained stressed | 3 | -1.5 | 1/2/0 | [-4.5, +0.0] | +0.0 | 0992 -1.5 / 0446 +0.0 |
+| B-A retained both_exact | 0 | - |
+| D-C retained all | 3 | -2.5 | 1/0/2 | [-16.5, +7.5] | +3.0 | 0446 -5.5 / 0992 +2.5 |
+| D-C retained stressed | 3 | -2.5 | 1/0/2 | [-16.5, +7.5] | +3.0 | 0446 -5.5 / 0992 +2.5 |
+| D-C retained both_exact | 0 | - |
+| D-B retained all | 3 | +2.0 | 1/1/1 | [-3.0, +9.0] | +3.0 | 0992 -1.0 / 0446 +3.0 |
+| D-B retained stressed | 3 | +2.0 | 1/1/1 | [-3.0, +9.0] | +3.0 | 0992 -1.0 / 0446 +3.0 |
+| D-B retained both_exact | 0 | - |
+| B-A raw all | 3 | -1.5 | 1/2/0 | [-4.5, +0.0] | +0.0 | 0992 -1.5 / 0446 +0.0 |
+| D-C raw all | 3 | -2.5 | 1/0/2 | [-16.5, +7.5] | +3.0 | 0446 -5.5 / 0992 +2.5 |
+| D-B raw all | 3 | +2.0 | 1/1/1 | [-3.0, +9.0] | +3.0 | 0992 -1.0 / 0446 +3.0 |
+| B-A retained seed 0 only | 3 | +0.0 | 1/1/1 | [-3.0, +3.0] | +1.0 | 0992 -1.0 / 0446 +1.0 |
+| B-A retained seed 1 only | 3 | -3.0 | 2/1/0 | [-6.0, +0.0] | -1.0 | 0992 -2.0 / 0856 +0.0 |
+| D-C retained seed 0 only | 3 | -3.0 | 1/0/2 | [-21.0, +9.0] | +4.0 | 0446 -7.0 / 0992 +3.0 |
+| D-C retained seed 1 only | 3 | -2.0 | 1/1/1 | [-12.0, +6.0] | +2.0 | 0446 -4.0 / 0992 +2.0 |
+| D-B retained seed 0 only | 3 | +1.0 | 1/1/1 | [-3.0, +6.0] | +2.0 | 0992 -1.0 / 0446 +2.0 |
+| D-B retained seed 1 only | 3 | +3.0 | 1/1/1 | [-3.0, +12.0] | +4.0 | 0992 -1.0 / 0446 +4.0 |
+
+### Descriptive split of the identical-LNS retained deltas by what A entered LNS with (pre-declared before any LNS)
+
+| comparison | n | sum | W/T/L | 95% CI (puzzle bootstrap) | sum without largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| B-A different program, same 128 DAG (non-exact 128 kept) ['0446', '0856'] | 2 | +1.0 | 0/1/1 | [+0.0, +2.0] | +1.0 | 0446 +0.0 / 0856 +1.0 |
+| B-A different DAG (retry 96 chosen by A) ['0992'] | 1 | -0.5 | 1/0/0 | [-0.5, -0.5] | +0.0 | 0992 -0.5 / 0992 -0.5 |
+| B-A structural tie [] | 0 | - |
+| D-C different program, same 128 DAG (non-exact 128 kept) ['0856'] | 1 | +1.0 | 0/0/1 | [+1.0, +1.0] | +1.0 | 0856 +1.0 / 0856 +1.0 |
+| D-C different DAG (retry 96 chosen by C) ['0446', '0992'] | 2 | -2.5 | 1/0/1 | [-10.0, +5.0] | +2.5 | 0446 -5.0 / 0992 +2.5 |
+| D-C structural tie [] | 0 | - |
+
+### Per puzzle totals (retained, seed0/seed1), identical LNS | equal CPU
+
+| id | A | B | C | D | A eq | B eq | C eq | D eq |
+|---|---|---|---|---|---|---|---|---|
+| 0446 | 276/277 | 277/276 | 286/284 | 280/280 | 276/277 | 277/276 | 286/284 | 279/280 |
+| 0856 | 238/238 | 239/239 | 238/238 | 239/239 | 239/238 | 239/238 | 238/238 | 239/238 |
+| 0992 | 293/293 | 293/292 | 288/289 | 291/291 | 293/294 | 292/292 | 288/289 | 291/291 |
+
+Totals (retained, mean of seeds): A ident=807.5 equal=808.5; B ident=808.0 equal=807.0; C ident=811.5 equal=811.5; D ident=810.0 equal=809.0
+
+LNS starting cost vs program length: 8 of 38 LNS runs start from a program with rebuild writes (closure < length); of those, ended below start length: 8, ended at or below closure: 8, retained start (no gain): 0; LNS lost vs start (retained rule used): 0
+
+Measured CPU, identical LNS (pre-LNS + 10 s LNS, per cell, summed over puzzles and seed-averaged): A=135.2; B=91.8; C=147.4; D=99.3
+Measured CPU, equal-CPU runs (pre-LNS + LNS): A=147.1; B=145.6; C=147.4; D=147.0
+
+## Expansion gate (gates.expansion), evaluated on the 3 complete c14 puzzles
+clause 1: sum(B-A ident)=+0.5 <0; wins>losses 1>1; sum without largest win +1.0 <0; equal-CPU B-A sum -1.5 <=0 -> False
+clause 2 (B less measured end-to-end CPU [pre-LNS + identical-LNS CPU, each seed] than A on every retried ID [3 IDs: ['0446', '0856', '0992']] AND B-A<=0 on every puzzle and seed under identical LNS) -> False
+GATE FAILS
