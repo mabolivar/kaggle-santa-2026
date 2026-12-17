@@ -110,6 +110,57 @@ Join a forward prefix when its registers satisfy P, its coverage contains J, and
 
 ---
 
+## Agent handoff
+
+Give each agent the repository at the agreed integration commit, this document and a single unit ID. Each unit below is a separate change. Read the shared contract, your unit, its fixtures and the verification gates. Use a separate branch, work only in owned files, run the smallest relevant tests first and return the report below. Do not submit to Kaggle, commit competition data, change default solvers, or start another unit. If a dependency is absent, identify the missing commit or interface. Avoid inventing a private replacement.
+
+### Execution order and ownership
+
+All paths in the module column are under `src/santa/` unless a full repo path is given. Every unit also owns `tests/test_pulse_uN.py` with N replaced by its number. Use standard-library unittest discovery without modifying shared test setup.
+
+| Unit | Owner's files | Start after | Deliverable |
+|---|---|---|---|
+| U1 | `arithmetic.py`, `pulse_types.py`, `tests/pulse_reference.py` | Immediately | Shared types, exact generator, relaxed BFS and fixtures |
+| U5a | `scripts/bench_pulse.py`, `tests/test_pulse_u5.py` | Immediately | Dataset preflight, baseline adapter and result format. Use synthetic rows until U1 lands. |
+| U2 | `helper_pulse.py` | U1 | Budget decision and closure witnesses |
+| U4 | `shared_helpers.py`, `split_beam.py`, `policies.py` | U1 | Opt-in constructor variant |
+| U6 | `arithmetic_dag.py`, `requirements-pulse-dag.txt` at repo root | U1 | Optional finite-DAG optimization experiment |
+| U3 | `pulse_repair.py`, `scripts/improve.py` | U2 | Physical reference and repair adapter |
+| U7 | `pulse_bounds.py` | U2 | Subset and relaxed reachability bounds |
+| U8 | `pulse_parallel.py` | U2, U5a and serial profiling gate | Bounded parallel search |
+| U5b | U5a files and `report/dev_subset.md` | Each applicable unit | Integrate its adapter, evaluate, record outcomes |
+
+U5a and U5b belong to one owner. U1 freezes data types before dependent work. U2 owns an optional bound callback and a root-child entry point so U7 and U8 need no competing edits. U5b connects these hooks in the benchmark driver. Only U5 edits the evaluation log. Integration order is U1 plus U5a, then U2/U4/U6, then U3/U7 and optionally U8. Run the suite after each merge. Keep unpromoted methods behind opt-in flags. Revert a failing adapter independently.
+
+### Shared interfaces
+
+These are proposed Python interfaces. Use the existing [Puzzle, Instruction and Program](../../src/santa/io.py) unchanged. An Instruction is (operator, left register, right register, destination register). A Recipe uses **values**, with named fields op, left, right, result. A Recipe sequence is never a submission.
+
+- `Values = frozenset[int]`. `Query(starts, free, goals, limit)` uses Values and requires goals ⊆ free. All values are positive and at most limit. Whole puzzle queries use all targets for free and goals. Subset queries restrict only goals. For repairs use D for both.
+- `Limits(deadline, max_nodes, max_bytes, seed, mode)` uses an absolute monotonic deadline, local node allowance, memory allowance, deterministic integer seed and mode exact or heuristic. Pass the remaining budget down calls. Check before expensive builds and at least every 256 expansions. The parent enforces a process limit for noninterruptible calls.
+- `Decision(status, scope, k, helper_lb, recipes, exhausted, reason, stats)`. Status is feasible, infeasible or unknown for the query at budget k. Scope is relaxed, restricted_dag, restricted_child or physical_window. For restricted_child include the first helper and report bounds only for that restriction. Here k counts helpers for value models and instructions for physical windows. Use null for inapplicable helper bounds. A positive answer requires a replayable witness, including an empty sequence when already solved. A negative answer needs complete exclusion within its named scope. Unknown preserves earlier certified bounds. Exhausted records the largest contiguous failed budget starting at zero, initially −1. Never infer it from an incumbent.
+- `Candidate(program, origin, stats)` carries an optional physical Program. Keep physical witnesses here, leaving Decision.recipes empty for physical queries. U3 returns both objects for the requested window. Record offsets and replacement length in stats. Global acceptance always uses the full program. Stats are JSON-compatible counters. Exceptions or no candidate must be visible even when the prior program is retained.
+- U1 exposes `enumerate_recipes(A, limit)`, `extend(index, added)` and `close(A, free, limit) -> (Values, tuple[Recipe, ...])`. Index entries map each new result to witness alternatives. Return stable order by result, operator and operands. Close uses the full enumerator. A partial index can suggest candidates but cannot certify absence.
+- U2 exposes `decide(query, k, limits, *, bound=None, first_helper=None) -> Decision`. The callback `bound(query, closed, remaining, limits) -> int` returns a certified additional helper count, default zero. A fixed first helper restricts the answer to that child and counts against k. A failed restricted decision cannot raise the unrestricted lower bound. Include the restriction in the reason and cache identity. Only U8 can aggregate child failures into a parent failure.
+- U3 exposes `repair(puzzle, program, lo, hi, limits) -> (Candidate, Decision)` with half-open offsets. U4 exposes `construct_shared(puzzle, limits) -> Candidate`. U6 and U8 expose `decide_dag(query, k, limits)` and `decide_parallel(query, k, limits, workers)` returning Decision. U7 implements the callback. U5 imports optional modules lazily so absent experiments do not break baseline runs.
+
+### Common reporting and budget rules
+
+Each owner returns the base and head commit, files changed, commands and pass/fail/skip counts, fixture disagreements, cost and memory, unsupported cases, and one recommendation with evidence. Include raw run IDs, not private data. Benchmarks and logs stay outside version control except aggregate results in the evaluation log. For math-only units report proof coverage and elapsed time even if no physical candidate is produced.
+
+The following are initial experimental ceilings, chosen to limit cost. They are adjustable parameters. Do not silently increase them to obtain a result.
+
+| Stage | Per puzzle and arm | Memory and workers | Escalation |
+|---|---|---|---|
+| Synthetic correctness | 60 s per unit suite initially, 100,000 states per individual decision | 512 MiB per process, one worker | Split fixtures if necessary. Any incomplete reference is a skipped check. |
+| dev30 screen | 2 CPU seconds, one million expansions, 5 s wall watchdog | 1 GiB total, one worker | Promote only reproducible verified wins or more proved cases at matched time. |
+| dev80 confirmation | 30 CPU seconds, 10 million expansions, 45 s watchdog | 2 GiB total, one worker except U8 | Run only promoted comparisons. Confirm promising results on untouched data. |
+| U8 pilot | Same total CPU and node budget as serial | Two workers sharing the total memory allowance | Count child and coordinator CPU. Disable nested BLAS, Numba and solver threading. |
+
+Use a separate fixed warm-up fixture for all arms and record cold-start cost. Include preprocessing, failed configurations, replay and scheduling in the charged puzzle budget. Enforce the lower of time, nodes and memory. Record external kills as unknown, discard unverified partial results and keep the parent-owned incumbent. Never present a skipped or capped run as exhaustive. The 37-row dev30 set and 85-row dev80 set are screens, not independent validation sets.
+
+---
+
 ## Implementation Units
 
 Each unit is separately measurable. Proposed paths below identify new modules. Existing solvers stay available as controls. Ship no default policy change on the strength of a toy result.
@@ -124,7 +175,7 @@ For incremental enumeration, inherit parent results, remove newly held values fr
 
 ### U2. Exact helper decision oracle
 
-**Depends on U1. Covers R2, R4.** Add `src/santa/helper_pulse.py`. Accept starts, goals, free target set, limit, helper budget and deadline. Return feasibility with a witness, exhausted infeasibility, or unknown, plus the last fully proved lower bound. Explore smaller budgets first and retain transpositions under identical puzzle and goal semantics. Hashes need equality checks. Store parent recipes for each new value.
+**Depends on U1. Covers R2, R4.** Add `src/santa/helper_pulse.py`. Use Query and Limits from U1. Return feasibility with a witness, exhausted infeasibility, or unknown, plus the last fully proved lower bound. Explore smaller budgets first and retain transpositions under identical puzzle and goal semantics. Hashes need equality checks. Store parent recipes for each new value.
 
 Test zero and one helper before deeper dives. For one helper, index direct hits by inverse operations, then propagate induced targets. When only direct hits are indexed, a missing direct hit for a particular target cannot rule out a cascade. Compare this with scanning all candidates. Order deeper branches by targets unlocked, estimated downstream cost and helper reuse. Include zero-hit branches in complete mode. Recheck bounds after queue resumption.
 
@@ -136,27 +187,171 @@ Test zero and one helper before deeper dives. For one helper, index direct hits 
 
 Build tiny physical BFS before enabling pruning. Compare counts only, then helper and order bounds, then queues, direct joins, and bridges. Test raw instruction expansion on 2–4 registers. On real instances try the relaxed witness first, then targeted physical repair with strict time caps. Declare a window proved only after a matching bound or exhaustive physical exclusion.
 
+**Integration.** Extend `--method` with `pulse` and `pulse_hybrid` without changing the default `both`. Pass `--time` as a single shared limit. For the hybrid, run LNS first, then repair the best verified trace. Reuse the existing input pool, IDs and output validation.
+
 **Exit.** Log window length, mandatory writes, available helper budget, cuts by rule, elapsed time, queue peak, first improvement, certified windows and failed allocations. If most candidates are blocked by the fixed exit map, test rescheduling two connected dependency cones as a separate heuristic neighborhood.
 
 ### U4. Shared-helper construction
 
-**Depends on U1, independent of U3. Covers R1, R3.** Add an opt-in variant of `split_beam.construct` and register it in `src/santa/policies.py`. Use the arithmetic index to identify helpers shared by two to four expensive targets. Also propose multi-step helpers near t/x from balanced splits t = x·h ± r. Include the full cost of constructing h. These additional proposals are heuristic.
+**Depends on U1, independent of U3. Covers R1, R3.** Add an opt-in variant of `split_beam.construct` and provide a separate opt-in registry in `src/santa/policies.py`. Use the arithmetic index to identify helpers shared by two to four expensive targets. Also propose multi-step helpers near t/x from balanced splits t = x·h ± r. Include the full cost of constructing h. These additional proposals are heuristic.
 
 Invert proposals by helper. Rank by estimated union cost saved versus the same targets from the same pool. Count shared definitions once on both sides, include residuals, reject cycles, retain the original beam branch, and finish the entire puzzle. Compare virtual DAG size, allocated length and post-LNS length. A helper that reduces isolated target costs may lose after allocation.
+
+**Integration.** Preserve the existing return type of `split_beam.construct`, which is a Pool. Add a disabled-by-default option and keep the current `solve` path intact. Use `squeeze(puzzle, pool.defs, pool.pos, info)` before packaging the opt-in physical Candidate. Adapt the registered policy to the existing Puzzle → Program contract and keep experimental entries out of the default run.
 
 **Exit.** Require incremental verified savings against the existing split-beam portfolio at matched total CPU. If gains disappear on allocation, examine live ranges before widening the beam. If they disappear only after LNS, compare lineage diversity and portfolio wins.
 
 ### U5. Evidence and compute allocation
 
-**Depends on the unit under comparison. Covers R1–R4.** Record method, seed, puzzle ID, scope, input fingerprint, upper and lower bounds, proof reason, exhausted budget, restricted branches, timeouts and verified output length. For any certificate retain reproducible configuration and an auditable reason for every excluded region. Rerun exact decisions with deterministic ordering. Search logs alone are not independently checkable proofs.
+**U5a starts independently. U5b depends on the unit under comparison. Covers R1–R4.** Record method, seed, puzzle ID, scope, input fingerprint, upper and lower bounds, proof reason, exhausted budget, restricted branches, timeouts and verified output length. For any certificate retain reproducible configuration and an auditable reason for every excluded region. Rerun exact decisions with deterministic ordering. Search logs alone are not independently checkable proofs.
 
 Start with U1 and U2 on tiny inputs. Sample real windows to measure the distribution of remaining helper budgets. Favor U3 if many windows reach 0–1 slack and closures are inexpensive. Otherwise prioritize U4 and keep U3 as a correctness benchmark. Defer larger subset tables and parallel frontiers until profiling justifies them.
+
+**U5a driver contract.** Use Python 3.10+ with the [repo dependencies](../../README.md). Read the chosen subset by ID and validate unique positive weights, puzzle coverage and the baseline with `check_program` before running. Use `data/puzzles.csv` and `submissions/v18.csv` locally. If either is absent, finish the synthetic checks, name the missing path and skip scored claims. Do not fetch competition credentials. The proposed driver accepts `--set`, `--base`, `--arms`, `--seconds`, `--workers`, `--seed` and `--out-dir`. Each arm gets a fresh puzzle state. Use `santa.io.write_submission` for selected IDs and a separate JSONL stream for raw outcomes.
+
+Each row includes run ID, git SHA, config digest, puzzle fingerprint, ID, seed, subset, arm, scope, budget unit, budget, status, reason, restriction flags, exhausted budget, certified bound, raw length, retained length, fallback reason, node and pair counts, CPU seconds, wall seconds and peak bytes. Use null for missing observations. Exclude unknown candidates from raw paired lengths and report the denominator. For the portfolio use the verified baseline on failed rows. Compute weighted savings as sum of weight × (control length − arm length). Count unweighted wins, ties and losses on the same IDs. Keep proof scope and helper units separate from physical lengths.
+
+**U5b comparison matrix.** Freeze IDs, seed 1, worker count, pool size and build before any comparison. Change one factor per row. Use seeds 2 and 3 to check unstable gains before escalation.
+
+| Owner | Control → variant | Primary outcome |
+|---|---|---|
+| U1 | Rebuild → incremental pair index | Pair evaluations and elapsed time at identical successor sets |
+| U2 | Ordinary BFS → closure BFS, then DFS → pause depths 2 and 4 with identical arcs | States, time to decision, exhausted budgets |
+| U3 | Existing LNS → repair → half-time LNS plus half-time repair. Within repair add completion, then joins, then bridges | Marginal verified savings and window proof count |
+| U4 | Same split beam → joint helper score → private rollouts, with and without equal LNS time | Raw and post-allocation wins, savings after LNS |
+| U6 | U2 → complete DAG on small queries. Restricted DAG versus existing regrow separately | Proved decisions per second or replayed gains by scope |
+| U7 | No extra bound → layers → subsets → both | CPU saved net of callback cost |
+| U8 | Serial → static partition → dynamic queue | Total CPU, wall latency, definitive answers and overhead |
+
+**Example commands after implementation** from the repo root. The first driver comparison exercises the fallback and baseline paths. Add new arms only when their modules exist.
+
+```bash
+export PYTHONPATH=src
+python -m unittest discover -s tests -p 'test_pulse_*.py'
+python scripts/bench_pulse.py --set subsets/dev30.csv --base submissions/v18.csv \
+  --arms baseline lns --seconds 2 --workers 1 --seed 1 --out-dir submissions/pulse-screen
+python scripts/eval_dev.py --set subsets/dev30.csv --base submissions/v18.csv \
+  submissions/pulse-screen/lns.csv
+```
+
+For the hybrid charge 50% to each stage, including construction and cleanup. If warm-up or baseline preflight fails, mark the comparison blocked. Do not compare completed arms against missing controls. Record whether full-data comparisons remain pending.
+
+### U6. Optimize an enumerated arithmetic DAG
+
+**Depends on U1. Covers R1, R2, R4.** Test whether jointly choosing definitions beats greedy assembly for several outputs. Start with a small optional OR-Tools CP-SAT model. Isolate the dependency in the root optional requirements file, record the tested version, run one solver thread, and skip cleanly when absent. The normal solver must remain importable.
+
+**Model.** Let W contain starts and candidate values. Index all retained recipes by output. Fix starts active at rank zero and all goals active. For every other value v use a binary active flag x[v], an integer rank in 1 through |W|, and one binary y[e] per producing recipe. Enforce sum of incoming y = x[v]. Each selected recipe implies both inputs active and output rank strictly above each input. A repeated input is allowed. A non-start with no producer cannot activate. An absent goal means this graph has no witness. Limit the sum of active non-start values outside free to k. Use integer indices for values and prevalidate arithmetic outside the model. Optional minimization of this same sum gives the minimum within W. Expand selected recipes by rank and re-evaluate every output independently.
+
+**Two modes with different evidence.**
+
+1. Restricted mode builds W from incumbent definitions and top alternatives for two to four goals. All-legal-pair regeneration inside W can find cheaper definitions. A failed restricted solve only excludes this graph. A feasible witness can improve the global upper bound after allocation and replay.
+2. Complete envelope mode starts W at close(starts, free). Repeat k times, unioning **all** one-step results over W before closing again. Finally include every legal recipe with operands and result in W. By induction every value appearing with ≤ k paid helpers belongs to W. The union can mix incompatible paths, but the selection, rank and budget constraints restore joint feasibility. Only this complete construction plus a definitive infeasible solver status can exclude k in the relaxation. Record model version, parameters and graph digest. Cross-check small negative decisions by U2.
+
+**Limits and exit.** Start with at most 250 values and 10,000 recipes per model. On overflow abandon the complete claim, optionally retry as restricted. UNKNOWN, MODEL_INVALID, a time limit without a witness, and numerical or solver errors never prove infeasibility. Compare against U2 on F1–F4 and F8 below. Remove one essential helper and test a pair of mutually dependent recipes. Measure build time separately from solve time. Continue only if joint recipes improve verified length or solve more decisions per CPU second.
+
+### U7. Bound the number of shared helpers
+
+**Depends on U2. Covers R2–R4.** Add a side-effect-free callback. Its result is in additional helpers, never instructions. Keep the caller's free set intact. Use a null callback inside recursive subqueries to prevent reentry.
+
+1. Compute optimistic layers as in U6 without a solver dependency. At layer zero close the held pool. At each layer add all pair results simultaneously and close again. If any goal is missing after a fully generated layer j, return at least j+1. A present goal only establishes membership in an optimistic pool. Stop on incomplete generation and retain only the last proved lower bound.
+2. Select up to four goal pairs or triples per node whose one-helper masks overlap least. Use exact U2 subqueries at budgets zero through min(2, remaining). If a budget b is excluded, raise the bound to at least b+1. A timed-out subquery adds nothing beyond previously established failures. Cache by limit, full closed pool, free set, subset and budget. Do not reuse a failure from a smaller operand pool on a larger one.
+3. Take the maximum across layers, subset bounds and zero. To prune when remaining is r, a return value above r suffices. Do not sum bounds for disjoint goals. Use a separate, fully generated mask index only if repeated subset probes dominate runtime.
+
+**Exit.** For every small reachable closed state check 0 ≤ callback ≤ independent remaining helper optimum. Test F2 for shared work, F3 for joint incompatibility and F4 for free targets. Compare no callback, layers only, subsets only and both. Initially cap oracle work at 20% of the parent time and charge it to the same node budget. Keep a callback only when it improves total decision time or proof coverage.
+
+### U8. Adaptive parallel Pulse
+
+**Depends on U2 and U5a. Covers R2–R4.** Defer until profiling shows substantial serial search after preprocessing and at least two independent branches. Prefer parallelism across puzzles for throughput. This unit tests latency within a hard puzzle. Use separate processes with immutable inputs and local caches.
+
+- Close the root. Handle an already solved query and zero budget locally. Fully enumerate and deterministically number its first helpers. Queue each root child exactly once at the original k using U2's first-helper option. A worker requests the next task when idle. Compare static round-robin with dynamic assignment. A partial root enumeration forces unknown on a negative outcome.
+- The coordinator owns the task ledger, remaining aggregate tokens, and best witness for this puzzle and scope. Re-evaluate a returned recipe sequence before accepting it. Publish only a decreasing verified bound with a version. A relaxed witness can reduce a relaxed optimization cutoff. Only a replayed physical program can reduce a physical cutoff.
+- For a fixed decision, one valid success ends the search. Otherwise require definitive failures from every child for the same original budget. A killed worker, lost task, withheld branch, stale cutoff or unfinished task prevents a negative claim. Retry at most once within the same budget. Record task IDs to reject duplicate completions.
+- Initially distribute node tokens in batches of 256 and return unused tokens. Track total CPU across processes and poll memory from the parent. Avoid multiplying budgets by worker count. Disable parallel execution when the host cannot meter the aggregate. Separate throughput results from latency.
+
+**Exit.** Test one and two workers against serial on F1–F4, then inject duplicate messages, delayed responses and a worker failure. Verify identical definitive outcomes on complete runs and no false negatives on interrupted runs. Keep dynamic scheduling only if it lowers median time to the first verified improvement or proof at equal aggregate CPU. Otherwise retain independent puzzle workers.
+
+---
+
+## Search procedures and fixtures
+
+### Reference pseudocode for owners
+
+**U1 and U2.** Closure adds only newly reachable free values. The helper cost of these steps is zero. Witness length still includes every produced value.
+
+```text
+visit(A, k):
+    A, prefix = close(A, free)
+    if goals subset A: return success(prefix)
+    if k == 0: return failure
+    if budget interrupted: return unknown
+    if a compatible exhausted record excludes k: return failure
+    if admissible_bound(A, k) > k: return failure
+    children = enumerate every distinct legal new helper with one witness
+    incomplete = enumeration interrupted or any branch omitted
+    for h in children ordered by expected reuse, then value:
+        ans = visit(A union {h}, k - 1)
+        if ans succeeded: return success(prefix + recipe(h) + ans.recipes)
+        if ans unknown: incomplete = true
+    if incomplete: return unknown
+    cache exhausted budget k for this unrestricted state
+    return failure
+```
+
+A fixed root child bypasses the unrestricted root failure write. On interruption inside close or bound construction, either use previously proved facts or return unknown. Use DFS first. In queued mode a paused branch remains outstanding until completion. Keep prior valid lower bounds even when an optimization run times out.
+
+**U3.** Start with the actual prefix, window size as U and empty backward replacement. Maintain forward historical hits including starts.
+
+```text
+for each forward label (registers, hits, g):
+    reject a dominated label or one with g + certified_remainder >= U
+    try matching backward labels and replay complete splices
+    if a full replay improves U: store the shorter replacement
+    if cheaper descendants remain possible:
+        enumerate legal operand and destination choices, including source overwrite
+        update hits from the new output, retain parent and enqueue or dive
+return best splice and exactness only for budgets fully ruled out
+```
+
+Do not cache a queued label as exhausted. A discarded branch based on a shorter incumbent proves nothing about a larger budget that already admits that incumbent. If a search finds a shorter window, distinguish the successful original decision from any subsequent proof of minimality.
+
+**U4 and U5.** Use identical starting pools for each comparison.
+
+```text
+for each construction state:
+    retain the ordinary split-beam option
+    group candidate recipes by shared helper across remaining targets
+    for each shortlisted bundle:
+        remove duplicated definitions, reject cycles and score the union
+        materialize on a private copy, update all incidental hits and finish
+    squeeze each completed DAG and replay the emitted program
+for each arm and puzzle:
+    report raw result first, then retain the shorter verified incumbent
+```
+
+Limit the initial U4 experiment to eight shortlists per puzzle and two candidate rollouts per shortlist. Charge the fallback path too. U5 records a missing candidate when the cap interrupts a rollout. A failed allocation never excludes other schedules.
+
+### Deterministic fixtures
+
+Unless specified, use value limit 10, fresh registers for tiny relaxed witnesses and unlimited retention for helper counts. Letters in the witness column denote values. Physical examples use zero-based slots. Count only distinct targets absent from starts.
+
+| ID | Inputs and goal | Required result |
+|---|---|---|
+| F1 | Starts {2}, T={2,4,8} | 0 helpers, 2 writes via 4 and 8. Subset {8} still costs 0 helpers. |
+| F2 | Starts {2,3}, T={10,12}, limit 60 | 1 helper, 3 writes via 5,10,12. With two registers overwrite slot 1 each time. Both historical hits count. |
+| F3 | Starts {2}, T={3,8} | 2 helpers, 4 writes. Budget 1 infeasible although both singleton goals cost 1 each. |
+| F4 | Starts {2}, T={4,8}, goal {8} | Full free set gives 0 helpers. Changing free to {8} gives 1. Cache entries must differ. |
+| F5 | Starts {2}, T={256}, limit 256 | 2 helpers, 3 squarings. After the first helper no target is available. |
+| F6 | Two slots initially (2,3), exit requires both 10, no historical obligation | At least 3 writes. Make 5 in slot 1, then 10 in slot 0 from slot 1 twice, then 10 in slot 1 the same way. |
+| F7 | Slots (2,3), window writes 5 to slot 1. Suffix doubles slot 1 into itself. T={5,10} | Exit requires slot 1 = 5. Window must hit 5. Suffix covers 10. Minimum window length 1. A swapped exit fails. |
+| F8 | Starts {2}, goal {8}, free {8}. Restricted W={2,8} | Restricted failure, relaxed success at k=1 via 4. With only recipes 4=8/2 and 8=4+4 selected in a candidate graph, positive rank constraints reject the cycle. |
+| F9 | Pool {2,3}, limit 10 | New one-step outputs exactly {1,4,5,6,9}. No inexact 3/2, no zero. Extension by 5 enables 10 from 5+5. |
+| F10 | Starts {3}, T={72}, limit 100 | Diamond witness 9=3×3, 81=9×9, 72=81−9. It needs 3 writes since no pair from {3} plus one of {1,6,9} produces 72. Verify the shared intermediate and exact depth. |
 
 ---
 
 ## Verification Contract
 
-- V1. Run `python -m unittest discover -s tests -p 'test_*.py'` for the proposed standard-library tests. Validate every returned instruction sequence independently. Include initial target hits, a hit immediately overwritten, duplicate required slots, pass-through slots, suffix-only hits, self-operations, a diamond and a helper with no immediate target. Verify that deleting a branch or forcing a deadline cannot produce a false proof.
+- V1. Run `PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py'` for the proposed standard-library tests. Validate every returned instruction sequence independently. Include initial target hits, a hit immediately overwritten, duplicate required slots, pass-through slots, suffix-only hits, self-operations, a diamond and a helper with no immediate target. Verify that deleting a branch or forcing a deadline cannot produce a false proof.
 - V2. Compare each hard lower bound with the true remaining length at every reachable state of small physical fixtures. Include a case that requires preserving a value after its target was hit. Disable any violating rule. Cross-check complete forward search with and without reverse completions.
 - V3. With local competition data and the v18 incumbent, screen on dev30. Use the same IDs, seeds, workers, warm-up and CPU budget for all arms. Start with a proposed 2 seconds per puzzle per arm. Progress to 30 seconds only for promising methods. Compare v18 + LNS, v18 + repair and an equal-time hybrid. For constructors charge all settings and compare before and after identical LNS.
 - V4. On the 85 weighted dev80 puzzles use `python scripts/eval_dev.py submissions/dev_NAME.csv`. Report paired wins/ties/losses, weighted total, per-class change, verified instructions saved per CPU second, proof counts, invalid results and missing rows. The evaluator falls back to baseline. Report those failures independently. Treat shifts below roughly 0.5% cautiously. Confirm convincing results on fresh puzzles or the full set before claiming a competition gain.
