@@ -23,17 +23,17 @@ Date: 2026-12-17. Integration branch: `wave4/integration`.
 ## Decision table
 Comparison basis: each parent's own untouched practice incumbent (R1 anchor K=128 + squeeze), under the same allocator. v18 is not used.
 
-| Row | Status | Evidence (verified by the coordinator) | Savings vs own control | Decision |
+| Row | Status | Evidence ([C] = re-derived by the coordinator from committed rows; [W] = worker-reported) | Savings vs own control | Decision |
 |---|---|---|---|---|
-| Baseline (practice incumbents) | run | All 36 reproduce their R1 program_sha. J1 removable-repeat ceiling = 0 on train (4,271 writes) and on c14 v19b (2,331 writes) | 0 (by definition) | — |
-| Direct teacher T (exact window correction) | run | 4 corrections, each with an EXACT fixed-window certificate and a check_program-verified program: 0012, 0048, 0091, 0106 (each −1 before LNS). After matched LNS, 3 hold; 0106 fails. Own unbiased scan: 0 of 137 resolved windows | −1 on 3 parents after LNS; **hit rate not estimable** (all 4 at J's coordinates) | **Redesign.** Keep as a label and witness source |
-| Independent repair I (cheapest per demand, then merge) | run | 4 of 8 improvable windows | subset of J | **Stop**: dominated by J |
-| Joint repair J (joint tuple selection) | run | 7 of 8 improvable windows. 30 pre-LNS programs verified; 51 post-LNS programs verified (`w4_integration-data/j_lns_programs.tar.xz`). Frozen 47 windows: 0 | Train total −7 of 4,271 (0.16%), including two sequential edits on 0007 (93→91). v19b: 0 | **Mechanism works; goal fails. Redesign or stop window repair as a route to the target** |
-| Joint vs independent | run | Joint finds 3 windows independent misses; independent finds none that joint misses | +3 windows for joint | Joint dominates |
-| L release gate | **passed (weak)** | 0120 J0: 144→143; LNS 132/133/131 vs control 134/134/132 | — | Released L |
+| Baseline (practice incumbents) | run | [W] All 36 reproduce their R1 program_sha. [W] J1 removable-repeat ceiling = 0 on train (4,271 writes) and on c14 v19b (2,331 writes) | 0 (by definition) | — |
+| Direct teacher T (exact window correction) | run | [C] 4 corrections, each a check_program-verified program with an EXACT fixed-window certificate [W]: 0012, 0048, 0091, 0106 (each −1 before LNS). [C] **Matched LNS was not run on T's own programs.** Their shas differ from every program J ran through LNS; J's LNS rows labelled "T" are J's in-branch helper_pulse reference. [W] Own unbiased scan: 0 of 137 resolved windows; incumbent first write is a minimiser in 136 of 141 | −1 on 4 parents before LNS only; **hit rate not estimable** (all 4 at J's coordinates) | **Redesign.** Keep as a label and witness source |
+| Independent repair I (cheapest per demand, then merge) | run | [W] 4 of 8 improvable windows | subset of J | **Stop**: dominated by J |
+| Joint repair J (joint tuple selection) | run | [W] 7 of 8 improvable windows; frozen 47 windows: 0; branch-and-bound = Cartesian on 1,229 windows. [C] 30 pre-LNS programs and 51 post-LNS programs pass check_program (`w4_integration-data/j_lns_programs.tar.xz`) | **Pre-LNS:** −7 of 4,271 train writes (0.16%), summed over 0007 (−2 sequential), 0012, 0048, 0091, 0106, 0120. This includes 0048, which only J's reference arm finds, and 0106 and 0007, which are not shorter after LNS. **After matched LNS (seed mean):** J0 is not longer than control on 0091 and 0120 only. v19b: 0 | **Mechanism works; goal fails. Redesign or stop window repair as a route to the target** |
+| Joint vs independent | run | [W] Joint finds 3 windows independent misses; independent finds none that joint misses | +3 windows for joint | Joint dominates |
+| L release gate | **passed (weak)** | [C] 0120 J0: 144→143; LNS 132/133/131 vs control 134/134/132 | — | Released L |
 | Static (S) vs DAgger (D) vs regret (R): synthetic and T fixtures | run | All arms and H optimal on every heldout parent (17 synthetic; 63/63 on T fixtures); T relaxed regret binary | null | Fixtures saturated; uninformative |
 | S vs D vs R on practice_train | **gated, unrun: coverage** (second blocker: insufficient savings) | No stepwise pool or labels for visited successor states. Probe: 226 of 646 windows labelled, 1 strictly better write | — | **Stop** unless a stepwise pool generator exists |
-| Combined (T+J+L portfolio) | not run | All sources hit the same windows: T's corrections ⊂ J's coordinates, L's probe uses J's windows | No independent addition | — |
+| Combined (T+J+L portfolio) | not run | [W] All sources hit the same windows: T's corrections sit at J's coordinates, and L's probe uses J's windows | No independent addition | — |
 | Banked c14 strict wins (stored LNS outputs, before this wave) | banked, not replayed in a portfolio | 6 IDs verified by check_program (`artifacts/w4_banked/`) | −20 on v19b by arithmetic (151,921) | Keep banked; this is not a Wave 4 result |
 
 ## The gate and its caveats
@@ -41,7 +41,8 @@ The frozen rule passed on the 0120 J0 joint repair, and L was released. The pass
 - LNS seed noise reaches ±7, which is much more than a 1-write edit.
 - The winning windows came from two exploratory size-6 tilings. The offset-3 tiling was chosen after seeing the first. J's frozen 47 windows gave 0. The gate wording does not require frozen windows.
 - Pool v2 (the diamond recipe) was added after v1 missed 0012. The v1 rows are kept.
-- On 0012 and 0091, control seed 0 returned its start unchanged. It ran first in its process, so it was probably cold. 0012 and 0091-J0 pass only with that seed included; 0120 has no such anomaly.
+- On 0012 and 0091, control seed 0 returned its start unchanged, with about 11.8 CPU-s instead of about 10.0. A cold start is possible but not established: 0120's control seed 0 was also first in its own process and behaved normally (144→134, 9.95 CPU-s).
+- Robustness check on seeds 1–2 only [C]: 0120 J0 passes (132.0 against 133.0), 0120 T-ref passes (131.0 against 133.0), and 0091 T-ref passes (192.5 against 193.5). 0091 J0 (195.0 against 193.5), 0012 (228.5 against 227.5) and 0048 (97.5 against 97.0) fail. The gate verdict does not change.
 
 ## Traces
 - **Complete corrected trace (T).** practice_0188 at s=200 (suffix window k=3).
@@ -67,10 +68,12 @@ The frozen rule passed on the 0120 J0 joint repair, and L was released. The pass
 | T | 493.6 | of 1,800 |
 | J | 1,272.3 | of 1,800. Includes an estimated 130 for a killed run. About 40 of diagnostics and tests are unledgered |
 | L | about 330 | of 1,800. About 1,470 unspent because no frozen-plan experiment was runnable |
-| Integration (coordinator) | under 10 | Verification replays and tests only. No LNS by the coordinator |
+| Integration (coordinator) | about 520 (estimate) | of 1,200. Full test-suite runs, venv tests, verification replays. No LNS by the coordinator. Ledger: `w4_integration-data/ledger.json` |
 
 ## Savings still required
-**15,195** to reach 136,746. Wave 4 verified **0** on v19b; the 6 banked c14 wins (−20) predate it. On practice_train, measured repair gains are 7 of 4,271 writes. Nothing is projected from c14 or practice.
+**15,195** to reach 136,746. Wave 4 verified **0** on v19b; the 6 banked c14 wins (−20) predate it. On practice_train, measured repair gains are 7 of 4,271 writes before LNS, and fewer after LNS (see the J row). Nothing is projected from c14 or practice.
+
+practice_val_once and the c14 finalist checks were **not consumed**, because no arm produced a predeclared finalist.
 
 ## Bottleneck
 - **Insufficient savings** per window, then **coverage**.
@@ -83,7 +86,7 @@ The frozen rule passed on the 0120 J0 joint repair, and L was released. The pass
 
 ## Mechanism vs goal
 - **Mechanism.** T's exact teacher works: it is audited with 0 discrepancies. J's joint repair works and dominates independent repair. L's join and pipeline work on fixtures.
-- **Goal.** Nothing in this wave approaches it. The window-repair family is about two orders of magnitude short: about 15 writes per puzzle are needed, against about 0.3 measured.
+- **Goal.** Nothing in this wave approaches it. On the pre-LNS practice_train rate, the window-repair family is about 50 times short: about 15 writes per puzzle are needed, against about 0.3 measured. This is a measured train rate, not a projection.
 
 ## Next discriminating experiment (not run; the wave stops here)
 Measure whether the 10% is available at all.
@@ -105,6 +108,6 @@ This tells "the goal is unreachable" apart from "our mechanisms are too local", 
 | `wave4/learning` | 5b8c167 | `docs/plans/w4_rank-results.md` |
 | `wave4/integration` | merges of the three above | this file |
 
-Suites on integration: 323 passed and 4 skipped under the system Python; 39 passed for the DAgger and w4_rank tests in the venv.
+Suites on integration (after the L merge): 323 passed and 4 skipped under the system Python; 39 passed for the DAgger and w4_rank tests in the venv.
 
 PR posts: T issuecomment-7824301307, J issuecomment-7824176437, L issuecomment-7824356703.
