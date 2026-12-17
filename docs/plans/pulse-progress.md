@@ -308,7 +308,7 @@ charged. The arms share the generator and completion and differ only in search c
 - `greedy`: repeated rollouts.
 - `beam`: anytime, width doubles per pass.
 - `dfs`: Pulse DFS, prunes g + h ≥ U.
-- `queue2` / `queue4`: Pulse with pause after 2 or 4 levels, frontier heap, early completion rollouts.
+- `queue2` / `queue4`: Pulse with pause after 2 or 4 macro reductions (one reduction can emit two writes), frontier heap, early completion rollouts.
 - `promise`: queue ordered by g + h, then estimate.
 
 All are heuristic constructors; none claims a bound.
@@ -342,14 +342,16 @@ across all arms only one puzzle has a constructor equal to v18.
 
 **Exact forward prefix join and bridges** (20261217T043029-c67bdc2fcd, 2 workers, 2 s). The "prefix table" is an
 on-demand U2 decision from the start pool (free = goals = residual demands, cached per query), not a precomputed
-table. join4 is a bridge from the start pool only (U2 with 4 − |M| helpers):
+table. **Relabelled in Milestone 9:** `join=j` passes j to U2 directly, so it is an *extra-helper budget* (prefix
+≤ |R| + j writes), not the total-write bridge r − |M| described in the plan; join4 is not that bridge. Both are
+start-pool joins, not live two-frontier joins:
 
 | arm | raw sum | W/T/L vs tf_beam_t8 | join hit rate |
 |---|---:|---|---|
 | tf_beam (θ = 4) | 7,505 | 21/5/11 | — |
 | tf_beam_t8 (θ = 8, no join) | 7,612 | — | — |
-| + join2 (U2 prefix, ≤ 2 helpers, 0.05 s) | 7,612 | 9/24/4 | 97% |
-| + join4 (bridge allowance 4) | 7,623 | 15/16/6 | 99% |
+| + join2 (extra-helper budget 2: ≤ \|R\| + 2 writes, 0.05 s) | 7,612 | 9/24/4 | 97% |
+| + join4 (extra-helper budget 4: ≤ \|R\| + 4 writes) | 7,623 | 15/16/6 | 99% |
 
 The exact join closes almost every residual it is offered. It gives no net length gain over the existing
 `complete`, and it costs wall time (max 2.7–2.8 s against 2.2 s).
@@ -431,7 +433,7 @@ score.
 | early completions | implemented, screened | keep inside queue arms | Without them 2/37 puzzles have no program. |
 | exact forward prefix join (U2) | implemented, tested, screened | defer for score; keep in the exact search | Tiny suite −19% expansions; real puzzles 97% hits but no length gain over `complete`. |
 | certified misses (budget-indexed U2 bounds) | implemented, tested | **keep** | −66% expansions in the exact search; sound by construction (U2 exclusions). |
-| bridges, U2 with r − \|M\| helpers | implemented (join4), screened | defer | No gain over join2. |
+| bridges, U2 with r − \|M\| helpers | implemented in Milestone 9 (`join_total`); join4 here was an extra-helper budget | defer | See Milestone 9. |
 | live opposite labels (two-frontier) | not implemented | inconclusive | Not tested. A 97–99% static join hit rate does not rule out shorter meets from a live forward frontier. Revisit by adding a forward-label arm to `exact_search` and comparing expansions on the tiny suite. |
 | elementarity | implemented, tested | defer | −8.6% expansions with failure memo off, +6.6% with memo on; the memo subsumes it under iterative deepening. Revisit for a search without iterative deepening or memo. |
 | rollback | implemented, tested | defer | −2% with memo off; +30% vs memo on (path-dependent cuts block caching). |
@@ -448,6 +450,153 @@ score.
   dev80. Outside scored_0136, at matched cost, the gain over a second LNS seed is small and mixed.
 - tf_beam + LNS is therefore worth keeping as one portfolio member, not as a replacement. The next test is the
   full 1000-puzzle portfolio at matched CPU. It is not run here because full reruns are on hold.
+
+## Milestone 9 — join budget fix, queue confounders, score gate on untouched IDs (2026-12-17)
+
+This milestone responds to the owner's follow-up on daee8d7 (PR #1 issue comment 7802153035).
+
+- **Code:** 94356db.
+- **Screens:** the dev30 runs below executed that code before it was committed, so their rows record sha
+  daee8d7 with a modified tree. They all have run id 20261217T102210-8c530fdb6a, in separate output
+  directories `submissions/pulse/m9_*`.
+- **Protocol:** each dev30 screen used 1 worker, seed 1 and a 2 s soft wall. Four such screens ran at
+  the same time on 4 cores.
+- **Verification:** every program is replayed by `check_program`.
+
+### 9.1 Join budget (implemented, tested)
+
+`Constructor._join` passed `self.join` to U2 as the paid-helper allowance. `join=j` therefore allows a prefix of
+up to |R| + j writes, an **extra-helper budget**. The Milestone 8 join2 and join4 rows are relabelled
+accordingly.
+
+The new option `join_total=r` is a **total-write budget**. It calls U2 with k = r − |R| paid helpers and skips
+the call (counter `join_skipped_negative`) when k < 0. Both options are start-pool joins, not live
+two-frontier joins.
+
+`tests/test_target_pulse.py::TestJoinBudget` uses the owner's case S = {2}, R = {3, 128}, limit 256, whose
+optimum is 4 helpers and 6 writes:
+
+| option | k passed to U2 | outcome |
+|---|---|---|
+| `join=2` | 2 | certified miss |
+| `join=4` | 4 | 6-write program, replayed |
+| `join_total=4` | 2 | certified miss; every 4-write completion is excluded |
+| `join_total=6` | 4 | 6-write program, replayed |
+| `join_total=1` | −1 | skipped, no U2 call |
+
+dev30, `subsets/dev30.csv`, output directory `m9_join`. The `tf_beam_t8` and `join4` arms each failed on
+scored_0992: the first rollout did not finish within 2 s under 4-way contention. Sums are over the 36 IDs valid
+in every arm.
+
+| arm | raw sum (36) | W/T/L vs tf_beam_t8 | U2 queries | hits | certified misses | unknown | skipped (k < 0) | CPU s |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| tf_beam (θ = 4) | 7,133 | 23/3/10 | — | | | | | 73.0 |
+| tf_beam_t8 (no join) | 7,247 | — | — | | | | | 73.9 |
+| join2 (extra helpers 2) | 7,253 | 8/21/7 | 38,029 | 36,590 | 1,306 | 133 | — | 75.6 |
+| join4 (extra helpers 4) | 7,286 | 14/15/7 | 44,765 | 44,484 | 1 | 280 | — | 75.5 |
+| total4 (≤ 4 prefix writes) | 7,231 | 2/34/0 | 42,086 | 42,086 | 0 | 0 | 4,392 | 75.5 |
+| total6 (≤ 6 prefix writes) | 7,241 | 2/33/1 | 29,104 | 29,104 | 0 | 0 | 4,405 | 74.8 |
+
+With the corrected total-write budget, every query whose residual set fits the budget is a hit (|R| ≤ 4 or ≤ 6 at
+θ = 8). The rest fall back to `complete`. The effect is within noise: −16 and −6 on 7,247, with 2 wins each.
+Decision: **defer** the join for score under both budget semantics. Keep both options tested.
+
+### 9.2 Queue confounders (implemented, screened)
+
+These switches are new in `tf_construct`:
+
+- `cuts=False`: g + αh only orders the heap, with no incumbent cut at insertion or pop.
+- `reopen=True`: keeps the best g per demand set D and re-inserts a cheaper arrival. The old first-seen rule
+  is kept as the default. It marks D seen even when the child is cut at insertion; such cases are counted
+  as `rejected_cheaper`.
+
+Generator, completion and wall limit are unchanged. Pause depth counts macro reductions, and one reduction can
+emit two writes. W/T/L is paired against the unchanged arm in the same run. First-feasible is the median per
+puzzle; it always comes from the calibration rollout.
+
+| arm | raw sum | W/T/L vs base | CPU s | pops | pop cuts | insert cuts | rejected cheaper | reopens | stale pops | median first feasible / best found (s) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| queue, pause 2 (base) | 7,758 | — | 65.4 | 8,268 | 1,648 | 657 | 689 | — | — | 0.033 / 0.66 |
+| pause 2, order only | 7,738 | 5/32/0 | 71.3 | 8,837 | — | — | 677 | — | — | 0.034 / 0.84 |
+| pause 2, reopen | 7,754 | 1/36/0 | 65.7 | 8,440 | 1,648 | 657 | — | 266 | 0 | 0.031 / 0.71 |
+| pause 2, order + reopen | 7,743 | 4/33/0 | 71.9 | 8,670 | — | — | — | 293 | 1 | 0.032 / 0.86 |
+| queue, pause 4 (base) | 7,764 | — | 68.0 | 1,481 | 3,651 | 13,343 | 3,207 | — | — | 0.032 / 0.94 |
+| pause 4, order only | 7,756 | 3/34/0 | 72.7 | 1,730 | — | — | 3,299 | — | — | 0.036 / 0.84 |
+| pause 4, reopen | 7,766 | 2/33/2 | 68.0 | 1,519 | 3,651 | 11,763 | — | 324 | 0 | 0.039 / 0.80 |
+| pause 4, order + reopen | 7,767 | 1/34/2 | 73.3 | 1,626 | — | — | — | 340 | 0 | 0.036 / 1.04 |
+| best promise (base) | 7,750 | — | 65.0 | 10,297 | 1,017 | 112 | 107 | — | — | 0.034 / 0.87 |
+| promise, order only | 7,756 | 3/33/1 | 71.3 | 11,195 | — | — | 113 | — | — | 0.033 / 0.90 |
+| promise, reopen | 7,763 | 1/34/2 | 65.4 | 11,204 | 756 | 107 | — | 118 | 12 | 0.034 / 0.89 |
+| promise, order + reopen | 7,761 | 2/30/5 | 71.8 | 10,595 | — | — | — | 114 | 7 | 0.032 / 0.88 |
+
+Reference in the same contention: tf_beam 7,497 on 37 IDs (`m9_join`).
+
+**Reading.**
+
+- The incumbent cuts fire, and the first-seen rule does suppress cheaper routes: 689 rejected cheaper arrivals
+  at pause 2 and 3,207 at pause 4.
+- Removing either confounder changes the sum by at most 20 instructions (−0.3%), and no arm changes more
+  than 5 of 37 puzzles.
+- Order-only uses about 9% more actual CPU. With cuts on, the heap can empty and the search stops early, so
+  those arms are not CPU-matched. The small order-only gain at pause 2 (5/32/0) is within that extra CPU.
+- Each pop is followed by an early-completion rollout: early completions ≈ pops. The rollouts dominate the
+  cost, so the queue explores 1,500–11,000 nodes per 37 puzzles, against beam layers of width 6 and more.
+
+**Decision:** still **defer** queueing, now with the confounders isolated. The gap to tf_beam, about 250
+instructions, is not explained by cuts or by first-seen merging. Revisit only with a cheaper completion
+estimate than a full rollout per pop.
+
+### 9.3 Score gate on untouched IDs (matched actual CPU)
+
+`subsets/untouched160.csv` holds 160 IDs sampled with `random.Random(20261217)` from the 901 scored IDs outside
+dev30 ∪ dev80. All weights are 1. Runs used 4 workers at 94356db:
+
+| run | arms | budget | seed | output directory |
+|---|---|---|---|---|
+| 20261217T103035-0b648be3d5 | baseline, lns | 12 s | 1 | `gate_lns_s1` |
+| 20261217T103857-2750f44c3f | lns | 12 s | 2 | `gate_lns_s2` |
+| 20261217T104658-cef6844830 | tf_beam_lns: 2 s beam build, then 10 s LNS | 12 s | 2 | `gate_tf_s2` |
+
+Beam is deterministic, so the seed affects only LNS. tf_beam_lns at seed 2 differs from lns at seed 2 only in
+its starting program.
+
+| arm | actual CPU s (160 puzzles) | raw sum | retained sum | wins over v18 | saved |
+|---|---:|---:|---:|---:|---:|
+| v18 | — | 23,322 | 23,322 | — | — |
+| lns s1 | 1,903.4 | 23,305 | 23,305 | 15 | 17 |
+| lns s2 | 1,904.1 | 23,308 | 23,308 | 12 | 14 |
+| tf_beam_lns s2 | 1,907.2 | 25,643 | 23,293 | 13 | 29 |
+
+Paired portfolios at the same actual CPU (two runs each):
+
+| portfolio | saved vs v18 |
+|---|---:|
+| A = min(v18, lns s1, lns s2) | 28 |
+| B = min(v18, lns s1, tf_beam_lns s2) | **42** |
+
+B vs A per ID is 13/138/9 (B shorter on 13). Per-ID deltas B − A:
+
+| side | IDs |
+|---|---|
+| B shorter | 0205 −5, 0118 −4, 0425 −3, 0073 −2, 0078 −2, 0463 −2, 0300 −1, 0429 −1, 0563 −1, 0649 −1, 0812 −1, 0852 −1, 0973 −1 |
+| A shorter (losses) | 0457 +2, 0838 +2, 0231 +1, 0284 +1, 0420 +1, 0546 +1, 0644 +1, 0715 +1, 0727 +1 |
+
+All are scored_ IDs.
+
+Directly, at the same LNS seed, tf_beam_lns vs lns is 13/19/128 raw and 13/135/12 retained.
+
+**Reading.** On untouched IDs the diversity gain holds at matched actual CPU: 42 vs 28 saved, net −14 on 160
+puzzles. It is not concentrated on one puzzle, since the largest single delta is −5. It is small: 0.06% of the
+subset's instructions. The paired count of 13 against 9 is not significant on its own (sign test p ≈ 0.5); the
+magnitude asymmetry carries the result (−25 vs +11). The gate is passed as "keep as a portfolio member", not as
+evidence for a full run. A larger untouched sample, or a second LNS seed pair, would be needed before
+committing 1000-puzzle compute.
+
+### Open
+
+- Live opposite labels (two-frontier joins): not implemented.
+- Subset dominance (D1 ⊆ D2 failure transfer): not tested.
+- A queue with a completion estimate cheaper than a full rollout.
 
 ## Final summary
 
@@ -475,7 +624,14 @@ score.
   Elementarity and rollback help only with the failure memo off. Beam beats the Pulse-style DFS,
   paused-queue and best-promise controls at real scale. No constructor alone reaches v18
   (+25–26%). After identical LNS, tf_beam finds large wins where v18 + LNS does not, but at
-  matched cost the gain is concentrated on scored_0136. Score and proof are reported separately; the gap is uncertainty.
+  matched cost the gain is concentrated on scored_0136.
+- Milestone 9:
+  - Join budget: `join` is relabelled an extra-helper budget, and `join_total` adds a total-write budget.
+    Neither improves length.
+  - Queueing: with incumbent cuts and first-seen merging isolated, the queue still trails beam by about
+    250 instructions on dev30.
+  - Score gate: on 160 untouched IDs at matched actual CPU, v18+LNS ∪ tf_beam+LNS saves 42 against 28 for
+    two LNS seeds (13/138/9 per ID), a small gain. Score and proof are reported separately; the gap is uncertainty.
 
 **Comments on the plan.**
 - The U5 gate (slack 0-2 windows are common) correctly sent U3 first, but on an LNS-polished
@@ -490,6 +646,6 @@ score.
    1,000 to the certified total. (The full rerun with the faster oracle is done: Milestone 7b.)
 2. If score is the goal, spend compute on LNS diversity (seeds, longer runs) rather than on Pulse
    repair of v18; keep Pulse as the certificate and correctness tool for the windows LNS touches.
-3. Add tf_beam + LNS as one member of a matched-CPU portfolio and measure it at full scale once
-   full reruns are allowed. Test subset dominance and a live forward-label arm in the exact search.
+3. tf_beam + LNS passed the untouched-ID gate at matched CPU (Milestone 9: 42 vs 28 saved on 160 IDs); confirm
+   on a larger untouched sample before a full run. Test subset dominance and a live forward-label arm in the exact search.
 4. The cheap U4 joint-helper screen in Milestone 4.
