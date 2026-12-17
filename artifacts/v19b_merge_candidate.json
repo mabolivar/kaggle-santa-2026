@@ -1,0 +1,88 @@
+{
+ "total": 151941,
+ "base": "v19_candidate (151,994)",
+ "csv_sha256": "1165276f3160731829769158d71f95e01d86aed79e789d1f66a76f044b418a41",
+ "improved": {
+  "scored_0034": {
+   "source": "m12",
+   "len": 181,
+   "v19": 190
+  },
+  "scored_0042": {
+   "source": "m12",
+   "len": 176,
+   "v19": 180
+  },
+  "scored_0170": {
+   "source": "m12",
+   "len": 243,
+   "v19": 248
+  },
+  "scored_0216": {
+   "source": "m12",
+   "len": 155,
+   "v19": 159
+  },
+  "scored_0315": {
+   "source": "m12",
+   "len": 254,
+   "v19": 255
+  },
+  "scored_0352": {
+   "source": "m12",
+   "len": 248,
+   "v19": 250
+  },
+  "scored_0357": {
+   "source": "u7:alt-exact-K4",
+   "len": 253,
+   "v19": 256
+  },
+  "scored_0367": {
+   "source": "m12",
+   "len": 128,
+   "v19": 129
+  },
+  "scored_0424": {
+   "source": "m12",
+   "len": 242,
+   "v19": 245
+  },
+  "scored_0494": {
+   "source": "u7:alt-exact-K8",
+   "len": 244,
+   "v19": 252
+  },
+  "scored_0733": {
+   "source": "m12",
+   "len": 105,
+   "v19": 106
+  },
+  "scored_0759": {
+   "source": "m12",
+   "len": 212,
+   "v19": 214
+  },
+  "scored_0853": {
+   "source": "m12",
+   "len": 194,
+   "v19": 195
+  },
+  "scored_0859": {
+   "source": "m12",
+   "len": 236,
+   "v19": 238
+  },
+  "scored_0864": {
+   "source": "m12",
+   "len": 195,
+   "v19": 200
+  },
+  "scored_0944": {
+   "source": "m12",
+   "len": 233,
+   "v19": 235
+  }
+ },
+ "status": "verified with score_submission; NOT submitted"
+}
