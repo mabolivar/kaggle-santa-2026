@@ -43,7 +43,7 @@ Reproduction commit: the pushed branch head (see the final line of this file).
 | meet | 37/37 | 7,499 (7,503) | 0/35/2 (0/33/4) | 7,192 (7,105) | 7,188 (7,101) | 4 / 4 (4 / 4) |
 | bridge | 37/37 | 7,523 (7,527) | 1/28/8 (1/24/12) | 6,991 (6,991) | 25,861 (26,197) | 33 / 32 (33 / 32) |
 
-Drift: direct meets +1.2% (+87), pruned +87 (98.4% pruned vs 99.9% in the M11 note: 7,188 of 7,192 = 99.94%, same);
+Drift: meet-arm direct meets +87 (+1.2%) and pruned +87; 7,188 of 7,192 pruned (99.94%) vs 7,101 of 7,105 in M11;
 bridge counters within 1.3%; raw sums within 4. CPU 73.4 / 73.8 / 73.8 s, max wall 2.03 / 2.10 / 2.08 s, no invalid or
 missing rows. The traced hooked copy gave raw sums 7,504 (meet) and 7,526 (bridge), 0 invalid. Wall-clock noise alone
 changes a few IDs by +-1 (see the replicate in section 6).
