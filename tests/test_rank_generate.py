@@ -68,7 +68,10 @@ class Witnesses(unittest.TestCase):
             G.chain_candidates = old
         sets = [frozenset(s[0] for s in N) for _, N in out]
         self.assertEqual(len(sets), len(set(sets)))               # deduplicated by value set
-        self.assertGreaterEqual(G.STATS["witness_variants"] + G.STATS["dup_value_set"], 1)
+        self.assertEqual(G.STATS["witness_variants"], 1)
+        rec = list(info["recipes"].values())
+        self.assertEqual(len(rec), 1)
+        self.assertEqual(sorted(rec[0]), [((12, "*", 3, 4),), ((12, "+", 5, 7),)])      # both witnesses preserved
 
 
 class ZeroIntervention(unittest.TestCase):
