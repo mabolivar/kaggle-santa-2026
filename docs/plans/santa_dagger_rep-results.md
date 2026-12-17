@@ -52,7 +52,7 @@ Paired (savings = comparator minus arm, positive = first arm shorter; W/T/L over
 | DAgger vs anchor | virtual | 0 | 3/8/1, +6 | [-3, 17] | 3/7/1, +6 [-3, 17] |
 | DAgger vs anchor | virtual | 1 | 2/8/2, 0 | [-8, 9] | 2/7/2, 0 [-8, 9] |
 
-Seed 1 DAgger and Static took identical action vectors on all 12 puzzles. The seed-0 DAgger advantage did not replicate: seed 1 DAgger = Static exactly, and both are +19 vs anchor. Without 0113 the seed-0 edge is +3 over Static (2 wins of 4 and 3, one loss of 2) and negative vs anchor on physical length. Seed-0 wins come from two puzzles only (0113 +22, 0149 +4), both through the same single deviation (action 1 at decision 2).
+Seed 1 DAgger and Static took identical action vectors on all 12 puzzles. The seed-0 DAgger advantage did not replicate: seed 1 DAgger = Static exactly, and both are +19 vs anchor. Without 0113 the seed-0 edge is +3 over Static (2/8/1: 0149 +4, 0013 +1 vs 0193 -2) and negative vs anchor on physical length. Seed-0 wins come from two puzzles only (0113 +22, 0149 +4), both through the same single deviation (action 1 at decision 2).
 
 ## 3. Frozen-policy allocator swap (no retraining)
 For the 33 distinct (puzzle, action-vector) pairs executed by any arm in either seed (plus the seed-0 direct expert on 4 puzzles), the deterministic build was replayed, the identical frozen pool allocated with `squeeze` and with R8 `schedule_squeeze` (restarts 40, seed 0), and each program checked with `check_program`. All 33 verified under both allocators; zero allocator errors; `squeeze` lengths equal the stored pilot evaluation lengths on all vectors. Complete for all 12 puzzles (no cap stop).
