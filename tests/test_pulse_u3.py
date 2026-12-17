@@ -73,6 +73,34 @@ class TestFixtures(unittest.TestCase):
         self.assertLess(len(out), len(prog))
 
 
+class TestDag(unittest.TestCase):
+    def test_dag_improves_and_verifies(self):
+        from santa import pulse_dag
+        pz = Pz("red", (2,), (8, 12), 100, 4)
+        # 4=2+2, 6=4+2, 8=6+2, 12=6+6 ; optimal is 4,8,12 (12=8+4)
+        prog = [("+", 0, 0, 1), ("+", 1, 0, 2), ("+", 2, 0, 3), ("+", 2, 2, 1)]
+        check_program(pz, prog)
+        st = {}
+        out = pulse_dag.improve(pz, prog, time_limit=5, stats=st)
+        check_program(pz, out)
+        self.assertEqual(len(out), 3, st)
+
+    def test_dag_random_never_invalid(self):
+        from santa import pulse_dag
+        rng = random.Random(12)
+        for trial in range(40):
+            starts = tuple(rng.sample(range(2, 9), 2))
+            prog = random_program(rng, starts, 4, 200, 8)
+            vals = trace(Pz("x", starts, (), 200, 4), prog)[1]
+            tg = tuple(sorted(set(vals[-3:]) - set(starts)))
+            if not tg:
+                continue
+            pz = Pz("d%d" % trial, starts, tg, 200, 4)
+            out = pulse_dag.improve(pz, prog, time_limit=0.5)
+            check_program(pz, out)
+            self.assertLessEqual(len(out), len(prog))
+
+
 class TestBoundV2(unittest.TestCase):
     def test_bound_never_exceeds_physical_optimum(self):
         rng = random.Random(9)
