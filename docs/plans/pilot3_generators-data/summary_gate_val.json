@@ -1,0 +1,64 @@
+{
+ "n_puzzles": 12,
+ "n_states": 361,
+ "arms": {
+  "S": {
+   "puzzles_changed": 7,
+   "puzzles": [
+    "practice_0025",
+    "practice_0045",
+    "practice_0073",
+    "practice_0129",
+    "practice_0149",
+    "practice_0185",
+    "practice_0193"
+   ],
+   "changed_states": 12,
+   "gate_ge5": true
+  },
+  "P": {
+   "puzzles_changed": 3,
+   "puzzles": [
+    "practice_0129",
+    "practice_0149",
+    "practice_0193"
+   ],
+   "changed_states": 3,
+   "gate_ge5": false
+  }
+ },
+ "P": {
+  "states_extras_t": 17,
+  "states_extras_window": 42,
+  "chain_extras_in_t_list_total": 17
+ },
+ "S": {
+  "states_with_more_than_1_candidate": 17,
+  "chosen": {
+   "F": 10,
+   "P": 2,
+   "C": 5
+  },
+  "strict_better_price_than_C": 12,
+  "lookahead_calls": 35
+ },
+ "distinct_first_actions_per_state": {
+  "1": 349,
+  "2": 11,
+  "3": 1
+ },
+ "legal_witness": {
+  "checked": 1083,
+  "violations": 0
+ },
+ "cpu": {
+  "total": 218.0,
+  "construct": 117.2,
+  "hook_C": 19.9,
+  "hook_P": 15.0,
+  "hook_A": 0.0,
+  "hook_S": 7.5,
+  "generation": 14.9,
+  "lookahead": 7.5
+ }
+}

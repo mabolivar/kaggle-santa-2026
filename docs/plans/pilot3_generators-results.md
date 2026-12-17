@@ -42,5 +42,64 @@ Command: `flock -n bench<2|3>.lock taskset -c <2|3> python3 scripts/pilot3_gener
 ## Second freeze (before any validation outcome): decision to proceed
 Idea S passes the gate and is run on practice validation **unchanged** (rule exactly as defined above; no retuning after the train screen). Idea A is dropped by the stop rule. P is run on the same validation puzzles as the one-factor reference (extended lists with window-cost scoring); it carries no gate and is not a candidate. Outcomes known at this freeze: train first-commitment counts above only; no length of any arm on any split from this wave. S's committed action on 0007 produced a final +2 in the profiling run (disclosed earlier).
 
-## Results
-(validation pending)
+## Validation results (12 practice-validation puzzles, idea S and reference P; R8 `schedule_squeeze`, seeds 0 and 1, every program `check_program`-verified, `info["failed"]` false everywhere)
+Command: `... run --split val --arms S,P --tails --cpu-chunk 550` (lane 2, 218 CPU-s), then `python3 scripts/pilot3_generators_report.py paired val`. Each arm is forked at its first changed state and continues with its own rule at every later decision. Control and arm lengths both use R8 (control 0113: virtual 277, R8 297, identical for every arm; no R8 failures; seeds give identical lengths on all 12 puzzles). Delta = arm - control (negative = shorter), seeds averaged by puzzle.
+
+| arm | puzzles changed | R8 sum | W/T/L | sum without largest win | bootstrap 95% (sum, 2000 resamples of puzzles) | largest win | largest loss | virtual sum |
+|---|---|---|---|---|---|---|---|---|
+| **S** (one-step price, chain lists) | 7 of 12 | **+4** | 2/6/4 | **+8** | [-10, +18] | 0073 -4 | 0193 +4 | +4 |
+| P (chain lists, window cost; one-factor reference) | 3 of 12 | **+7** | 1/9/2 | +9 | [-4, +23] | 0129 -2 | 0149 +7 | +7 |
+
+Hindsight best of {control, S, P} per puzzle: -6 (diagnostic only, not deployable). Validation novelty counts (value-set changes of the committed first action): S 7 puzzles / 12 states, P 3 puzzles / 3 states (P reproduces pilot-wave chain: 0129, 0149, 0193).
+
+Per puzzle (R8, control -> arm; immediate = first-action definitions arm minus control; next-window = pool definitions arm minus control at the 2nd decision after the change, remaining-target difference in brackets):
+| puzzle | S immediate | S next-window | S final | P immediate | P next-window | P final |
+|---|---|---|---|---|---|---|
+| 0025 | +6 | +6 [-1] | +2 | | | |
+| 0045 | +4 | +4 [-1] | +1 | | | |
+| 0073 | +4 | +4 [-1] | -4 | | | |
+| 0129 | +3 | +3 [-1] | -2 | +3 | +3 [-1] | -2 |
+| 0149 | +1 | 0 [0] | +3 | -1 | -1 [0] | +7 |
+| 0185 | +3 | +3 [-1] | 0 | | | |
+| 0193 | +2 | +2 [-1] | +4 | +2 | +2 [-1] | +2 |
+(unchanged puzzles are exact ties by determinism; `summary_paired_val.json` has all rows, third-decision deltas, virtual deltas and CPU.)
+
+Reading:
+- **Immediate**: every committed non-control action is longer than the control action (+1 to +6 definitions, 8 of 9 distinct value-set changes), by construction: it contains the partner target or its chain. Next-window: the **definitions deficit is kept one decision later at the same size and always one remaining target fewer** (each such action did complete one extra target), so the purchase is "one target earlier at the price of the extra definitions". Final: the deficit turns into a saving in 2 of 7 (0073 -4, 0129 -2), a tie in 1, a loss in 4 (+1 to +4).
+- **The one-step price is a poor predictor**: at the first changed state the S price claimed an advantage over control of 15, 7, 2, 3, 12, 4 and 11 (sum 54) for 0025, 0193, 0045, 0129, 0185, 0149, 0073; the realised final R8 difference is +2, +4, +1, -2, 0, +3, -4 (sum +4). The remaining-target price sum counts each remaining target at its stand-alone plan cost, so a target that was just completed (cost 0) looks like a saving of its full plan, while sharing among the remaining targets is not credited to the control. The price is biased toward the candidate that finishes more targets, which is exactly the chain action.
+- One-factor split (same lists, same anchor, same candidate cap): changing only the **scoring** (S vs P) changes 4 more puzzles (0025 +2, 0045 +1, 0185 0, 0073 -4 versus unchanged under P) and moves the validation sum from +7 to +4, i.e. 3 of the 11 saved instructions are not from scoring beyond P: on the three P-changed puzzles S gives 0129 -2 (same), 0193 +4 (P +2), 0149 +3 (P +7). The saving of S relative to P comes from 0149 (-4 vs P) and 0073 (-4); both are single puzzles. Neither arm beats the control.
+- Arm CPU on the 7 changed puzzles 62 s vs 52 s control construct (+20%, including the lookahead; 35 lookahead evaluations on validation cost 7.5 CPU-s in total). Generation of chain extras is unchanged (P and S use the identical generator; 14.9 CPU-s over 361 states).
+
+## Decision against the plan's rule
+- **Idea A (partner window): negative at the novelty gate** (3 of 24 train puzzles change first commitment, rule requires 5). Not run downstream. A cheap target difference exists at only 17 of 710 states and it moves t's plan at 3.
+- **Idea S (one-step replanning price): DEFER.** It clears novelty (13 of 24 train puzzles) but validation savings are not savings: R8 sum **+4** (longer), W/T/L 2/6/4, **+8** after dropping the largest win (the plan's rule: defer unless savings survive dropping the largest win; there is no saving to drop), bootstrap interval [-10, +18] straddles zero. Inconclusive on the sign for a deployable rule, negative as evidence for the price, n = 12.
+- No default is changed, nothing is wired into the construction loop, nothing submitted. Validation is not pristine for chain-derived proposals (disclosed above); a positive result would have needed extra caution, the negative one does not.
+
+## Motifs worth carrying into a future LLM-assisted generator (suggestions, nothing was generated or executed)
+1. **Target-as-intermediate relations** `t = u +- d`, `t = u*q +- r`, `t = u/y` (chain, 17 of 710 train states even offer a cheap difference partner; chain extras exist at 35). They save definitions only when the partner is *also finished soon*, which the decision rule cannot tell. A generator should propose them together with a *commitment*: emit both targets' plans as one action (u then t) and let the price net both completions, rather than offering t's longer plan alone.
+2. **Shared residual / common remainder**: two targets with equal `mod x` for a pool value x share `t - r`, `u - r`. Not tested here (A used differences only); a generator could propose the residual `r` and the multiples `t - r`, `u - r` as the shared helper bundle (pilot-wave qr had the right proposal rule but wrong window scope).
+3. **Pairwise differences between cheap targets and large targets**: 0 of 7 chain-changed first actions on train used a target with price > 6 as partner; cheap-partner cases dominate.
+4. **A better scoring target** than a sum of stand-alone prices: price the committed action together with the *pinned* next-window winner (joint DAG cost) rather than the per-target estimate; the realised/claimed ratio here was 4/54.
+5. The family never fires on independent random puzzles in the train set (no cheap differences), so a generator should be conditioned on puzzle family or on measured pairwise cheapness.
+
+## CPU ledger (hard cap 900 CPU-s)
+Total **526 CPU-s** (`pilot3_generators-data/cpu_ledger.jsonl`, process totals including interpreter start, imports, numba/numpy warm-up and R8): warm-up `practice_0038` 0.3, profile and hash check `practice_0007` 22.5 (two runs, the first wrote to a wrong output path and was discarded), tests and smoke about 2, train screen 283.1 (24 puzzles, A, S, P), validation 218.1 (12 puzzles with tails and R8). Control construction is part of every pass. No timed LNS was run. Lanes: bench2.lock / `taskset -c 2` (both chunks; lane 3 was held by other workers). Dev runs used `taskset -c 0-1`.
+
+## Reproduce
+```
+export OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src
+python3 -m pytest tests/test_pilot3_generators.py        # 6 tests, <1 s
+flock -n /home/user/wt3/bench2.lock taskset -c 2 python3 scripts/pilot3_generators.py run --split train --arms A,S,P --cpu-chunk 550
+flock -n /home/user/wt3/bench2.lock taskset -c 2 python3 scripts/pilot3_generators.py run --split val --arms S,P --tails --cpu-chunk 550
+python3 scripts/pilot3_generators_report.py gate train; python3 scripts/pilot3_generators_report.py gate val; python3 scripts/pilot3_generators_report.py paired val
+```
+Versions: Python 3.13.18, solver base 4f6f26a, branch tip = this commit; manifest hash `39b05cb02807b42c`; seeds 0, 1 enter only through R8 (all else deterministic). sha256: rows_train `caa21ea42173a8c22a8e3df833fdfe8901c6f216eefbf3602af996ed41aec89d`, rows_val `2f83ad91966d9bf4a0933d2a6f4b584704f7f2566e67cd5c6bada31fb2570dc4`, summary_paired_val `de56d3fb9a573b138315ee18b2063f83bab0bfed84ba370bfff9d345247108fa`, summary_gate_train `60cf4a056edda5f7c5259cad98a3eb1b4f02789f5b8efc14c9ff4889fe2baddb`, summary_gate_val `f0b8ad242be0c051b7542cad2a5aef879bcaee063e27b34e934bfc813c5acedc`. Rows carry per state: state hash, control action hash and length, per-arm action hash/length/changed flag, distinct first actions, eligibility and candidate metadata, per-component CPU; per puzzle: control and arm virtual and R8 lengths, three-way deltas, CPU.
+
+## Tests (`tests/test_pilot3_generators.py`)
+Legal and illegal witnesses (foreign import, non-positive, duplicate value, inexact division); exact division accepted and inexact rejected; **cyclic imports** (65 via 130 and 130 via 65 in one window: each extra plan is self-contained and legal, the union fixture loads, the committed plan replays legally); **zero coverage** (no cheap difference: `pick_partner` is None, rates are 0.0 without division errors, arms equal control when nothing is eligible); deterministic partner tie-break; duplicate value sets are covered by the inherited `tests/test_rank_generate.py`.
+
+## Limitations
+- Validation n = 12, nine of the twelve first-change forks involve only one or two changed states; all conclusions exploratory. Training-set downstream lengths were not measured (not required by the plan; saved CPU).
+- A's relation is only the target difference with cost <= 2; the shared-residual variant of the plan's option was not tested. The A eligibility bound was loosened from 1 to 2 after seeing eligibility (not outcome) on 0007.
+- S's candidate set is {C, P, F}; a wider candidate set or a joint two-target action was not tried (cap kept equal to the pilot wave).
+- CPU of the arm tails includes the control-prefix share; control CPU is the control construct only; readings vary about 20%.

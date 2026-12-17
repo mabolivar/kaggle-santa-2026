@@ -1,0 +1,43 @@
+{"phase": "run_train_warm", "puzzle": "practice_0038", "cpu": 0.14, "wall": 0.14}
+{"phase": "run_train", "puzzle": "practice_0007", "cpu": 11.13, "wall": 11.16}
+{"phase": "process_total", "cmd": "run --split train --only practice_0007 --tails --out ../../../home/user/wt3/g2_work/dev", "cpu": 11.21}
+{"phase": "run_train", "puzzle": "practice_0007", "cpu": 11.16, "wall": 11.18}
+{"phase": "process_total", "cmd": "run --split train --only practice_0007 --tails --out /home/user/wt3/g2_work/dev", "cpu": 11.24}
+{"phase": "run_train", "puzzle": "practice_0188", "cpu": 12.9, "wall": 12.93}
+{"phase": "run_train", "puzzle": "practice_0052", "cpu": 10.88, "wall": 10.9}
+{"phase": "run_train", "puzzle": "practice_0038", "cpu": 0.14, "wall": 0.14}
+{"phase": "run_train", "puzzle": "practice_0046", "cpu": 26.96, "wall": 27.0}
+{"phase": "run_train", "puzzle": "practice_0058", "cpu": 15.31, "wall": 15.35}
+{"phase": "run_train", "puzzle": "practice_0135", "cpu": 20.78, "wall": 20.83}
+{"phase": "run_train", "puzzle": "practice_0023", "cpu": 11.28, "wall": 11.37}
+{"phase": "run_train", "puzzle": "practice_0127", "cpu": 11.31, "wall": 11.38}
+{"phase": "run_train", "puzzle": "practice_0075", "cpu": 11.42, "wall": 11.47}
+{"phase": "run_train", "puzzle": "practice_0012", "cpu": 16.91, "wall": 16.99}
+{"phase": "run_train", "puzzle": "practice_0060", "cpu": 15.37, "wall": 15.43}
+{"phase": "run_train", "puzzle": "practice_0028", "cpu": 14.55, "wall": 14.57}
+{"phase": "run_train", "puzzle": "practice_0180", "cpu": 7.32, "wall": 7.32}
+{"phase": "run_train", "puzzle": "practice_0048", "cpu": 6.07, "wall": 6.07}
+{"phase": "run_train", "puzzle": "practice_0007", "cpu": 4.89, "wall": 4.89}
+{"phase": "run_train", "puzzle": "practice_0094", "cpu": 6.9, "wall": 6.91}
+{"phase": "run_train", "puzzle": "practice_0155", "cpu": 10.07, "wall": 10.15}
+{"phase": "run_train", "puzzle": "practice_0059", "cpu": 7.54, "wall": 7.57}
+{"phase": "run_train", "puzzle": "practice_0120", "cpu": 10.61, "wall": 10.65}
+{"phase": "run_train", "puzzle": "practice_0111", "cpu": 10.65, "wall": 10.69}
+{"phase": "run_train", "puzzle": "practice_0143", "cpu": 8.95, "wall": 8.98}
+{"phase": "run_train", "puzzle": "practice_0158", "cpu": 15.39, "wall": 15.41}
+{"phase": "run_train", "puzzle": "practice_0091", "cpu": 16.59, "wall": 16.64}
+{"phase": "run_train", "puzzle": "practice_0106", "cpu": 10.21, "wall": 10.25}
+{"phase": "process_total", "cmd": "run --split train --arms A,S,P --cpu-chunk 550", "cpu": 283.08}
+{"phase": "run_val", "puzzle": "practice_0013", "cpu": 13.09, "wall": 13.15}
+{"phase": "run_val", "puzzle": "practice_0113", "cpu": 20.27, "wall": 20.37}
+{"phase": "run_val", "puzzle": "practice_0121", "cpu": 17.19, "wall": 17.26}
+{"phase": "run_val", "puzzle": "practice_0041", "cpu": 9.22, "wall": 9.27}
+{"phase": "run_val", "puzzle": "practice_0093", "cpu": 14.23, "wall": 14.28}
+{"phase": "run_val", "puzzle": "practice_0025", "cpu": 18.01, "wall": 18.11}
+{"phase": "run_val", "puzzle": "practice_0193", "cpu": 17.96, "wall": 18.07}
+{"phase": "run_val", "puzzle": "practice_0045", "cpu": 16.86, "wall": 16.9}
+{"phase": "run_val", "puzzle": "practice_0129", "cpu": 11.55, "wall": 11.57}
+{"phase": "run_val", "puzzle": "practice_0185", "cpu": 22.54, "wall": 22.64}
+{"phase": "run_val", "puzzle": "practice_0149", "cpu": 40.71, "wall": 40.87}
+{"phase": "run_val", "puzzle": "practice_0073", "cpu": 16.38, "wall": 16.48}
+{"phase": "process_total", "cmd": "run --split val --arms S,P --tails --cpu-chunk 550", "cpu": 218.08}

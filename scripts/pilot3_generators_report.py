@@ -20,12 +20,14 @@ def gate(split="train", tag=""):
     R = rows(split, tag)
     S = [(r["puzzle"], s) for r in R for s in r["states"]]
     out = {"n_puzzles": len(R), "n_states": len(S), "arms": {}}
-    for a in ("A", "S", "P"):
+    present = [a for a in ("A", "S", "P") if a in S[0][1]["changed"]]
+    for a in present:
         ch = sorted({p for p, s in S if s["changed"][a]})
         out["arms"][a] = {"puzzles_changed": len(ch), "puzzles": ch, "changed_states": sum(s["changed"][a] for _, s in S),
                           "gate_ge5": len(ch) >= 5}
-    A = [s["meta"]["A"] for _, s in S]
-    out["A"] = {"eligible_states": sum(m["eligible"] for m in A), "window_changed": sum(m["window_changed"] for m in A),
+    A = [s["meta"]["A"] for _, s in S if "A" in s["meta"]]
+    if A:
+      out["A"] = {"eligible_states": sum(m["eligible"] for m in A), "window_changed": sum(m["window_changed"] for m in A),
                 "eligible_puzzles": len({p for p, s in S if s["meta"]["A"]["eligible"]})}
     P = [s["meta"]["P"] for _, s in S]
     out["P"] = {"states_extras_t": sum(m["extras_t"] > 0 for m in P), "states_extras_window": sum(m["extras_window"] > 0 for m in P),
@@ -39,7 +41,7 @@ def gate(split="train", tag=""):
     out["legal_witness"] = {"checked": sum(r["stats"]["legal_checked"] for r in R), "violations": sum(r["stats"]["legal_violations"] for r in R)}
     out["cpu"] = {"total": round(sum(r["cpu_total"] for r in R), 1),
                   "construct": round(sum(r["control"]["cpu_construct"] for r in R), 1),
-                  **{f"hook_{k}": round(sum(r["control"]["hook_cpu"][k] for r in R), 1) for k in "CPAS"},
+                  **{f"hook_{k}": round(sum(r["control"]["hook_cpu"].get(k, 0) for r in R), 1) for k in "CPAS"},
                   "generation": round(sum(r["stats"]["cpu_gen"] for r in R), 1),
                   "lookahead": round(sum(r["stats"]["cpu_lookahead"] for r in R), 1)}
     return out
@@ -81,7 +83,7 @@ def paired(split="val", tag="", arms=("A", "S", "P")):
 if __name__ == "__main__":
     which, split = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "train")
     tag = sys.argv[3] if len(sys.argv) > 3 else ""
-    res = gate(split, tag) if which == "gate" else paired(split, tag)
+    res = gate(split, tag) if which == "gate" else paired(split, tag, tuple(sys.argv[4].split(",")) if len(sys.argv) > 4 else ("S", "P"))
     json.dump(res, open(os.path.join(D, f"summary_{which}_{split}{tag}.json"), "w"), indent=1)
     if which == "gate":
         print(json.dumps(res, indent=1))
