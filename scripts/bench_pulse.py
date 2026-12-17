@@ -94,11 +94,50 @@ def arm_dag_hybrid(puzzle, prog, seconds, seed, st):
     return p
 
 
-ARMS = {"baseline": arm_baseline, "lns": arm_lns, "pulse": arm_pulse,
+def arm_bd_search(puzzle, prog, seconds, seed, st):
+    """Control: existing backward-demand search (13 configs) under the same time limit."""
+    from santa import bd_mitm
+    return bd_mitm.solve(puzzle, configs=bd_mitm.SEARCH_CONFIGS, time_limit=seconds)
+
+
+def arm_bd_beam_bits(puzzle, prog, seconds, seed, st):
+    """Control: bd_search + bits beams (registered policy; no internal time limit)."""
+    from santa import bd_dist
+    return bd_dist.solve(puzzle, beams=bd_dist.BITS_BEAMS)
+
+
+def _tf(mode, **kw):
+    def arm(puzzle, prog, seconds, seed, st):
+        from collections import Counter
+        from santa.target_pulse import tf_construct
+        c = Counter()
+        out = tf_construct(puzzle, mode=mode, seconds=seconds, seed=seed, stats=c, **kw)
+        st.update({k: v for k, v in c.items()})
+        if out is None:
+            raise RuntimeError("no target-first program")
+        return out
+    return arm
+
+
+TF_ARMS = {
+    "tf_greedy": _tf("greedy"), "tf_beam": _tf("beam"), "tf_dfs": _tf("dfs"),
+    "tf_queue2": _tf("queue", pause=2), "tf_queue4": _tf("queue", pause=4),
+    "tf_promise": _tf("promise"), "tf_queue2_noearly": _tf("queue", pause=2, early=False),
+    "tf_queue2_t12": _tf("queue", pause=2, theta=12),
+    "tf_queue2_t12_join": _tf("queue", pause=2, theta=12, join=2),
+    "tf_beam_t8": _tf("beam", theta=8),
+    "tf_beam_t8_join2": _tf("beam", theta=8, join=2),
+    "tf_beam_t8_join4": _tf("beam", theta=8, join=4),
+}
+
+ARMS = {"baseline": arm_baseline, "bd_search": arm_bd_search, "bd_beam_bits": arm_bd_beam_bits,
+        **TF_ARMS, "lns": arm_lns, "pulse": arm_pulse,
         "pulse_hybrid": arm_pulse_hybrid, "dag": arm_dag, "dag_hybrid": arm_dag_hybrid}
 NEEDS = {"lns": ["santa.value_lns"], "pulse": ["santa.pulse_repair"],
          "pulse_hybrid": ["santa.pulse_repair", "santa.value_lns"], "dag": ["santa.pulse_dag"],
-         "dag_hybrid": ["santa.pulse_dag", "santa.value_lns"]}
+         "dag_hybrid": ["santa.pulse_dag", "santa.value_lns"],
+         "bd_search": ["santa.bd_mitm"], "bd_beam_bits": ["santa.bd_dist"],
+         **{k: ["santa.target_pulse", "santa.bd_mitm"] for k in TF_ARMS}}
 
 
 LNS_ARMS = {"lns", "pulse_hybrid", "dag_hybrid"}
