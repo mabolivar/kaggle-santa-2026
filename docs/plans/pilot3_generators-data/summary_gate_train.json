@@ -1,0 +1,91 @@
+{
+ "n_puzzles": 24,
+ "n_states": 710,
+ "arms": {
+  "A": {
+   "puzzles_changed": 3,
+   "puzzles": [
+    "practice_0075",
+    "practice_0091",
+    "practice_0143"
+   ],
+   "changed_states": 3,
+   "gate_ge5": false
+  },
+  "S": {
+   "puzzles_changed": 13,
+   "puzzles": [
+    "practice_0007",
+    "practice_0012",
+    "practice_0048",
+    "practice_0059",
+    "practice_0060",
+    "practice_0075",
+    "practice_0091",
+    "practice_0111",
+    "practice_0120",
+    "practice_0143",
+    "practice_0155",
+    "practice_0158",
+    "practice_0180"
+   ],
+   "changed_states": 26,
+   "gate_ge5": true
+  },
+  "P": {
+   "puzzles_changed": 9,
+   "puzzles": [
+    "practice_0007",
+    "practice_0012",
+    "practice_0023",
+    "practice_0048",
+    "practice_0060",
+    "practice_0091",
+    "practice_0120",
+    "practice_0143",
+    "practice_0155"
+   ],
+   "changed_states": 10,
+   "gate_ge5": true
+  }
+ },
+ "A": {
+  "eligible_states": 17,
+  "window_changed": 17,
+  "eligible_puzzles": 8
+ },
+ "P": {
+  "states_extras_t": 35,
+  "states_extras_window": 96,
+  "chain_extras_in_t_list_total": 38
+ },
+ "S": {
+  "states_with_more_than_1_candidate": 36,
+  "chosen": {
+   "C": 10,
+   "F": 20,
+   "P": 6
+  },
+  "strict_better_price_than_C": 26,
+  "lookahead_calls": 75
+ },
+ "distinct_first_actions_per_state": {
+  "1": 681,
+  "2": 26,
+  "3": 3
+ },
+ "legal_witness": {
+  "checked": 2840,
+  "violations": 0
+ },
+ "cpu": {
+  "total": 282.9,
+  "construct": 243.1,
+  "hook_C": 39.1,
+  "hook_P": 29.5,
+  "hook_A": 0.1,
+  "hook_S": 10.2,
+  "generation": 29.5,
+  "lookahead": 10.2
+ }
+}

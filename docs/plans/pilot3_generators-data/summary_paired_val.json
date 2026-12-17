@@ -1,0 +1,643 @@
+{
+ "split": "val",
+ "n": 12,
+ "arms": {
+  "S": {
+   "n": 12,
+   "sum_r8": 4.0,
+   "sum_virtual": 4,
+   "WTL": [
+    2,
+    6,
+    4
+   ],
+   "sum_without_largest_win": 8.0,
+   "largest_win": [
+    "practice_0073",
+    {
+     "changed": true,
+     "ctl_r8": 150.0,
+     "arm_r8": 146.0,
+     "d_r8": -4.0,
+     "d_virtual": -4,
+     "imm": 4,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       4,
+       -1
+      ],
+      "defs_at_2": [
+       4,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 8.089,
+     "cpu_ctl": 7.52
+    }
+   ],
+   "largest_loss": [
+    "practice_0193",
+    {
+     "changed": true,
+     "ctl_r8": 125.0,
+     "arm_r8": 129.0,
+     "d_r8": 4.0,
+     "d_virtual": 4,
+     "imm": 2,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       2,
+       -1
+      ],
+      "defs_at_2": [
+       2,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 6.789,
+     "cpu_ctl": 4.668
+    }
+   ],
+   "boot95_sum": [
+    -10.0,
+    18.0
+   ],
+   "changed_puzzles": 7,
+   "per_puzzle": {
+    "practice_0013": {
+     "changed": false,
+     "ctl_r8": 205.0,
+     "arm_r8": 205.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 11.663,
+     "cpu_ctl": 11.663
+    },
+    "practice_0113": {
+     "changed": false,
+     "ctl_r8": 297.0,
+     "arm_r8": 297.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 17.746,
+     "cpu_ctl": 17.746
+    },
+    "practice_0121": {
+     "changed": false,
+     "ctl_r8": 260.0,
+     "arm_r8": 260.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 15.189,
+     "cpu_ctl": 15.189
+    },
+    "practice_0041": {
+     "changed": false,
+     "ctl_r8": 168.0,
+     "arm_r8": 168.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 8.118,
+     "cpu_ctl": 8.118
+    },
+    "practice_0093": {
+     "changed": false,
+     "ctl_r8": 211.0,
+     "arm_r8": 211.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 12.648,
+     "cpu_ctl": 12.648
+    },
+    "practice_0025": {
+     "changed": true,
+     "ctl_r8": 168.0,
+     "arm_r8": 170.0,
+     "d_r8": 2.0,
+     "d_virtual": 2,
+     "imm": 6,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       6,
+       -1
+      ],
+      "defs_at_2": [
+       5,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 8.748,
+     "cpu_ctl": 8.325
+    },
+    "practice_0193": {
+     "changed": true,
+     "ctl_r8": 125.0,
+     "arm_r8": 129.0,
+     "d_r8": 4.0,
+     "d_virtual": 4,
+     "imm": 2,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       2,
+       -1
+      ],
+      "defs_at_2": [
+       2,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 6.789,
+     "cpu_ctl": 4.668
+    },
+    "practice_0045": {
+     "changed": true,
+     "ctl_r8": 139.0,
+     "arm_r8": 140.0,
+     "d_r8": 1.0,
+     "d_virtual": 1,
+     "imm": 4,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       4,
+       -1
+      ],
+      "defs_at_2": [
+       3,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 8.12,
+     "cpu_ctl": 7.95
+    },
+    "practice_0129": {
+     "changed": true,
+     "ctl_r8": 113.0,
+     "arm_r8": 111.0,
+     "d_r8": -2.0,
+     "d_virtual": -2,
+     "imm": 3,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       3,
+       -1
+      ],
+      "defs_at_2": [
+       2,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 4.311,
+     "cpu_ctl": 3.566
+    },
+    "practice_0185": {
+     "changed": true,
+     "ctl_r8": 161.0,
+     "arm_r8": 161.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 3,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       3,
+       -1
+      ],
+      "defs_at_2": [
+       5,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 10.899,
+     "cpu_ctl": 9.644
+    },
+    "practice_0149": {
+     "changed": true,
+     "ctl_r8": 175.0,
+     "arm_r8": 178.0,
+     "d_r8": 3.0,
+     "d_virtual": 3,
+     "imm": 1,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       0,
+       0
+      ],
+      "defs_at_2": [
+       1,
+       0
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 15.281,
+     "cpu_ctl": 10.204
+    },
+    "practice_0073": {
+     "changed": true,
+     "ctl_r8": 150.0,
+     "arm_r8": 146.0,
+     "d_r8": -4.0,
+     "d_virtual": -4,
+     "imm": 4,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       4,
+       -1
+      ],
+      "defs_at_2": [
+       4,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 8.089,
+     "cpu_ctl": 7.52
+    }
+   }
+  },
+  "P": {
+   "n": 12,
+   "sum_r8": 7.0,
+   "sum_virtual": 7,
+   "WTL": [
+    1,
+    9,
+    2
+   ],
+   "sum_without_largest_win": 9.0,
+   "largest_win": [
+    "practice_0129",
+    {
+     "changed": true,
+     "ctl_r8": 113.0,
+     "arm_r8": 111.0,
+     "d_r8": -2.0,
+     "d_virtual": -2,
+     "imm": 3,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       3,
+       -1
+      ],
+      "defs_at_2": [
+       2,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 3.73,
+     "cpu_ctl": 3.566
+    }
+   ],
+   "largest_loss": [
+    "practice_0149",
+    {
+     "changed": true,
+     "ctl_r8": 175.0,
+     "arm_r8": 182.0,
+     "d_r8": 7.0,
+     "d_virtual": 7,
+     "imm": -1,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       -1,
+       0
+      ],
+      "defs_at_2": [
+       0,
+       0
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 11.78,
+     "cpu_ctl": 10.204
+    }
+   ],
+   "boot95_sum": [
+    -4.0,
+    23.0
+   ],
+   "changed_puzzles": 3,
+   "per_puzzle": {
+    "practice_0013": {
+     "changed": false,
+     "ctl_r8": 205.0,
+     "arm_r8": 205.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 11.663,
+     "cpu_ctl": 11.663
+    },
+    "practice_0113": {
+     "changed": false,
+     "ctl_r8": 297.0,
+     "arm_r8": 297.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 17.746,
+     "cpu_ctl": 17.746
+    },
+    "practice_0121": {
+     "changed": false,
+     "ctl_r8": 260.0,
+     "arm_r8": 260.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 15.189,
+     "cpu_ctl": 15.189
+    },
+    "practice_0041": {
+     "changed": false,
+     "ctl_r8": 168.0,
+     "arm_r8": 168.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 8.118,
+     "cpu_ctl": 8.118
+    },
+    "practice_0093": {
+     "changed": false,
+     "ctl_r8": 211.0,
+     "arm_r8": 211.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 12.648,
+     "cpu_ctl": 12.648
+    },
+    "practice_0025": {
+     "changed": false,
+     "ctl_r8": 168.0,
+     "arm_r8": 168.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 8.325,
+     "cpu_ctl": 8.325
+    },
+    "practice_0193": {
+     "changed": true,
+     "ctl_r8": 125.0,
+     "arm_r8": 127.0,
+     "d_r8": 2.0,
+     "d_virtual": 2,
+     "imm": 2,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       2,
+       -1
+      ],
+      "defs_at_2": [
+       2,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 5.562,
+     "cpu_ctl": 4.668
+    },
+    "practice_0045": {
+     "changed": false,
+     "ctl_r8": 139.0,
+     "arm_r8": 139.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 7.95,
+     "cpu_ctl": 7.95
+    },
+    "practice_0129": {
+     "changed": true,
+     "ctl_r8": 113.0,
+     "arm_r8": 111.0,
+     "d_r8": -2.0,
+     "d_virtual": -2,
+     "imm": 3,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       3,
+       -1
+      ],
+      "defs_at_2": [
+       2,
+       -1
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 3.73,
+     "cpu_ctl": 3.566
+    },
+    "practice_0185": {
+     "changed": false,
+     "ctl_r8": 161.0,
+     "arm_r8": 161.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 9.644,
+     "cpu_ctl": 9.644
+    },
+    "practice_0149": {
+     "changed": true,
+     "ctl_r8": 175.0,
+     "arm_r8": 182.0,
+     "d_r8": 7.0,
+     "d_virtual": 7,
+     "imm": -1,
+     "seq": {
+      "defs_at_0": [
+       0,
+       0
+      ],
+      "defs_at_1": [
+       -1,
+       0
+      ],
+      "defs_at_2": [
+       0,
+       0
+      ]
+     },
+     "verified": true,
+     "failed_r8": [
+      false,
+      false
+     ],
+     "cpu_arm": 11.78,
+     "cpu_ctl": 10.204
+    },
+    "practice_0073": {
+     "changed": false,
+     "ctl_r8": 150.0,
+     "arm_r8": 150.0,
+     "d_r8": 0.0,
+     "d_virtual": 0,
+     "imm": 0,
+     "seq": null,
+     "verified": true,
+     "failed_r8": [],
+     "cpu_arm": 7.52,
+     "cpu_ctl": 7.52
+    }
+   }
+  }
+ },
+ "hindsight_min_sum_vs_control_diagnostic_only": -6.0
+}
