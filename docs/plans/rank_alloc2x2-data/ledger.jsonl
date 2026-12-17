@@ -1,0 +1,2 @@
+{"phase": "build", "id": "-", "what": "whole process: imports, numba load, warm-up, builds, allocation", "cpu_s": 304.403, "core": [3], "t": 1797538480.078493}
+{"phase": "dev", "id": "-", "what": "guards+tests+dev30 rerun+smoke on cores 0-1 (estimate from wall)", "cpu_s": 20.0, "core": [0, 1], "t": 1797538557.3581781}
