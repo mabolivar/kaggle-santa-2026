@@ -94,5 +94,44 @@ class Teacher(unittest.TestCase):
         self.assertEqual(rp.pinned_solve(obj, [16], 16, 1)["cost"], 3)       # dominated option survives pinning
 
 
+class Online(unittest.TestCase):
+    def test_candidates_matches_rows_and_base_argmin_is_anchor(self):
+        import importlib.util, copy
+        from pathlib import Path
+        from santa import rank_manifest as rm
+        from santa.io import load_puzzles
+        root = Path(__file__).resolve().parents[1]
+        data = root / "data" / "practice_puzzles.csv"
+        if not data.exists():
+            self.skipTest("no data")
+        spec = importlib.util.spec_from_file_location("rank_plans_script", root / "scripts" / "rank_plans.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        p = next(x for x in load_puzzles(data) if x.family == "shared")
+        store, online = {}, {}
+
+        def hook(dec):
+            if dec.index == 1:
+                store[1] = mod.capture(p.id, {1}, {})  # noqa (unused)
+                online["c"] = rp.candidates(dec)
+                online["state"] = rm.state_hash(dec.pool, dec.rem)
+                online["anchor"] = rp.defs_of_anchor(dec) if hasattr(rp, "defs_of_anchor") else None
+        snaps = {}
+        pool, _, _ = rm.run_loop(p, K=128, nalt=1, hook=lambda d: (mod.capture(p.id, {1}, snaps)(d), hook(d))[1])
+        acts, phi, base = online["c"]
+        snap = snaps[1]
+        self.assertEqual(snap["state"], online["state"])
+        summ, rows = mod.label_state(p, snap, rp.lengths(p, pool), {"split": "train", "manifest": "t"}, 1)
+        self.assertEqual(summ["phi"], phi)
+        row_feats = {r["action"]: (r["features"], r["base"]) for r in rows if r["scope"] == "fixed_lists"}
+        for a, f, b in zip(acts, phi, base):
+            self.assertEqual(row_feats[rm.chash(a["defs"])], (f, b))
+        # argmin(base) is the anchor plan: committing it reproduces the anchor program definition for definition
+        i = min(range(len(base)), key=lambda k: base[k])
+        full = lambda pl: [(v, *d) for v, d in sorted(pl.defs.items(), key=lambda kv: pl.pos[kv[0]])]
+        forked = rm.continue_from(p, snap, forced=acts[i])
+        self.assertEqual(full(forked), full(pool))
+        self.assertTrue(all(len(f) == len(rp.FEATURE_NAMES) for f in phi))
+
+
 if __name__ == "__main__":
     unittest.main()

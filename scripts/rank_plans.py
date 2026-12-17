@@ -78,6 +78,9 @@ def label_state(puzzle, snap, anchor_len, meta, max_forks, node_cap=rp.NODE_CAP,
         summ.update(status="single_candidate", cpu_s=cpu() - t0)
         return summ, []
     defs = [rp.defs_of(N) for _, N in cands]
+    dd = SimpleNamespace(t=t, c=dec.c, rem=snap["rem"])
+    phi = rp.features_of(puzzle, pool, dd, order, lists)
+    summ["phi"] = phi
     chash_all = rm.candidates_hash(defs)
     free = rp.solve_fixture(fx, order, node_cap)
     forced = [rp.pinned_solve(fx, order, t, base + i, node_cap) for i in range(n)]
@@ -124,14 +127,14 @@ def label_state(puzzle, snap, anchor_len, meta, max_forks, node_cap=rp.NODE_CAP,
         st = {"optimal": "optimal", "bounded": "bounded"}.get(f["status"], "unknown")
         lb = f["cost"] if st == "optimal" else (f["lb"] if st == "bounded" else None)
         rows.append(rm.make_row(
-            **common, action=rm.chash(defs[i]), witness=wit, features=[imm[i], i, summ["helpers"][i]],
+            **common, action=rm.chash(defs[i]), witness=wit, features=phi[i], base=float(i),
             scope="fixed_lists", units="window_writes", lb=lb, ub=f["cost"], status=st, continuation=WCONT,
             cpu_s=round(f["cpu_s"], 4), verified=f["witness"] is not None))
     for i, fk in forks.items():
         for units, key in (("physical_len", "physical"), ("virtual_len", "virtual")):
             val = fk[key]
             rows.append(rm.make_row(
-                **common, action=rm.chash(defs[i]), witness=None, features=[imm[i], i, summ["helpers"][i]],
+                **common, action=rm.chash(defs[i]), witness=None, features=phi[i], base=float(i),
                 scope="rollout", units=units, lb=None, ub=val, status="observed" if val is not None else "invalid",
                 continuation=CONT, cpu_s=round(fk["cpu_s"], 4), verified=fk["physical"] is not None))
     return summ, rows
@@ -334,9 +337,44 @@ def analyze(args):
     print(json.dumps({k: v for k, v in res.items() if k != "per_state"}, indent=1))
 
 
+def backfill(args):
+    """Compute phi for every labelled state through the ONLINE function rank_plans.candidates (so offline rows
+    and online features are the same code), append to phi.jsonl.  CPU is charged separately (not labeling)."""
+    out = Path(args.out)
+    prac = {p.id: p for p in load_puzzles(ROOT / "data/practice_puzzles.csv")}
+    have = {r["state"] for r in read_jsonl(out / "phi.jsonl")}
+    S = [s for s in read_jsonl(out / "summaries.jsonl") if s["status"] == "ok" and s["state"] not in have]
+    t0 = cpu()
+    for pid in sorted({s["puzzle"] for s in S}):
+        want = {s["decision"]: s["state"] for s in S if s["puzzle"] == pid}
+        got = {}
+
+        def hook(dec):
+            if dec.index in want:
+                acts, phi, base = rp.candidates(dec)
+                got[dec.index] = (rm.state_hash(dec.pool, dec.rem), phi, base, [rm.chash(a["defs"]) for a in acts])
+            return None
+        rm.run_loop(prac[pid], K=128, nalt=1, hook=hook)
+        with open(out / "phi.jsonl", "a") as fh:
+            for d, (sh, phi, base, ac) in got.items():
+                assert sh == want[d], (pid, d)
+                fh.write(json.dumps({"state": sh, "phi": phi, "base": base, "actions": ac}) + "\n")
+    print(f"backfill cpu {cpu() - t0:.1f}s", flush=True)
+
+
 def publish(args):
     src = Path(args.out) / "rows.jsonl"
     rows = rm.read_rows(src)           # validates every row
+    phis = {r["state"]: r for r in read_jsonl(Path(args.out) / "phi.jsonl")}
+    for r in rows:
+        ph = phis[r["state"]]
+        slot = ph["actions"].index(r["action"])          # action hash identifies the slot
+        r["features"], r["base"] = ph["phi"][slot], ph["base"][slot]
+        r["iteration"] = 0            # DAgger round 0 (no aggregation); decision index lives in the state/summaries
+    src2 = Path(args.out) / "rows_v1.jsonl"
+    src2.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    src = src2
+    rows = rm.read_rows(src)
     ex = Path(args.exchange)
     dst = ex / "rank_plans_rows_v1.jsonl"
     tmp = ex / "rank_plans_rows_v1.jsonl.tmp"
@@ -378,6 +416,7 @@ def main():
     s.set_defaults(f=pilot)
     s = sub.add_parser("analyze"); s.add_argument("--out", required=True); s.add_argument("--report", default="")
     s.set_defaults(f=analyze)
+    s = sub.add_parser("backfill"); s.add_argument("--out", required=True); s.set_defaults(f=backfill)
     s = sub.add_parser("publish"); s.add_argument("--out", required=True); s.add_argument("--exchange", required=True)
     s.set_defaults(f=publish)
     a = ap.parse_args()

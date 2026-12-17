@@ -115,3 +115,41 @@ def fork_lengths(puzzle, snap, new_steps, **kw) -> tuple[dict, float]:
     pool = rm.continue_from(puzzle, snap, forced={"defs": defs_of(new_steps)}, **kw)
     out = lengths(puzzle, pool)
     return out, time.process_time() - t0
+
+
+# ------------------------------------------------------------------------------------ features / online API
+FEATURE_NAMES = ["imm_writes", "slot", "helpers_outside_targets", "n_cands", "price_c", "n_remaining",
+                 "n_defs", "shared_with_other_window_lists", "targets_written", "imm_minus_min_imm",
+                 "anchor_imm_writes", "bitlen_first_target", "window_size"]
+
+
+def features_of(puzzle, pool, dec, order, lists) -> list:
+    """Pre-decision feature vector per candidate of the first target (live state only; no outcomes)."""
+    t = dec.t
+    tg = set(puzzle.targets)
+    cands = lists[t]
+    other = set()
+    for g in order:
+        if g != t:
+            other |= {s[0] for _, N in lists[g] for s in N}
+    imm = [len(N) for _, N in cands]
+    phi = []
+    for i, (_, N) in enumerate(cands):
+        vals = {s[0] for s in N}
+        phi.append([len(N), i, sum(1 for v in vals if v not in tg), len(cands), dec.c, len(dec.rem if hasattr(dec, "rem") else ()),
+                    len(pool.defs), len(vals & other), len(vals & tg), len(N) - min(imm), imm[0],
+                    t.bit_length(), len(order)])
+    return phi
+
+
+def candidates(dec):
+    """Online function: (actions, phi, base).  dec = rank_manifest.Decision (run_loop hook).
+    actions: forced dicts {"defs": [...]} (slot order, slot 0 = anchor); base = slot index, so argmin(base) is the
+    anchor control.  Window built exactly as U7 would (nalt=8, window=3)."""
+    d = copy.copy(dec)
+    d.params = dict(dec.params, nalt=8, mode="exact", window=3)
+    pool = copy.deepcopy(dec.pool)
+    order, lists, _ = window_for(dec.puzzle, pool, d)
+    cands = lists[dec.t]
+    phi = features_of(dec.puzzle, pool, d, order, lists)
+    return [{"defs": defs_of(N)} for _, N in cands], phi, [float(i) for i in range(len(cands))]
