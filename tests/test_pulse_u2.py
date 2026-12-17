@@ -137,3 +137,47 @@ class TestAgainstReference(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+DATA = Path(__file__).resolve().parents[1] / "data/puzzles.csv"
+BASE = Path(__file__).resolve().parents[1] / "submissions/v18.csv"
+
+
+@unittest.skipUnless(DATA.exists() and BASE.exists(), "competition data / v18 not present")
+class TestRealScale(unittest.TestCase):
+    def test_against_reference_on_real_values(self):
+        """Goals drawn from early values of the v18 DAG (40-60 bit numbers)."""
+        from santa.io import load_puzzles, load_submission
+        from santa.path_relinking import lift
+        P = {p.id: p for p in load_puzzles(DATA)}
+        S = load_submission(BASE)
+        rng = random.Random(1)
+        ids = sorted(p.id for p in P.values() if len(p.starting_values) <= 2 and p.value_limit > 1 << 30)
+        n = 0
+        for pid in rng.sample(ids, 4):
+            p = P[pid]
+            defs, _ = lift(p, S[pid])
+            st = set(p.starting_values)
+
+            def anc(v):
+                out, stack = set(), [v]
+                while stack:
+                    x = stack.pop()
+                    if x in out or x in st:
+                        continue
+                    out.add(x)
+                    stack += [defs[x][1], defs[x][2]]
+                return out
+            small = sorted(v for v in defs if 2 <= len(anc(v)) <= 4)
+            if len(small) < 2:
+                continue
+            G = frozenset(rng.sample(small, 2))
+            F = G | frozenset(rng.sample(sorted(set(p.targets)), 2))
+            ref = relaxed_helpers(st, F, p.value_limit, max_depth=3, goals=G)
+            d = decide(Query(frozenset(st), F, G, p.value_limit), 3, Limits.seconds(30))
+            if ref is None:
+                self.assertEqual(d.status, INFEASIBLE)
+            else:
+                self.assertEqual(d.helper_lb, ref)
+            n += 1
+        self.assertGreater(n, 0)
