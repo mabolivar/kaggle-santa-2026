@@ -1,0 +1,135 @@
+{"phase": "dev30", "puzzle": "scored_0021", "what": "anchor128", "cpu_s": 0.001, "core": [0, 1], "t": 1797530756.3399384}
+{"phase": "dev30", "puzzle": "scored_0021", "what": "u7_128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.3412335}
+{"phase": "dev30", "puzzle": "scored_0276", "what": "anchor128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.3431964}
+{"phase": "dev30", "puzzle": "scored_0276", "what": "u7_128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.3451476}
+{"phase": "dev30", "puzzle": "scored_0968", "what": "anchor128", "cpu_s": 0.016, "core": [0, 1], "t": 1797530756.363912}
+{"phase": "dev30", "puzzle": "scored_0968", "what": "u7_128", "cpu_s": 0.016, "core": [0, 1], "t": 1797530756.3826237}
+{"phase": "dev30", "puzzle": "scored_0239", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.386784}
+{"phase": "dev30", "puzzle": "scored_0239", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.3909132}
+{"phase": "dev30", "puzzle": "scored_0832", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.3952808}
+{"phase": "dev30", "puzzle": "scored_0832", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.3996053}
+{"phase": "dev30", "puzzle": "scored_0912", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.4041808}
+{"phase": "dev30", "puzzle": "scored_0912", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.4088795}
+{"phase": "dev30", "puzzle": "scored_0856", "what": "anchor128", "cpu_s": 0.024, "core": [0, 1], "t": 1797530756.435573}
+{"phase": "dev30", "puzzle": "scored_0856", "what": "u7_128", "cpu_s": 0.024, "core": [0, 1], "t": 1797530756.462369}
+{"phase": "dev30", "puzzle": "scored_0447", "what": "anchor128", "cpu_s": 0.028, "core": [0, 1], "t": 1797530756.4944499}
+{"phase": "dev30", "puzzle": "scored_0447", "what": "u7_128", "cpu_s": 0.025, "core": [0, 1], "t": 1797530756.5223875}
+{"phase": "dev30", "puzzle": "scored_0357", "what": "anchor128", "cpu_s": 0.026, "core": [0, 1], "t": 1797530756.5513022}
+{"phase": "dev30", "puzzle": "scored_0357", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.5564933}
+{"phase": "dev30", "puzzle": "scored_0446", "what": "anchor128", "cpu_s": 0.03, "core": [0, 1], "t": 1797530756.5904717}
+{"phase": "dev30", "puzzle": "scored_0446", "what": "u7_128", "cpu_s": 0.03, "core": [0, 1], "t": 1797530756.6242483}
+{"phase": "dev30", "puzzle": "scored_0992", "what": "anchor128", "cpu_s": 0.032, "core": [0, 1], "t": 1797530756.659269}
+{"phase": "dev30", "puzzle": "scored_0992", "what": "u7_128", "cpu_s": 0.033, "core": [0, 1], "t": 1797530756.6980364}
+{"phase": "dev30", "puzzle": "scored_0255", "what": "anchor128", "cpu_s": 0.003, "core": [0, 1], "t": 1797530756.7051797}
+{"phase": "dev30", "puzzle": "scored_0255", "what": "u7_128", "cpu_s": 0.004, "core": [0, 1], "t": 1797530756.7121499}
+{"phase": "dev30", "puzzle": "scored_0134", "what": "anchor128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.7133207}
+{"phase": "dev30", "puzzle": "scored_0134", "what": "u7_128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.714248}
+{"phase": "dev30", "puzzle": "scored_0492", "what": "anchor128", "cpu_s": 0.001, "core": [0, 1], "t": 1797530756.7173874}
+{"phase": "dev30", "puzzle": "scored_0492", "what": "u7_128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.720126}
+{"phase": "dev30", "puzzle": "scored_0275", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.725092}
+{"phase": "dev30", "puzzle": "scored_0275", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.7286804}
+{"phase": "dev30", "puzzle": "scored_0516", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.732415}
+{"phase": "dev30", "puzzle": "scored_0516", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.7361703}
+{"phase": "dev30", "puzzle": "scored_0440", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.740806}
+{"phase": "dev30", "puzzle": "scored_0440", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.7450857}
+{"phase": "dev30", "puzzle": "scored_0759", "what": "anchor128", "cpu_s": 0.022, "core": [0, 1], "t": 1797530756.772963}
+{"phase": "dev30", "puzzle": "scored_0759", "what": "u7_128", "cpu_s": 0.021, "core": [0, 1], "t": 1797530756.7976506}
+{"phase": "dev30", "puzzle": "scored_0751", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.802681}
+{"phase": "dev30", "puzzle": "scored_0751", "what": "u7_128", "cpu_s": 0.027, "core": [0, 1], "t": 1797530756.8324444}
+{"phase": "dev30", "puzzle": "scored_0494", "what": "anchor128", "cpu_s": 0.031, "core": [0, 1], "t": 1797530756.868241}
+{"phase": "dev30", "puzzle": "scored_0494", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.8739352}
+{"phase": "dev30", "puzzle": "scored_0930", "what": "anchor128", "cpu_s": 0.001, "core": [0, 1], "t": 1797530756.8763266}
+{"phase": "dev30", "puzzle": "scored_0930", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.8785179}
+{"phase": "dev30", "puzzle": "scored_0947", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.8807633}
+{"phase": "dev30", "puzzle": "scored_0947", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.8830962}
+{"phase": "dev30", "puzzle": "scored_0618", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.886022}
+{"phase": "dev30", "puzzle": "scored_0618", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.889036}
+{"phase": "dev30", "puzzle": "scored_0907", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.8921893}
+{"phase": "dev30", "puzzle": "scored_0907", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.8956137}
+{"phase": "dev30", "puzzle": "scored_0127", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.8988225}
+{"phase": "dev30", "puzzle": "scored_0127", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.902045}
+{"phase": "dev30", "puzzle": "scored_0938", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.905511}
+{"phase": "dev30", "puzzle": "scored_0938", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9096158}
+{"phase": "dev30", "puzzle": "scored_0461", "what": "anchor128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.9106448}
+{"phase": "dev30", "puzzle": "scored_0461", "what": "u7_128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.9115763}
+{"phase": "dev30", "puzzle": "scored_0835", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9150019}
+{"phase": "dev30", "puzzle": "scored_0835", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9186206}
+{"phase": "dev30", "puzzle": "scored_0578", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9226954}
+{"phase": "dev30", "puzzle": "scored_0578", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9266422}
+{"phase": "dev30", "puzzle": "scored_0996", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9302254}
+{"phase": "dev30", "puzzle": "scored_0996", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9336436}
+{"phase": "dev30", "puzzle": "scored_0174", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9370553}
+{"phase": "dev30", "puzzle": "scored_0174", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9405918}
+{"phase": "dev30", "puzzle": "scored_0517", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9446204}
+{"phase": "dev30", "puzzle": "scored_0517", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9484646}
+{"phase": "dev30", "puzzle": "scored_0136", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9519165}
+{"phase": "dev30", "puzzle": "scored_0136", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.955512}
+{"phase": "dev30", "puzzle": "scored_0909", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9593422}
+{"phase": "dev30", "puzzle": "scored_0909", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9633265}
+{"phase": "dev30", "puzzle": "scored_0864", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9676697}
+{"phase": "dev30", "puzzle": "scored_0864", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.972778}
+{"phase": "dev30", "puzzle": "scored_0424", "what": "anchor128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9782045}
+{"phase": "dev30", "puzzle": "scored_0424", "what": "u7_128", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.983521}
+{"phase": "dev30", "puzzle": "scored_0061", "what": "anchor128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.9839134}
+{"phase": "dev30", "puzzle": "scored_0061", "what": "u7_128", "cpu_s": 0.0, "core": [0, 1], "t": 1797530756.9841905}
+{"phase": "dev30", "puzzle": "scored_0968", "what": "u7_96", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9876103}
+{"phase": "dev30", "puzzle": "scored_0856", "what": "u7_96", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9924085}
+{"phase": "dev30", "puzzle": "scored_0447", "what": "u7_96", "cpu_s": 0.002, "core": [0, 1], "t": 1797530756.9975631}
+{"phase": "dev30", "puzzle": "scored_0446", "what": "u7_96", "cpu_s": 0.002, "core": [0, 1], "t": 1797530757.00313}
+{"phase": "dev30", "puzzle": "scored_0992", "what": "u7_96", "cpu_s": 0.002, "core": [0, 1], "t": 1797530757.0086577}
+{"phase": "dev30", "puzzle": "scored_0759", "what": "u7_96", "cpu_s": 0.002, "core": [0, 1], "t": 1797530757.0130668}
+{"phase": "dev30", "puzzle": "scored_0751", "what": "u7_96", "cpu_s": 0.002, "core": [0, 1], "t": 1797530757.0179713}
+{"phase": "dev30_96", "puzzle": "scored_0357", "what": "anchor96 build", "cpu_s": 8.535, "core": [2], "t": 1797530773.4763536}
+{"phase": "dev30_96", "puzzle": "scored_0446", "what": "anchor96 build", "cpu_s": 11.27, "core": [2], "t": 1797530784.76093}
+{"phase": "dev30_96", "puzzle": "scored_0447", "what": "anchor96 build", "cpu_s": 7.21, "core": [2], "t": 1797530792.0846155}
+{"phase": "dev30_96", "puzzle": "scored_0494", "what": "anchor96 build", "cpu_s": 6.15, "core": [2], "t": 1797530798.3064487}
+{"phase": "dev30_96", "puzzle": "scored_0759", "what": "anchor96 build", "cpu_s": 5.949, "core": [2], "t": 1797530804.2610433}
+{"phase": "dev30_96", "puzzle": "scored_0856", "what": "anchor96 build", "cpu_s": 30.764, "core": [2], "t": 1797530835.2626867}
+{"phase": "dev30_96", "puzzle": "scored_0968", "what": "anchor96 build", "cpu_s": 4.64, "core": [2], "t": 1797530839.9320285}
+{"phase": "dev30_96", "puzzle": "scored_0992", "what": "anchor96 build", "cpu_s": 8.14, "core": [2], "t": 1797530848.133543}
+{"phase": "fixtures", "puzzle": "practice_0135", "what": "u7_128 None None", "cpu_s": 18.456, "core": [2], "t": 1797530883.3613336}
+{"phase": "fixtures", "puzzle": "practice_0002", "what": "anchor128 None None", "cpu_s": 11.952, "core": [2], "t": 1797530895.407854}
+{"phase": "fixtures", "puzzle": "practice_0003", "what": "anchor128 None None", "cpu_s": 11.127, "core": [2], "t": 1797530906.5816448}
+{"phase": "fixtures", "puzzle": "practice_0046", "what": "fork:pilot 11 alt2", "cpu_s": 26.079, "core": [2], "t": 1797530932.7832115}
+{"phase": "fixtures", "puzzle": "practice_0023", "what": "fork:pilot 25 alt2", "cpu_s": 8.143, "core": [2], "t": 1797530940.991905}
+{"phase": "fixtures", "puzzle": "practice_0012", "what": "fork:pilot 3 alt1", "cpu_s": 9.101, "core": [2], "t": 1797530950.118044}
+{"phase": "fixtures", "puzzle": "practice_0012", "what": "fork:pilot 3 alt2", "cpu_s": 9.901, "core": [2], "t": 1797530960.108786}
+{"phase": "fixtures", "puzzle": "practice_0012", "what": "fork:pilot 10 alt1", "cpu_s": 9.334, "core": [2], "t": 1797530969.4817495}
+{"phase": "fixtures", "puzzle": "practice_0012", "what": "fork:pilot 10 alt2", "cpu_s": 8.151, "core": [2], "t": 1797530977.664098}
+{"phase": "fixtures", "puzzle": "practice_0012", "what": "fork:pilot 18 alt1", "cpu_s": 10.321, "core": [2], "t": 1797530988.0215971}
+{"phase": "fixtures", "puzzle": "practice_0012", "what": "fork:pilot 25 alt1", "cpu_s": 10.8, "core": [2], "t": 1797530998.888242}
+{"phase": "fixtures", "puzzle": "practice_0012", "what": "fork:pilot 25 alt2", "cpu_s": 1.801, "core": [2], "t": 1797531000.6973696}
+{"phase": "fixtures", "puzzle": "practice_0002", "what": "fork:stress 3 alt1", "cpu_s": 11.137, "core": [2], "t": 1797531011.8957145}
+{"phase": "fixtures", "puzzle": "practice_0002", "what": "fork:stress 10 alt1", "cpu_s": 10.366, "core": [2], "t": 1797531022.3270988}
+{"phase": "fixtures", "puzzle": "practice_0002", "what": "fork:stress 25 alt1", "cpu_s": 11.194, "core": [2], "t": 1797531033.5651739}
+{"phase": "fixtures", "puzzle": "practice_0002", "what": "fork:stress 25 alt2", "cpu_s": 1.799, "core": [2], "t": 1797531035.3680723}
+{"phase": "fixtures", "puzzle": "practice_0003", "what": "fork:stress 3 alt1", "cpu_s": 12.021, "core": [2], "t": 1797531047.4315302}
+{"phase": "fixtures", "puzzle": "practice_0003", "what": "fork:stress 19 alt1", "cpu_s": 12.971, "core": [2], "t": 1797531060.537787}
+{"phase": "fixtures", "puzzle": "practice_0003", "what": "fork:stress 27 alt1", "cpu_s": 12.08, "core": [2], "t": 1797531072.6587439}
+{"phase": "fixtures", "puzzle": "practice_0003", "what": "fork:stress 27 alt2", "cpu_s": 2.125, "core": [2], "t": 1797531074.804875}
+{"phase": "fixtures", "puzzle": "practice_0002", "what": "fork:stress 25 alt2", "cpu_s": 12.519, "core": [2], "t": 1797531114.0715532}
+{"phase": "counterexample", "puzzle": "practice_0003", "what": "restarts=200", "cpu_s": 0.524, "core": [3], "t": 1797531143.7507715}
+{"phase": "counterexample", "puzzle": "practice_0003", "what": "restarts=1000", "cpu_s": 2.57, "core": [3], "t": 1797531146.3270566}
+{"phase": "counterexample", "puzzle": "practice_0003", "what": "rebuild", "cpu_s": 12.553, "core": [3], "t": 1797531146.3272924}
+{"phase": "dev30_rebuild", "puzzle": "scored_0357", "what": "anchor128", "cpu_s": 13.275, "core": [2], "t": 1797532070.6718204}
+{"phase": "dev30_rebuild", "puzzle": "scored_0446", "what": "anchor128", "cpu_s": 15.019, "core": [2], "t": 1797532085.7389915}
+{"phase": "dev30_rebuild", "puzzle": "scored_0446", "what": "u7_128", "cpu_s": 19.062, "core": [2], "t": 1797532104.875853}
+{"phase": "dev30_rebuild", "puzzle": "scored_0447", "what": "anchor128", "cpu_s": 12.377, "core": [2], "t": 1797532117.2836342}
+{"phase": "dev30_rebuild", "puzzle": "scored_0447", "what": "u7_128", "cpu_s": 14.587, "core": [2], "t": 1797532131.909524}
+{"phase": "dev30_rebuild", "puzzle": "scored_0494", "what": "anchor128", "cpu_s": 10.907, "core": [2], "t": 1797532142.8359547}
+{"phase": "dev30_rebuild", "puzzle": "scored_0751", "what": "u7_128", "cpu_s": 13.383, "core": [2], "t": 1797532156.2959795}
+{"phase": "dev30_rebuild", "puzzle": "scored_0759", "what": "anchor128", "cpu_s": 11.509, "core": [2], "t": 1797532167.8920572}
+{"phase": "dev30_rebuild", "puzzle": "scored_0759", "what": "u7_128", "cpu_s": 13.945, "core": [2], "t": 1797532181.9402814}
+{"phase": "dev30_rebuild", "puzzle": "scored_0856", "what": "anchor128", "cpu_s": 32.627, "core": [2], "t": 1797532214.71364}
+{"phase": "dev30_rebuild", "puzzle": "scored_0856", "what": "u7_128", "cpu_s": 0.026, "core": [2], "t": 1797532214.7433984}
+{"phase": "dev30_rebuild", "puzzle": "scored_0968", "what": "anchor128", "cpu_s": 8.95, "core": [2], "t": 1797532223.793104}
+{"phase": "dev30_rebuild", "puzzle": "scored_0968", "what": "u7_128", "cpu_s": 0.017, "core": [2], "t": 1797532223.8126402}
+{"phase": "dev30_rebuild", "puzzle": "scored_0992", "what": "anchor128", "cpu_s": 15.807, "core": [2], "t": 1797532239.7684774}
+{"phase": "dev30_rebuild", "puzzle": "scored_0992", "what": "u7_128", "cpu_s": 17.8, "core": [2], "t": 1797532257.6061025}
+{"phase": "r3forks", "puzzle": "practice_0046", "what": "3 7f25c438fb21a747", "cpu_s": 26.28, "core": [2], "t": 1797532284.264264}
+{"phase": "r3forks", "puzzle": "practice_0058", "what": "3 c783fab585176f2a", "cpu_s": 11.6, "core": [2], "t": 1797532295.9078288}
+{"phase": "r3forks", "puzzle": "practice_0135", "what": "20 b703359ea1eab416", "cpu_s": 15.768, "core": [2], "t": 1797532311.7331655}
+{"phase": "r3forks", "puzzle": "practice_0060", "what": "3 e62a0cd097ad0605", "cpu_s": 9.946, "core": [2], "t": 1797532321.751349}
+{"phase": "r3forks", "puzzle": "practice_0060", "what": "3 144dc02b07a01ac6", "cpu_s": 10.18, "core": [2], "t": 1797532331.9719899}
+{"phase": "r3forks", "puzzle": "practice_0060", "what": "3 ea8cdf03fd8be87e", "cpu_s": 8.87, "core": [2], "t": 1797532340.8638031}
+{"phase": "r3forks", "puzzle": "practice_0060", "what": "18 940ba3683a9ee3d7", "cpu_s": 10.179, "core": [2], "t": 1797532351.0863326}
