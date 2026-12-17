@@ -192,6 +192,94 @@ def main():
                   "closure_pairs": pairs, "strict_rev": rev, "tie_broken_by_alloc": tie_broken,
                   "local_pairs": lpairs, "local_rev": lrev}
 
+    # local writes vs completed closure (pure DAG effect of the fork)
+    dpairs = drev = 0
+    for r in fk:
+        acts = r["actions"]
+        names = list(acts)
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)):
+                ai, aj = acts[names[i]], acts[names[j]]
+                if ai["local_writes"] == aj["local_writes"] or not (ai["outcome"]["valid"] and aj["outcome"]["valid"]):
+                    continue
+                lo_, hi_ = (ai, aj) if ai["local_writes"] < aj["local_writes"] else (aj, ai)
+                drev += lo_["outcome"]["closure"] > hi_["outcome"]["closure"]
+                dpairs += 1
+    P(f"Of those, lower local writes ends with a larger completed closure (DAG reversal, no allocation involved) in "
+      f"{drev}/{dpairs}.\n")
+    S["forks"].update(dag_pairs=dpairs, dag_rev=drev)
+    P("Non-exact fork outcomes (fixed anchor continuation; Δ vs the anchor action at the same state):\n")
+    P("| puzzle | decision | action | local writes (anchor) | closure Δ | physical Δ | extra writes | rebuilds | peak live |")
+    P("|---|---|---|---|---|---|---|---|---|")
+    nx = []
+    for r in fk:
+        anc = r["actions"]["anchor"]
+        for n, x in r["actions"].items():
+            o = x["outcome"]
+            if o["exact_fit"] is False:
+                nx.append((r["puzzle"], r["decision"], n, o["closure"] - anc["outcome"]["closure"],
+                           o["physical"] - anc["outcome"]["physical"], o["extra"]))
+                P(f"| {r['puzzle']} | {r['decision']} | {n} | {x['local_writes']} ({anc['local_writes']}) | "
+                  f"{o['closure'] - anc['outcome']['closure']:+d} | {o['physical'] - anc['outcome']['physical']:+d} | "
+                  f"{o['extra']} | {o['rebuilds']} | {o['peak_min']} |")
+    S["forks"]["nonexact_list"] = nx
+    P("")
+    # cross-fitted (leave-one-puzzle-out) linear pairwise probe on pre-decision features (plan: allowed when only
+    # hindsight wins; out-of-fold decisions judged on physical outcomes)
+    try:
+        import numpy as np
+        names = None
+        data = []
+        for r in fk:
+            acts = r["actions"]
+            if names is None:
+                names = list(next(iter(acts.values()))["features"])
+            data.append((r["puzzle"], [(n, [float(acts[n]["features"][k]) for k in names],
+                                        acts[n]["outcome"]["physical"] if acts[n]["outcome"]["valid"] else None)
+                                       for n in acts]))
+        puz = sorted({p for p, _ in data})
+        X = np.array([f for _, c in data for _, f, _ in c])
+        mu, sd = X.mean(0), X.std(0) + 1e-9
+        per = {p: 0 for p in puz}
+        chg = 0
+        for hold in puz:
+            D, Y = [], []
+            for p, c in data:
+                if p == hold:
+                    continue
+                for i in range(len(c)):
+                    for j in range(len(c)):
+                        if c[i][2] is not None and c[j][2] is not None and c[i][2] < c[j][2]:
+                            D.append((np.array(c[j][1]) - np.array(c[i][1])) / sd)   # phi(j)-phi(i), i preferred
+            if not D:
+                continue
+            D = np.array(D)
+            w = np.zeros(D.shape[1])
+            for _ in range(500):                     # L2-regularised logistic on score differences, lower wins
+                z = D @ w
+                g = -(D * (1 / (1 + np.exp(z)))[:, None]).mean(0) + 0.1 * w
+                w -= 0.5 * g
+            for p, c in data:
+                if p != hold:
+                    continue
+                sc = [((np.array(f) - mu) / sd) @ w for _, f, _ in c]
+                k = int(np.argmin(sc))
+                if c[k][0] != "anchor":
+                    chg += 1
+                y = c[k][2] if c[k][2] is not None else 10**6
+                per[p] += y - dict((n, ph) for n, _, ph in c)["anchor"]
+        d = [per[p] for p in puz]
+        w_, t_, l_ = wtl(d)
+        win = min(puz, key=lambda p: per[p])
+        wo = sum(d) - min(0, per[win])
+        P(f"Cross-fitted linear probe (leave-one-puzzle-out, pre-decision features, pairwise logistic): "
+          f"{chg} states changed, sum Δphysical {sum(d):+d} vs anchor action, W/T/L by puzzle {w_}/{t_}/{l_}, "
+          f"95% CI {boot(d)}, without largest win {wo:+d}.\n")
+        S["probe"] = {"changed": chg, "dphys": sum(d), "wtl": [w_, t_, l_], "ci": boot(d), "without_largest_win": wo,
+                      "per_puzzle": per}
+    except Exception as e:  # noqa: BLE001
+        P(f"probe failed: {e}")
+
     P("### Rules vs the anchor action (paired; physical delta = closure delta + allocation delta; per puzzle sums)\n")
     P("| Rule | states changed | puzzles changed | sum Δphysical | of which Δclosure (DAG) | Δallocation | "
       "W/T/L by puzzle | 95% CI | largest win / loss (puzzle) | sum without largest win |")

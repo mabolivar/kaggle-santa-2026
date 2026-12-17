@@ -73,12 +73,15 @@ def append(path, rec):
         fh.write(json.dumps(rec) + "\n")
 
 
+LEDGER = Path(os.environ.get("RP_LEDGER", ROOT / "submissions" / "rank_physical" / "ledger.jsonl"))
+
+
 def spent():
-    return sum(r["cpu_s"] for r in jl(OUT / "ledger.jsonl"))
+    return sum(r["cpu_s"] for r in jl(LEDGER))
 
 
 def charge(phase, pid, cpu, what=""):
-    append(OUT / "ledger.jsonl", {"phase": phase, "puzzle": pid, "what": what, "cpu_s": round(cpu, 3),
+    append(LEDGER, {"phase": phase, "puzzle": pid, "what": what, "cpu_s": round(cpu, 3),
                                   "core": sorted(os.sched_getaffinity(0)), "t": time.time()})
 
 
@@ -167,6 +170,8 @@ def forks(args):
     m, P = man(), puzzles()
     fx = {r["puzzle"]: r for r in jl(OUT / "fixed.jsonl")}
     ids = args.ids.split(",") if args.ids else interleaved(m["splits"]["pilot_train"], P)
+    if not args.stress:
+        assert all(i in m["splits"]["pilot_train"] for i in ids), "non-pilot ids need --stress and a separate RP_OUT"
     done = {(r["puzzle"], r["decision"]) for r in jl(OUT / "forks.jsonl")}
     for pid in ids:
         if pid not in fx:
