@@ -168,6 +168,226 @@ def cmd_identity(a):
           sum(r["union_cost"] == r["window_writes"] for r in res))
 
 
+def window_rows():
+    return [json.loads(l) for l in (ROOT / "docs/plans/w4_joint-data/windows_train.jsonl").read_text().splitlines()]
+
+
+def plan_sets(pools, D, nd_by_arm):
+    return nd_by_arm
+
+
+def cmd_enumerate(a):
+    """Pools, arms B/I/J/T per frozen window; virtual costs, B&B vs Cartesian cross-check. No physical splice."""
+    from santa import w4_joint as J
+    import math
+    t0 = time.process_time()
+    inc = {pid: (pz, prog) for pid, pz, prog in train_incumbents()}
+    rows = []
+    wl = window_rows() if a.source == "frozen" else [dict(id=i, kind=k, s=s0, e=e0) for i, k, s0, e0 in tref_windows("scan", a.size)]
+    for w in wl:
+        pz, prog = inc[w["id"]]
+        defs, pos, order, exact = J.prog_dag(pz, prog)
+        wi = J.window_info(pz, prog, w["s"], w["e"])
+        D = wi["demands"]
+        if len(D) < 2 or len(wi["vals"]) - len(D) < 1:
+            continue
+        c0 = time.process_time()
+        pools, log = J.build_pool(pz, defs, wi)
+        c1 = time.process_time()
+        nB = J.arm_B(pools, D)
+        nI, pickI, whyI = J.arm_I(pools, D)
+        bb, visits, complete = J.branch_and_bound(pools, D, topk=3)
+        c2 = time.process_time()
+        prod = math.prod(len(pools[t]) for t in D)
+        xcheck = {"mode": None}
+        if prod <= 300_000:
+            cp, ntu, nval = J.cartesian(pools, D, topk=3)
+            xcheck = dict(mode="full", tuples=ntu, valid=nval, match=cp == bb)
+        else:
+            small = {t: pools[t][:3] for t in D}
+            cp, ntu, nval = J.cartesian(small, D, topk=3)
+            bs, _, _ = J.branch_and_bound(small, D, topk=3)
+            xcheck = dict(mode="top3_pool", tuples=ntu, valid=nval, match=cp == bs)
+        if a.no_T:
+            full, bt, vt, ct = {t: [] for t in D}, [(None, ())], 0, None
+        else:
+            full, _ = J.build_pool(pz, defs, wi, uncapped=True)
+            bt, vt, ct = J.branch_and_bound(full, D, topk=3, node_cap=400_000)
+        c3 = time.process_time()
+        rows.append(dict(id=w["id"], kind=w["kind"], s=w["s"], e=w["e"], n_writes=len(wi["vals"]), n_demands=len(D),
+                         n_entry=len(wi["A"]), pool_sizes=[len(pools[t]) for t in D], pool_log={str(t): v for t, v in log.items()},
+                         cost_B=len(nB), cost_I=len(nI), why_I=whyI, cost_J=bb[0][0] if bb else None,
+                         J_top=[c for c, _ in bb], J_idx=[list(i) for _, i in bb], J_visits=visits, J_complete=complete,
+                         cost_T=bt[0][0] if bt else None, T_visits=vt, T_complete=ct,
+                         T_pool_sizes=[len(full[t]) for t in D], xcheck=xcheck,
+                         cpu_pool=c1 - c0, cpu_search=c2 - c1, cpu_T=c3 - c2))
+    (ROOT / f"docs/plans/w4_joint-data/enumerate_{a.source}.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+    ledger({"mode": "enumerate", "cpu": time.process_time() - t0})
+    n = len(rows)
+    print(n, "windows;  sum cost B", sum(r["cost_B"] for r in rows), "I", sum(r["cost_I"] for r in rows),
+          "J", sum(r["cost_J"] for r in rows), "T", sum((r["cost_T"] or 0) for r in rows))
+    print("J<B:", sum(r["cost_J"] < r["cost_B"] for r in rows), "I<B:", sum(r["cost_I"] < r["cost_B"] for r in rows),
+          "T<B:", sum((r["cost_T"] or 99) < r["cost_B"] for r in rows), "T<J:", sum((r["cost_T"] or 99) < r["cost_J"] for r in rows),
+          "J<I:", sum(r["cost_J"] < r["cost_I"] for r in rows))
+    print("xcheck all match:", all(r["xcheck"]["match"] for r in rows), "T complete:", sum(bool(r["T_complete"]) for r in rows))
+
+
+def tref_windows(source, size):
+    if source == "frozen":
+        return [(w["id"], w["kind"], w["s"], w["e"]) for w in window_rows()]
+    out = []
+    for pid, pz, prog in train_incumbents():                 # exploratory tiling: not part of the frozen list
+        from santa import w4_joint as J
+        if not J.prog_dag(pz, prog)[3]:
+            continue
+        for s0 in range(12, len(prog) - size + 1, size):
+            out.append((pid, "scan", s0, s0 + size))
+    return out
+
+
+def cmd_tref(a):
+    """T arm: exact relaxed helper oracle (helper_pulse.decide) asking whether any DAG over the entry values
+    produces all demands with strictly fewer writes than the original window. Scope: relaxed_full, unlimited
+    registers, entry operand set = live-in + starts, helpers anywhere in 1..limit."""
+    from santa import w4_joint as J
+    from santa.helper_pulse import decide
+    from santa.pulse_types import Query, Limits
+    t0 = time.process_time()
+    inc = {pid: (pz, prog) for pid, pz, prog in train_incumbents()}
+    rows = []
+    for pid, kind, s0, e0 in tref_windows(a.source, a.size):
+        if time.process_time() - t0 > a.cpu_cap:
+            rows.append(dict(id=pid, kind=kind, s=s0, e=e0, status="not_run_cpu_cap"))
+            continue
+        pz, prog = inc[pid]
+        wi = J.window_info(pz, prog, s0, e0)
+        D = frozenset(wi["demands"])
+        h = len(wi["vals"]) - len(D)
+        row = dict(id=pid, kind=kind, s=s0, e=e0, n_writes=len(wi["vals"]), n_demands=len(D), h_orig=h)
+        if len(D) < 2 or h < 1:
+            row["status"] = "ineligible"
+            rows.append(row)
+            continue
+        c = time.process_time()
+        d = decide(Query(starts=frozenset(wi["A"]), free=D, goals=D, limit=pz.value_limit), h - 1, Limits.seconds(a.sec))
+        row.update(status=d.status, helper_lb=d.helper_lb, exhausted=d.exhausted, cpu=round(time.process_time() - c, 3),
+                   nodes=d.stats.get("nodes"))
+        if d.status == "feasible":
+            row["witness"] = [[r.result, r.op, r.left, r.right] for r in d.recipes]
+        rows.append(row)
+    (ROOT / f"docs/plans/w4_joint-data/tref_{a.source}.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+    ledger({"mode": "tref_" + a.source, "cpu": time.process_time() - t0})
+    import collections
+    print(collections.Counter(r["status"] for r in rows), "cpu", round(time.process_time() - t0, 1))
+
+
+def cmd_phys(a):
+    """Physical splice of every feasible T witness (frozen and scan): whole-puzzle allocation + check_program."""
+    from santa import w4_joint as J
+    t0 = time.process_time()
+    inc = {pid: (pz, prog) for pid, pz, prog in train_incumbents()}
+    out = []
+    for src in ("frozen", "scan"):
+        path = ROOT / f"docs/plans/w4_joint-data/tref_{src}.jsonl"
+        for line in path.read_text().splitlines():
+            r = json.loads(line)
+            if r.get("status") != "feasible":
+                continue
+            pz, prog = inc[r["id"]]
+            nodes = [tuple(x) for x in r["witness"]]
+            res = J.physical_trial(pz, prog, r["s"], r["e"], nodes)
+            res.update(id=r["id"], source=src, s=r["s"], e=r["e"], arm="T")
+            if res.get("prog"):
+                (WORK / "progs").mkdir(exist_ok=True)
+                (WORK / "progs" / f"{r['id']}_{r['s']}_T.json").write_text(json.dumps(res["prog"]))
+                res["prog_file"] = f"{r['id']}_{r['s']}_T.json"
+                del res["prog"]
+            out.append(res)
+            print(r["id"], r["s"], {k: v for k, v in res.items() if k not in ("id",)}, flush=True)
+    (ROOT / "docs/plans/w4_joint-data/phys_trials.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in out))
+    ledger({"mode": "phys", "cpu": time.process_time() - t0})
+
+
+def cmd_export(a):
+    """Interface release: w4_contract state records (scope fixed_window) + candidate first actions per window."""
+    from santa import w4_joint as J
+    from santa import w4_contract as C
+    import hashlib
+    t0 = time.process_time()
+    outdir = ROOT / "docs/plans/w4_exchange/w4_joint"
+    outdir.mkdir(parents=True, exist_ok=True)
+    inc = {pid: (pz, prog) for pid, pz, prog in train_incumbents()}
+    tw = {}
+    for src in ("frozen", "scan"):
+        for line in (ROOT / f"docs/plans/w4_joint-data/tref_{src}.jsonl").read_text().splitlines():
+            r = json.loads(line)
+            if r.get("status") == "feasible":
+                tw[(r["id"], r["s"], r["e"])] = [tuple(x) for x in r["witness"]]
+    wl = [dict(w, src="frozen") for w in window_rows()]
+    seen = {(w["id"], w["s"], w["e"]) for w in wl}
+    wl += [dict(id=i, kind=k, s=s0, e=e0, src="scan") for i, k, s0, e0 in tref_windows("scan", 6) if (i, s0, e0) not in seen]
+    states, cands = [], []
+    for w in wl:
+        pz, prog = inc[w["id"]]
+        defs, pos, order, exact = J.prog_dag(pz, prog)
+        wi = J.window_info(pz, prog, w["s"], w["e"])
+        D = wi["demands"]
+        if len(D) < 2 or len(wi["vals"]) - len(D) < 1:
+            continue
+        st = J.window_state(pz, prog, wi, "train", w["kind"])
+        pools, log = J.build_pool(pz, defs, wi)
+        plans = {"B": [(v,) + tuple(defs[v]) for v in wi["vals"]]}
+        nI, _, _ = J.arm_I(pools, D)
+        plans["I"] = J.topo_nodes(nI)
+        bb, _, _ = J.branch_and_bound(pools, D, topk=1)
+        nJ, _, _ = J.merge([pools[t][i] for t, i in zip(D, bb[0][1])])
+        plans["J"] = J.topo_nodes(nJ)
+        for t in D:
+            for k, r in enumerate(pools[t]):
+                plans[f"pool:{t}:{k}"] = list(r["nodes"])
+        if (w["id"], w["s"], w["e"]) in tw:
+            plans["T"] = list(tw[(w["id"], w["s"], w["e"])])
+        base_w = versioned = None
+        vr = J.versioned_replay(pz, prog)["writes"][w["s"]]
+        base_act = C.make_action(vr["op"], vr["a"], vr["b"], pz.value_limit)
+        acts = {base_act["action_id"]: dict(action=base_act, plans=["baseline"], baseline=True)}
+        regvals = {x for x in wi["entry_regs"] if x is not None}
+        nonreg = 0
+        for pid, nodes in plans.items():
+            for v, op, x, y in J.ready_writes(nodes, wi["A"]):
+                if x not in regvals or y not in regvals:
+                    nonreg += 1                       # relaxed-ready (a dead start) but not in an entry register
+                    continue
+                try:
+                    act = C.make_action(op, x, y, pz.value_limit)
+                except C.ContractError:
+                    continue
+                e = acts.setdefault(act["action_id"], dict(action=act, plans=[], baseline=False))
+                e["plans"].append(pid)
+        er = wi["entry_regs"]
+        for e in acts.values():
+            ins = e["action"]["inputs"]
+            e["src_slots"] = [er.index(x) if x in er else None for x in ins]
+            e["baseline_dst"] = vr["dst"] if e["baseline"] else None
+            e["plans"] = sorted(set(e["plans"]))
+        acts_l = [acts[k] for k in sorted(acts)]
+        row = dict(schema="w4_joint.candidates.v1", parent=pz.id, split="train", window=[w["s"], w["e"]], kind=w["kind"],
+                   source=w["src"], state_key=st["state_key"], demands=D,
+                   actions=acts_l, n_excluded_not_in_registers=nonreg, arm_virtual={k: len(v) for k, v in plans.items() if not k.startswith("pool:")})
+        row["candidate_set_hash"] = C.sha([e["action"]["action_id"] for e in acts_l])
+        row["row_hash"] = C.sha(row)
+        states.append(C.dumps(st))
+        cands.append(C.canonical_json(row))
+    (outdir / f"states_{a.version}.jsonl").write_text("\n".join(states) + "\n")
+    (outdir / f"candidates_{a.version}.jsonl").write_text("\n".join(cands) + "\n")
+    sums = ""
+    for fn in sorted(outdir.glob("*.jsonl")):
+        sums += f"{hashlib.sha256(fn.read_bytes()).hexdigest()}  {fn.name}\n"
+    (outdir / "SHA256SUMS").write_text(sums)
+    ledger({"mode": "export", "cpu": time.process_time() - t0})
+    print(len(states), "states", len(cands), "candidate rows;", sums)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -177,6 +397,21 @@ def main():
     sub.add_parser("audit").set_defaults(fn=cmd_audit)
     sub.add_parser("windows").set_defaults(fn=cmd_windows)
     sub.add_parser("identity").set_defaults(fn=cmd_identity)
+    en = sub.add_parser("enumerate")
+    en.add_argument("--source", choices=["frozen", "scan"], default="frozen")
+    en.add_argument("--size", type=int, default=6)
+    en.add_argument("--no-T", action="store_true")
+    en.set_defaults(fn=cmd_enumerate)
+    sub.add_parser("phys").set_defaults(fn=cmd_phys)
+    ex = sub.add_parser("export")
+    ex.add_argument("--version", default="v1")
+    ex.set_defaults(fn=cmd_export)
+    t = sub.add_parser("tref")
+    t.add_argument("--source", choices=["frozen", "scan"], default="frozen")
+    t.add_argument("--sec", type=float, default=2.0)
+    t.add_argument("--size", type=int, default=6)
+    t.add_argument("--cpu-cap", type=float, default=250.0)
+    t.set_defaults(fn=cmd_tref)
     a = ap.parse_args()
     a.fn(a)
 

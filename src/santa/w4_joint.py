@@ -215,7 +215,7 @@ def one_write_values(A, D, L):
     return H
 
 
-def gen_recipes(t: int, A, D, L: int, H1: dict, a3: int = 40, cap_r3: int = 2000):
+def gen_recipes(t: int, A, D, L: int, H1: dict, a3: int = 40, cap_r3: int = 2000, diamond: bool = True):
     """Expanded recipe pool for demand t (<= 3 writes): direct a op b; q x b +- r / h +- d style two-write; chains
     (two helpers) and two independent helpers.  Operands: A (entry values) and other demands (cross-demand deps)."""
     P = set(A) | (set(D) - {t})
@@ -258,6 +258,17 @@ def gen_recipes(t: int, A, D, L: int, H1: dict, a3: int = 40, cap_r3: int = 2000
         for d, y in partners(t, hv, L):
             if y in H1 and y >= hv and y != t:
                 add([(hv,) + H1[hv], (y,) + H1[y], (t,) + d])
+    if diamond:
+        # pool v2 (added after the v1 diagnosis): t = h op g and h = z op g, helper g (one write over A) used twice:
+        # e.g. t = X/8 - 8 with 8 = 1+7 (the helper is both the divisor and the subtrahend)
+        for g in sorted(H1):
+            for d, h in partners(t, g, L):
+                if h in P or h in H1 or h == t or h in Dset or not (0 < h <= L):
+                    continue
+                for d2, z in partners(h, g, L):              # h = z op g with z available
+                    if z in P and n3 < cap_r3 * 2:
+                        add([(g,) + H1[g], (h,) + d2, (t,) + d])
+                        n3 += 1
     return list(out.values())
 
 
@@ -537,3 +548,33 @@ def ready_writes(nodes, A):
 
 def cli(name, rest):          # pragma: no cover - dispatcher stub (the real drivers live in scripts/w4_joint.py)
     raise SystemExit(f"mode {name} is implemented in scripts/w4_joint_run.py")
+
+
+def physical_trial(puzzle: Puzzle, prog, s: int, e: int, nodes) -> dict:
+    """Splice `nodes` (iterable of (v, op, a, b)) in place of window [s, e) of an exact-fit program, allocate the
+    WHOLE puzzle with the common allocator and verify with check_program. Never trusts the virtual count."""
+    defs, pos, order, exact = prog_dag(puzzle, prog)
+    wi = window_info(puzzle, prog, s, e)
+    nd = {int(v): (op, int(a), int(b)) for v, op, a, b in nodes}
+    avail = set(wi["A"])
+    # legality of every write: operands defined before use, positive, <= limit, exact division
+    seen = set(avail)
+    for v, op, a, b in topo_nodes(nd):
+        if a not in seen or b not in seen or C.apply_op(op, a, b) != v or v > puzzle.value_limit:
+            return dict(ok=False, reason="illegal_or_unavailable_write", virtual=len(nd), window=e - s)
+        seen.add(v)
+    if not set(wi["demands"]) <= set(nd):
+        return dict(ok=False, reason="demand_missing", virtual=len(nd), window=e - s)
+    d2, p2 = splice_dag(defs, pos, wi, nd)
+    info: dict = {}
+    new = full_program(puzzle, d2, p2, info)
+    base = len(prog)
+    if new is None:
+        return dict(ok=False, reason="no_verified_program", virtual=len(nd), window=e - s, base=base, info=_slim(info))
+    return dict(ok=True, virtual=len(nd), window=e - s, virtual_delta=len(nd) - (e - s), base=base, new=len(new),
+                delta=len(new) - base, sha=program_sha(new), prog=[list(i) for i in new], info=_slim(info))
+
+
+def _slim(info):
+    return {k: v for k, v in info.items() if k in ("base_exact", "base_len", "new_exact", "new_len", "used", "peak_new",
+                                                    "rebuilds_new", "failed", "verify_error", "n_orders")}
