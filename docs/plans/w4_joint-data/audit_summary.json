@@ -1,0 +1,221 @@
+{
+ "c14_scored": {
+  "by_length_band": {
+   "0-99": {
+    "ceiling": 0,
+    "n": 3,
+    "writes": 161
+   },
+   "100-149": {
+    "ceiling": 0,
+    "n": 2,
+    "writes": 267
+   },
+   "150-199": {
+    "ceiling": 0,
+    "n": 4,
+    "writes": 708
+   },
+   "200-249": {
+    "ceiling": 0,
+    "n": 3,
+    "writes": 692
+   },
+   "250+": {
+    "ceiling": 0,
+    "n": 2,
+    "writes": 503
+   }
+  },
+  "by_target_count_bin5": {
+   "10": {
+    "ceiling": 0,
+    "n": 1,
+    "writes": 39
+   },
+   "25": {
+    "ceiling": 0,
+    "n": 4,
+    "writes": 770
+   },
+   "30": {
+    "ceiling": 0,
+    "n": 8,
+    "writes": 1490
+   },
+   "5": {
+    "ceiling": 0,
+    "n": 1,
+    "writes": 32
+   }
+  },
+  "ceiling": 0,
+  "ceiling_pct": 0.0,
+  "distinct": 2331,
+  "n": 14,
+  "puzzles_with_repeats": 0,
+  "unread_non_target": 0,
+  "writes": 2331
+ },
+ "practice_all": {
+  "by_length_band": {
+   "0-99": {
+    "ceiling": 0,
+    "n": 2,
+    "writes": 129
+   },
+   "100-149": {
+    "ceiling": 0,
+    "n": 10,
+    "writes": 1342
+   },
+   "150-199": {
+    "ceiling": 0,
+    "n": 11,
+    "writes": 1879
+   },
+   "200-249": {
+    "ceiling": 0,
+    "n": 9,
+    "writes": 1975
+   },
+   "250+": {
+    "ceiling": 22,
+    "n": 4,
+    "writes": 1125
+   }
+  },
+  "by_target_count_bin5": {
+   "25": {
+    "ceiling": 22,
+    "n": 11,
+    "writes": 1917
+   },
+   "30": {
+    "ceiling": 0,
+    "n": 24,
+    "writes": 4497
+   },
+   "5": {
+    "ceiling": 0,
+    "n": 1,
+    "writes": 36
+   }
+  },
+  "ceiling": 22,
+  "ceiling_pct": 0.341,
+  "distinct": 6428,
+  "n": 36,
+  "puzzles_with_repeats": 1,
+  "unread_non_target": 0,
+  "writes": 6450
+ },
+ "practice_train": {
+  "by_length_band": {
+   "0-99": {
+    "ceiling": 0,
+    "n": 2,
+    "writes": 129
+   },
+   "100-149": {
+    "ceiling": 0,
+    "n": 7,
+    "writes": 963
+   },
+   "150-199": {
+    "ceiling": 0,
+    "n": 6,
+    "writes": 1053
+   },
+   "200-249": {
+    "ceiling": 0,
+    "n": 7,
+    "writes": 1559
+   },
+   "250+": {
+    "ceiling": 0,
+    "n": 2,
+    "writes": 567
+   }
+  },
+  "by_target_count_bin5": {
+   "25": {
+    "ceiling": 0,
+    "n": 7,
+    "writes": 1190
+   },
+   "30": {
+    "ceiling": 0,
+    "n": 16,
+    "writes": 3045
+   },
+   "5": {
+    "ceiling": 0,
+    "n": 1,
+    "writes": 36
+   }
+  },
+  "ceiling": 0,
+  "ceiling_pct": 0.0,
+  "distinct": 4271,
+  "n": 24,
+  "puzzles_with_repeats": 0,
+  "unread_non_target": 0,
+  "writes": 4271
+ },
+ "practice_val_once": {
+  "by_length_band": {
+   "100-149": {
+    "ceiling": 0,
+    "n": 3,
+    "writes": 379
+   },
+   "150-199": {
+    "ceiling": 0,
+    "n": 5,
+    "writes": 826
+   },
+   "200-249": {
+    "ceiling": 0,
+    "n": 2,
+    "writes": 416
+   },
+   "250+": {
+    "ceiling": 22,
+    "n": 2,
+    "writes": 558
+   }
+  },
+  "by_target_count_bin5": {
+   "25": {
+    "ceiling": 22,
+    "n": 4,
+    "writes": 727
+   },
+   "30": {
+    "ceiling": 0,
+    "n": 8,
+    "writes": 1452
+   }
+  },
+  "ceiling": 22,
+  "ceiling_pct": 1.01,
+  "distinct": 2157,
+  "n": 12,
+  "puzzles_with_repeats": 1,
+  "unread_non_target": 0,
+  "writes": 2179
+ },
+ "scenarios": {
+  "pct_of_v19b": 10.001,
+  "required_saving": 15195,
+  "share_f_needs_reduction_pct": {
+   "0.25": 40.0,
+   "0.5": 20.0,
+   "0.75": 13.3,
+   "1.0": 10.0
+  },
+  "wins_250_each": 60.78,
+  "wins_500_each": 30.39
+ }
+}

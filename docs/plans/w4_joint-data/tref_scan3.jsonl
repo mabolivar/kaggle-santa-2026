@@ -1,0 +1,644 @@
+{"e": 21, "h_orig": 0, "id": "practice_0188", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0188", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.001, "e": 33, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.001, "e": 45, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 39, "status": "infeasible"}
+{"cpu": 0.001, "e": 51, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 45, "status": "infeasible"}
+{"cpu": 0.0, "e": 57, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0188", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0188", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.082, "e": 69, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 63, "status": "infeasible"}
+{"e": 75, "h_orig": 0, "id": "practice_0188", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 69, "status": "ineligible"}
+{"cpu": 0.0, "e": 81, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0188", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 75, "status": "infeasible"}
+{"cpu": 0.0, "e": 87, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0188", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 81, "status": "infeasible"}
+{"cpu": 0.0, "e": 93, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0188", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 87, "status": "infeasible"}
+{"cpu": 0.605, "e": 99, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 8, "s": 93, "status": "unknown"}
+{"cpu": 0.128, "e": 105, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 99, "status": "infeasible"}
+{"cpu": 0.0, "e": 111, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0188", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 105, "status": "infeasible"}
+{"cpu": 0.003, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.145, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.0, "e": 129, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0188", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 123, "status": "infeasible"}
+{"cpu": 0.003, "e": 135, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 129, "status": "infeasible"}
+{"cpu": 0.003, "e": 141, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 135, "status": "infeasible"}
+{"cpu": 0.003, "e": 147, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 141, "status": "infeasible"}
+{"cpu": 0.601, "e": 153, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 147, "status": "unknown"}
+{"cpu": 0.123, "e": 159, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 153, "status": "infeasible"}
+{"cpu": 0.098, "e": 165, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 159, "status": "infeasible"}
+{"cpu": 0.002, "e": 171, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 165, "status": "infeasible"}
+{"cpu": 0.001, "e": 177, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0188", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 171, "status": "infeasible"}
+{"cpu": 0.063, "e": 183, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 177, "status": "infeasible"}
+{"cpu": 0.03, "e": 189, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 183, "status": "infeasible"}
+{"cpu": 0.023, "e": 195, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 189, "status": "infeasible"}
+{"cpu": 0.007, "e": 201, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0188", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 195, "status": "infeasible"}
+{"cpu": 0.0, "e": 21, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0052", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 15, "status": "infeasible"}
+{"e": 27, "h_orig": 0, "id": "practice_0052", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 21, "status": "ineligible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0052", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"e": 45, "h_orig": 0, "id": "practice_0052", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 39, "status": "ineligible"}
+{"e": 51, "h_orig": 0, "id": "practice_0052", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 45, "status": "ineligible"}
+{"cpu": 0.001, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0052", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.001, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.603, "e": 75, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 9, "s": 69, "status": "unknown"}
+{"cpu": 0.0, "e": 81, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0052", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 75, "status": "infeasible"}
+{"cpu": 0.0, "e": 87, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0052", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 81, "status": "infeasible"}
+{"e": 93, "h_orig": 0, "id": "practice_0052", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 87, "status": "ineligible"}
+{"e": 99, "h_orig": 0, "id": "practice_0052", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 93, "status": "ineligible"}
+{"cpu": 0.002, "e": 105, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 99, "status": "infeasible"}
+{"cpu": 0.002, "e": 111, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 105, "status": "infeasible"}
+{"cpu": 0.121, "e": 117, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 111, "status": "infeasible"}
+{"cpu": 0.002, "e": 123, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 117, "status": "infeasible"}
+{"cpu": 0.603, "e": 129, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 9, "s": 123, "status": "unknown"}
+{"cpu": 0.091, "e": 135, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 129, "status": "infeasible"}
+{"cpu": 0.6, "e": 141, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 9, "s": 135, "status": "unknown"}
+{"cpu": 0.096, "e": 147, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 141, "status": "infeasible"}
+{"cpu": 0.002, "e": 153, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 147, "status": "infeasible"}
+{"cpu": 0.001, "e": 159, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 153, "status": "infeasible"}
+{"cpu": 0.605, "e": 165, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 15, "s": 159, "status": "unknown"}
+{"cpu": 0.602, "e": 171, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 18, "s": 165, "status": "unknown"}
+{"cpu": 0.001, "e": 177, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0052", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 171, "status": "infeasible"}
+{"cpu": 0.601, "e": 183, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 39, "s": 177, "status": "unknown"}
+{"cpu": 0.6, "e": 189, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0052", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 61, "s": 183, "status": "unknown"}
+{"cpu": 0.0, "e": 21, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0038", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 15, "status": "infeasible"}
+{"cpu": 0.004, "e": 27, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0038", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 21, "status": "infeasible"}
+{"cpu": 0.0, "e": 33, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0038", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 27, "status": "infeasible"}
+{"e": 21, "h_orig": 0, "id": "practice_0046", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"cpu": 0.0, "e": 39, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 33, "status": "infeasible"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.068, "e": 57, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 51, "status": "infeasible"}
+{"cpu": 0.001, "e": 63, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 57, "status": "infeasible"}
+{"cpu": 0.002, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.097, "e": 75, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 69, "status": "infeasible"}
+{"cpu": 0.002, "e": 81, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 75, "status": "infeasible"}
+{"cpu": 0.007, "e": 87, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 81, "status": "infeasible"}
+{"cpu": 0.147, "e": 93, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 87, "status": "infeasible"}
+{"cpu": 0.002, "e": 99, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 93, "status": "infeasible"}
+{"e": 105, "h_orig": 5, "id": "practice_0046", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 99, "status": "ineligible"}
+{"e": 111, "h_orig": 0, "id": "practice_0046", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 105, "status": "ineligible"}
+{"cpu": 0.0, "e": 117, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 111, "status": "infeasible"}
+{"cpu": 0.122, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.108, "e": 129, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 123, "status": "infeasible"}
+{"cpu": 0.002, "e": 135, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 129, "status": "infeasible"}
+{"cpu": 0.002, "e": 141, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 135, "status": "infeasible"}
+{"e": 147, "h_orig": 0, "id": "practice_0046", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 141, "status": "ineligible"}
+{"cpu": 0.125, "e": 153, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 147, "status": "infeasible"}
+{"cpu": 0.0, "e": 159, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 153, "status": "infeasible"}
+{"cpu": 0.0, "e": 165, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 159, "status": "infeasible"}
+{"cpu": 0.601, "e": 171, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 165, "status": "unknown"}
+{"cpu": 0.002, "e": 177, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 171, "status": "infeasible"}
+{"cpu": 0.0, "e": 183, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0046", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 177, "status": "infeasible"}
+{"cpu": 0.002, "e": 189, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 183, "status": "infeasible"}
+{"cpu": 0.118, "e": 195, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 189, "status": "infeasible"}
+{"cpu": 0.102, "e": 201, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 195, "status": "infeasible"}
+{"cpu": 0.002, "e": 207, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 201, "status": "infeasible"}
+{"cpu": 0.071, "e": 213, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 207, "status": "infeasible"}
+{"cpu": 0.001, "e": 219, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0046", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 213, "status": "infeasible"}
+{"cpu": 0.062, "e": 225, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 219, "status": "infeasible"}
+{"e": 231, "h_orig": 5, "id": "practice_0046", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 225, "status": "ineligible"}
+{"cpu": 0.029, "e": 237, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 231, "status": "infeasible"}
+{"cpu": 0.6, "e": 243, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 35, "s": 237, "status": "unknown"}
+{"cpu": 0.6, "e": 249, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0046", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 117, "s": 243, "status": "unknown"}
+{"cpu": 0.0, "e": 21, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0058", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 15, "status": "infeasible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0058", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.038, "e": 33, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.001, "e": 45, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 39, "status": "infeasible"}
+{"cpu": 0.054, "e": 51, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 45, "status": "infeasible"}
+{"e": 57, "h_orig": 0, "id": "practice_0058", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 51, "status": "ineligible"}
+{"e": 63, "h_orig": 0, "id": "practice_0058", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 57, "status": "ineligible"}
+{"cpu": 0.002, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.002, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.002, "e": 81, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 75, "status": "infeasible"}
+{"cpu": 0.0, "e": 87, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0058", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 81, "status": "infeasible"}
+{"cpu": 0.0, "e": 93, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0058", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 87, "status": "infeasible"}
+{"cpu": 0.002, "e": 99, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 93, "status": "infeasible"}
+{"cpu": 0.002, "e": 105, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 99, "status": "infeasible"}
+{"cpu": 0.105, "e": 111, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 105, "status": "infeasible"}
+{"cpu": 0.002, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.126, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.002, "e": 129, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 123, "status": "infeasible"}
+{"cpu": 0.605, "e": 135, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 8, "s": 129, "status": "unknown"}
+{"cpu": 0.002, "e": 141, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 135, "status": "infeasible"}
+{"e": 147, "h_orig": 0, "id": "practice_0058", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 141, "status": "ineligible"}
+{"cpu": 0.13, "e": 153, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 147, "status": "infeasible"}
+{"cpu": 0.0, "e": 159, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0058", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 153, "status": "infeasible"}
+{"cpu": 0.003, "e": 165, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 159, "status": "infeasible"}
+{"cpu": 0.168, "e": 171, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 165, "status": "infeasible"}
+{"cpu": 0.003, "e": 177, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 171, "status": "infeasible"}
+{"cpu": 0.0, "e": 183, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0058", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 177, "status": "infeasible"}
+{"cpu": 0.207, "e": 189, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 183, "status": "infeasible"}
+{"cpu": 0.61, "e": 195, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 189, "status": "unknown"}
+{"e": 201, "h_orig": 5, "id": "practice_0058", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 195, "status": "ineligible"}
+{"cpu": 0.082, "e": 207, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 201, "status": "infeasible"}
+{"cpu": 0.001, "e": 213, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0058", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 207, "status": "infeasible"}
+{"cpu": 0.059, "e": 219, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 213, "status": "infeasible"}
+{"cpu": 0.043, "e": 225, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 219, "status": "infeasible"}
+{"cpu": 0.598, "e": 231, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 25, "s": 225, "status": "unknown"}
+{"cpu": 0.019, "e": 237, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 231, "status": "infeasible"}
+{"cpu": 0.009, "e": 243, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0058", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 237, "status": "infeasible"}
+{"e": 21, "h_orig": 0, "id": "practice_0135", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"cpu": 0.001, "e": 27, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 21, "status": "infeasible"}
+{"cpu": 0.001, "e": 33, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 27, "status": "infeasible"}
+{"cpu": 0.0, "e": 39, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 33, "status": "infeasible"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.0, "e": 57, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 51, "status": "infeasible"}
+{"cpu": 0.002, "e": 63, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 57, "status": "infeasible"}
+{"cpu": 0.106, "e": 69, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 63, "status": "infeasible"}
+{"cpu": 0.0, "e": 75, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 69, "status": "infeasible"}
+{"cpu": 0.15, "e": 81, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 75, "status": "infeasible"}
+{"cpu": 0.119, "e": 87, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 81, "status": "infeasible"}
+{"e": 93, "h_orig": 0, "id": "practice_0135", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 87, "status": "ineligible"}
+{"cpu": 0.174, "e": 99, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 93, "status": "infeasible"}
+{"cpu": 0.61, "e": 105, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 99, "status": "unknown"}
+{"cpu": 0.0, "e": 111, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 105, "status": "infeasible"}
+{"cpu": 0.003, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.136, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.0, "e": 129, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 123, "status": "infeasible"}
+{"cpu": 0.0, "e": 135, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 129, "status": "infeasible"}
+{"cpu": 0.148, "e": 141, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 135, "status": "infeasible"}
+{"cpu": 0.002, "e": 147, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 141, "status": "infeasible"}
+{"cpu": 0.125, "e": 153, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 147, "status": "infeasible"}
+{"cpu": 0.605, "e": 159, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 8, "s": 153, "status": "unknown"}
+{"cpu": 0.002, "e": 165, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 159, "status": "infeasible"}
+{"cpu": 0.002, "e": 171, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 165, "status": "infeasible"}
+{"cpu": 0.61, "e": 177, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 8, "s": 171, "status": "unknown"}
+{"e": 183, "h_orig": 0, "id": "practice_0135", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 177, "status": "ineligible"}
+{"cpu": 0.0, "e": 189, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 183, "status": "infeasible"}
+{"cpu": 0.15, "e": 195, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 189, "status": "infeasible"}
+{"cpu": 0.003, "e": 201, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 195, "status": "infeasible"}
+{"cpu": 0.0, "e": 207, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 201, "status": "infeasible"}
+{"cpu": 0.175, "e": 213, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 207, "status": "infeasible"}
+{"cpu": 0.003, "e": 219, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 213, "status": "infeasible"}
+{"cpu": 0.003, "e": 225, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 219, "status": "infeasible"}
+{"cpu": 0.003, "e": 231, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 225, "status": "infeasible"}
+{"cpu": 0.167, "e": 237, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 231, "status": "infeasible"}
+{"cpu": 0.0, "e": 243, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 237, "status": "infeasible"}
+{"cpu": 0.178, "e": 249, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 243, "status": "infeasible"}
+{"cpu": 0.608, "e": 255, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 249, "status": "unknown"}
+{"cpu": 0.002, "e": 261, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 255, "status": "infeasible"}
+{"cpu": 0.081, "e": 267, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 261, "status": "infeasible"}
+{"cpu": 0.001, "e": 273, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0135", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 267, "status": "infeasible"}
+{"cpu": 0.0, "e": 279, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0135", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 273, "status": "infeasible"}
+{"e": 285, "h_orig": 5, "id": "practice_0135", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 279, "status": "ineligible"}
+{"cpu": 0.031, "e": 291, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 285, "status": "infeasible"}
+{"cpu": 0.598, "e": 297, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 37, "s": 291, "status": "unknown"}
+{"cpu": 0.599, "e": 303, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 56, "s": 297, "status": "unknown"}
+{"cpu": 0.599, "e": 309, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0135", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 77, "s": 303, "status": "unknown"}
+{"e": 21, "h_orig": 0, "id": "practice_0023", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"e": 27, "h_orig": 0, "id": "practice_0023", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 21, "status": "ineligible"}
+{"cpu": 0.039, "e": 33, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0023", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"e": 45, "h_orig": 0, "id": "practice_0023", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 39, "status": "ineligible"}
+{"cpu": 0.002, "e": 51, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0023", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 45, "status": "infeasible"}
+{"cpu": 0.002, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0023", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"e": 63, "h_orig": 0, "id": "practice_0023", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 57, "status": "ineligible"}
+{"cpu": 0.003, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0023", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.002, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0023", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.0, "e": 81, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0023", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 75, "status": "infeasible"}
+{"cpu": 0.173, "e": 87, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 81, "status": "infeasible"}
+{"cpu": 0.0, "e": 93, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0023", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 87, "status": "infeasible"}
+{"cpu": 0.178, "e": 99, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 93, "status": "infeasible"}
+{"cpu": 0.0, "e": 105, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0023", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 99, "status": "infeasible"}
+{"cpu": 0.0, "e": 111, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0023", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 105, "status": "infeasible"}
+{"cpu": 0.164, "e": 117, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 111, "status": "infeasible"}
+{"cpu": 0.0, "e": 123, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0023", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 117, "status": "infeasible"}
+{"cpu": 0.007, "e": 129, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0023", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 123, "status": "infeasible"}
+{"cpu": 0.132, "e": 135, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 129, "status": "infeasible"}
+{"cpu": 0.002, "e": 141, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0023", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 135, "status": "infeasible"}
+{"cpu": 0.001, "e": 147, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0023", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 141, "status": "infeasible"}
+{"cpu": 0.074, "e": 153, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 147, "status": "infeasible"}
+{"cpu": 0.047, "e": 159, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 153, "status": "infeasible"}
+{"cpu": 0.026, "e": 165, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 159, "status": "infeasible"}
+{"cpu": 0.597, "e": 171, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0023", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 73, "s": 165, "status": "unknown"}
+{"e": 21, "h_orig": 0, "id": "practice_0127", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"e": 27, "h_orig": 0, "id": "practice_0127", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 21, "status": "ineligible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0127", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0127", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.001, "e": 45, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0127", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0127", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.002, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0127", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.116, "e": 63, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 57, "status": "infeasible"}
+{"cpu": 0.0, "e": 69, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0127", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 63, "status": "infeasible"}
+{"cpu": 0.002, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0127", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.0, "e": 81, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0127", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 75, "status": "infeasible"}
+{"cpu": 0.0, "e": 87, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0127", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 81, "status": "infeasible"}
+{"cpu": 0.0, "e": 93, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0127", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 87, "status": "infeasible"}
+{"cpu": 0.0, "e": 99, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0127", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 93, "status": "infeasible"}
+{"cpu": 0.0, "e": 105, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0127", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 99, "status": "infeasible"}
+{"cpu": 0.608, "e": 111, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 8, "s": 105, "status": "unknown"}
+{"cpu": 0.002, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0127", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.606, "e": 123, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 9, "s": 117, "status": "unknown"}
+{"cpu": 0.096, "e": 129, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 123, "status": "infeasible"}
+{"cpu": 0.002, "e": 135, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0127", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 129, "status": "infeasible"}
+{"cpu": 0.074, "e": 141, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 135, "status": "infeasible"}
+{"cpu": 0.09, "e": 147, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 141, "status": "infeasible"}
+{"cpu": 0.05, "e": 153, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 147, "status": "infeasible"}
+{"cpu": 0.044, "e": 159, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 153, "status": "infeasible"}
+{"cpu": 0.026, "e": 165, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 159, "status": "infeasible"}
+{"cpu": 0.6, "e": 171, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 35, "s": 165, "status": "unknown"}
+{"cpu": 0.601, "e": 177, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0127", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 70, "s": 171, "status": "unknown"}
+{"cpu": 0.0, "e": 21, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0075", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 15, "status": "infeasible"}
+{"cpu": 0.001, "e": 27, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 21, "status": "infeasible"}
+{"e": 33, "h_orig": 0, "id": "practice_0075", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 27, "status": "ineligible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.048, "e": 45, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0075", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.0, "e": 57, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0075", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 51, "status": "infeasible"}
+{"cpu": 0.002, "e": 63, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 57, "status": "infeasible"}
+{"cpu": 0.002, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.0, "e": 75, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0075", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 69, "status": "infeasible"}
+{"cpu": 0.174, "e": 81, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 75, "status": "infeasible"}
+{"cpu": 0.003, "e": 87, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 81, "status": "infeasible"}
+{"cpu": 0.002, "e": 93, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 87, "status": "infeasible"}
+{"cpu": 0.0, "e": 99, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0075", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 93, "status": "infeasible"}
+{"cpu": 0.002, "e": 105, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 99, "status": "infeasible"}
+{"cpu": 0.17, "e": 111, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 105, "status": "infeasible"}
+{"cpu": 0.002, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.111, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.111, "e": 129, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 123, "status": "infeasible"}
+{"cpu": 0.002, "e": 135, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 129, "status": "infeasible"}
+{"cpu": 0.064, "e": 141, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 135, "status": "infeasible"}
+{"cpu": 0.055, "e": 147, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 141, "status": "infeasible"}
+{"cpu": 0.001, "e": 153, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 147, "status": "infeasible"}
+{"cpu": 0.029, "e": 159, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 153, "status": "infeasible"}
+{"cpu": 0.6, "e": 165, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0075", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 44, "s": 159, "status": "unknown"}
+{"cpu": 0.001, "e": 171, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0075", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 165, "status": "infeasible"}
+{"e": 177, "h_orig": 5, "id": "practice_0075", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 171, "status": "ineligible"}
+{"cpu": 0.226, "e": 183, "exhausted": 3, "h_orig": 4, "helper_lb": 4, "id": "practice_0075", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 119, "s": 177, "status": "infeasible"}
+{"e": 21, "h_orig": 0, "id": "practice_0012", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.001, "e": 33, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 27, "status": "infeasible"}
+{"cpu": 0.0, "e": 39, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 33, "status": "infeasible"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.069, "e": 51, "exhausted": 1, "h_orig": 3, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 45, "status": "feasible", "witness": [[8, "+", 1, 7], [34064013816, "+", 5051368, 34058962448], [358504878624, "*", 98022, 3657392], [392568892440, "+", 34064013816, 358504878624], [49071111555, "/", 392568892440, 8]]}
+{"cpu": 0.002, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.002, "e": 63, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 57, "status": "infeasible"}
+{"cpu": 0.002, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.003, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.153, "e": 81, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0012", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 75, "status": "infeasible"}
+{"cpu": 0.0, "e": 87, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 81, "status": "infeasible"}
+{"cpu": 0.003, "e": 93, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 87, "status": "infeasible"}
+{"cpu": 0.0, "e": 99, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 93, "status": "infeasible"}
+{"cpu": 0.0, "e": 105, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 99, "status": "infeasible"}
+{"cpu": 0.003, "e": 111, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 105, "status": "infeasible"}
+{"cpu": 0.003, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.0, "e": 123, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 117, "status": "infeasible"}
+{"cpu": 0.0, "e": 129, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 123, "status": "infeasible"}
+{"cpu": 0.6, "e": 135, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0012", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 6, "s": 129, "status": "unknown"}
+{"cpu": 0.003, "e": 141, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 135, "status": "infeasible"}
+{"cpu": 0.008, "e": 147, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 141, "status": "infeasible"}
+{"cpu": 0.601, "e": 153, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0012", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 6, "s": 147, "status": "unknown"}
+{"cpu": 0.0, "e": 159, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0012", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 153, "status": "infeasible"}
+{"cpu": 0.191, "e": 165, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0012", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 159, "status": "infeasible"}
+{"cpu": 0.608, "e": 171, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0012", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 165, "status": "unknown"}
+{"cpu": 0.002, "e": 177, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 171, "status": "infeasible"}
+{"cpu": 0.002, "e": 183, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 177, "status": "infeasible"}
+{"cpu": 0.002, "e": 189, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 183, "status": "infeasible"}
+{"cpu": 0.001, "e": 195, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 189, "status": "infeasible"}
+{"cpu": 0.077, "e": 201, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0012", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 195, "status": "infeasible"}
+{"e": 207, "h_orig": 5, "id": "practice_0012", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 201, "status": "ineligible"}
+{"cpu": 0.001, "e": 213, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0012", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 207, "status": "infeasible"}
+{"cpu": 0.033, "e": 219, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0012", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 213, "status": "infeasible"}
+{"e": 225, "h_orig": 5, "id": "practice_0012", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 219, "status": "ineligible"}
+{"e": 231, "h_orig": 5, "id": "practice_0012", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 225, "status": "ineligible"}
+{"cpu": 0.0, "e": 21, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0060", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 15, "status": "infeasible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0060", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"e": 33, "h_orig": 0, "id": "practice_0060", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 27, "status": "ineligible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.001, "e": 45, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 39, "status": "infeasible"}
+{"cpu": 0.092, "e": 51, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 45, "status": "infeasible"}
+{"cpu": 0.002, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0060", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.132, "e": 69, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 63, "status": "infeasible"}
+{"cpu": 0.158, "e": 75, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 69, "status": "infeasible"}
+{"cpu": 0.168, "e": 81, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 75, "status": "infeasible"}
+{"cpu": 0.0, "e": 87, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0060", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 81, "status": "infeasible"}
+{"cpu": 0.175, "e": 93, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 87, "status": "infeasible"}
+{"cpu": 0.003, "e": 99, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 93, "status": "infeasible"}
+{"cpu": 0.0, "e": 105, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0060", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 99, "status": "infeasible"}
+{"cpu": 0.0, "e": 111, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0060", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 105, "status": "infeasible"}
+{"cpu": 0.195, "e": 117, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 111, "status": "infeasible"}
+{"cpu": 0.601, "e": 123, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 6, "s": 117, "status": "unknown"}
+{"e": 129, "h_orig": 0, "id": "practice_0060", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 123, "status": "ineligible"}
+{"cpu": 0.0, "e": 135, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0060", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 129, "status": "infeasible"}
+{"cpu": 0.609, "e": 141, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 135, "status": "unknown"}
+{"cpu": 0.0, "e": 147, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0060", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 141, "status": "infeasible"}
+{"cpu": 0.141, "e": 153, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 147, "status": "infeasible"}
+{"cpu": 0.002, "e": 159, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 153, "status": "infeasible"}
+{"cpu": 0.094, "e": 165, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 159, "status": "infeasible"}
+{"cpu": 0.001, "e": 171, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 165, "status": "infeasible"}
+{"cpu": 0.001, "e": 177, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 171, "status": "infeasible"}
+{"cpu": 0.001, "e": 183, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 177, "status": "infeasible"}
+{"cpu": 0.002, "e": 189, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 183, "status": "infeasible"}
+{"cpu": 0.603, "e": 195, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 11, "s": 189, "status": "unknown"}
+{"cpu": 0.06, "e": 201, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 195, "status": "infeasible"}
+{"cpu": 0.047, "e": 207, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 201, "status": "infeasible"}
+{"cpu": 0.032, "e": 213, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 207, "status": "infeasible"}
+{"cpu": 0.001, "e": 219, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 213, "status": "infeasible"}
+{"cpu": 0.001, "e": 225, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0060", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 219, "status": "infeasible"}
+{"cpu": 0.014, "e": 231, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 225, "status": "infeasible"}
+{"cpu": 0.601, "e": 237, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0060", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 128, "s": 231, "status": "unknown"}
+{"cpu": 0.013, "e": 21, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 15, "status": "infeasible"}
+{"cpu": 0.001, "e": 27, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 21, "status": "infeasible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0028", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.001, "e": 45, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 39, "status": "infeasible"}
+{"cpu": 0.002, "e": 51, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 45, "status": "infeasible"}
+{"cpu": 0.093, "e": 57, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0028", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.0, "e": 69, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0028", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 63, "status": "infeasible"}
+{"cpu": 0.0, "e": 75, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0028", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 69, "status": "infeasible"}
+{"cpu": 0.0, "e": 81, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0028", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 75, "status": "infeasible"}
+{"cpu": 0.003, "e": 87, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 81, "status": "infeasible"}
+{"cpu": 0.601, "e": 93, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 87, "status": "unknown"}
+{"cpu": 0.002, "e": 99, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 93, "status": "infeasible"}
+{"cpu": 0.009, "e": 105, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 99, "status": "infeasible"}
+{"cpu": 0.003, "e": 111, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 105, "status": "infeasible"}
+{"cpu": 0.0, "e": 117, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0028", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 111, "status": "infeasible"}
+{"cpu": 0.144, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.003, "e": 129, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 123, "status": "infeasible"}
+{"cpu": 0.002, "e": 135, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 129, "status": "infeasible"}
+{"cpu": 0.165, "e": 141, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 135, "status": "infeasible"}
+{"cpu": 0.598, "e": 147, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 6, "s": 141, "status": "unknown"}
+{"cpu": 0.003, "e": 153, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 147, "status": "infeasible"}
+{"cpu": 0.0, "e": 159, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0028", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 153, "status": "infeasible"}
+{"e": 165, "h_orig": 0, "id": "practice_0028", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 159, "status": "ineligible"}
+{"cpu": 0.003, "e": 171, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 165, "status": "infeasible"}
+{"cpu": 0.002, "e": 177, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 171, "status": "infeasible"}
+{"cpu": 0.594, "e": 183, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 9, "s": 177, "status": "unknown"}
+{"cpu": 0.596, "e": 189, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 13, "s": 183, "status": "unknown"}
+{"cpu": 0.044, "e": 195, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 189, "status": "infeasible"}
+{"cpu": 0.001, "e": 201, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0028", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 195, "status": "infeasible"}
+{"cpu": 0.016, "e": 207, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0028", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 201, "status": "infeasible"}
+{"e": 213, "h_orig": 5, "id": "practice_0028", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 207, "status": "ineligible"}
+{"cpu": 0.0, "e": 21, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0180", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 15, "status": "infeasible"}
+{"e": 27, "h_orig": 0, "id": "practice_0180", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 21, "status": "ineligible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0180", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0180", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0180", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.002, "e": 51, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0180", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 45, "status": "infeasible"}
+{"cpu": 0.001, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0180", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.09, "e": 63, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0180", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 57, "status": "infeasible"}
+{"cpu": 0.0, "e": 69, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0180", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 63, "status": "infeasible"}
+{"cpu": 0.003, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0180", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.0, "e": 81, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0180", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 75, "status": "infeasible"}
+{"cpu": 0.6, "e": 87, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0180", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 81, "status": "unknown"}
+{"cpu": 0.002, "e": 93, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0180", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 87, "status": "infeasible"}
+{"cpu": 0.0, "e": 99, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0180", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 93, "status": "infeasible"}
+{"cpu": 0.002, "e": 105, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0180", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 99, "status": "infeasible"}
+{"cpu": 0.0, "e": 111, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0180", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 105, "status": "infeasible"}
+{"cpu": 0.093, "e": 117, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0180", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 111, "status": "infeasible"}
+{"cpu": 0.601, "e": 123, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0180", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 12, "s": 117, "status": "unknown"}
+{"cpu": 0.6, "e": 129, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0180", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 16, "s": 123, "status": "unknown"}
+{"cpu": 0.601, "e": 135, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0180", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 22, "s": 129, "status": "unknown"}
+{"e": 141, "h_orig": 5, "id": "practice_0180", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 135, "status": "ineligible"}
+{"e": 147, "h_orig": 5, "id": "practice_0180", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 141, "status": "ineligible"}
+{"e": 21, "h_orig": 0, "id": "practice_0048", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0048", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0048", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"e": 39, "h_orig": 0, "id": "practice_0048", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 33, "status": "ineligible"}
+{"cpu": 0.002, "e": 45, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0048", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 39, "status": "infeasible"}
+{"cpu": 0.002, "e": 51, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0048", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 45, "status": "infeasible"}
+{"cpu": 0.0, "e": 57, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0048", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0048", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.002, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0048", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.063, "e": 75, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0048", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 69, "status": "infeasible"}
+{"cpu": 0.0, "e": 81, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0048", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 75, "status": "infeasible"}
+{"cpu": 0.051, "e": 87, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0048", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 81, "status": "infeasible"}
+{"cpu": 0.037, "e": 93, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0048", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 87, "status": "infeasible"}
+{"cpu": 0.032, "e": 99, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0048", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 93, "status": "infeasible"}
+{"cpu": 0.021, "e": 105, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0048", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 99, "status": "infeasible"}
+{"cpu": 0.01, "e": 111, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0048", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 105, "status": "infeasible"}
+{"cpu": 0.414, "e": 117, "exhausted": 3, "h_orig": 4, "helper_lb": 4, "id": "practice_0048", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 159, "s": 111, "status": "infeasible"}
+{"cpu": 0.001, "e": 21, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0007", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 15, "status": "infeasible"}
+{"e": 27, "h_orig": 0, "id": "practice_0007", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 21, "status": "ineligible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0007", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0007", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.001, "e": 45, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0007", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0007", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.0, "e": 57, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0007", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0007", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.06, "e": 69, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0007", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 4, "s": 63, "status": "feasible", "witness": [[1336880, "-", 1343160, 6280], [2680040, "+", 1336880, 1343160], [26598, "-", 26784, 186], [63291, "+", 26598, 36693], [458091, "+", 63291, 394800]]}
+{"cpu": 0.017, "e": 75, "exhausted": 1, "h_orig": 3, "helper_lb": 2, "id": "practice_0007", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 69, "status": "feasible", "witness": [[21105, "-", 36693, 15588], [21089, "-", 21105, 16], [70436, "+", 320, 70116], [13101096, "*", 186, 70436], [545879, "/", 13101096, 24]]}
+{"cpu": 0.602, "e": 81, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0007", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 38, "s": 75, "status": "unknown"}
+{"cpu": 0.598, "e": 87, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0007", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 54, "s": 81, "status": "unknown"}
+{"cpu": 0.487, "e": 93, "exhausted": 3, "h_orig": 4, "helper_lb": 4, "id": "practice_0007", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 150, "s": 87, "status": "infeasible"}
+{"e": 21, "h_orig": 0, "id": "practice_0094", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0094", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0094", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"cpu": 0.0, "e": 39, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0094", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 33, "status": "infeasible"}
+{"cpu": 0.061, "e": 45, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 39, "status": "infeasible"}
+{"cpu": 0.06, "e": 51, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 45, "status": "infeasible"}
+{"e": 57, "h_orig": 0, "id": "practice_0094", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 51, "status": "ineligible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0094", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.003, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0094", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"e": 75, "h_orig": 0, "id": "practice_0094", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 69, "status": "ineligible"}
+{"cpu": 0.002, "e": 81, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0094", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 75, "status": "infeasible"}
+{"cpu": 0.109, "e": 87, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 81, "status": "infeasible"}
+{"cpu": 0.61, "e": 93, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 8, "s": 87, "status": "unknown"}
+{"cpu": 0.084, "e": 99, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 93, "status": "infeasible"}
+{"cpu": 0.083, "e": 105, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 99, "status": "infeasible"}
+{"cpu": 0.6, "e": 111, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 15, "s": 105, "status": "unknown"}
+{"cpu": 0.601, "e": 117, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 27, "s": 111, "status": "unknown"}
+{"cpu": 0.603, "e": 123, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0094", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 57, "s": 117, "status": "unknown"}
+{"e": 129, "h_orig": 5, "id": "practice_0094", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 123, "status": "ineligible"}
+{"e": 21, "h_orig": 0, "id": "practice_0155", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"e": 27, "h_orig": 0, "id": "practice_0155", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 21, "status": "ineligible"}
+{"cpu": 0.0, "e": 33, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0155", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 27, "status": "infeasible"}
+{"cpu": 0.0, "e": 39, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0155", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 33, "status": "infeasible"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0155", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.058, "e": 51, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0155", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 45, "status": "infeasible"}
+{"cpu": 0.0, "e": 57, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0155", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0155", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.002, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0155", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.002, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0155", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.0, "e": 81, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0155", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 75, "status": "infeasible"}
+{"cpu": 0.107, "e": 87, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0155", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 81, "status": "infeasible"}
+{"cpu": 0.097, "e": 93, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0155", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 87, "status": "infeasible"}
+{"cpu": 0.002, "e": 99, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0155", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 93, "status": "infeasible"}
+{"cpu": 0.007, "e": 105, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0155", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 99, "status": "infeasible"}
+{"cpu": 0.079, "e": 111, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0155", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 105, "status": "infeasible"}
+{"cpu": 0.001, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0155", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.603, "e": 123, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0155", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 14, "s": 117, "status": "unknown"}
+{"cpu": 0.039, "e": 129, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0155", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 123, "status": "infeasible"}
+{"cpu": 0.023, "e": 135, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0155", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 129, "status": "infeasible"}
+{"cpu": 0.0, "e": 141, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0155", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 135, "status": "infeasible"}
+{"e": 21, "h_orig": 0, "id": "practice_0059", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 15, "status": "ineligible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0059", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"e": 33, "h_orig": 0, "id": "practice_0059", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 27, "status": "ineligible"}
+{"cpu": 0.0, "e": 39, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0059", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 33, "status": "infeasible"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0059", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0059", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.0, "e": 57, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0059", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 51, "status": "infeasible"}
+{"cpu": 0.001, "e": 63, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0059", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 57, "status": "infeasible"}
+{"cpu": 0.084, "e": 69, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 63, "status": "infeasible"}
+{"cpu": 0.002, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0059", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.09, "e": 81, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 75, "status": "infeasible"}
+{"cpu": 0.075, "e": 87, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 81, "status": "infeasible"}
+{"cpu": 0.079, "e": 93, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 87, "status": "infeasible"}
+{"cpu": 0.062, "e": 99, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 93, "status": "infeasible"}
+{"cpu": 0.0, "e": 105, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0059", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 99, "status": "infeasible"}
+{"cpu": 0.608, "e": 111, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 21, "s": 105, "status": "unknown"}
+{"cpu": 0.031, "e": 117, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 111, "status": "infeasible"}
+{"cpu": 0.016, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.602, "e": 129, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0059", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 86, "s": 123, "status": "unknown"}
+{"e": 135, "h_orig": 5, "id": "practice_0059", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 129, "status": "ineligible"}
+{"cpu": 0.013, "e": 21, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0120", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 15, "status": "infeasible"}
+{"e": 27, "h_orig": 0, "id": "practice_0120", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 21, "status": "ineligible"}
+{"e": 33, "h_orig": 0, "id": "practice_0120", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 27, "status": "ineligible"}
+{"cpu": 0.601, "e": 39, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0120", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 13, "s": 33, "status": "unknown"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0120", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0120", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.002, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0120", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0120", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.0, "e": 69, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0120", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 63, "status": "infeasible"}
+{"cpu": 0.602, "e": 75, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0120", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 10, "s": 69, "status": "unknown"}
+{"cpu": 0.085, "e": 81, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0120", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 75, "status": "infeasible"}
+{"cpu": 0.002, "e": 87, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0120", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 81, "status": "infeasible"}
+{"cpu": 0.001, "e": 93, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0120", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 87, "status": "infeasible"}
+{"cpu": 0.6, "e": 99, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0120", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 13, "s": 93, "status": "unknown"}
+{"cpu": 0.001, "e": 105, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0120", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 99, "status": "infeasible"}
+{"cpu": 0.061, "e": 111, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0120", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 105, "status": "infeasible"}
+{"cpu": 0.001, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0120", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.604, "e": 123, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0120", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 18, "s": 117, "status": "unknown"}
+{"cpu": 0.595, "e": 129, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0120", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 23, "s": 123, "status": "unknown"}
+{"cpu": 0.001, "e": 135, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0120", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 129, "status": "infeasible"}
+{"cpu": 0.001, "e": 141, "exhausted": 1, "h_orig": 3, "helper_lb": 2, "id": "practice_0120", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 135, "status": "feasible", "witness": [[16646, "*", 29, 574], [575, "+", 1, 574], [330625, "*", 575, 575], [13354423009, "*", 12679, 1053271], [13354423509, "+", 500, 13354423009]]}
+{"cpu": 0.0, "e": 21, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0111", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 15, "status": "infeasible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0111", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"e": 33, "h_orig": 0, "id": "practice_0111", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 27, "status": "ineligible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0111", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0111", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0111", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.002, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0111", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.13, "e": 63, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 57, "status": "infeasible"}
+{"cpu": 0.003, "e": 69, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0111", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 63, "status": "infeasible"}
+{"cpu": 0.002, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0111", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.003, "e": 81, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0111", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 75, "status": "infeasible"}
+{"cpu": 0.003, "e": 87, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0111", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 81, "status": "infeasible"}
+{"cpu": 0.0, "e": 93, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0111", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 87, "status": "infeasible"}
+{"cpu": 0.0, "e": 99, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0111", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 93, "status": "infeasible"}
+{"cpu": 0.002, "e": 105, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0111", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 99, "status": "infeasible"}
+{"cpu": 0.0, "e": 111, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0111", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 105, "status": "infeasible"}
+{"cpu": 0.114, "e": 117, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 111, "status": "infeasible"}
+{"cpu": 0.101, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.087, "e": 129, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 123, "status": "infeasible"}
+{"cpu": 0.083, "e": 135, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 129, "status": "infeasible"}
+{"cpu": 0.052, "e": 141, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 135, "status": "infeasible"}
+{"cpu": 0.035, "e": 147, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 141, "status": "infeasible"}
+{"e": 153, "h_orig": 5, "id": "practice_0111", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 147, "status": "ineligible"}
+{"cpu": 0.01, "e": 159, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 153, "status": "infeasible"}
+{"cpu": 0.009, "e": 165, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0111", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 159, "status": "infeasible"}
+{"cpu": 0.0, "e": 21, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 15, "status": "infeasible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0143", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.001, "e": 33, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.038, "e": 45, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0143", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.002, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.001, "e": 63, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 57, "status": "infeasible"}
+{"cpu": 0.0, "e": 69, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0143", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 63, "status": "infeasible"}
+{"cpu": 0.073, "e": 75, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 69, "status": "infeasible"}
+{"cpu": 0.002, "e": 81, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 75, "status": "infeasible"}
+{"cpu": 0.001, "e": 87, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 81, "status": "infeasible"}
+{"cpu": 0.001, "e": 93, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 87, "status": "infeasible"}
+{"cpu": 0.001, "e": 99, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 93, "status": "infeasible"}
+{"cpu": 0.079, "e": 105, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 99, "status": "infeasible"}
+{"cpu": 0.074, "e": 111, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 105, "status": "infeasible"}
+{"cpu": 0.064, "e": 117, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 111, "status": "infeasible"}
+{"cpu": 0.6, "e": 123, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 12, "s": 117, "status": "unknown"}
+{"cpu": 0.035, "e": 129, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 123, "status": "infeasible"}
+{"cpu": 0.017, "e": 135, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 129, "status": "infeasible"}
+{"cpu": 0.0, "e": 141, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0143", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 135, "status": "infeasible"}
+{"cpu": 0.004, "e": 147, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0143", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 141, "status": "infeasible"}
+{"cpu": 0.0, "e": 21, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 15, "status": "infeasible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0158", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.001, "e": 33, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.0, "e": 45, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0158", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 39, "status": "infeasible"}
+{"cpu": 0.606, "e": 51, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 15, "s": 45, "status": "unknown"}
+{"cpu": 0.001, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.001, "e": 63, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 57, "status": "infeasible"}
+{"cpu": 0.603, "e": 69, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 11, "s": 63, "status": "unknown"}
+{"cpu": 0.06, "e": 75, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 69, "status": "infeasible"}
+{"cpu": 0.073, "e": 81, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 75, "status": "infeasible"}
+{"cpu": 0.002, "e": 87, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 81, "status": "infeasible"}
+{"cpu": 0.0, "e": 93, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0158", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 87, "status": "infeasible"}
+{"cpu": 0.607, "e": 99, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 8, "s": 93, "status": "unknown"}
+{"cpu": 0.141, "e": 105, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 99, "status": "infeasible"}
+{"e": 111, "h_orig": 0, "id": "practice_0158", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 105, "status": "ineligible"}
+{"cpu": 0.002, "e": 117, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 111, "status": "infeasible"}
+{"cpu": 0.002, "e": 123, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 117, "status": "infeasible"}
+{"cpu": 0.117, "e": 129, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 123, "status": "infeasible"}
+{"cpu": 0.152, "e": 135, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 129, "status": "infeasible"}
+{"cpu": 0.601, "e": 141, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 135, "status": "unknown"}
+{"cpu": 0.602, "e": 147, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 7, "s": 141, "status": "unknown"}
+{"cpu": 0.002, "e": 153, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 147, "status": "infeasible"}
+{"cpu": 0.137, "e": 159, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 153, "status": "infeasible"}
+{"cpu": 0.0, "e": 165, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0158", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 159, "status": "infeasible"}
+{"cpu": 0.0, "e": 171, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0158", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 165, "status": "infeasible"}
+{"cpu": 0.002, "e": 177, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 171, "status": "infeasible"}
+{"cpu": 0.002, "e": 183, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0158", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 177, "status": "infeasible"}
+{"e": 189, "h_orig": 5, "id": "practice_0158", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 183, "status": "ineligible"}
+{"cpu": 0.058, "e": 195, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 189, "status": "infeasible"}
+{"cpu": 0.045, "e": 201, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 195, "status": "infeasible"}
+{"cpu": 0.602, "e": 207, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 22, "s": 201, "status": "unknown"}
+{"e": 213, "h_orig": 5, "id": "practice_0158", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 207, "status": "ineligible"}
+{"cpu": 0.006, "e": 219, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0158", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 213, "status": "infeasible"}
+{"cpu": 0.0, "e": 21, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0091", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 15, "status": "infeasible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0091", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.001, "e": 33, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0091", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 27, "status": "infeasible"}
+{"cpu": 0.0, "e": 39, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0091", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 33, "status": "infeasible"}
+{"cpu": 0.041, "e": 45, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 39, "status": "infeasible"}
+{"cpu": 0.001, "e": 51, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0091", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 45, "status": "infeasible"}
+{"cpu": 0.06, "e": 57, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 51, "status": "infeasible"}
+{"cpu": 0.0, "e": 63, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0091", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 57, "status": "infeasible"}
+{"cpu": 0.602, "e": 69, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 9, "s": 63, "status": "unknown"}
+{"cpu": 0.002, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0091", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.002, "e": 81, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0091", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 75, "status": "infeasible"}
+{"cpu": 0.133, "e": 87, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 81, "status": "infeasible"}
+{"cpu": 0.122, "e": 93, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 87, "status": "infeasible"}
+{"cpu": 0.113, "e": 99, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 93, "status": "infeasible"}
+{"cpu": 0.091, "e": 105, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 99, "status": "infeasible"}
+{"cpu": 0.08, "e": 111, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 105, "status": "infeasible"}
+{"e": 117, "h_orig": 0, "id": "practice_0091", "kind": "scan3", "n_demands": 6, "n_writes": 6, "s": 111, "status": "ineligible"}
+{"cpu": 0.002, "e": 123, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0091", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 117, "status": "infeasible"}
+{"cpu": 0.0, "e": 129, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0091", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 123, "status": "infeasible"}
+{"cpu": 0.002, "e": 135, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0091", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 129, "status": "infeasible"}
+{"cpu": 0.112, "e": 141, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 135, "status": "infeasible"}
+{"cpu": 0.0, "e": 147, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0091", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 141, "status": "infeasible"}
+{"cpu": 0.002, "e": 153, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0091", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 147, "status": "infeasible"}
+{"cpu": 0.609, "e": 159, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 9, "s": 153, "status": "unknown"}
+{"cpu": 0.077, "e": 165, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 159, "status": "infeasible"}
+{"cpu": 0.0, "e": 171, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0091", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 165, "status": "infeasible"}
+{"cpu": 0.065, "e": 177, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 171, "status": "infeasible"}
+{"cpu": 0.041, "e": 183, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 177, "status": "infeasible"}
+{"cpu": 0.028, "e": 189, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 183, "status": "infeasible"}
+{"e": 195, "h_orig": 5, "id": "practice_0091", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 189, "status": "ineligible"}
+{"cpu": 0.596, "e": 201, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0091", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 105, "s": 195, "status": "unknown"}
+{"cpu": 0.0, "e": 21, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0106", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 15, "status": "infeasible"}
+{"cpu": 0.0, "e": 27, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0106", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 21, "status": "infeasible"}
+{"cpu": 0.001, "e": 33, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0106", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 27, "status": "infeasible"}
+{"cpu": 0.001, "e": 39, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0106", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 33, "status": "infeasible"}
+{"cpu": 0.054, "e": 45, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 39, "status": "infeasible"}
+{"cpu": 0.0, "e": 51, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0106", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 45, "status": "infeasible"}
+{"cpu": 0.001, "e": 57, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0106", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 51, "status": "infeasible"}
+{"cpu": 0.053, "e": 63, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 57, "status": "infeasible"}
+{"cpu": 0.048, "e": 69, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 63, "status": "infeasible"}
+{"cpu": 0.001, "e": 75, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0106", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 69, "status": "infeasible"}
+{"cpu": 0.001, "e": 81, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0106", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 75, "status": "infeasible"}
+{"cpu": 0.0, "e": 87, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0106", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 81, "status": "infeasible"}
+{"cpu": 0.0, "e": 93, "exhausted": 0, "h_orig": 1, "helper_lb": 1, "id": "practice_0106", "kind": "scan3", "n_demands": 5, "n_writes": 6, "nodes": 0, "s": 87, "status": "infeasible"}
+{"cpu": 0.001, "e": 99, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0106", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 93, "status": "infeasible"}
+{"cpu": 0.061, "e": 105, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 99, "status": "infeasible"}
+{"cpu": 0.001, "e": 111, "exhausted": 1, "h_orig": 2, "helper_lb": 2, "id": "practice_0106", "kind": "scan3", "n_demands": 4, "n_writes": 6, "nodes": 1, "s": 105, "status": "infeasible"}
+{"cpu": 0.06, "e": 117, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 111, "status": "infeasible"}
+{"cpu": 0.054, "e": 123, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 117, "status": "infeasible"}
+{"cpu": 0.042, "e": 129, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 123, "status": "infeasible"}
+{"cpu": 0.027, "e": 135, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 129, "status": "infeasible"}
+{"e": 141, "h_orig": 5, "id": "practice_0106", "kind": "scan3", "n_demands": 1, "n_writes": 6, "s": 135, "status": "ineligible"}
+{"cpu": 0.601, "e": 147, "exhausted": 2, "h_orig": 4, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 2, "n_writes": 6, "nodes": 48, "s": 141, "status": "unknown"}
+{"cpu": 0.007, "e": 153, "exhausted": 2, "h_orig": 3, "helper_lb": 3, "id": "practice_0106", "kind": "scan3", "n_demands": 3, "n_writes": 6, "nodes": 2, "s": 147, "status": "infeasible"}

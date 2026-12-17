@@ -1,0 +1,8 @@
+{"cur_len": 93, "decision": "feasible", "e": 69, "id": "practice_0007", "new_len": 92, "refreshed": [63, 69], "s": 63, "status": "accepted"}
+{"cur_len": 92, "decision": "feasible", "e": 75, "id": "practice_0007", "new_len": 91, "refreshed": [68, 74], "s": 69, "status": "accepted"}
+{"cur_len": 234, "decision": "feasible", "e": 51, "id": "practice_0012", "new_len": 233, "refreshed": [45, 51], "s": 45, "status": "accepted"}
+{"cur_len": 233, "e": 54, "id": "practice_0012", "s": 48, "status": "skipped_overlap"}
+{"cur_len": 117, "decision": "feasible", "e": 90, "id": "practice_0048", "new_len": 116, "refreshed": [84, 90], "s": 84, "status": "accepted"}
+{"cur_len": 203, "decision": "feasible", "e": 36, "id": "practice_0091", "new_len": 202, "refreshed": [30, 36], "s": 30, "status": "accepted"}
+{"cur_len": 155, "decision": "feasible", "e": 48, "id": "practice_0106", "new_len": 154, "refreshed": [42, 48], "s": 42, "status": "accepted"}
+{"cur_len": 144, "decision": "feasible", "e": 141, "id": "practice_0120", "new_len": 143, "refreshed": [135, 141], "s": 135, "status": "accepted"}

@@ -1,0 +1,25 @@
+{"cpu": 0.07642741100000001, "ids": ["practice_0038"], "mode": "rebuild", "t": "2026-12-17T22:45:16"}
+{"cpu": 133.748680772, "ids": ["practice_0007", "practice_0023", "practice_0038", "practice_0048", "practice_0058", "practice_0060", "practice_0091", "practice_0106", "practice_0120", "practice_0135", "practice_0155", "practice_0180", "practice_0013", "practice_0041", "practice_0073", "practice_0113", "practice_0129", "practice_0185"], "mode": "rebuild", "t": "2026-12-17T22:47:37"}
+{"cpu": 156.337767462, "ids": ["practice_0012", "practice_0028", "practice_0046", "practice_0052", "practice_0059", "practice_0075", "practice_0094", "practice_0111", "practice_0127", "practice_0143", "practice_0158", "practice_0188", "practice_0025", "practice_0045", "practice_0093", "practice_0121", "practice_0149", "practice_0193"], "mode": "rebuild", "t": "2026-12-17T22:48:19"}
+{"cpu": 0.05365722099999999, "mode": "audit", "t": "2026-12-17T22:49:43"}
+{"cpu": 0.041223735, "mode": "windows", "t": "2026-12-17T22:49:54"}
+{"cpu": 0.709608667, "mode": "identity", "t": "2026-12-17T22:50:07"}
+{"cpu": 41.671305949, "mode": "enumerate", "t": "2026-12-17T22:51:04"}
+{"cpu": 66.948335623, "mode": "tref_frozen", "t": "2026-12-17T22:53:37"}
+{"cpu": 55.770812076, "mode": "tref_scan", "t": "2026-12-17T22:54:36"}
+{"cpu": 0.066456305, "mode": "phys", "t": "2026-12-17T22:54:52"}
+{"cpu": 20.514939714, "mode": "enumerate", "t": "2026-12-17T22:55:29"}
+{"cpu": 26.380111204, "mode": "enumerate", "t": "2026-12-17T22:58:52"}
+{"mode": "killed_run_enumerate_scan_diamond_slow", "cpu": 130.0, "note": "estimate: ran >120 s wall (single-thread) before kill; pool v2 first diamond impl O(|P|) too slow", "t": "2026-12-17T22:58:58"}
+{"cpu": 14.800942601, "mode": "export", "t": "2026-12-17T22:59:40"}
+{"cpu": 14.739642541, "mode": "export", "t": "2026-12-17T23:00:11"}
+{"cpu": 13.275050353, "mode": "enumerate", "t": "2026-12-17T23:00:45"}
+{"cpu": 0.137944336, "mode": "phys", "t": "2026-12-17T23:00:45"}
+{"cpu": 56.985092803, "mode": "tref_scan3", "t": "2026-12-17T23:02:38"}
+{"cpu": 121.64503788500001, "mode": "lns practice_0012 practice_0048", "t": "2026-12-17T23:02:57"}
+{"cpu": 26.808592492, "mode": "enumerate", "t": "2026-12-17T23:03:04"}
+{"cpu": 0.315228267, "mode": "seq", "t": "2026-12-17T23:03:25"}
+{"cpu": 181.47253387400002, "mode": "lns practice_0091 practice_0106", "t": "2026-12-17T23:03:57"}
+{"cpu": 0.211059797, "mode": "phys", "t": "2026-12-17T23:05:20"}
+{"cpu": 89.81947757, "mode": "lns practice_0007", "t": "2026-12-17T23:06:56"}
+{"cpu": 119.77523343, "mode": "lns practice_0120", "t": "2026-12-17T23:07:26"}
