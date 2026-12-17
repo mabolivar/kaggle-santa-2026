@@ -1,0 +1,473 @@
+{
+ "n_val": 12,
+ "totals": {
+  "anchor": 2179,
+  "bc": 2196,
+  "static": 2198,
+  "dagger": 2198
+ },
+ "pairs": {
+  "dagger_vs_static": {
+   "n": 12,
+   "W": 0,
+   "T": 12,
+   "L": 0,
+   "savings": 0.0,
+   "savings_drop_largest_win": 0.0,
+   "boot95": [
+    0.0,
+    0.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    0.0
+   ],
+   "largest_loss": [
+    "practice_0013",
+    0.0
+   ]
+  },
+  "dagger_vs_bc": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -2.0,
+   "savings_drop_largest_win": -4.0,
+   "boot95": [
+    -8.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0025",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "static_vs_bc": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -2.0,
+   "savings_drop_largest_win": -4.0,
+   "boot95": [
+    -8.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0025",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "dagger_vs_anchor": {
+   "n": 12,
+   "W": 1,
+   "T": 8,
+   "L": 3,
+   "savings": -19.0,
+   "savings_drop_largest_win": -20.0,
+   "boot95": [
+    -53.02499999999999,
+    1.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "static_vs_anchor": {
+   "n": 12,
+   "W": 1,
+   "T": 8,
+   "L": 3,
+   "savings": -19.0,
+   "savings_drop_largest_win": -20.0,
+   "boot95": [
+    -53.02499999999999,
+    1.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "bc_vs_anchor": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -17.0,
+   "savings_drop_largest_win": -18.0,
+   "boot95": [
+    -50.0,
+    2.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  }
+ },
+ "same_actions": {
+  "anchor": {
+   "practice_0013": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0025": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0041": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0045": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0073": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0093": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0113": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0121": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0129": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0149": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0185": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0193": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "bc": {
+   "practice_0013": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0025": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0041": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0045": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0073": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0093": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0113": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0121": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0129": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0149": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0185": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0193": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "static": {
+   "practice_0013": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "practice_0025": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0041": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0045": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "practice_0073": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0093": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0113": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0121": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0129": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "practice_0149": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0185": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0193": [
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "dagger": {
+   "practice_0013": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "practice_0025": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0041": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0045": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "practice_0073": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0093": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0113": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0121": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0129": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "practice_0149": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "practice_0185": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "practice_0193": [
+    0,
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "actions_identical_dagger_static": 12,
+ "actions_identical_dagger_bc": 4,
+ "actions_identical_static_bc": 4,
+ "anchor_actions_taken_nonzero": {
+  "bc": 3,
+  "static": 9,
+  "dagger": 9
+ },
+ "cpu": {
+  "anchor": {
+   "standalone_sum": 87.30109267400005,
+   "student_inference": 0
+  },
+  "bc": {
+   "standalone_sum": 89.34926717300006,
+   "student_inference": 0.03276636699995095
+  },
+  "static": {
+   "standalone_sum": 88.45235075900013,
+   "student_inference": 0.022972008000039068
+  },
+  "dagger": {
+   "standalone_sum": 88.45235075900013,
+   "student_inference": 0.01491619299999769
+  }
+ },
+ "anchor_vs_R1_control": {
+  "matched": [
+   "practice_0013",
+   "practice_0025",
+   "practice_0041",
+   "practice_0045",
+   "practice_0073",
+   "practice_0093",
+   "practice_0113",
+   "practice_0121",
+   "practice_0129",
+   "practice_0149",
+   "practice_0185",
+   "practice_0193"
+  ],
+  "mismatched": [],
+  "not_in_controls": []
+ }
+}

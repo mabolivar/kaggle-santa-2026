@@ -1,0 +1,17 @@
+{
+ "round": 1,
+ "beta": 0.5,
+ "puzzles": [
+  "practice_0023",
+  "practice_0127",
+  "practice_0075",
+  "practice_0012"
+ ],
+ "fit_cpu": {
+  "static": 6.229043227000005,
+  "dagger": 5.781889994000011
+ },
+ "quota_match_all": true,
+ "identical_executed": true,
+ "identical_states": true
+}
