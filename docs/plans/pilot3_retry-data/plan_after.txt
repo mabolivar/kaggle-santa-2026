@@ -1,0 +1,15 @@
+0357 equal_secs {'A': 10.0, 'N': 17.0, 'R': 17.0} jobs 10 cached 10 to-measure 0 fresh 0.0s
+0494 equal_secs {'A': 10.0, 'N': 16.0, 'R': 16.0} jobs 10 cached 10 to-measure 0 fresh 0.0s
+0751 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+0968 equal_secs {'A': 10.0, 'N': 14.5, 'R': 14.5} jobs 10 cached 10 to-measure 0 fresh 0.0s
+0447 equal_secs {'A': 10.0, 'N': 16.5, 'R': 16.5} jobs 8 cached 8 to-measure 0 fresh 0.0s
+0759 equal_secs {'A': 10.0, 'N': 16.0, 'R': 16.0} jobs 8 cached 8 to-measure 0 fresh 0.0s
+0938 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+0021 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+0864 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+0996 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+0275 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+0492 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+0516 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+0947 equal_secs {'A': 10.0, 'N': 10.0, 'R': 10.0} jobs 2 cached 2 to-measure 0 fresh 0.0s
+to-measure LNS seconds 0.0; est with per-puzzle overhead 210.0; spent 539.4; cap 1800.0; fits=True

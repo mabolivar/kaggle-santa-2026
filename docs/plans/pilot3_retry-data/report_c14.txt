@@ -1,0 +1,146 @@
+manifest 39b05cb02807b42c; LNS behaviour id now 8ee7858127a14810, pilot2 base 8ee7858127a14810 (cache enabled)
+IDs built 14/14; measured rows 26; re-verification failures 0; hash mismatches 0; entering programs verified (all arms)
+
+## Pre-LNS rows (c14_order)
+
+| id | arm | len | exact | chosen | retry | triggered | closure | rebuilds | start cost | pre-LNS CPU | equal-CPU LNS s | sha | DAG |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0357 | A | 263 | True | 96 | retry-better | True | 263 | 0 | 263 | 20.9 | 10.0 | 24e734d8 | d5ef7ba6fedf |
+| 0357 | N | 268 | False | 128 | never | True | 253 | 15 | 253 | 13.8 | 17.0 | ef5eef65 | f51b0e8f505c |
+| 0357 | R | 253 | True | 128 | never | False | 253 | 0 | 253 | 13.8 | 17.0 | 6767faab | f51b0e8f505c |
+| 0494 | A | 261 | True | 96 | retry-better | True | 261 | 0 | 261 | 17.2 | 10.0 | 52457405 | 4b8046f8e00c |
+| 0494 | N | 274 | False | 128 | never | True | 249 | 25 | 249 | 11.3 | 16.0 | 74087094 | 2ec8c8f3af6f |
+| 0494 | R | 249 | True | 128 | never | False | 249 | 0 | 249 | 11.3 | 16.0 | d7e36a0f | 2ec8c8f3af6f |
+| 0751 | A | 238 | True | 128 | not-triggered | False | 238 | 0 | 238 | 9.9 | 10.0 | 5dd94087 | afa757925b98 |
+| 0751 | N | 238 | True | 128 | never | False | 238 | 0 | 238 | 9.9 | 10.0 | 5dd94087 | afa757925b98 |
+| 0751 | R | 238 | True | 128 | never | False | 238 | 0 | 238 | 9.9 | 10.0 | 5dd94087 | afa757925b98 |
+| 0968 | A | 181 | True | 96 | retry-better | True | 181 | 0 | 181 | 11.1 | 10.0 | 75045f39 | 64b439276dd9 |
+| 0968 | N | 187 | False | 128 | never | True | 183 | 4 | 183 | 6.8 | 14.5 | 3653fb7b | 5b6804a73da6 |
+| 0968 | R | 183 | True | 128 | never | False | 183 | 0 | 183 | 6.8 | 14.5 | 83a3338c | 5b6804a73da6 |
+| 0447 | A | 258 | False | 128 | retry-worse | True | 255 | 3 | 255 | 18.4 | 10.0 | 48ac4169 | 34a904ae959a |
+| 0447 | N | 258 | False | 128 | never | True | 255 | 3 | 255 | 11.7 | 16.5 | 48ac4169 | 34a904ae959a |
+| 0447 | R | 255 | True | 128 | never | False | 255 | 0 | 255 | 11.7 | 16.5 | d7b4c9ea | 34a904ae959a |
+| 0759 | A | 224 | False | 128 | retry-worse | True | 217 | 7 | 217 | 18.3 | 10.0 | 25eabdc9 | 18e6a4fcf2b2 |
+| 0759 | N | 224 | False | 128 | never | True | 217 | 7 | 217 | 12.2 | 16.0 | 25eabdc9 | 18e6a4fcf2b2 |
+| 0759 | R | 217 | True | 128 | never | False | 217 | 0 | 217 | 12.2 | 16.0 | b51db63c | 18e6a4fcf2b2 |
+| 0938 | A | 147 | True | 128 | not-triggered | False | 147 | 0 | 147 | 6.4 | 10.0 | 86ec37de | b7c0efed2151 |
+| 0938 | N | 147 | True | 128 | never | False | 147 | 0 | 147 | 6.4 | 10.0 | 86ec37de | b7c0efed2151 |
+| 0938 | R | 147 | True | 128 | never | False | 147 | 0 | 147 | 6.4 | 10.0 | 86ec37de | b7c0efed2151 |
+| 0021 | A | 48 | True | 128 | not-triggered | False | 48 | 0 | 48 | 0.2 | 10.0 | f525b7d0 | f43336708862 |
+| 0021 | N | 48 | True | 128 | never | False | 48 | 0 | 48 | 0.2 | 10.0 | f525b7d0 | f43336708862 |
+| 0021 | R | 48 | True | 128 | never | False | 48 | 0 | 48 | 0.2 | 10.0 | f525b7d0 | f43336708862 |
+| 0864 | A | 202 | True | 128 | not-triggered | False | 202 | 0 | 202 | 7.0 | 10.0 | b694672f | b1555fea6503 |
+| 0864 | N | 202 | True | 128 | never | False | 202 | 0 | 202 | 7.0 | 10.0 | b694672f | b1555fea6503 |
+| 0864 | R | 202 | True | 128 | never | False | 202 | 0 | 202 | 7.0 | 10.0 | b694672f | b1555fea6503 |
+| 0996 | A | 158 | True | 128 | not-triggered | False | 158 | 0 | 158 | 6.4 | 10.0 | d2192c00 | 361ff9dd9b12 |
+| 0996 | N | 158 | True | 128 | never | False | 158 | 0 | 158 | 6.4 | 10.0 | d2192c00 | 361ff9dd9b12 |
+| 0996 | R | 158 | True | 128 | never | False | 158 | 0 | 158 | 6.4 | 10.0 | d2192c00 | 361ff9dd9b12 |
+| 0275 | A | 167 | True | 128 | not-triggered | False | 167 | 0 | 167 | 5.7 | 10.0 | 8d5a95a5 | d8243a54794d |
+| 0275 | N | 167 | True | 128 | never | False | 167 | 0 | 167 | 5.7 | 10.0 | 8d5a95a5 | d8243a54794d |
+| 0275 | R | 167 | True | 128 | never | False | 167 | 0 | 167 | 5.7 | 10.0 | 8d5a95a5 | d8243a54794d |
+| 0492 | A | 36 | True | 128 | not-triggered | False | 36 | 0 | 36 | 0.1 | 10.0 | 102a2b02 | c6589d616f50 |
+| 0492 | N | 36 | True | 128 | never | False | 36 | 0 | 36 | 0.1 | 10.0 | 102a2b02 | c6589d616f50 |
+| 0492 | R | 36 | True | 128 | never | False | 36 | 0 | 36 | 0.1 | 10.0 | 102a2b02 | c6589d616f50 |
+| 0516 | A | 179 | True | 128 | not-triggered | False | 179 | 0 | 179 | 8.0 | 10.0 | 818c85a0 | 268e707784a1 |
+| 0516 | N | 179 | True | 128 | never | False | 179 | 0 | 179 | 8.0 | 10.0 | 818c85a0 | 268e707784a1 |
+| 0516 | R | 179 | True | 128 | never | False | 179 | 0 | 179 | 8.0 | 10.0 | 818c85a0 | 268e707784a1 |
+| 0947 | A | 109 | True | 128 | not-triggered | False | 109 | 0 | 109 | 2.9 | 10.0 | 836b5195 | 6c3a8e63e250 |
+| 0947 | N | 109 | True | 128 | never | False | 109 | 0 | 109 | 2.9 | 10.0 | 836b5195 | 6c3a8e63e250 |
+| 0947 | R | 109 | True | 128 | never | False | 109 | 0 | 109 | 2.9 | 10.0 | 836b5195 | 6c3a8e63e250 |
+
+Puzzles with all LNS rows (cached or measured): 14 of 14: ['0357', '0494', '0751', '0968', '0447', '0759', '0938', '0021', '0864', '0996', '0275', '0492', '0516', '0947']
+Incomplete / not run: []
+
+## primary: identical 10 s LNS (retained length, mean of seeds 0 and 1, puzzles are the unit; first minus second, negative = first shorter)
+
+| contrast | n | sum | W/T/L | 95% CI | sum w/o largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| R-N | 14 | +1.0 | 2/9/3 | [-1.5, +4.0] | +1.5 | 0968 -0.5 / 0494 +1.0 |
+| R-N seed 0 only | 14 | +1.0 | 1/11/2 | [-2.0, +5.0] | +2.0 | 0968 -1.0 / 0494 +1.0 |
+| R-N seed 1 only | 14 | +1.0 | 1/11/2 | [-2.0, +4.0] | +2.0 | 0447 -1.0 / 0357 +1.0 |
+| R-N raw | 14 | +1.0 | 2/9/3 | [-1.5, +4.0] | +1.5 | 0968 -0.5 / 0494 +1.0 |
+| N-A | 14 | -17.5 | 2/11/1 | [-45.5, +2.0] | -8.0 | 0494 -9.5 / 0968 +1.0 |
+| N-A seed 0 only | 14 | -16.0 | 2/11/1 | [-43.0, +4.0] | -7.0 | 0357 -9.0 / 0968 +2.0 |
+| N-A seed 1 only | 14 | -19.0 | 2/12/0 | [-47.0, +0.0] | -9.0 | 0494 -10.0 / 0751 +0.0 |
+| N-A raw | 14 | -17.5 | 2/11/1 | [-45.5, +2.0] | -8.0 | 0494 -9.5 / 0968 +1.0 |
+| R-A | 14 | -16.5 | 3/9/2 | [-42.0, +1.0] | -8.0 | 0357 -8.5 / 0968 +0.5 |
+| R-A seed 0 only | 14 | -15.0 | 2/10/2 | [-41.0, +3.0] | -6.0 | 0357 -9.0 / 0968 +1.0 |
+| R-A seed 1 only | 14 | -18.0 | 3/11/0 | [-43.0, +0.0] | -9.0 | 0494 -9.0 / 0751 +0.0 |
+| R-A raw | 14 | -16.5 | 3/9/2 | [-42.0, +1.0] | -8.0 | 0357 -8.5 / 0968 +0.5 |
+
+## secondary: matched total CPU (retained length, mean of seeds 0 and 1, puzzles are the unit; first minus second, negative = first shorter)
+
+| contrast | n | sum | W/T/L | 95% CI | sum w/o largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| R-N | 14 | -2.0 | 3/11/0 | [-4.5, +0.0] | -1.0 | 0357 -1.0 / 0751 +0.0 |
+| R-N seed 0 only | 14 | -3.0 | 3/10/1 | [-8.0, +2.0] | -1.0 | 0494 -2.0 / 0759 +1.0 |
+| R-N seed 1 only | 14 | -1.0 | 2/11/1 | [-4.0, +2.0] | +0.0 | 0357 -1.0 / 0494 +1.0 |
+| R-N raw | 14 | -2.0 | 3/11/0 | [-4.5, +0.0] | -1.0 | 0357 -1.0 / 0751 +0.0 |
+| N-A | 14 | -20.0 | 4/9/1 | [-48.5, -0.5] | -10.5 | 0357 -9.5 / 0968 +0.5 |
+| N-A seed 0 only | 14 | -20.0 | 4/9/1 | [-48.0, +0.0] | -10.0 | 0357 -10.0 / 0968 +1.0 |
+| N-A seed 1 only | 14 | -20.0 | 3/11/0 | [-48.0, +0.0] | -10.0 | 0494 -10.0 / 0751 +0.0 |
+| N-A raw | 14 | -20.0 | 4/9/1 | [-48.5, -0.5] | -10.5 | 0357 -9.5 / 0968 +0.5 |
+| R-A | 14 | -22.0 | 4/10/0 | [-52.5, -1.0] | -11.5 | 0357 -10.5 / 0751 +0.0 |
+| R-A seed 0 only | 14 | -23.0 | 3/11/0 | [-56.0, +0.0] | -12.0 | 0357 -11.0 / 0751 +0.0 |
+| R-A seed 1 only | 14 | -21.0 | 4/10/0 | [-49.0, -1.0] | -11.0 | 0357 -10.0 / 0751 +0.0 |
+| R-A raw | 14 | -22.0 | 4/10/0 | [-52.5, -1.0] | -11.5 | 0357 -10.5 / 0751 +0.0 |
+
+## Input class per contrast (unchanged = same program hash, reordering = same DAG different program, replacement = different DAG)
+
+| contrast | n | sum | W/T/L | 95% CI | sum w/o largest win | largest win / loss |
+|---|---|---|---|---|---|---|
+| ident R-N reordering ['0357', '0494', '0968', '0447', '0759'] | 5 | +1.0 | 2/0/3 | [-1.5, +3.5] | +1.5 | 0968 -0.5 / 0494 +1.0 |
+| ident R-N unchanged ['0751', '0938', '0021', '0864', '0996', '0275', '0492', '0516', '0947'] | 9 | +0.0 | 0/9/0 | [+0.0, +0.0] | +0.0 | 0751 +0.0 / 0751 +0.0 |
+| ident N-A replacement ['0357', '0494', '0968'] | 3 | -17.5 | 2/0/1 | [-28.5, +3.0] | -8.0 | 0494 -9.5 / 0968 +1.0 |
+| ident N-A unchanged ['0751', '0447', '0759', '0938', '0021', '0864', '0996', '0275', '0492', '0516', '0947'] | 11 | +0.0 | 0/11/0 | [+0.0, +0.0] | +0.0 | 0751 +0.0 / 0751 +0.0 |
+| ident R-A reordering ['0447', '0759'] | 2 | +0.0 | 1/0/1 | [-1.0, +1.0] | +0.5 | 0447 -0.5 / 0759 +0.5 |
+| ident R-A replacement ['0357', '0494', '0968'] | 3 | -16.5 | 2/0/1 | [-25.5, +1.5] | -8.0 | 0357 -8.5 / 0968 +0.5 |
+| ident R-A unchanged ['0751', '0938', '0021', '0864', '0996', '0275', '0492', '0516', '0947'] | 9 | +0.0 | 0/9/0 | [+0.0, +0.0] | +0.0 | 0751 +0.0 / 0751 +0.0 |
+| equal R-N reordering ['0357', '0494', '0968', '0447', '0759'] | 5 | -2.0 | 3/2/0 | [-3.5, -0.5] | -1.0 | 0357 -1.0 / 0447 +0.0 |
+| equal R-N unchanged ['0751', '0938', '0021', '0864', '0996', '0275', '0492', '0516', '0947'] | 9 | +0.0 | 0/9/0 | [+0.0, +0.0] | +0.0 | 0751 +0.0 / 0751 +0.0 |
+| equal N-A replacement ['0357', '0494', '0968'] | 3 | -18.5 | 2/0/1 | [-28.5, +1.5] | -9.0 | 0357 -9.5 / 0968 +0.5 |
+| equal N-A unchanged ['0751', '0447', '0759', '0938', '0021', '0864', '0996', '0275', '0492', '0516', '0947'] | 11 | -1.5 | 2/9/0 | [-3.5, +0.0] | -0.5 | 0447 -1.0 / 0751 +0.0 |
+| equal R-A reordering ['0447', '0759'] | 2 | -1.5 | 2/0/0 | [-2.0, -1.0] | -0.5 | 0447 -1.0 / 0759 -0.5 |
+| equal R-A replacement ['0357', '0494', '0968'] | 3 | -20.5 | 2/1/0 | [-31.5, +0.0] | -10.0 | 0357 -10.5 / 0968 +0.0 |
+| equal R-A unchanged ['0751', '0938', '0021', '0864', '0996', '0275', '0492', '0516', '0947'] | 9 | +0.0 | 0/9/0 | [+0.0, +0.0] | +0.0 | 0751 +0.0 / 0751 +0.0 |
+
+## Per-puzzle LNS rows (retained, seed0/seed1; src c=cached pilot2, m=measured)
+
+| id | kind | A | N | R | A src | N src | R src |
+|---|---|---|---|---|---|---|---|
+| 0357 | ident | 261/260 | 252/251 | 252/252 | cc | mm | cc |
+| 0357 | equal | 261/260 | 251/251 | 250/250 | cc | mm | mm |
+| 0494 | ident | 253/254 | 244/244 | 245/245 | cc | mm | cc |
+| 0494 | equal | 253/254 | 244/244 | 242/245 | cc | mm | mm |
+| 0751 | ident | 235/235 | 235/235 | 235/235 | cc | cc | cc |
+| 0751 | equal | 235/235 | 235/235 | 235/235 | cc | cc | cc |
+| 0968 | ident | 179/179 | 181/179 | 180/179 | cc | mm | cc |
+| 0968 | equal | 179/179 | 180/179 | 179/179 | cc | mm | mm |
+| 0447 | ident | 252/251 | 252/251 | 252/250 | cc | cc | cc |
+| 0447 | equal | 252/251 | 251/250 | 251/250 | cc | mm | mm |
+| 0759 | ident | 215/215 | 215/215 | 216/215 | cc | cc | cc |
+| 0759 | equal | 215/215 | 214/215 | 215/214 | cc | mm | mm |
+| 0938 | ident | 131/130 | 131/130 | 131/130 | cc | cc | cc |
+| 0938 | equal | 131/130 | 131/130 | 131/130 | cc | cc | cc |
+| 0021 | ident | 42/40 | 42/40 | 42/40 | cc | cc | cc |
+| 0021 | equal | 42/40 | 42/40 | 42/40 | cc | cc | cc |
+| 0864 | ident | 200/200 | 200/200 | 200/200 | cc | cc | cc |
+| 0864 | equal | 200/200 | 200/200 | 200/200 | cc | cc | cc |
+| 0996 | ident | 150/152 | 150/152 | 150/152 | cc | cc | cc |
+| 0996 | equal | 150/152 | 150/152 | 150/152 | cc | cc | cc |
+| 0275 | ident | 164/164 | 164/164 | 164/164 | cc | cc | cc |
+| 0275 | equal | 164/164 | 164/164 | 164/164 | cc | cc | cc |
+| 0492 | ident | 33/33 | 33/33 | 33/33 | cc | cc | cc |
+| 0492 | equal | 33/33 | 33/33 | 33/33 | cc | cc | cc |
+| 0516 | ident | 175/176 | 175/176 | 175/176 | cc | cc | cc |
+| 0516 | equal | 175/176 | 175/176 | 175/176 | cc | cc | cc |
+| 0947 | ident | 91/95 | 91/95 | 91/95 | cc | cc | cc |
+| 0947 | equal | 91/95 | 91/95 | 91/95 | cc | cc | cc |
+
+Logical CPU per arm (pre-LNS + LNS, cached rows charged at their original CPU; summed over puzzles, seed-averaged): A ident 272.3 equal 272.3; N ident 242.1 equal 272.0; R ident 242.1 equal 272.0
+Pre-LNS CPU summed (all built IDs): A 132.5; N 102.3; R 102.3
+LNS rows: 142 cached-pilot2, 26 measured (this study)
+Invalid/failed rows per arm (failed allocation or unverified LNS output): {'A': 0, 'N': 0, 'R': 0}
+
+## Advance rule (plan, literal): {'beats': True, 'after_drop': True, 'no_invalid': True, 'advance': True}
+N vs R at matched CPU: R-N sum -2.0; N-A identical -17.5, equal -20.0
