@@ -1,0 +1,736 @@
+{
+ "tag": "demo_beta1",
+ "beta": 1.0,
+ "skipped_no_decision": [],
+ "puzzles": [
+  "practice_0188",
+  "practice_0052",
+  "practice_0058",
+  "practice_0135"
+ ],
+ "n_puzzles": 4,
+ "n_labels": 16,
+ "steps": [
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0188",
+   "di": 6,
+   "state": "1b2a4e113f25efb5",
+   "obs": [
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.625,
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.625,
+    0.8125,
+    0.4453125,
+    0.20000000298023224
+   ],
+   "expert": 0,
+   "values": [
+    203.0,
+    205.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": false,
+   "key": [
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0188",
+   "di": 12,
+   "state": "a4c35d437364404a",
+   "obs": [
+    0.6000000238418579,
+    0.6000000238418579,
+    0.0,
+    0.5,
+    0.5833333134651184,
+    0.578125,
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.578125,
+    0.625,
+    0.71875,
+    0.4000000059604645
+   ],
+   "expert": 1,
+   "values": [
+    203.0,
+    202.0
+   ],
+   "hit": false,
+   "executed": 1,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    0,
+    1
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0188",
+   "di": 18,
+   "state": "c84eaad9cb8ca19a",
+   "obs": [
+    0.5,
+    0.5,
+    0.0,
+    0.4000000059604645,
+    0.6000000238418579,
+    0.625,
+    0.5,
+    0.5,
+    0.0,
+    0.4000000059604645,
+    0.6000000238418579,
+    0.609375,
+    0.4375,
+    0.9921875,
+    0.6000000238418579
+   ],
+   "expert": 0,
+   "values": [
+    202.0,
+    203.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0188",
+   "di": 24,
+   "state": "56628be6d9254b89",
+   "obs": [
+    0.5,
+    0.5,
+    0.0,
+    0.4000000059604645,
+    0.6000000238418579,
+    0.625,
+    0.6000000238418579,
+    0.6000000238418579,
+    0.0,
+    0.5,
+    0.5833333134651184,
+    0.625,
+    0.25,
+    1.0,
+    0.800000011920929
+   ],
+   "expert": 0,
+   "values": [
+    202.0,
+    203.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0052",
+   "di": 6,
+   "state": "4d8970927f8aaf2f",
+   "obs": [
+    0.6000000238418579,
+    0.6000000238418579,
+    0.0,
+    0.5,
+    0.5833333134651184,
+    0.625,
+    0.6000000238418579,
+    0.6000000238418579,
+    0.0,
+    0.5,
+    0.5833333134651184,
+    0.625,
+    0.800000011920929,
+    0.453125,
+    0.20000000298023224
+   ],
+   "expert": 0,
+   "values": [
+    192.0,
+    192.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": false,
+   "key": [
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0052",
+   "di": 12,
+   "state": "f115e5291a489e31",
+   "obs": [
+    0.6000000238418579,
+    0.6000000238418579,
+    0.0,
+    0.5,
+    0.5833333134651184,
+    0.609375,
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.625,
+    0.6000000238418579,
+    0.734375,
+    0.4000000059604645
+   ],
+   "expert": 0,
+   "values": [
+    192.0,
+    193.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": false,
+   "key": [
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0052",
+   "di": 18,
+   "state": "2e8d827343431f3f",
+   "obs": [
+    0.6000000238418579,
+    0.6000000238418579,
+    0.0,
+    0.5,
+    0.5833333134651184,
+    0.625,
+    0.6000000238418579,
+    0.6000000238418579,
+    0.0,
+    0.5,
+    0.5833333134651184,
+    0.625,
+    0.4000000059604645,
+    1.0,
+    0.6000000238418579
+   ],
+   "expert": 0,
+   "values": [
+    192.0,
+    192.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": false,
+   "key": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0052",
+   "di": 24,
+   "state": "65c6967b2817a952",
+   "obs": [
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.609375,
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.625,
+    0.20000000298023224,
+    1.0,
+    0.800000011920929
+   ],
+   "expert": 0,
+   "values": [
+    192.0,
+    195.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": false,
+   "key": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0058",
+   "di": 6,
+   "state": "ce7b8d8ea72cd016",
+   "obs": [
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.78125,
+    0.800000011920929,
+    0.800000011920929,
+    0.0,
+    0.699999988079071,
+    0.5625,
+    0.75,
+    0.800000011920929,
+    0.546875,
+    0.20000000298023224
+   ],
+   "expert": 0,
+   "values": [
+    247.0,
+    248.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": false,
+   "key": [
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0058",
+   "di": 12,
+   "state": "423973589903b7bc",
+   "obs": [
+    0.800000011920929,
+    0.800000011920929,
+    0.0,
+    0.699999988079071,
+    0.5625,
+    0.75,
+    0.800000011920929,
+    0.800000011920929,
+    0.0,
+    0.699999988079071,
+    0.5625,
+    0.765625,
+    0.6000000238418579,
+    0.8984375,
+    0.4000000059604645
+   ],
+   "expert": 1,
+   "values": [
+    247.0,
+    241.0
+   ],
+   "hit": false,
+   "executed": 1,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    0,
+    1
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0058",
+   "di": 18,
+   "state": "60ac4484f9ba306a",
+   "obs": [
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.78125,
+    0.800000011920929,
+    0.800000011920929,
+    0.0,
+    0.699999988079071,
+    0.5625,
+    0.765625,
+    0.4000000059604645,
+    1.0,
+    0.6000000238418579
+   ],
+   "expert": 0,
+   "values": [
+    241.0,
+    259.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0058",
+   "di": 24,
+   "state": "7feb4e52ace2914e",
+   "obs": [
+    0.800000011920929,
+    0.800000011920929,
+    0.0,
+    0.699999988079071,
+    0.5625,
+    0.78125,
+    0.699999988079071,
+    0.699999988079071,
+    0.0,
+    0.6000000238418579,
+    0.5714285969734192,
+    0.78125,
+    0.20000000298023224,
+    1.0,
+    0.800000011920929
+   ],
+   "expert": 0,
+   "values": [
+    241.0,
+    241.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0135",
+   "di": 6,
+   "state": "b4b87f3493529836",
+   "obs": [
+    0.8999999761581421,
+    0.8999999761581421,
+    0.0,
+    0.800000011920929,
+    0.5555555820465088,
+    0.921875,
+    1.0,
+    1.0,
+    0.0,
+    0.8999999761581421,
+    0.550000011920929,
+    0.90625,
+    0.8125,
+    0.640625,
+    0.20000000298023224
+   ],
+   "expert": 1,
+   "values": [
+    313.0,
+    309.0
+   ],
+   "hit": false,
+   "executed": 1,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    1
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0135",
+   "di": 12,
+   "state": "38665082c12abf32",
+   "obs": [
+    0.800000011920929,
+    0.800000011920929,
+    0.0,
+    0.699999988079071,
+    0.5625,
+    0.921875,
+    0.8999999761581421,
+    0.8999999761581421,
+    0.0,
+    0.800000011920929,
+    0.5555555820465088,
+    0.90625,
+    0.625,
+    1.0,
+    0.4000000059604645
+   ],
+   "expert": 0,
+   "values": [
+    309.0,
+    311.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0135",
+   "di": 18,
+   "state": "73146e0edd87fa55",
+   "obs": [
+    0.8999999761581421,
+    0.8999999761581421,
+    0.0,
+    0.800000011920929,
+    0.5555555820465088,
+    0.90625,
+    1.0,
+    1.0,
+    0.0,
+    0.8999999761581421,
+    0.550000011920929,
+    0.921875,
+    0.4375,
+    1.0,
+    0.6000000238418579
+   ],
+   "expert": 0,
+   "values": [
+    309.0,
+    315.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "demo_beta1",
+   "puzzle": "practice_0135",
+   "di": 24,
+   "state": "b2bccf173f592d64",
+   "obs": [
+    0.8999999761581421,
+    0.8999999761581421,
+    0.0,
+    0.800000011920929,
+    0.5555555820465088,
+    0.921875,
+    1.0,
+    1.0,
+    0.0,
+    0.8999999761581421,
+    0.550000011920929,
+    0.921875,
+    0.25,
+    1.0,
+    0.800000011920929
+   ],
+   "expert": 0,
+   "values": [
+    309.0,
+    310.0
+   ],
+   "hit": false,
+   "executed": 0,
+   "student_argmax": null,
+   "executed_is_expert": true,
+   "regret_student": null,
+   "off_anchor": true,
+   "key": [
+    1,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "episodes": [
+  {
+   "puzzle": "practice_0188",
+   "key": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "virtual": 202,
+   "physical": 202,
+   "n_steps": 4
+  },
+  {
+   "puzzle": "practice_0052",
+   "key": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "virtual": 192,
+   "physical": 192,
+   "n_steps": 4
+  },
+  {
+   "puzzle": "practice_0058",
+   "key": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "virtual": 241,
+   "physical": 241,
+   "n_steps": 4
+  },
+  {
+   "puzzle": "practice_0135",
+   "key": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "virtual": 309,
+   "physical": 309,
+   "n_steps": 4
+  }
+ ],
+ "cpu_actual": 153.970166722,
+ "teacher_cpu_computed": 153.930656807,
+ "cache_hits": 0,
+ "expert_calls": 16,
+ "standalone_cpu": 151.89369961100007,
+ "student_cpu": 0.0,
+ "first_diff_index": [
+  1,
+  null,
+  1,
+  0
+ ],
+ "unique_states": 16,
+ "disagree_executed": 0,
+ "student_expert_disagree": 0,
+ "regret_total": 0.0,
+ "expert_not_anchor": 3,
+ "fit_cpu": 5.173422469,
+ "bc_argmax_on_demo_states": [
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0
+ ],
+ "expert_labels": [
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0
+ ],
+ "refit_NB": 3000
+}

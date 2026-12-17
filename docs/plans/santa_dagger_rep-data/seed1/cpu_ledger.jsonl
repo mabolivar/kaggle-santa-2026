@@ -1,0 +1,5 @@
+{"stage": "demo", "phases": {"fit": 5.173, "student_inference": 0.002}, "cpu_total": 7.84, "extra": {}}
+{"stage": "round1", "phases": {"env": 123.797, "expert": 1.735, "fit": 12.011, "student_inference": 0.026, "verify": 0.035}, "cpu_total": 140.66, "extra": {}}
+{"stage": "round2", "phases": {"env": 128.429, "expert": 1.739, "fit": 9.895, "student_inference": 0.042, "verify": 0.029}, "cpu_total": 143.1, "extra": {}}
+{"stage": "eval", "phases": {"env": 164.574, "student_inference": 0.07, "verify": 0.04}, "cpu_total": 169.3, "extra": {}}
+{"stage": "analyze", "phases": {}, "cpu_total": 1.55, "extra": {}}

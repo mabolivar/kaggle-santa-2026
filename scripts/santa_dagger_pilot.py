@@ -34,12 +34,21 @@ from santa.io import load_puzzles  # noqa: E402
 
 torch.set_num_threads(1)
 MAN = ROOT / "docs/plans/pilot_manifest.json"
-OUT = ROOT / "docs/plans/santa_dagger_pilot-data"
-SEED = 0
+OUT0 = ROOT / "docs/plans/santa_dagger_pilot-data"      # seed-0 pilot data (unchanged default)
+OUT = OUT0
+SEED = 0                                                   # set by --seed (default 0 = original behaviour)
 NB = 3000             # BC update batches per fit (identical in every arm and round)
 BATCH = 8
 SKIP_TRAIN = ("practice_0038", "practice_0046")   # 0038: only 8 targets (no student decision); 0046: 29 s/construct
 N_DEMO, N_R1, N_R2 = 4, 4, 4
+
+
+def configure(seed: int = 0, out=None):
+    """Set the seed and output directory.  configure() / configure(0) is exactly the original pilot."""
+    global SEED, OUT
+    SEED = int(seed)
+    OUT = Path(out) if out else (OUT0 if SEED == 0 else ROOT / f"docs/plans/santa_dagger_rep-data/seed{SEED}")
+    return SEED, OUT
 
 
 def manifest():
@@ -311,7 +320,10 @@ if __name__ == "__main__":
     ap.add_argument("--round", type=int, default=1)
     ap.add_argument("--n", type=int, default=4, help="puzzles in the round (same in both arms)")
     ap.add_argument("--direct", type=int, default=0, help="direct-expert evaluation on the first N validation puzzles")
+    ap.add_argument("--seed", type=int, default=0, help="student/BC/collection seed (0 = original pilot)")
+    ap.add_argument("--out", type=str, default=None, help="output directory (default: the original pilot-data dir for seed 0)")
     a = ap.parse_args()
+    configure(a.seed, a.out)
     OUT.mkdir(parents=True, exist_ok=True)
     try:
         {"demo": stage_demo, "round": stage_round, "eval": stage_eval, "analyze": stage_analyze}[a.stage](a)

@@ -1,0 +1,1745 @@
+{
+ "n_puzzles": 12,
+ "totals": {
+  "seed0/anchor": {
+   "squeeze": 2179,
+   "schedule_squeeze": 2177,
+   "virtual": 2157,
+   "n": 12
+  },
+  "seed0/bc": {
+   "squeeze": 2196,
+   "schedule_squeeze": 2175,
+   "virtual": 2155,
+   "n": 12
+  },
+  "seed0/static": {
+   "squeeze": 2195,
+   "schedule_squeeze": 2174,
+   "virtual": 2154,
+   "n": 12
+  },
+  "seed0/dagger": {
+   "squeeze": 2170,
+   "schedule_squeeze": 2151,
+   "virtual": 2151,
+   "n": 12
+  },
+  "seed0/direct_expert": {
+   "squeeze": 907,
+   "schedule_squeeze": 907,
+   "virtual": 907,
+   "n": 4
+  },
+  "seed1/anchor": {
+   "squeeze": 2179,
+   "schedule_squeeze": 2177,
+   "virtual": 2157,
+   "n": 12
+  },
+  "seed1/bc": {
+   "squeeze": 2196,
+   "schedule_squeeze": 2175,
+   "virtual": 2155,
+   "n": 12
+  },
+  "seed1/static": {
+   "squeeze": 2198,
+   "schedule_squeeze": 2177,
+   "virtual": 2157,
+   "n": 12
+  },
+  "seed1/dagger": {
+   "squeeze": 2198,
+   "schedule_squeeze": 2177,
+   "virtual": 2157,
+   "n": 12
+  }
+ },
+ "pairs": {
+  "seed0/squeeze/dagger_vs_static": {
+   "n": 12,
+   "W": 3,
+   "T": 8,
+   "L": 1,
+   "savings": 25.0,
+   "boot95": [
+    -3.0,
+    72.0
+   ],
+   "largest_win": [
+    "practice_0113",
+    22.0
+   ],
+   "largest_loss": [
+    "practice_0193",
+    -2.0
+   ]
+  },
+  "seed0/squeeze/dagger_vs_static/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 3.0,
+   "boot95": [
+    -5.0,
+    13.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0193",
+    -2.0
+   ]
+  },
+  "seed0/squeeze/dagger_vs_anchor": {
+   "n": 12,
+   "W": 3,
+   "T": 7,
+   "L": 2,
+   "savings": 9.0,
+   "boot95": [
+    -44.0,
+    67.0
+   ],
+   "largest_win": [
+    "practice_0113",
+    22.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed0/squeeze/dagger_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 7,
+   "L": 2,
+   "savings": -13.0,
+   "boot95": [
+    -48.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed0/squeeze/static_vs_anchor": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -16.0,
+   "boot95": [
+    -50.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0193",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed0/squeeze/static_vs_anchor/no0113": {
+   "n": 11,
+   "W": 1,
+   "T": 8,
+   "L": 2,
+   "savings": -16.0,
+   "boot95": [
+    -50.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0193",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed0/squeeze/bc_vs_anchor": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -17.0,
+   "boot95": [
+    -51.0,
+    2.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed0/squeeze/bc_vs_anchor/no0113": {
+   "n": 11,
+   "W": 1,
+   "T": 8,
+   "L": 2,
+   "savings": -17.0,
+   "boot95": [
+    -50.0,
+    2.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed0/squeeze/dagger_vs_bc": {
+   "n": 12,
+   "W": 3,
+   "T": 8,
+   "L": 1,
+   "savings": 26.0,
+   "boot95": [
+    -2.0,
+    72.0
+   ],
+   "largest_win": [
+    "practice_0113",
+    22.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/squeeze/dagger_vs_bc/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 4.0,
+   "boot95": [
+    -4.0,
+    14.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/dagger_vs_static": {
+   "n": 12,
+   "W": 3,
+   "T": 8,
+   "L": 1,
+   "savings": 23.0,
+   "boot95": [
+    -3.0,
+    66.0
+   ],
+   "largest_win": [
+    "practice_0113",
+    20.0
+   ],
+   "largest_loss": [
+    "practice_0193",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/dagger_vs_static/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 3.0,
+   "boot95": [
+    -5.0,
+    13.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0193",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/dagger_vs_anchor": {
+   "n": 12,
+   "W": 4,
+   "T": 7,
+   "L": 1,
+   "savings": 26.0,
+   "boot95": [
+    -1.0,
+    69.0
+   ],
+   "largest_win": [
+    "practice_0113",
+    20.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/dagger_vs_anchor/no0113": {
+   "n": 11,
+   "W": 3,
+   "T": 7,
+   "L": 1,
+   "savings": 6.0,
+   "boot95": [
+    -3.0,
+    17.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/static_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 9,
+   "L": 1,
+   "savings": 3.0,
+   "boot95": [
+    -4.0,
+    11.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/static_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 3.0,
+   "boot95": [
+    -4.0,
+    11.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/bc_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 9,
+   "L": 1,
+   "savings": 2.0,
+   "boot95": [
+    -5.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0025",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/bc_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 2.0,
+   "boot95": [
+    -5.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0025",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/dagger_vs_bc": {
+   "n": 12,
+   "W": 3,
+   "T": 8,
+   "L": 1,
+   "savings": 24.0,
+   "boot95": [
+    -2.0,
+    66.0
+   ],
+   "largest_win": [
+    "practice_0113",
+    20.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/schedule_squeeze/dagger_vs_bc/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 4.0,
+   "boot95": [
+    -4.0,
+    14.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/virtual/dagger_vs_static": {
+   "n": 12,
+   "W": 2,
+   "T": 9,
+   "L": 1,
+   "savings": 3.0,
+   "boot95": [
+    -5.0,
+    13.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0193",
+    -2.0
+   ]
+  },
+  "seed0/virtual/dagger_vs_static/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 3.0,
+   "boot95": [
+    -5.0,
+    13.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0193",
+    -2.0
+   ]
+  },
+  "seed0/virtual/dagger_vs_anchor": {
+   "n": 12,
+   "W": 3,
+   "T": 8,
+   "L": 1,
+   "savings": 6.0,
+   "boot95": [
+    -3.0,
+    17.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/virtual/dagger_vs_anchor/no0113": {
+   "n": 11,
+   "W": 3,
+   "T": 7,
+   "L": 1,
+   "savings": 6.0,
+   "boot95": [
+    -3.0,
+    17.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/virtual/static_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 9,
+   "L": 1,
+   "savings": 3.0,
+   "boot95": [
+    -4.0,
+    11.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/virtual/static_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 3.0,
+   "boot95": [
+    -4.0,
+    11.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/virtual/bc_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 9,
+   "L": 1,
+   "savings": 2.0,
+   "boot95": [
+    -5.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0025",
+    -2.0
+   ]
+  },
+  "seed0/virtual/bc_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 2.0,
+   "boot95": [
+    -5.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0025",
+    -2.0
+   ]
+  },
+  "seed0/virtual/dagger_vs_bc": {
+   "n": 12,
+   "W": 2,
+   "T": 9,
+   "L": 1,
+   "savings": 4.0,
+   "boot95": [
+    -4.0,
+    14.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed0/virtual/dagger_vs_bc/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 4.0,
+   "boot95": [
+    -4.0,
+    14.0
+   ],
+   "largest_win": [
+    "practice_0149",
+    4.0
+   ],
+   "largest_loss": [
+    "practice_0185",
+    -2.0
+   ]
+  },
+  "seed1/squeeze/dagger_vs_static": {
+   "n": 12,
+   "W": 0,
+   "T": 12,
+   "L": 0,
+   "savings": 0.0,
+   "boot95": [
+    0.0,
+    0.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    0.0
+   ],
+   "largest_loss": [
+    "practice_0013",
+    0.0
+   ]
+  },
+  "seed1/squeeze/dagger_vs_static/no0113": {
+   "n": 11,
+   "W": 0,
+   "T": 11,
+   "L": 0,
+   "savings": 0.0,
+   "boot95": [
+    0.0,
+    0.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    0.0
+   ],
+   "largest_loss": [
+    "practice_0013",
+    0.0
+   ]
+  },
+  "seed1/squeeze/dagger_vs_anchor": {
+   "n": 12,
+   "W": 1,
+   "T": 8,
+   "L": 3,
+   "savings": -19.0,
+   "boot95": [
+    -53.0,
+    1.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed1/squeeze/dagger_vs_anchor/no0113": {
+   "n": 11,
+   "W": 1,
+   "T": 7,
+   "L": 3,
+   "savings": -19.0,
+   "boot95": [
+    -52.0,
+    1.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed1/squeeze/static_vs_anchor": {
+   "n": 12,
+   "W": 1,
+   "T": 8,
+   "L": 3,
+   "savings": -19.0,
+   "boot95": [
+    -53.0,
+    1.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed1/squeeze/static_vs_anchor/no0113": {
+   "n": 11,
+   "W": 1,
+   "T": 7,
+   "L": 3,
+   "savings": -19.0,
+   "boot95": [
+    -52.0,
+    1.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed1/squeeze/bc_vs_anchor": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -17.0,
+   "boot95": [
+    -51.0,
+    2.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed1/squeeze/bc_vs_anchor/no0113": {
+   "n": 11,
+   "W": 1,
+   "T": 8,
+   "L": 2,
+   "savings": -17.0,
+   "boot95": [
+    -50.0,
+    2.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    1.0
+   ],
+   "largest_loss": [
+    "practice_0121",
+    -16.0
+   ]
+  },
+  "seed1/squeeze/dagger_vs_bc": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -2.0,
+   "boot95": [
+    -8.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0025",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/squeeze/dagger_vs_bc/no0113": {
+   "n": 11,
+   "W": 1,
+   "T": 8,
+   "L": 2,
+   "savings": -2.0,
+   "boot95": [
+    -8.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0025",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/schedule_squeeze/dagger_vs_static": {
+   "n": 12,
+   "W": 0,
+   "T": 12,
+   "L": 0,
+   "savings": 0.0,
+   "boot95": [
+    0.0,
+    0.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    0.0
+   ],
+   "largest_loss": [
+    "practice_0013",
+    0.0
+   ]
+  },
+  "seed1/schedule_squeeze/dagger_vs_static/no0113": {
+   "n": 11,
+   "W": 0,
+   "T": 11,
+   "L": 0,
+   "savings": 0.0,
+   "boot95": [
+    0.0,
+    0.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    0.0
+   ],
+   "largest_loss": [
+    "practice_0013",
+    0.0
+   ]
+  },
+  "seed1/schedule_squeeze/dagger_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 8,
+   "L": 2,
+   "savings": 0.0,
+   "boot95": [
+    -8.0,
+    9.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/schedule_squeeze/dagger_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 7,
+   "L": 2,
+   "savings": 0.0,
+   "boot95": [
+    -8.0,
+    9.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/schedule_squeeze/static_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 8,
+   "L": 2,
+   "savings": 0.0,
+   "boot95": [
+    -8.0,
+    9.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/schedule_squeeze/static_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 7,
+   "L": 2,
+   "savings": 0.0,
+   "boot95": [
+    -8.0,
+    9.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/schedule_squeeze/bc_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 9,
+   "L": 1,
+   "savings": 2.0,
+   "boot95": [
+    -5.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0025",
+    -2.0
+   ]
+  },
+  "seed1/schedule_squeeze/bc_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 2.0,
+   "boot95": [
+    -5.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0025",
+    -2.0
+   ]
+  },
+  "seed1/schedule_squeeze/dagger_vs_bc": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -2.0,
+   "boot95": [
+    -8.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0025",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/schedule_squeeze/dagger_vs_bc/no0113": {
+   "n": 11,
+   "W": 1,
+   "T": 8,
+   "L": 2,
+   "savings": -2.0,
+   "boot95": [
+    -8.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0025",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/virtual/dagger_vs_static": {
+   "n": 12,
+   "W": 0,
+   "T": 12,
+   "L": 0,
+   "savings": 0.0,
+   "boot95": [
+    0.0,
+    0.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    0.0
+   ],
+   "largest_loss": [
+    "practice_0013",
+    0.0
+   ]
+  },
+  "seed1/virtual/dagger_vs_static/no0113": {
+   "n": 11,
+   "W": 0,
+   "T": 11,
+   "L": 0,
+   "savings": 0.0,
+   "boot95": [
+    0.0,
+    0.0
+   ],
+   "largest_win": [
+    "practice_0013",
+    0.0
+   ],
+   "largest_loss": [
+    "practice_0013",
+    0.0
+   ]
+  },
+  "seed1/virtual/dagger_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 8,
+   "L": 2,
+   "savings": 0.0,
+   "boot95": [
+    -8.0,
+    9.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/virtual/dagger_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 7,
+   "L": 2,
+   "savings": 0.0,
+   "boot95": [
+    -8.0,
+    9.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/virtual/static_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 8,
+   "L": 2,
+   "savings": 0.0,
+   "boot95": [
+    -8.0,
+    9.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/virtual/static_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 7,
+   "L": 2,
+   "savings": 0.0,
+   "boot95": [
+    -8.0,
+    9.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/virtual/bc_vs_anchor": {
+   "n": 12,
+   "W": 2,
+   "T": 9,
+   "L": 1,
+   "savings": 2.0,
+   "boot95": [
+    -5.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0025",
+    -2.0
+   ]
+  },
+  "seed1/virtual/bc_vs_anchor/no0113": {
+   "n": 11,
+   "W": 2,
+   "T": 8,
+   "L": 1,
+   "savings": 2.0,
+   "boot95": [
+    -5.0,
+    10.0
+   ],
+   "largest_win": [
+    "practice_0121",
+    3.0
+   ],
+   "largest_loss": [
+    "practice_0025",
+    -2.0
+   ]
+  },
+  "seed1/virtual/dagger_vs_bc": {
+   "n": 12,
+   "W": 1,
+   "T": 9,
+   "L": 2,
+   "savings": -2.0,
+   "boot95": [
+    -8.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0025",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  },
+  "seed1/virtual/dagger_vs_bc/no0113": {
+   "n": 11,
+   "W": 1,
+   "T": 8,
+   "L": 2,
+   "savings": -2.0,
+   "boot95": [
+    -8.0,
+    4.0
+   ],
+   "largest_win": [
+    "practice_0025",
+    2.0
+   ],
+   "largest_loss": [
+    "practice_0041",
+    -2.0
+   ]
+  }
+ },
+ "per_puzzle": {
+  "practice_0013": {
+   "seed0/anchor": [
+    205,
+    205,
+    205
+   ],
+   "seed0/bc": [
+    204,
+    204,
+    204
+   ],
+   "seed0/static": [
+    205,
+    205,
+    205
+   ],
+   "seed0/dagger": [
+    204,
+    204,
+    204
+   ],
+   "seed0/direct_expert": [
+    203,
+    203,
+    203
+   ],
+   "seed1/anchor": [
+    205,
+    205,
+    205
+   ],
+   "seed1/bc": [
+    204,
+    204,
+    204
+   ],
+   "seed1/static": [
+    204,
+    204,
+    204
+   ],
+   "seed1/dagger": [
+    204,
+    204,
+    204
+   ]
+  },
+  "practice_0113": {
+   "seed0/anchor": [
+    299,
+    297,
+    277
+   ],
+   "seed0/bc": [
+    299,
+    297,
+    277
+   ],
+   "seed0/static": [
+    299,
+    297,
+    277
+   ],
+   "seed0/dagger": [
+    277,
+    277,
+    277
+   ],
+   "seed0/direct_expert": [
+    279,
+    279,
+    279
+   ],
+   "seed1/anchor": [
+    299,
+    297,
+    277
+   ],
+   "seed1/bc": [
+    299,
+    297,
+    277
+   ],
+   "seed1/static": [
+    299,
+    297,
+    277
+   ],
+   "seed1/dagger": [
+    299,
+    297,
+    277
+   ]
+  },
+  "practice_0121": {
+   "seed0/anchor": [
+    259,
+    259,
+    259
+   ],
+   "seed0/bc": [
+    275,
+    256,
+    256
+   ],
+   "seed0/static": [
+    275,
+    256,
+    256
+   ],
+   "seed0/dagger": [
+    275,
+    256,
+    256
+   ],
+   "seed0/direct_expert": [
+    258,
+    258,
+    258
+   ],
+   "seed1/anchor": [
+    259,
+    259,
+    259
+   ],
+   "seed1/bc": [
+    275,
+    256,
+    256
+   ],
+   "seed1/static": [
+    275,
+    256,
+    256
+   ],
+   "seed1/dagger": [
+    275,
+    256,
+    256
+   ]
+  },
+  "practice_0041": {
+   "seed0/anchor": [
+    168,
+    168,
+    168
+   ],
+   "seed0/bc": [
+    168,
+    168,
+    168
+   ],
+   "seed0/static": [
+    168,
+    168,
+    168
+   ],
+   "seed0/dagger": [
+    168,
+    168,
+    168
+   ],
+   "seed0/direct_expert": [
+    167,
+    167,
+    167
+   ],
+   "seed1/anchor": [
+    168,
+    168,
+    168
+   ],
+   "seed1/bc": [
+    168,
+    168,
+    168
+   ],
+   "seed1/static": [
+    170,
+    170,
+    170
+   ],
+   "seed1/dagger": [
+    170,
+    170,
+    170
+   ]
+  },
+  "practice_0093": {
+   "seed0/anchor": [
+    211,
+    211,
+    211
+   ],
+   "seed0/bc": [
+    211,
+    211,
+    211
+   ],
+   "seed0/static": [
+    211,
+    211,
+    211
+   ],
+   "seed0/dagger": [
+    211,
+    211,
+    211
+   ],
+   "seed1/anchor": [
+    211,
+    211,
+    211
+   ],
+   "seed1/bc": [
+    211,
+    211,
+    211
+   ],
+   "seed1/static": [
+    211,
+    211,
+    211
+   ],
+   "seed1/dagger": [
+    211,
+    211,
+    211
+   ]
+  },
+  "practice_0025": {
+   "seed0/anchor": [
+    164,
+    164,
+    164
+   ],
+   "seed0/bc": [
+    166,
+    166,
+    166
+   ],
+   "seed0/static": [
+    164,
+    164,
+    164
+   ],
+   "seed0/dagger": [
+    164,
+    164,
+    164
+   ],
+   "seed1/anchor": [
+    164,
+    164,
+    164
+   ],
+   "seed1/bc": [
+    166,
+    166,
+    166
+   ],
+   "seed1/static": [
+    164,
+    164,
+    164
+   ],
+   "seed1/dagger": [
+    164,
+    164,
+    164
+   ]
+  },
+  "practice_0193": {
+   "seed0/anchor": [
+    125,
+    125,
+    125
+   ],
+   "seed0/bc": [
+    125,
+    125,
+    125
+   ],
+   "seed0/static": [
+    123,
+    123,
+    123
+   ],
+   "seed0/dagger": [
+    125,
+    125,
+    125
+   ],
+   "seed1/anchor": [
+    125,
+    125,
+    125
+   ],
+   "seed1/bc": [
+    125,
+    125,
+    125
+   ],
+   "seed1/static": [
+    125,
+    125,
+    125
+   ],
+   "seed1/dagger": [
+    125,
+    125,
+    125
+   ]
+  },
+  "practice_0045": {
+   "seed0/anchor": [
+    141,
+    141,
+    141
+   ],
+   "seed0/bc": [
+    141,
+    141,
+    141
+   ],
+   "seed0/static": [
+    141,
+    141,
+    141
+   ],
+   "seed0/dagger": [
+    141,
+    141,
+    141
+   ],
+   "seed1/anchor": [
+    141,
+    141,
+    141
+   ],
+   "seed1/bc": [
+    141,
+    141,
+    141
+   ],
+   "seed1/static": [
+    141,
+    141,
+    141
+   ],
+   "seed1/dagger": [
+    141,
+    141,
+    141
+   ]
+  },
+  "practice_0129": {
+   "seed0/anchor": [
+    113,
+    113,
+    113
+   ],
+   "seed0/bc": [
+    113,
+    113,
+    113
+   ],
+   "seed0/static": [
+    113,
+    113,
+    113
+   ],
+   "seed0/dagger": [
+    113,
+    113,
+    113
+   ],
+   "seed1/anchor": [
+    113,
+    113,
+    113
+   ],
+   "seed1/bc": [
+    113,
+    113,
+    113
+   ],
+   "seed1/static": [
+    113,
+    113,
+    113
+   ],
+   "seed1/dagger": [
+    113,
+    113,
+    113
+   ]
+  },
+  "practice_0185": {
+   "seed0/anchor": [
+    161,
+    161,
+    161
+   ],
+   "seed0/bc": [
+    161,
+    161,
+    161
+   ],
+   "seed0/static": [
+    163,
+    163,
+    163
+   ],
+   "seed0/dagger": [
+    163,
+    163,
+    163
+   ],
+   "seed1/anchor": [
+    161,
+    161,
+    161
+   ],
+   "seed1/bc": [
+    161,
+    161,
+    161
+   ],
+   "seed1/static": [
+    163,
+    163,
+    163
+   ],
+   "seed1/dagger": [
+    163,
+    163,
+    163
+   ]
+  },
+  "practice_0149": {
+   "seed0/anchor": [
+    182,
+    182,
+    182
+   ],
+   "seed0/bc": [
+    182,
+    182,
+    182
+   ],
+   "seed0/static": [
+    182,
+    182,
+    182
+   ],
+   "seed0/dagger": [
+    178,
+    178,
+    178
+   ],
+   "seed1/anchor": [
+    182,
+    182,
+    182
+   ],
+   "seed1/bc": [
+    182,
+    182,
+    182
+   ],
+   "seed1/static": [
+    182,
+    182,
+    182
+   ],
+   "seed1/dagger": [
+    182,
+    182,
+    182
+   ]
+  },
+  "practice_0073": {
+   "seed0/anchor": [
+    151,
+    151,
+    151
+   ],
+   "seed0/bc": [
+    151,
+    151,
+    151
+   ],
+   "seed0/static": [
+    151,
+    151,
+    151
+   ],
+   "seed0/dagger": [
+    151,
+    151,
+    151
+   ],
+   "seed1/anchor": [
+    151,
+    151,
+    151
+   ],
+   "seed1/bc": [
+    151,
+    151,
+    151
+   ],
+   "seed1/static": [
+    151,
+    151,
+    151
+   ],
+   "seed1/dagger": [
+    151,
+    151,
+    151
+   ]
+  }
+ },
+ "fits": {
+  "eval_vs_squeeze_mismatch": 0,
+  "n_vectors": 33,
+  "schedule_shorter": 2,
+  "schedule_longer": 0,
+  "allocator_errors": 0,
+  "used": {
+   "squeeze": 31,
+   "belady(list-pos)": 1,
+   "pressure-exact": 1
+  }
+ },
+ "cpu": {
+  "replay_total": 224.8,
+  "standalone_build": 211.1,
+  "squeeze_alloc": 0.1,
+  "schedule_squeeze_alloc": 0.2
+ }
+}
