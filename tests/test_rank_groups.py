@@ -1,0 +1,109 @@
+import copy
+import unittest
+from pathlib import Path
+
+from santa import rank_groups as rg
+from santa import rank_manifest as rm
+from santa.io import load_puzzles
+
+DATA = Path(__file__).resolve().parents[1] / "data" / "practice_puzzles.csv"
+
+
+def ev(plans, order, starts=(1, 2, 5, 7), limit=10**6):
+    pool, puzzle = rg.toy_pool(starts, limit, plans)
+    return rg.group_eval(pool, puzzle, order, rg.toy_lists(plans), state="toy")
+
+
+class Synthetic(unittest.TestCase):
+    def test_shared_vs_independent(self):
+        # i=17 and j=18 can share helpers 4 (=2*2) and 16 (=4*4); k=14 is independent (one write).
+        plans = {17: [[(10, "*", 2, 5), (17, "+", 10, 7)], [(4, "*", 2, 2), (16, "*", 4, 4), (17, "+", 16, 1)]],
+                 18: [[(4, "*", 2, 2), (16, "*", 4, 4), (18, "+", 16, 2)]],
+                 14: [[(14, "*", 2, 7)]]}
+        r = ev(plans, [17, 14, 18])
+        self.assertEqual(r["single"][17]["cost"], 2)
+        self.assertEqual(r["pair_cost"]["17,18"], 4)          # 4,16,17,18 vs 2+3
+        self.assertEqual(r["pair_cost"]["17,14"], 3)          # independent: no affinity
+        (t,) = r["triples"]
+        self.assertEqual(t["aff"], [0, 1, 0])
+        self.assertEqual(t["local_savings"], 1)
+        self.assertFalse(t["first_is_anchor"])               # sharing changes i's committed plan
+        self.assertEqual(t["pin_minus_free"], 1)
+
+    def test_equal_cost_partners_tie_to_price_order(self):
+        # partners 18 and 19 offer identical sharing with i; 14, 21 are independent: ties -> price order.
+        sh = [(4, "*", 2, 2), (16, "*", 4, 4)]
+        plans = {17: [[(10, "*", 2, 5), (17, "+", 10, 7)], sh + [(17, "+", 16, 1)]],
+                 14: [[(14, "*", 2, 7)]], 21: [[(3, "+", 1, 2), (21, "*", 3, 7)]],
+                 18: [sh + [(18, "+", 16, 2)]], 23: [sh + [(23, "+", 16, 7)]]}
+        r = ev(plans, [17, 14, 21, 18, 23])
+        best = r["triples"][r["choice"]["pairaff"]]
+        self.assertEqual(best["partners"], [18, 23])          # the only pair sharing with i AND each other
+        bi = r["triples"][r["choice"]["pairaff_i"]]
+        self.assertEqual(sum(bi["aff"][:2]), 2)
+        self.assertEqual(r["triples"][r["choice"]["u7"]]["partners"], [14, 21])
+        # ties among equal-scoring triples resolve to the lexicographically smallest price ranks
+        r2 = ev({17: plans[17], 18: plans[18], 23: plans[23], 14: plans[14]}, [17, 14, 18, 23])
+        self.assertEqual(r2["triples"][r2["choice"]["pairaff_i"]]["partners"], [18, 23])
+        self.assertEqual(r2["triples"][r2["choice"]["teacher"]]["partners"], [18, 23])
+
+    def test_pairwise_affinity_misses_three_way_reuse(self):
+        # each goal: private 2-write plan, or 3-write plan through shared helpers 4, 16.
+        sh = [(4, "*", 2, 2), (16, "*", 4, 4)]
+        plans = {17: [[(10, "*", 2, 5), (17, "+", 10, 7)], sh + [(17, "+", 16, 1)]],
+                 14: [[(14, "*", 2, 7)]],
+                 18: [[(9, "+", 2, 7), (18, "*", 9, 2)], sh + [(18, "+", 16, 2)]],
+                 23: [[(25, "*", 5, 5), (23, "-", 25, 2)], sh + [(23, "+", 16, 7)]]}
+        r = ev(plans, [17, 14, 18, 23])
+        for g in (17, 18, 23):
+            self.assertEqual(r["single"][g]["cost"], 2)
+        self.assertEqual(r["pair_cost"]["17,18"], 4)          # pairwise: no gain
+        tri = {tuple(t["partners"]): t for t in r["triples"]}
+        self.assertEqual(tri[(18, 23)]["aff"], [0, 0, 0])
+        self.assertEqual(tri[(18, 23)]["joint"], 5)           # 4,16 + three finals < 6
+        self.assertEqual(tri[(18, 23)]["local_savings"], 1)
+        # pair-affinity sees all-zero scores and falls back to price order (U7's pair); the teacher does not
+        self.assertEqual(r["triples"][r["choice"]["pairaff"]]["partners"], [14, 18])
+        self.assertEqual(r["triples"][r["choice"]["teacher"]]["partners"], [18, 23])
+        self.assertTrue(r["triples"][r["choice"]["pairaff"]]["first_is_anchor"])
+        self.assertFalse(r["triples"][r["choice"]["teacher"]]["first_is_anchor"])
+        self.assertEqual(r["n_distinct"], 2)
+
+    def test_random_rule_deterministic_and_fallback(self):
+        plans = {17: [[(10, "*", 2, 5), (17, "+", 10, 7)]], 14: [[(14, "*", 2, 7)]],
+                 18: [[(9, "+", 2, 7), (18, "*", 9, 2)]], 23: [[(25, "*", 5, 5), (23, "-", 25, 2)]]}
+        a, b = ev(plans, [17, 14, 18, 23]), ev(plans, [17, 14, 18, 23])
+        self.assertEqual(a["choice"]["random"], b["choice"]["random"])
+        one = ev({17: plans[17], 14: plans[14]}, [17, 14])       # < 2 partners: no triples, original control
+        self.assertEqual(one["triples"], [])
+        self.assertEqual(one["choice"], {})
+
+
+@unittest.skipUnless(DATA.exists(), "practice data not present")
+class OnPuzzle(unittest.TestCase):
+    def test_original_triple_equals_u7_commitment(self):
+        prac = load_puzzles(DATA)
+        p = [x for x in prac if x.family == "shared"][0]
+        seen = []
+        rm.run_loop(p, K=128, nalt=1, hook=lambda d: seen.append(d.index))
+        checked = 0
+        for d in rm.pilot_state_indices(len(seen))[:2]:
+            snap = rm.snapshot_at(p, d)
+            dec = snap["dec"]
+            res = rg.evaluate_state(snap["pool"], p, dec.t, dec.steps, dec.prices, snap["state"])
+            self.assertEqual(snap["state"], rm.state_hash(snap["pool"], snap["rem"]))   # untouched
+            if not res["triples"]:
+                continue
+            u7 = res["triples"][res["choice"]["u7"]]
+            base = len(snap["pool"].defs)
+            pool = copy.deepcopy(snap["pool"])
+            out, _, _ = rm.run_loop(p, K=128, nalt=8, mode="exact", window=3, pool=pool, rem=set(snap["rem"]),
+                                    start_index=d, stop_at=d + 1)
+            got = [[v, *out.defs[v]] for v in sorted(out.defs, key=out.pos.get)][base: base + len(u7["first"])]
+            self.assertEqual(got, u7["first"])
+            checked += 1
+        self.assertGreater(checked, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
