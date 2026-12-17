@@ -99,3 +99,34 @@ scratchpad (gap analysis, DAgger rounds, split_beam runs, direction review probe
 oracle, MITM, pulse prototypes…). Paths inside them may still point at `/tmp/claude-0/.../scratchpad/`; adjust
 when re-running. Deliberately **not** archived: public notebook sources/text and the decoded public solution
 file (ground rule: ideas only), paper text extracts, and large intermediate data (> 1 MB).
+
+## 7. Pending: the split_beam portfolio full run
+
+**What it is.** `split_beam` (the balanced-split builder) is a deterministic search whose result depends on its
+settings. Different settings find different programs for the same puzzle, and no setting wins everywhere: on 30
+hard test puzzles the default setting was the best of 10 settings on only 2 puzzles. A *portfolio* runs several
+settings and keeps, per puzzle, the shortest verified program. The "full run" is that portfolio applied to all
+634 puzzles with mean target bits ≥ 30 (the ones where split_beam beats our other methods), not just the 30 test
+puzzles.
+
+**Settings in the portfolio** (chosen greedily by how much each lowers the per-puzzle minimum on the test set;
+the default setting is already in v18):
+
+| setting | change from default | raw vs default (30 puzzles) |
+|---|---|---:|
+| `w16_p4` | beam width 16, pricing width 4 | −1.4% |
+| `learned` | learned cost-to-go instead of bits(r)/β | −1.1% |
+| `K112_b5` | pool K = 112 (96 fallback), β = 5 | −0.7% |
+| default + these three, per-puzzle min | | −2.8% |
+
+**Expected effect.** About −1% to −2% on those puzzles once compared with v18 (which already has 30 s LNS on top
+of default split_beam): roughly −1.3k to −2.6k on 152,146. The −2.8% is optimistic because the settings were
+selected on the same 30 puzzles.
+
+**Cost.** About 10–15 CPU-hours raw (≈ 28 + 40 + 18 s per puzzle), plus ≈ 0.5 CPU-hour of LNS per 60 changed
+puzzles. Not started (as of 2026-12-17).
+
+**Procedure** (commands in §5, item 3): run the three settings without LNS in 4 shards each
+(`scripts/run_split_beam.py`, resumable); merge each setting's shards; per-puzzle min against v18
+(`scripts/merge_min.py`); 30 s LNS (`scripts/improve.py --ids ...`) on the puzzles whose program changed; merge
+again, verify every program, submit if the total is below 152,146, add a row to `report/REPORT.md`.
