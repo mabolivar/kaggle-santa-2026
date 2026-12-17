@@ -27,35 +27,45 @@ from santa.verify import check_program  # noqa: E402
 from santa.virtual_registers import squeeze  # noqa: E402
 
 
+class CertificateError(AssertionError):
+    pass
+
+
 def prove(p, incumbent, seconds, kmax, bound=None):
+    """Row with input length, certified L, best verified U (after replaying any witness) and
+    proved = (L == best U). Raises CertificateError if L would exceed a verified length."""
     starts = frozenset(p.starting_values)
     T = frozenset(p.targets)
     q = Query(starts, T, T, p.value_limit)
     n = q.n_writes
-    U = len(incumbent)
-    k = min(kmax, U - n - 1)          # only budgets that would beat the incumbent matter
-    row = dict(id=p.id, n=n, U=U)
-    if k < 0:
-        row.update(L=n, exhausted=-1, status="incumbent_at_mandatory", proved=(U == n))
-        return row, None
-    t0 = time.monotonic()
-    d = decide(q, k, Limits.seconds(seconds), bound=bound)
-    L = n + d.exhausted + 1        # sound: helpers 0..exhausted completely excluded
-    row.update(L=L, exhausted=d.exhausted, status=d.status, seconds=round(time.monotonic() - t0, 3),
-               nodes=d.stats.get("nodes"), closures=d.stats.get("closures"), proved=(L == U))
+    U_in = check_program(p, incumbent)
+    row = dict(id=p.id, n=n, U_in=U_in)
+    k = min(kmax, U_in - n - 1)       # only budgets that would beat the incumbent matter
     better = None
-    if d.status == FEASIBLE:
-        defs = {r.result: (r.op, r.left, r.right) for r in d.recipes}
-        pos = {r.result: i for i, r in enumerate(d.recipes)}
-        prog = squeeze(p, defs, pos)
-        if prog is not None:
-            check_program(p, prog)
-            row["witness_len"] = len(prog)
-            if len(prog) < U:
-                better = [tuple(i) for i in prog]
-        else:
-            row["witness_len"] = None
-            row["sched_fail"] = True
+    if k < 0:
+        row.update(L=n, exhausted=-1, status="incumbent_at_mandatory")
+    else:
+        t0 = time.monotonic()
+        d = decide(q, k, Limits.seconds(seconds), bound=bound)
+        row.update(L=n + d.exhausted + 1,      # sound: helpers 0..exhausted completely excluded
+                   exhausted=d.exhausted, status=d.status,
+                   seconds=round(time.monotonic() - t0, 3), nodes=d.stats.get("nodes"),
+                   closures=d.stats.get("closures"))
+        if d.status == FEASIBLE:
+            defs = {r.result: (r.op, r.left, r.right) for r in d.recipes}
+            pos = {r.result: i for i, r in enumerate(d.recipes)}
+            prog = squeeze(p, defs, pos)
+            if prog is not None:
+                row["witness_len"] = check_program(p, prog)
+                if len(prog) < U_in:
+                    better = [tuple(i) for i in prog]
+            else:
+                row["witness_len"] = None
+                row["sched_fail"] = True
+    row["U"] = len(better) if better else U_in       # best verified upper bound
+    row["proved"] = row["L"] == row["U"]
+    if row["L"] > row["U"]:
+        raise CertificateError(f"{p.id}: certified L={row['L']} exceeds verified U={row['U']}")
     return row, better
 
 

@@ -65,6 +65,19 @@ class TestFixtures(unittest.TestCase):
         self.assertEqual((d.status, d.helper_lb, len(d.recipes)), (FEASIBLE, 2, 3))
         self.assertEqual(self.solve(q, 1).status, INFEASIBLE)
 
+    def test_shared_cache_no_false_exclusion(self):
+        """Review regression: one dict, {7} infeasible first, then {3} must stay feasible."""
+        cache = {}
+        a = decide(Q({2}, {7}), 1, cache=cache)
+        self.assertEqual(a.status, INFEASIBLE)
+        b = decide(Q({2}, {3}), 1, cache=cache)
+        fresh = decide(Q({2}, {3}), 1)
+        self.assertEqual((b.status, b.helper_lb), (fresh.status, fresh.helper_lb))
+        self.assertEqual(b.status, FEASIBLE)
+        # reuse with the same query still hits the cache and agrees
+        c = decide(Q({2}, {7}), 1, cache=cache)
+        self.assertEqual(c.status, INFEASIBLE)
+
     def test_first_helper(self):
         q = Q({2}, {3, 8})
         a = decide(q, 2, first_helper=1)

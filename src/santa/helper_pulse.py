@@ -207,15 +207,19 @@ def _inv_any(mf, A1, v, lim):
 
 def decide(query: Query, k: int, limits: Limits | None = None, *, bound: BoundFn | None = None,
            first_helper: int | None = None, cache: dict | None = None) -> Decision:
-    """See module docstring. `cache` (optional) persists failure records across calls with the
-    same query semantics (starts, free, goals, limit); never share it between restricted runs."""
+    """See module docstring. `cache` (optional) persists failure records across calls; records
+    are keyed by (free, goals, limit) and the closed set, so one dict may be shared safely
+    across different queries. Restricted (first_helper) runs never read or write it."""
     limits = limits or Limits()
     t0 = time.monotonic()
     restricted = first_helper is not None
     scope = RESTRICTED_CHILD if restricted else RELAXED
     if cache is None or restricted:
         cache = {}
-    s = _Search(query, limits, bound, cache)
+    # failure records are only valid for identical (free, goals, limit): bind them to that key
+    # so a dict shared across different queries can never produce a false exclusion
+    qcache = cache.setdefault(("query", query.free, query.goals, query.limit), {})
+    s = _Search(query, limits, bound, qcache)
     exhausted = -1
     try:
         A, pre = close(query.starts, query.free, query.limit)
