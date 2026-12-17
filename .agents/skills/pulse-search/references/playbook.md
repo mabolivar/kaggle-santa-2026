@@ -125,6 +125,16 @@ Take a directed graph with a time budget of 7. Each edge has (cost, time).
 
 At v the labels are (1,6) and (3,2). Retaining only the cheaper prefix loses the solution. A reverse minimum-time table gives 4 at v, so the first label needs 10 time units and is infeasible. The second finishes at cost 5 and time 6. The minimum remaining cost at v is 2. Once the second path is replayed, a remaining branch with g + LB ≥ 5 cannot improve it. Increase the time budget to 10 and the previously infeasible path wins at cost 3. A failure cached at remaining allowance 1 cannot reject allowance 4.
 
+### Regression: a wrong bound can pass every route test
+
+Run `python3 scripts/check_bounds.py` from the skill directory. The independent reference enumerates simple paths by permutation. The optimized search uses a relaxed shortest-cost table and a time cutoff. The fixture includes a deliberately wrong root bound of 5. The path S → A → C → T costs 4 and takes 9 units, so that bound is invalid at budget 9.
+
+With no initial incumbent, the root test never prunes. The root is visited once, before any complete route has been found. Changing outgoing arc order alone cannot expose this error. The script checks the bound directly and adds a feasible cost-5 direct route in a second fixture. Seeding that route makes the invalid bound prune the root and return 5 instead of 4.
+
+A second failure can come from the incumbent itself. At budget 1 the cost-4 route takes too long. Seeding it without replay would report a cheaper but infeasible answer. Recheck the route and recompute its cost every time the instance, constraints or budget change. Include a case where no solution exists.
+
+When adapting this test, enumerate labels independently of the algorithm being checked. For each feasible prefix, keep its visited history and remaining resources fixed. Compare each bound to the cheapest suffix from that label in the same units. For infeasible labels, check that any feasibility cut never rejects a feasible continuation. For dominance, compare both histories and demonstrate that the retained label can replace every relevant continuation. For a state-dependent bound, checking just one value per vertex is insufficient.
+
 ### Santa as a reverse search over obligations
 
 Fix starting values S and the value limit. In the unlimited-retention model let D be the distinct unmet demands outside S and b the remaining writes. Pick a possible last output v in D. For every legal recipe v = a op c, form
