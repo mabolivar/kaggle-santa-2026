@@ -61,7 +61,7 @@ def lengths(puzzle, pool) -> dict:
             "prog_sha": None if prog is None else rm.chash([list(i) for i in prog])}
 
 
-def run_puzzle(puzzle, split: str, do_arms=True) -> dict:
+def run_puzzle(puzzle, split: str, do_arms=FAMS) -> dict:
     G.reset_stats()
     acc = {k: 0.0 for k in ("base", "n11", "chain", "qr", "both", "m12")}
     tagw = {f: {} for f in ("chain", "qr", "both")}
@@ -129,7 +129,7 @@ def run_puzzle(puzzle, split: str, do_arms=True) -> dict:
                hook_cpu={k: round(v, 3) for k, v in acc.items()})
     res = {"puzzle": puzzle.id, "split": split, "control": ctl, "arms": {}, "gen_stats_pass": dict(G.STATS)}
     if do_arms:
-        for f in FAMS:
+        for f in do_arms:
             if f not in snaps:
                 res["arms"][f] = {"arm": f, "changed": False, "virtual": ctl["virtual"], "physical": ctl["physical"],
                                   "cpu": round(ctl["cpu"], 3), "note": "no changed state: identical to control by determinism"}
@@ -171,7 +171,7 @@ def cmd_run(a):
             print("chunk cap reached; stop between puzzles", flush=True)
             break
         t0, w0 = cpu(), time.time()
-        r = run_puzzle(P[pid], a.split)
+        r = run_puzzle(P[pid], a.split, tuple(a.arms.split(',')))
         r["manifest_hash"] = MAN["manifest_hash"]
         r["wall"] = round(time.time() - w0, 2)
         with open(fn, "a") as f:
@@ -217,6 +217,7 @@ if __name__ == "__main__":
     r = sp.add_parser("run")
     r.add_argument("--split", default="train")
     r.add_argument("--only")
+    r.add_argument("--arms", default="chain,qr")
     r.add_argument("--out", default="docs/plans/rank_generate-data")
     r.add_argument("--cpu-chunk", type=float, default=600)
     c = sp.add_parser("check")
