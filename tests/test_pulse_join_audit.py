@@ -45,6 +45,19 @@ class TestHooks(unittest.TestCase):
             self.assertEqual(a, b, arm)
             check_program(SYN, b)
 
+    def test_rank_cost_is_valid_and_cov_is_default(self):
+        for arm in ("meet", "bridge"):
+            with _Calls(1500):
+                a = bidir_construct(SYN, arm=arm, seconds=1e9, bridge=2)
+            with _Calls(1500):
+                b = traced_construct(SYN, arm, seconds=1e9, bridge=2, rank="cov")
+            self.assertEqual(a, b)
+            st = Counter()
+            with _Calls(3000):
+                c = traced_construct(SYN, arm, seconds=1e9, bridge=2, rank="cost", stats=st)
+            check_program(SYN, c)
+            self.assertEqual(st["meet_verify_fail"], 0)
+
     def test_trace_counts_match_stats(self):
         tr, st = Trace(), Counter()
         with _Calls(3000):

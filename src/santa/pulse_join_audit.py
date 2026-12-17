@@ -50,13 +50,61 @@ HOOK_EDITS = [
 ]
 
 
+RANK_EDITS = [
+    ("meets=None, trace=None):", "meets=None, trace=None, rank=\"cov\"):"),
+    ("        pre = list(steps) + [",
+     "        pre = (_trim_prefix(steps, A, node, mid, S) if rank == \"cost\" else list(steps)) + ["),
+    ("            for A in bucket:\n                if D <= A:\n                    st[\"direct_meets\"] += 1\n"
+     "                    meet(A, node, \"reverse\")\n                    return\n",
+     "            _hits = [A for A in bucket if D <= A]\n            if _hits:\n"
+     "                A = _best_pool(_hits, pools, node, S) if rank == \"cost\" else _hits[0]\n"
+     "                st[\"direct_meets\"] += 1\n                meet(A, node, \"reverse\")\n                return\n"),
+    ("            for A, k in cnt.most_common(4):",
+     "            for A, k in _top_pools(cnt, rank, need, node, pools, S, bridge):"),
+]
+
+
+def _est_cost(steps, A, node, S, suf=None):
+    """Estimated executable writes of the pair (A, D): useful (dependency-closed) prefix + missing
+    values + distinct suffix writes. Not a bound on bd_complete's allocation overhead."""
+    suf = suffix_steps(node) if suf is None else suf
+    pre = prefix_closure(steps, (set(node.D) & A) - S, S)
+    vals = {x[0] for x in pre} | {x[0] for x in suf}
+    return len(vals) + len(set(node.D) - A - vals)
+
+
+def _trim_prefix(steps, A, node, mid, S):
+    need = (set(node.D) & A) - S
+    for r in mid:
+        for x in (r.left, r.right):
+            if x not in S:
+                need.add(x)
+    return prefix_closure(steps, need, S)
+
+
+def _best_pool(hits, pools, node, S):
+    suf = suffix_steps(node)
+    return min(hits, key=lambda A: _est_cost(pools[A][0], A, node, S, suf))
+
+
+def _top_pools(cnt, rank, need, node, pools, S, bridge):
+    if rank != "cost":
+        return cnt.most_common(4)
+    suf = suffix_steps(node)
+    cands = [(_est_cost(pools[A][0], A, node, S, suf), -k, i, A, k)
+             for i, (A, k) in enumerate(cnt.items()) if k >= need and len(node.D - A) <= bridge]
+    cands.sort(key=lambda t: t[:3])
+    return [(A, k) for _e, _nk, _i, A, k in cands[:4]]
+
+
 def _build_traced():
     src = textwrap.dedent(inspect.getsource(_bp.bidir_construct))
-    for old, new in HOOK_EDITS:
+    for old, new in HOOK_EDITS + RANK_EDITS:
         if src.count(old) != 1:
             raise RuntimeError(f"hook anchor not unique/absent: {old!r}")
         src = src.replace(old, new)
     ns = dict(_bp.__dict__)
+    ns.update(_trim_prefix=_trim_prefix, _best_pool=_best_pool, _top_pools=_top_pools)
     exec(compile(src, "<bidir_construct+trace>", "exec"), ns)
     return ns["bidir_construct"]
 
