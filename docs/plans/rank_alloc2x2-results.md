@@ -89,8 +89,8 @@ Reuse accounting (owner's rule: reuse only for identical program, seed, configur
   (D-B on them is unmeasured). Pre-LNS over all 23: scheduling alone B-A -39 (3/20/0), D-C -47, D-B -19 (10/11/2); after retry B-A -33,
   D-C -21, D-B -19; pre-LNS CPU A 252.3 / B 209.0 / C 286.0 / D 237.9.
 - LNS on the 3 informative IDs: B-A +0.5 identical (1/1/1), -1.5 equal CPU; D-C -1.5 / -2.5; D-B +2.0 / +2.0. Wins vanish after LNS on
-  0446 and 0856 (B on 0856 is 1 worse than A after LNS; on 0446 pre-LNS B-A was -16). Runtime: B is 33% cheaper than A pre-LNS on
-  these, reported separately from length. Combined informative c14 + rest23 (17 puzzles): B-A identical -16.0.
+  0446 and 0856 (B on 0856 is 1 worse than A after LNS; on 0446 pre-LNS B-A was -16). Runtime: B is 17% cheaper than A pre-LNS over all 23 (209.0 vs 252.3 CPU-s) and 32% cheaper end-to-end on
+  these 3 (91.8 vs 135.2), reported separately from length. Combined informative c14 + rest23 (17 puzzles): B-A identical -16.0.
 
 ## CPU ledger (whole-process CPU, `ledger.jsonl` in both data dirs)
 | phase | CPU-s |
