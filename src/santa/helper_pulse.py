@@ -40,11 +40,13 @@ class _Found(Exception):
 
 
 class _Search:
-    def __init__(self, q: Query, limits: Limits, bound: Optional[BoundFn], cache: dict):
+    def __init__(self, q: Query, limits: Limits, bound: Optional[BoundFn], cache: dict,
+                 union_inverse: bool = True):
         self.q = q
         self.lim = limits
         self.bound = bound
         self.cache = cache            # closed frozenset -> largest excluded budget
+        self.union_inverse = union_inverse
         self.stats = {"nodes": 0, "closures": 0, "cache_hits": 0, "bound_cuts": 0,
                       "level2_pairs": 0, "cross_checks": 0}
 
@@ -129,7 +131,15 @@ class _Search:
             gain[h] = (frozenset(A1 - A), recs)
         C0 = sorted(gain)
         missing_free = q.free - A
-        inv0 = set(hits)  # every h in Inv(missing free, A) that is also in F(A)
+        if self.union_inverse:
+            # full parent inverse union: every h that directly produces a missing free value
+            # with an operand from A (or h op h); with inv1 (operands from h1's delta) this covers
+            # every first hit after adding a second helper, so no per-result scan is needed
+            inv0 = set()
+            for t in missing_free:
+                inv0 |= one_step_inverse(t, A, lim)
+        else:
+            inv0 = set(hits)  # legacy: subset of F; the _inv_any scan restores completeness
         for h1 in sorted(F, key=lambda h: (h not in gain, h)):
             self.lim.tick()
             self.stats["level2_pairs"] += 1
@@ -176,8 +186,10 @@ class _Search:
                 for y in A1:
                     for r in pair_results(x, y, lim):
                         v = r.result
-                        if v not in A1 and v not in F and (v in inv0 or v in inv1 or
-                                                           v in _inv_any(mf1, A1, v, lim)):
+                        if v in A1 or v in F:
+                            continue
+                        if v in inv0 or v in inv1 or (not self.union_inverse
+                                                      and v in _inv_any(mf1, A1, v, lim)):
                             extra.setdefault(v, r)
             for v in inv1:
                 if v in F and v not in A1 and v not in gain:
@@ -206,7 +218,8 @@ def _inv_any(mf, A1, v, lim):
 
 
 def decide(query: Query, k: int, limits: Limits | None = None, *, bound: BoundFn | None = None,
-           first_helper: int | None = None, cache: dict | None = None) -> Decision:
+           first_helper: int | None = None, cache: dict | None = None,
+           union_inverse: bool = True) -> Decision:
     """See module docstring. `cache` (optional) persists failure records across calls; records
     are keyed by (free, goals, limit) and the closed set, so one dict may be shared safely
     across different queries. Restricted (first_helper) runs never read or write it."""
@@ -219,7 +232,7 @@ def decide(query: Query, k: int, limits: Limits | None = None, *, bound: BoundFn
     # failure records are only valid for identical (free, goals, limit): bind them to that key
     # so a dict shared across different queries can never produce a false exclusion
     qcache = cache.setdefault(("query", query.free, query.goals, query.limit), {})
-    s = _Search(query, limits, bound, qcache)
+    s = _Search(query, limits, bound, qcache, union_inverse)
     exhausted = -1
     try:
         A, pre = close(query.starts, query.free, query.limit)
