@@ -1,6 +1,6 @@
 # Handoff: Santa 2026 ("The Elf Calculator") — state on 2026-12-16
 
-Branch: `claude/pulse-policies`. Start here, then `report/REPORT.md` (results table, rows 1–18).
+Branch: `main` (fast-forwarded from `claude/pulse-policies`, which is kept and identical as of 2026-12-17). Start here, then `report/REPORT.md` (results table, rows 1–18).
 
 ## 1. Where we are
 
@@ -19,7 +19,7 @@ v18 = per-puzzle minimum of: v17, DAgger π7 + 30 s LNS (`detlns_dagger2_vr128`,
 ## 2. Restoring on a new machine
 
 ```bash
-git clone https://github.com/mabolivar/kaggle-santa-2026 && cd kaggle-santa-2026 && git checkout claude/pulse-policies
+git clone https://github.com/mabolivar/kaggle-santa-2026 && cd kaggle-santa-2026 && git checkout main
 pip install numpy numba kaggle        # plus anything in requirements/pyproject if present
 mkdir -p data submissions
 kaggle competitions download santa-2026 -p data && unzip data/*.zip -d data   # data/ is gitignored
