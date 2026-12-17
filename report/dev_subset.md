@@ -61,6 +61,8 @@ construction (the weights come from v18), so the other rows are the real test.
 | 2026-12-17 | v18 (baseline) | 152,146 | 0 | — | exact by construction |
 | 2026-12-17 | v16 | 161,187 | +5.94% | 0/30/55 | full: 160,885 |
 | 2026-12-17 | detlns_dagger2 (π7 + 30 s LNS) | 161,240 | +5.98% | 0/6/79 | full: 160,961 |
+| 2026-12-17 | split_beam portfolio, raw (learned, w16_p4, K112_b5), per-puzzle min with v18 | 151,675 | −0.31% | 12/73/0 | each setting alone +3.3% to +3.7% vs v18 (raw vs v18's LNS) |
+| 2026-12-17 | same + 30 s PR/LNS on the 12 changed puzzles | 151,394 | −0.49% | 12/73/0 | control: v18 + same 30 s LNS on those 12 = 152,121 (−0.02%); net ≈ −0.47% ≈ −0.7k on the full set |
 
 ## How to use
 
