@@ -211,6 +211,38 @@ def cmd_check(a):
     print(json.dumps(res))
 
 
+def cmd_trace(a):
+    """Downstream-loss diagnostic: committed definitions after each decision, control vs chain arm (full runs)."""
+    P = {p.id: p for p in load_puzzles(os.path.join(ROOT, "data/practice_puzzles.csv"))}
+    out = {}
+    for pid in a.puzzle.split(","):
+        p = P[pid]
+        tr = {}
+        for arm, fams in (("control", None), ("chain", ("chain",))):
+            seq = []
+
+            def hook(dec, seq=seq):
+                seq.append((dec.index, len(dec.pool.defs), len(dec.rem), dec.c))
+
+            t0 = cpu()
+            if fams:
+                with G.patched(families=fams):
+                    pool, _, _ = rm.run_loop(p, nalt=8, hook=hook)
+            else:
+                pool, _, _ = rm.run_loop(p, nalt=8, hook=hook)
+            tr[arm] = {"seq": seq, "final": len(pool.defs), "cpu": round(cpu() - t0, 2)}
+        c, h = tr["control"]["seq"], tr["chain"]["seq"]
+        first_div = next((i for i, (x, y) in enumerate(zip(c, h)) if x[1:3] != y[1:3]), None)
+        delta = [(x[0], y[1] - x[1], x[2], y[2]) for x, y in zip(c, h)]
+        out[pid] = {"control_final": tr["control"]["final"], "arm_final": tr["chain"]["final"],
+                    "first_divergent_decision": first_div, "delta_defs_by_decision": delta,
+                    "n_decisions": [len(c), len(h)], "cpu": [tr["control"]["cpu"], tr["chain"]["cpu"]]}
+    json.dump(out, open(os.path.join(ROOT, a.out), "w"))
+    for pid, o in out.items():
+        print(pid, o["control_final"], o["arm_final"], "first div", o["first_divergent_decision"], "n", o["n_decisions"])
+        print("  delta(defs) by decision:", [d[1] for d in o["delta_defs_by_decision"]])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -222,5 +254,8 @@ if __name__ == "__main__":
     r.add_argument("--cpu-chunk", type=float, default=600)
     c = sp.add_parser("check")
     c.add_argument("--puzzle", default="practice_0007")
+    t = sp.add_parser("trace")
+    t.add_argument("--puzzle", required=True)
+    t.add_argument("--out", default="docs/plans/rank_generate-data/trace.json")
     a = ap.parse_args()
-    {"run": cmd_run, "check": cmd_check}[a.cmd](a)
+    {"run": cmd_run, "check": cmd_check, "trace": cmd_trace}[a.cmd](a)

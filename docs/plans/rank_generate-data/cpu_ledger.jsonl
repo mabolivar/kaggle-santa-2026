@@ -23,3 +23,19 @@
 {"puzzle": "practice_0158", "split": "train", "cpu": 21.29, "wall": 21.34, "phase": "run"}
 {"puzzle": "practice_0091", "split": "train", "cpu": 32.41, "wall": 32.46, "phase": "run"}
 {"puzzle": "practice_0106", "split": "train", "cpu": 13.62, "wall": 13.63, "phase": "run"}
+{"puzzle": "practice_0013", "split": "val", "cpu": 18.02, "wall": 18.07, "phase": "run"}
+{"puzzle": "practice_0113", "split": "val", "cpu": 28.5, "wall": 28.59, "phase": "run"}
+{"puzzle": "practice_0121", "split": "val", "cpu": 25.61, "wall": 25.66, "phase": "run"}
+{"puzzle": "practice_0041", "split": "val", "cpu": 13.83, "wall": 13.89, "phase": "run"}
+{"puzzle": "practice_0093", "split": "val", "cpu": 20.08, "wall": 20.13, "phase": "run"}
+{"puzzle": "practice_0025", "split": "val", "cpu": 13.23, "wall": 13.25, "phase": "run"}
+{"puzzle": "practice_0193", "split": "val", "cpu": 12.63, "wall": 12.65, "phase": "run"}
+{"puzzle": "practice_0045", "split": "val", "cpu": 12.91, "wall": 12.98, "phase": "run"}
+{"puzzle": "practice_0129", "split": "val", "cpu": 9.25, "wall": 9.28, "phase": "run"}
+{"puzzle": "practice_0185", "split": "val", "cpu": 14.53, "wall": 14.57, "phase": "run"}
+{"puzzle": "practice_0149", "split": "val", "cpu": 25.54, "wall": 25.64, "phase": "run"}
+{"puzzle": "practice_0073", "split": "val", "cpu": 13.98, "wall": 14.04, "phase": "run"}
+{"phase":"check (zero intervention + resume vs full, 0007)","cpu":17,"note":"measured user time"}
+{"phase":"trace 0048,0155","cpu":40,"note":"estimate: 4 full runs"}
+{"phase":"trace 0012,0060,0149,0193","cpu":79,"note":"measured user time"}
+{"phase":"tests+dev smoke","cpu":8,"note":"estimate"}

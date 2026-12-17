@@ -79,7 +79,7 @@ def main(split):
     ccpu = sum(r["control"]["cpu"] for r in rows)
     print(f"control: virtual {cv}, physical {ctl}, CPU {ccpu:.0f} s, unverified {sum(not r['control']['verified'] for r in rows)}")
     res = {}
-    for fam in ("chain", "qr"):
+    for fam in [f for f in ("chain", "qr") if rows and f in rows[0]["arms"]]:
         ss = state_stats(rows, fam)
         pv, pp = paired(rows, fam, "virtual"), paired(rows, fam, "physical")
         cpu = sum(r["arms"][fam]["cpu"] for r in rows)
@@ -94,7 +94,7 @@ def main(split):
             if b is not None and x is not None and x < b:
                 locg += 1
                 rev += a["physical"] > r["control"]["physical"]
-        hind = sum(min(r["control"]["physical"], r["arms"]["chain"]["physical"], r["arms"]["qr"]["physical"]) - r["control"]["physical"] for r in rows)
+        hind = sum(min([r["control"]["physical"]] + [r["arms"][f]["physical"] for f in r["arms"]]) - r["control"]["physical"] for r in rows)
         res[fam] = {"states": ss, "virtual": pv, "physical": pp, "arm_cpu": round(cpu, 1),
                     "puzzles_changed": sum(r["arms"][fam].get("changed", False) for r in rows),
                     "first_change_local_gain_puzzles": locg, "physical_reversals": rev, "hindsight_min_diag": hind,
