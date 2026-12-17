@@ -1,0 +1,561 @@
+{
+ "rows": [
+  {
+   "cap": 25,
+   "arm": "ordered",
+   "cpu_s": 0.372,
+   "decided": 1208,
+   "decided_feasible": 1208,
+   "unknown": 4222
+  },
+  {
+   "cap": 25,
+   "arm": "ordered_proj",
+   "cpu_s": 1.513,
+   "decided": 3912,
+   "decided_feasible": 3912,
+   "unknown": 1518
+  },
+  {
+   "cap": 25,
+   "arm": "ordered_proj_reuse",
+   "cpu_s": 1.552,
+   "decided": 3967,
+   "decided_feasible": 3967,
+   "unknown": 1463
+  },
+  {
+   "cap": 25,
+   "arm": "ordered_zero",
+   "cpu_s": 0.539,
+   "decided": 3520,
+   "decided_feasible": 3520,
+   "unknown": 1910
+  },
+  {
+   "cap": 25,
+   "arm": "ordered_zero_proj_reuse",
+   "cpu_s": 1.265,
+   "decided": 3546,
+   "decided_feasible": 3546,
+   "unknown": 1884
+  },
+  {
+   "cap": 25,
+   "arm": "ordered_dom",
+   "cpu_s": 0.355,
+   "decided": 1208,
+   "decided_feasible": 1208,
+   "unknown": 4222
+  },
+  {
+   "cap": 25,
+   "arm": "ordered_dom_zero",
+   "cpu_s": 0.78,
+   "decided": 3542,
+   "decided_feasible": 3542,
+   "unknown": 1888
+  },
+  {
+   "cap": 25,
+   "arm": "join2_bound",
+   "cpu_s": 0.364,
+   "decided": 3132,
+   "decided_feasible": 3132,
+   "unknown": 2298
+  },
+  {
+   "cap": 25,
+   "arm": "join2_bound_proj",
+   "cpu_s": 1.236,
+   "decided": 4213,
+   "decided_feasible": 4213,
+   "unknown": 1217
+  },
+  {
+   "cap": 25,
+   "arm": "join2_bound_proj_reuse",
+   "cpu_s": 1.4,
+   "decided": 4273,
+   "decided_feasible": 4273,
+   "unknown": 1157
+  },
+  {
+   "cap": 25,
+   "arm": "join2_bound_zero",
+   "cpu_s": 0.536,
+   "decided": 4170,
+   "decided_feasible": 4170,
+   "unknown": 1260
+  },
+  {
+   "cap": 25,
+   "arm": "join2_bound_zero_proj_reuse",
+   "cpu_s": 1.301,
+   "decided": 4436,
+   "decided_feasible": 4436,
+   "unknown": 994
+  },
+  {
+   "cap": 25,
+   "arm": "join2_bound_dom",
+   "cpu_s": 0.413,
+   "decided": 3132,
+   "decided_feasible": 3132,
+   "unknown": 2298
+  },
+  {
+   "cap": 25,
+   "arm": "join2_bound_dom_zero",
+   "cpu_s": 0.639,
+   "decided": 4170,
+   "decided_feasible": 4170,
+   "unknown": 1260
+  },
+  {
+   "cap": 50,
+   "arm": "ordered",
+   "cpu_s": 0.461,
+   "decided": 2202,
+   "decided_feasible": 2202,
+   "unknown": 3228
+  },
+  {
+   "cap": 50,
+   "arm": "ordered_proj",
+   "cpu_s": 2.055,
+   "decided": 4820,
+   "decided_feasible": 4820,
+   "unknown": 610
+  },
+  {
+   "cap": 50,
+   "arm": "ordered_proj_reuse",
+   "cpu_s": 2.609,
+   "decided": 4996,
+   "decided_feasible": 4996,
+   "unknown": 434
+  },
+  {
+   "cap": 50,
+   "arm": "ordered_zero",
+   "cpu_s": 0.677,
+   "decided": 4320,
+   "decided_feasible": 4320,
+   "unknown": 1110
+  },
+  {
+   "cap": 50,
+   "arm": "ordered_zero_proj_reuse",
+   "cpu_s": 1.399,
+   "decided": 4756,
+   "decided_feasible": 4756,
+   "unknown": 674
+  },
+  {
+   "cap": 50,
+   "arm": "ordered_dom",
+   "cpu_s": 0.486,
+   "decided": 2202,
+   "decided_feasible": 2202,
+   "unknown": 3228
+  },
+  {
+   "cap": 50,
+   "arm": "ordered_dom_zero",
+   "cpu_s": 0.641,
+   "decided": 4399,
+   "decided_feasible": 4399,
+   "unknown": 1031
+  },
+  {
+   "cap": 50,
+   "arm": "join2_bound",
+   "cpu_s": 0.653,
+   "decided": 4297,
+   "decided_feasible": 4297,
+   "unknown": 1133
+  },
+  {
+   "cap": 50,
+   "arm": "join2_bound_proj",
+   "cpu_s": 1.741,
+   "decided": 4905,
+   "decided_feasible": 4905,
+   "unknown": 525
+  },
+  {
+   "cap": 50,
+   "arm": "join2_bound_proj_reuse",
+   "cpu_s": 1.66,
+   "decided": 5068,
+   "decided_feasible": 5068,
+   "unknown": 362
+  },
+  {
+   "cap": 50,
+   "arm": "join2_bound_zero",
+   "cpu_s": 0.761,
+   "decided": 4827,
+   "decided_feasible": 4827,
+   "unknown": 603
+  },
+  {
+   "cap": 50,
+   "arm": "join2_bound_zero_proj_reuse",
+   "cpu_s": 1.431,
+   "decided": 5080,
+   "decided_feasible": 5080,
+   "unknown": 350
+  },
+  {
+   "cap": 50,
+   "arm": "join2_bound_dom",
+   "cpu_s": 0.655,
+   "decided": 4298,
+   "decided_feasible": 4298,
+   "unknown": 1132
+  },
+  {
+   "cap": 50,
+   "arm": "join2_bound_dom_zero",
+   "cpu_s": 0.657,
+   "decided": 4852,
+   "decided_feasible": 4852,
+   "unknown": 578
+  },
+  {
+   "cap": 100,
+   "arm": "ordered",
+   "cpu_s": 0.557,
+   "decided": 3193,
+   "decided_feasible": 3193,
+   "unknown": 2237
+  },
+  {
+   "cap": 100,
+   "arm": "ordered_proj",
+   "cpu_s": 2.292,
+   "decided": 5255,
+   "decided_feasible": 5255,
+   "unknown": 175
+  },
+  {
+   "cap": 100,
+   "arm": "ordered_proj_reuse",
+   "cpu_s": 2.45,
+   "decided": 5302,
+   "decided_feasible": 5302,
+   "unknown": 128
+  },
+  {
+   "cap": 100,
+   "arm": "ordered_zero",
+   "cpu_s": 0.943,
+   "decided": 4968,
+   "decided_feasible": 4968,
+   "unknown": 462
+  },
+  {
+   "cap": 100,
+   "arm": "ordered_zero_proj_reuse",
+   "cpu_s": 1.372,
+   "decided": 5327,
+   "decided_feasible": 5327,
+   "unknown": 103
+  },
+  {
+   "cap": 100,
+   "arm": "ordered_dom",
+   "cpu_s": 0.606,
+   "decided": 3240,
+   "decided_feasible": 3240,
+   "unknown": 2190
+  },
+  {
+   "cap": 100,
+   "arm": "ordered_dom_zero",
+   "cpu_s": 0.714,
+   "decided": 5030,
+   "decided_feasible": 5030,
+   "unknown": 400
+  },
+  {
+   "cap": 100,
+   "arm": "join2_bound",
+   "cpu_s": 0.572,
+   "decided": 4880,
+   "decided_feasible": 4880,
+   "unknown": 550
+  },
+  {
+   "cap": 100,
+   "arm": "join2_bound_proj",
+   "cpu_s": 1.902,
+   "decided": 5265,
+   "decided_feasible": 5265,
+   "unknown": 165
+  },
+  {
+   "cap": 100,
+   "arm": "join2_bound_proj_reuse",
+   "cpu_s": 2.24,
+   "decided": 5306,
+   "decided_feasible": 5306,
+   "unknown": 124
+  },
+  {
+   "cap": 100,
+   "arm": "join2_bound_zero",
+   "cpu_s": 0.73,
+   "decided": 5143,
+   "decided_feasible": 5143,
+   "unknown": 287
+  },
+  {
+   "cap": 100,
+   "arm": "join2_bound_zero_proj_reuse",
+   "cpu_s": 1.333,
+   "decided": 5387,
+   "decided_feasible": 5387,
+   "unknown": 43
+  },
+  {
+   "cap": 100,
+   "arm": "join2_bound_dom",
+   "cpu_s": 0.643,
+   "decided": 4925,
+   "decided_feasible": 4925,
+   "unknown": 505
+  },
+  {
+   "cap": 100,
+   "arm": "join2_bound_dom_zero",
+   "cpu_s": 0.719,
+   "decided": 5196,
+   "decided_feasible": 5196,
+   "unknown": 234
+  },
+  {
+   "cap": 200,
+   "arm": "ordered",
+   "cpu_s": 0.761,
+   "decided": 4012,
+   "decided_feasible": 4012,
+   "unknown": 1418
+  },
+  {
+   "cap": 200,
+   "arm": "ordered_proj",
+   "cpu_s": 2.189,
+   "decided": 5402,
+   "decided_feasible": 5402,
+   "unknown": 28
+  },
+  {
+   "cap": 200,
+   "arm": "ordered_proj_reuse",
+   "cpu_s": 2.273,
+   "decided": 5412,
+   "decided_feasible": 5412,
+   "unknown": 18
+  },
+  {
+   "cap": 200,
+   "arm": "ordered_zero",
+   "cpu_s": 0.766,
+   "decided": 5294,
+   "decided_feasible": 5294,
+   "unknown": 136
+  },
+  {
+   "cap": 200,
+   "arm": "ordered_zero_proj_reuse",
+   "cpu_s": 1.878,
+   "decided": 5418,
+   "decided_feasible": 5418,
+   "unknown": 12
+  },
+  {
+   "cap": 200,
+   "arm": "ordered_dom",
+   "cpu_s": 0.824,
+   "decided": 4151,
+   "decided_feasible": 4151,
+   "unknown": 1279
+  },
+  {
+   "cap": 200,
+   "arm": "ordered_dom_zero",
+   "cpu_s": 0.82,
+   "decided": 5332,
+   "decided_feasible": 5332,
+   "unknown": 98
+  },
+  {
+   "cap": 200,
+   "arm": "join2_bound",
+   "cpu_s": 0.74,
+   "decided": 4950,
+   "decided_feasible": 4950,
+   "unknown": 480
+  },
+  {
+   "cap": 200,
+   "arm": "join2_bound_proj",
+   "cpu_s": 1.658,
+   "decided": 5405,
+   "decided_feasible": 5405,
+   "unknown": 25
+  },
+  {
+   "cap": 200,
+   "arm": "join2_bound_proj_reuse",
+   "cpu_s": 1.731,
+   "decided": 5412,
+   "decided_feasible": 5412,
+   "unknown": 18
+  },
+  {
+   "cap": 200,
+   "arm": "join2_bound_zero",
+   "cpu_s": 0.796,
+   "decided": 5367,
+   "decided_feasible": 5367,
+   "unknown": 63
+  },
+  {
+   "cap": 200,
+   "arm": "join2_bound_zero_proj_reuse",
+   "cpu_s": 1.288,
+   "decided": 5422,
+   "decided_feasible": 5422,
+   "unknown": 8
+  },
+  {
+   "cap": 200,
+   "arm": "join2_bound_dom",
+   "cpu_s": 0.722,
+   "decided": 5124,
+   "decided_feasible": 5124,
+   "unknown": 306
+  },
+  {
+   "cap": 200,
+   "arm": "join2_bound_dom_zero",
+   "cpu_s": 0.747,
+   "decided": 5381,
+   "decided_feasible": 5381,
+   "unknown": 49
+  },
+  {
+   "cap": 400,
+   "arm": "ordered",
+   "cpu_s": 0.974,
+   "decided": 4751,
+   "decided_feasible": 4751,
+   "unknown": 679
+  },
+  {
+   "cap": 400,
+   "arm": "ordered_proj",
+   "cpu_s": 1.968,
+   "decided": 5428,
+   "decided_feasible": 5428,
+   "unknown": 2
+  },
+  {
+   "cap": 400,
+   "arm": "ordered_proj_reuse",
+   "cpu_s": 1.983,
+   "decided": 5430,
+   "decided_feasible": 5430
+  },
+  {
+   "cap": 400,
+   "arm": "ordered_zero",
+   "cpu_s": 0.785,
+   "decided": 5408,
+   "decided_feasible": 5408,
+   "unknown": 22
+  },
+  {
+   "cap": 400,
+   "arm": "ordered_zero_proj_reuse",
+   "cpu_s": 1.668,
+   "decided": 5430,
+   "decided_feasible": 5430
+  },
+  {
+   "cap": 400,
+   "arm": "ordered_dom",
+   "cpu_s": 1.107,
+   "decided": 4932,
+   "decided_feasible": 4932,
+   "unknown": 498
+  },
+  {
+   "cap": 400,
+   "arm": "ordered_dom_zero",
+   "cpu_s": 0.864,
+   "decided": 5423,
+   "decided_feasible": 5423,
+   "unknown": 7
+  },
+  {
+   "cap": 400,
+   "arm": "join2_bound",
+   "cpu_s": 0.833,
+   "decided": 5165,
+   "decided_feasible": 5165,
+   "unknown": 265
+  },
+  {
+   "cap": 400,
+   "arm": "join2_bound_proj",
+   "cpu_s": 1.879,
+   "decided": 5428,
+   "decided_feasible": 5428,
+   "unknown": 2
+  },
+  {
+   "cap": 400,
+   "arm": "join2_bound_proj_reuse",
+   "cpu_s": 1.978,
+   "decided": 5430,
+   "decided_feasible": 5430
+  },
+  {
+   "cap": 400,
+   "arm": "join2_bound_zero",
+   "cpu_s": 0.911,
+   "decided": 5417,
+   "decided_feasible": 5417,
+   "unknown": 13
+  },
+  {
+   "cap": 400,
+   "arm": "join2_bound_zero_proj_reuse",
+   "cpu_s": 1.583,
+   "decided": 5430,
+   "decided_feasible": 5430
+  },
+  {
+   "cap": 400,
+   "arm": "join2_bound_dom",
+   "cpu_s": 0.979,
+   "decided": 5310,
+   "decided_feasible": 5310,
+   "unknown": 120
+  },
+  {
+   "cap": 400,
+   "arm": "join2_bound_dom_zero",
+   "cpu_s": 0.831,
+   "decided": 5427,
+   "decided_feasible": 5427,
+   "unknown": 3
+  }
+ ],
+ "discrepancies": 0
+}
