@@ -44,3 +44,13 @@ R-wave status: R6 phase 1 is done. R1–R5 pilots are running. Results will be p
 | `pilot2/i-incidence` | `0876386` | fresh incidence 1/40 per constructor; R8 0/40 |
 | `pilot2/d2-dagger-rep` | `28b5191` | DAgger seed 1 does not replicate |
 | `pilot2/integration` | merges of the three above | `docs/plans/pilot2_consolidated-report.md` |
+
+## Pilot 3 (issuecomment-7821674368), base `pilot2/integration` @ `4f6f26a`
+
+| Branch | Final head | Result |
+|---|---|---|
+| `pilot3/manifest` | `d1e1732` | plan and spec copies, frozen manifest, brief |
+| `pilot3/n-retry` | `b4ff76f` | gain is retry avoidance; R8 scheduling alone is within noise; prioritise no-retry |
+| `pilot3/d3-labels` | `d659b6f` | 1 of 59 labels reverses under R8; defer |
+| `pilot3/g2-generators` | `f6cefe6` | A fails the gate, S is longer; defer |
+| `pilot3/integration` | merges of the three above | `docs/plans/pilot3_consolidated-report.md` |
