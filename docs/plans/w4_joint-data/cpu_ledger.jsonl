@@ -13,3 +13,13 @@
 {"mode": "killed_run_enumerate_scan_diamond_slow", "cpu": 130.0, "note": "estimate: ran >120 s wall (single-thread) before kill; pool v2 first diamond impl O(|P|) too slow", "t": "2026-12-17T22:58:58"}
 {"cpu": 14.800942601, "mode": "export", "t": "2026-12-17T22:59:40"}
 {"cpu": 14.739642541, "mode": "export", "t": "2026-12-17T23:00:11"}
+{"cpu": 13.275050353, "mode": "enumerate", "t": "2026-12-17T23:00:45"}
+{"cpu": 0.137944336, "mode": "phys", "t": "2026-12-17T23:00:45"}
+{"cpu": 56.985092803, "mode": "tref_scan3", "t": "2026-12-17T23:02:38"}
+{"cpu": 121.64503788500001, "mode": "lns practice_0012 practice_0048", "t": "2026-12-17T23:02:57"}
+{"cpu": 26.808592492, "mode": "enumerate", "t": "2026-12-17T23:03:04"}
+{"cpu": 0.315228267, "mode": "seq", "t": "2026-12-17T23:03:25"}
+{"cpu": 181.47253387400002, "mode": "lns practice_0091 practice_0106", "t": "2026-12-17T23:03:57"}
+{"cpu": 0.211059797, "mode": "phys", "t": "2026-12-17T23:05:20"}
+{"cpu": 89.81947757, "mode": "lns practice_0007", "t": "2026-12-17T23:06:56"}
+{"cpu": 119.77523343, "mode": "lns practice_0120", "t": "2026-12-17T23:07:26"}

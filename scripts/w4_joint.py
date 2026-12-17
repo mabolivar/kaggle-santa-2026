@@ -183,7 +183,7 @@ def cmd_enumerate(a):
     t0 = time.process_time()
     inc = {pid: (pz, prog) for pid, pz, prog in train_incumbents()}
     rows = []
-    wl = window_rows() if a.source == "frozen" else [dict(id=i, kind=k, s=s0, e=e0) for i, k, s0, e0 in tref_windows("scan", a.size)]
+    wl = window_rows() if a.source == "frozen" else [dict(id=i, kind=k, s=s0, e=e0) for i, k, s0, e0 in tref_windows(a.source, a.size)]
     for w in wl:
         pz, prog = inc[w["id"]]
         defs, pos, order, exact = J.prog_dag(pz, prog)
@@ -240,8 +240,8 @@ def tref_windows(source, size):
         from santa import w4_joint as J
         if not J.prog_dag(pz, prog)[3]:
             continue
-        for s0 in range(12, len(prog) - size + 1, size):
-            out.append((pid, "scan", s0, s0 + size))
+        for s0 in range(12 + (3 if source == "scan3" else 0), len(prog) - size + 1, size):
+            out.append((pid, source, s0, s0 + size))
     return out
 
 
@@ -287,7 +287,7 @@ def cmd_phys(a):
     t0 = time.process_time()
     inc = {pid: (pz, prog) for pid, pz, prog in train_incumbents()}
     out = []
-    for src in ("frozen", "scan"):
+    for src in ("frozen", "scan", "scan3"):
         path = ROOT / f"docs/plans/w4_joint-data/tref_{src}.jsonl"
         for line in path.read_text().splitlines():
             r = json.loads(line)
@@ -304,6 +304,36 @@ def cmd_phys(a):
                 del res["prog"]
             out.append(res)
             print(r["id"], r["s"], {k: v for k, v in res.items() if k not in ("id",)}, flush=True)
+    # J and I arms on every scan/frozen window whose virtual union is strictly smaller than the original window
+    for src in ("frozen", "scan", "scan3"):
+        for line in (ROOT / f"docs/plans/w4_joint-data/enumerate_{src}.jsonl").read_text().splitlines():
+            r = json.loads(line)
+            if min(r["cost_I"], r["cost_J"]) >= r["cost_B"]:
+                continue
+            pz, prog = inc[r["id"]]
+            defs, pos, order, exact = J.prog_dag(pz, prog)
+            wi = J.window_info(pz, prog, r["s"], r["e"])
+            D = wi["demands"]
+            pools, _ = J.build_pool(pz, defs, wi)
+            arms = {}
+            if r["cost_J"] < r["cost_B"]:
+                bb, _, _ = J.branch_and_bound(pools, D, topk=3)           # several feasible unions (top 3)
+                for rank, (c, idx) in enumerate(bb):
+                    if c < r["cost_B"]:
+                        nd, _, _ = J.merge([pools[t][i] for t, i in zip(D, idx)])
+                        arms[f"J{rank}"] = nd
+            if r["cost_I"] < r["cost_B"]:
+                arms["I"] = J.arm_I(pools, D)[0]
+            for arm, nd in arms.items():
+                res = J.physical_trial(pz, prog, r["s"], r["e"], J.topo_nodes(nd))
+                res.update(id=r["id"], source=src, s=r["s"], e=r["e"], arm=arm)
+                if res.get("prog"):
+                    (WORK / "progs").mkdir(exist_ok=True)
+                    (WORK / "progs" / f"{r['id']}_{r['s']}_{arm}.json").write_text(json.dumps(res["prog"]))
+                    res["prog_file"] = f"{r['id']}_{r['s']}_{arm}.json"
+                    del res["prog"]
+                out.append(res)
+                print(r["id"], r["s"], arm, {k: v for k, v in res.items() if k in ("ok", "virtual", "base", "new", "delta", "reason")}, flush=True)
     (ROOT / "docs/plans/w4_joint-data/phys_trials.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in out))
     ledger({"mode": "phys", "cpu": time.process_time() - t0})
 
@@ -388,6 +418,107 @@ def cmd_export(a):
     print(len(states), "states", len(cands), "candidate rows;", sums)
 
 
+def cmd_lns(a):
+    """Matched 10 s value_lns.improve, seeds 0-2, control vs each spliced arm program (per parent)."""
+    from santa import w4_joint as J
+    from santa import value_lns
+    from santa.verify import check_program
+    t0 = time.process_time()
+    inc = {pid: (pz, prog) for pid, pz, prog in train_incumbents()}
+    trials = [json.loads(l) for l in (ROOT / "docs/plans/w4_joint-data/phys_trials.jsonl").read_text().splitlines()]
+    out = []
+    for pid in a.parents:
+        pz, prog = inc[pid]
+        arms = {"control": prog}
+        seen_sha = {}
+        for t in trials:
+            if t["id"] == pid and t.get("ok") and t["delta"] < 0 and t["arm"] in ("T", "J0"):
+                if t["sha"] in seen_sha:
+                    continue
+                seen_sha[t["sha"]] = t["arm"]
+                arms[f"{t['arm']}@{t['s']}"] = [tuple(i) for i in json.loads((WORK / "progs" / t["prog_file"]).read_text())]
+        sq = WORK / "progs" / f"{pid}_seq.json"
+        if sq.exists() and a.seq:
+            arms["seq"] = [tuple(i) for i in json.loads(sq.read_text())]
+        for arm, p0 in arms.items():
+            if arm in a.skip_arms.split(","):
+                continue
+            for seed in (0, 1, 2):
+                c = time.process_time()
+                res = value_lns.improve(pz, p0, time_limit=a.sec, seed=seed)
+                check_program(pz, res)
+                row = dict(id=pid, arm=arm, seed=seed, start=len(p0), lns=len(res), cpu=round(time.process_time() - c, 2),
+                           sha=J.program_sha(res))
+                (WORK / "progs").mkdir(exist_ok=True)
+                (WORK / "progs" / f"{pid}_{arm}_lns{seed}.json").write_text(json.dumps([list(i) for i in res]))
+                out.append(row)
+                print(row, flush=True)
+    with open(ROOT / "docs/plans/w4_joint-data/lns_matched.jsonl", "a") as f:
+        for r in out:
+            f.write(json.dumps(r, sort_keys=True) + "\n")
+    ledger({"mode": "lns " + " ".join(a.parents), "cpu": time.process_time() - t0})
+
+
+def cmd_seq(a):
+    """Sequential application of accepted T edits on one parent with refreshed snapshots. Windows are taken in
+    index order; one that overlaps an already accepted original window is skipped; each later window is
+    re-located by its value set in the CURRENT program, its decision re-run on the refreshed entry set, and the
+    splice accepted only if the verified whole-program length is strictly shorter."""
+    from santa import w4_joint as J
+    from santa.helper_pulse import decide
+    from santa.pulse_types import Query, Limits
+    t0 = time.process_time()
+    inc = {pid: (pz, prog) for pid, pz, prog in train_incumbents()}
+    wins = {}
+    for src in ("scan", "scan3"):
+        for line in (ROOT / f"docs/plans/w4_joint-data/tref_{src}.jsonl").read_text().splitlines():
+            r = json.loads(line)
+            if r.get("status") == "feasible":
+                wins.setdefault(r["id"], []).append(r)
+    out = []
+    for pid, ws in sorted(wins.items()):
+        pz, prog0 = inc[pid]
+        cur = prog0
+        taken = []
+        vals_of = {}
+        for r in sorted(ws, key=lambda r: r["s"]):
+            wi0 = J.window_info(pz, prog0, r["s"], r["e"])
+            row = dict(id=pid, s=r["s"], e=r["e"], cur_len=len(cur))
+            if any(not (r["e"] <= s2 or e2 <= r["s"]) for s2, e2 in taken):
+                row["status"] = "skipped_overlap"
+                out.append(row)
+                continue
+            idx = [i for i, w in enumerate(J.versioned_replay(pz, cur)["writes"]) if w["v"] in wi0["W"]]
+            if not idx or idx[-1] - idx[0] + 1 != len(idx) or len(idx) != len(wi0["vals"]):
+                row["status"] = "refresh_rejected_noncontiguous"
+                out.append(row)
+                continue
+            s1, e1 = idx[0], idx[-1] + 1
+            wi = J.window_info(pz, cur, s1, e1)
+            D = frozenset(wi["demands"])
+            d = decide(Query(starts=frozenset(wi["A"]), free=D, goals=D, limit=pz.value_limit), len(wi["vals"]) - len(D) - 1, Limits.seconds(2))
+            row.update(refreshed=[s1, e1], decision=d.status)
+            if d.status != "feasible":
+                row["status"] = "not_feasible_after_refresh"
+                out.append(row)
+                continue
+            res = J.physical_trial(pz, cur, s1, e1, [(x.result, x.op, x.left, x.right) for x in d.recipes])
+            if res.get("ok") and res["new"] < len(cur):
+                cur = [tuple(i) for i in res["prog"]]
+                taken.append((r["s"], r["e"]))
+                row.update(status="accepted", new_len=len(cur))
+            else:
+                row["status"] = "rejected_not_shorter"
+                row["trial"] = {k: v for k, v in res.items() if k != "prog"}
+            out.append(row)
+        if len(cur) < len(prog0):
+            (WORK / "progs").mkdir(exist_ok=True)
+            (WORK / "progs" / f"{pid}_seq.json").write_text(json.dumps([list(i) for i in cur]))
+        print(pid, len(prog0), "->", len(cur), [(o["s"], o["status"]) for o in out if o["id"] == pid], flush=True)
+    (ROOT / "docs/plans/w4_joint-data/sequential.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in out))
+    ledger({"mode": "seq", "cpu": time.process_time() - t0})
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -398,16 +529,23 @@ def main():
     sub.add_parser("windows").set_defaults(fn=cmd_windows)
     sub.add_parser("identity").set_defaults(fn=cmd_identity)
     en = sub.add_parser("enumerate")
-    en.add_argument("--source", choices=["frozen", "scan"], default="frozen")
+    en.add_argument("--source", choices=["frozen", "scan", "scan3"], default="frozen")
     en.add_argument("--size", type=int, default=6)
     en.add_argument("--no-T", action="store_true")
     en.set_defaults(fn=cmd_enumerate)
     sub.add_parser("phys").set_defaults(fn=cmd_phys)
+    sub.add_parser("seq").set_defaults(fn=cmd_seq)
+    ln = sub.add_parser("lns")
+    ln.add_argument("parents", nargs="+")
+    ln.add_argument("--sec", type=float, default=10.0)
+    ln.add_argument("--seq", action="store_true")
+    ln.add_argument("--skip-arms", default="")
+    ln.set_defaults(fn=cmd_lns)
     ex = sub.add_parser("export")
     ex.add_argument("--version", default="v1")
     ex.set_defaults(fn=cmd_export)
     t = sub.add_parser("tref")
-    t.add_argument("--source", choices=["frozen", "scan"], default="frozen")
+    t.add_argument("--source", choices=["frozen", "scan", "scan3"], default="frozen")
     t.add_argument("--sec", type=float, default=2.0)
     t.add_argument("--size", type=int, default=6)
     t.add_argument("--cpu-cap", type=float, default=250.0)
