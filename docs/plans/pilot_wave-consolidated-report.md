@@ -55,7 +55,7 @@ It is **not** a verified score improvement:
 - **D, DAgger.**
   - The −25 vs Static is almost entirely allocation. On practice_0113 all arms have virtual length 277; DAgger's different round-12 decision gives a DAG that fits 48 registers (277), while the others need 22 rebuild writes (299).
   - On virtual length, DAgger − Static is −3.
-  - R8's allocator does not recover the anchor's 0113 (299 → 297; peak 49 > 48), so the DAG choice matters there.
+  - R8's allocator does not recover the anchor's 0113 (299 → 297; peak 49 > 48), so the DAG choice matters there; R8's heuristic found no fit, but nothing is certified.
   - Students never deviate at rounds 18 or 24, where the direct expert gains (expert saves 24 on 4 puzzles, 4/0/0).
   - D's rejected proxy expert (bounded horizon) was worse than the anchor on 2 of 4 training puzzles.
 - **R8 unknowns.** practice_0003 d27 alt1 (peak 49) and the anchor of practice_0113 (peak 49) remain non-exact. Neither is certified impossible, because the lower bound (7 to 14) is far too weak.
