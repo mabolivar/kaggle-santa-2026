@@ -166,8 +166,10 @@ def cmd_lns(a):
         r["retained"] = len(r["prog"]) if (r["verified"] and len(r["prog"]) <= len(j["prog"])) else len(j["prog"])
         r["raw"] = r.pop("after")
         append(f, r)
+        charge("lns-job", a.id, r["cpu"], key_str(key))
         print(a.id, key_str(key), "start", len(j["prog"]), "raw", r["raw"], "cpu", round(r["cpu"], 1), flush=True)
-    charge("lns", a.id, time.process_time(), "whole process: imports, warm-up, LNS")
+    jobcpu = sum(x["cpu_s"] for x in jl(OUT / "ledger.jsonl") if x["phase"] == "lns-job" and x["id"] == a.id)
+    charge("lns-overhead", a.id, max(time.process_time() - jobcpu, 0.0), "whole process minus the per-job charges: imports, numba load, warm-up")
 
 
 # ------------------------------------------------------------------------------------------------ repro/ledger
@@ -330,6 +332,16 @@ def cmd_report(a):
                 for s in SEEDS:
                     o.append(stat(f"{name} retained seed {s} only", [per(i, x, kind, "retained", [s]) - per(i, y, kind, "retained", [s]) for i in full], full))
             o.append("")
+        o.append("### Descriptive split of the identical-LNS retained deltas by what A entered LNS with (pre-declared before any LNS)\n")
+        o.append(HDR)
+        for name, x, y in (("B-A", "B", "A"), ("D-C", "D", "C")):
+            same = [i for i in full if C[i][y]["chosen"] == "128" and C[i][x]["sha"] != C[i][y]["sha"]]
+            diff = [i for i in full if C[i][y]["chosen"] == "96"]
+            tie = [i for i in full if C[i][x]["sha"] == C[i][y]["sha"]]
+            for lab, sset in ((f"{name} different program, same 128 DAG (non-exact 128 kept)", same),
+                              (f"{name} different DAG (retry 96 chosen by {y})", diff), (f"{name} structural tie", tie)):
+                o.append(stat(lab + f" {[i[-4:] for i in sset]}", [per(i, x, "ident") - per(i, y, "ident") for i in sset], sset))
+        o.append("")
         o.append("### Per puzzle totals (retained, seed0/seed1), identical LNS | equal CPU\n")
         o.append("| id | A | B | C | D | A eq | B eq | C eq | D eq |\n|---|---|---|---|---|---|---|---|---|")
         for i in full:
@@ -356,12 +368,15 @@ def cmd_report(a):
         dv = list(d.values())
         g1 = (sum(dv) < 0 and sum(x < 0 for x in dv) > sum(x > 0 for x in dv) and (sum(dv) - min(dv)) < 0 and sum(de.values()) <= 0)
         retried = [i for i in full if C[i]["A"]["triggered"]]
-        g2 = bool(retried) and all(C[i]["B"]["cpu_pre"] < C[i]["A"]["cpu_pre"] for i in retried) and all(
-            V[(i, "B", s, "ident")]["retained"] - V[(i, "A", s, "ident")]["retained"] <= 0 for i in full for s in SEEDS)
+
+        def e2e(i, c, sd):                       # measured end-to-end CPU under identical LNS: pre-LNS + this seed's LNS CPU
+            return C[i][c]["cpu_pre"] + V[(i, c, sd, "ident")]["cpu"]
+        g2 = bool(retried) and all(e2e(i, "B", s_) < e2e(i, "A", s_) for i in retried for s_ in SEEDS) and all(
+            V[(i, "B", s_, "ident")]["retained"] - V[(i, "A", s_, "ident")]["retained"] <= 0 for i in full for s_ in SEEDS)
         o.append(f"\n## Expansion gate (gates.expansion), evaluated on the {len(full)} complete c14 puzzles\n"
                  f"clause 1: sum(B-A ident)={sum(dv):+.1f} <0; wins>losses {sum(x < 0 for x in dv)}>{sum(x > 0 for x in dv)}; "
                  f"sum without largest win {sum(dv) - min(dv):+.1f} <0; equal-CPU B-A sum {sum(de.values()):+.1f} <=0 -> {g1}\n"
-                 f"clause 2 (B cheaper pre-LNS CPU on every retried ID [{len(retried)} IDs: {[i[-4:] for i in retried]}] AND B-A<=0 on every puzzle and seed under identical LNS) -> {g2}\n"
+                 f"clause 2 (B less measured end-to-end CPU [pre-LNS + identical-LNS CPU, each seed] than A on every retried ID [{len(retried)} IDs: {[i[-4:] for i in retried]}] AND B-A<=0 on every puzzle and seed under identical LNS) -> {g2}\n"
                  f"GATE {'PASSES' if (g1 or g2) else 'FAILS'}")
     print("\n".join(o))
 

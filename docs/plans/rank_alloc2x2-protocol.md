@@ -53,6 +53,22 @@ B and D (128 R8 program): `len_new`, `prog_new` hash, `exact_new` against `rank_
   numba warmed with one untimed call. Seeds are not independent puzzles: the per-puzzle value is the mean of seeds 0
   and 1 and puzzles are the unit everywhere.
 
+### Pre-LNS amendments (after the freeze commit, before any LNS run)
+- LNS start check, run on every selected program with closure < length (no moves, no LNS time; `lns_start_check.json`): only
+  3 of 56 cells enter LNS with rebuild writes: A on 0447 (258 vs closure 255) and 0759 (224 vs 217), and C on 0759 (222 vs
+  216). `_Engine.best_len` is the closure at t=0, but `best_program()` at zero moves returns None for all three (the
+  closure DAG does not fit the register file in its own order), so `improve` keeps the input. Code reading of `_run`
+  confirms: a move is accepted only if `_schedule` returns a fitting order, and the best state is replaced only on a strict
+  gain over the best cost (initially the closure). So LNS can drop an A/C start to its closure only after it finds a state
+  below the closure. Everywhere else A enters with the K=96 DAG (retry chosen) and B with the 128 DAG, or both enter with
+  the same exact program. On 0447 and 0759, A and B enter on the same 128 DAG (A unscheduled, B scheduled). The report
+  adds a descriptive split of the delta by this class (same 128 DAG, different DAG via 96 retry, structural tie).
+- Gate clause 2 is evaluated on measured end-to-end CPU = pre-LNS CPU + that seed's identical-LNS CPU, for each seed.
+- `occupancy_peak` was checked against R8: it equals `r8_peak_new` on all 13 pressure-exact rows and R8's table values
+  (0357 anchor 46, 0494 anchor 44, 0751 U7 45, 0447 43/43, 0759 44/44, 0968 42/42).
+- Ledger: LNS CPU is charged per job as soon as it finishes, plus the process overhead at exit.
+- Untimed commands run under `taskset -c 0-1`; timed LNS runs one puzzle per locked command.
+
 ## Recorded per row
 raw and retained length, measured CPU and wall, entering sha, LNS starting cost (closure), failure counts, exact fit,
 rebuilds, peak occupancy (`rank_alloc2x2.occupancy_peak`: max registers held when a destination is taken), retry outcome.
