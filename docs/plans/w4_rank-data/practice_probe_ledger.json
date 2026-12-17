@@ -1,0 +1,12 @@
+[
+ {
+  "item": "warmup_discarded",
+  "cpu": 0.305
+ },
+ {
+  "item": "probe",
+  "cpu": 252.05,
+  "windows_labelled": 226,
+  "windows_total": 646
+ }
+]
