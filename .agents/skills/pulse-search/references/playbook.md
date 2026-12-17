@@ -181,3 +181,19 @@ These observations apply to the tested configurations. They do not prove a gener
 - [Lozano, Duque and Medaglia, elementary shortest paths](https://doi.org/10.1287/trsc.2014.0582) for resource-indexed bounding and elementarity.
 - [Cabrera and colleagues, bidirectional Pulse](https://doi.org/10.1002/net.21960) for two-frontier search.
 - [Santa experiment summary](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7811672102) and [pinned experimental solver sources](https://github.com/mabolivar/kaggle-santa-2026/tree/27d340a7ca3a97de3642425cb11f308f7d9a6b56/src/santa). The experiments live on research branches. This guide can be used independently.
+
+## Adversarial checks
+
+Run `python3 scripts/check_search.py` from the skill folder. These graphs are directed. Each edge has a positive integer travel time and a possibly negative cost. The goal is absorbing. No vertex may repeat in the elementary tests.
+
+- **Elementarity.** With budget 4, S-A-T costs 6. The detour A-C-A would reduce the cost to 4 but repeats A. Acyclic inputs never exercise this rejection.
+- **History in dominance.** S-A-C reaches C earlier and cheaper than S-B-C. Only the second prefix can still use C-A-T. Omitting the visited set loses the optimum of 1 and returns 5.
+- **Interruption.** Force a stop before the first witness and again after finding a cost-9 path while a cost-2 path is pending. Neither stop certifies a final answer. Test an exhausted infeasible budget separately.
+- **Negative costs.** The finite relaxation in these tests performs |V| − 1 passes. Every elementary suffix has at most that many edges, so its cost is bounded below by the table entry, even if the relaxation admits cheaper walks. A negative cycle invalidates interpreting the table as an unrestricted shortest-walk optimum. Re-derive the bound for models permitting revisits.
+- **Differential testing.** Compare against prefix and suffix permutations with costs, resources and history held fixed. Vary bound and dominance independently. Reproduce a failure with the printed seed, edge data, budget and order.
+
+### When replenishment changes the model
+
+A legal return may be essential. For positive integer travel times and a finite deadline, use a time-expanded graph as a tiny independent reference. An arrival at a charger is legal only if the incoming leg is affordable. Apply the stated refill rule after arrival, and record any cost, duration, capacity or visit restriction. More charge can dominate less only when every continuation is still possible at no greater cost. If zero-time cycles are allowed, supply a separate termination argument.
+
+Run `python3 scripts/check_charging.py` for the contrasting case. With deadline 4 and capacity 4, the cheapest path S-A-R-A-T costs 4. Forbidding the second visit to A loses that solution. The reference computes minimum suffix cost for every vertex, time and charge by backward dynamic programming. The extra R-T shortcut fixture makes refilling before the incoming edge is affordable visibly wrong. This matters because a premature refill can also be masked by an expensive outgoing leg.
