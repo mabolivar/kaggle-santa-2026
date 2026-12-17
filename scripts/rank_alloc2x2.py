@@ -36,7 +36,7 @@ MHASH = MAN["manifest_hash"]
 assert MHASH == "07e4e410adfb6e1c"
 SOLVER = MAN["solver_sha"]
 OUT = Path(os.environ.get("A2_OUT", ROOT / "submissions/rank_alloc2x2"))      # with programs (gitignored)
-DATA = ROOT / "docs/plans/rank_alloc2x2-data"                                   # small copies, no programs
+DATA = Path(os.environ.get("A2_DATA", ROOT / "docs/plans/rank_alloc2x2-data"))                                   # small copies, no programs
 SPLIT = os.environ.get("A2_SPLIT", "c14")
 SEEDS = [0, 1]
 CELLS = ra.CELLS
@@ -189,7 +189,13 @@ def cmd_repro(a):
         cs = cells_of(rec)
         for cell, c in cs.items():
             arm = c["arm"]
-            if c["policy"] == "cur":
+            if c["policy"] == "cur" and SPLIT != "c14":      # no C rows: compare with R8's recorded current allocation
+                d = r8[(rec["id"], "anchor128" if arm == "anchor" else "u7_128")]
+                for name, ours, th in (("len_cur", c["len128"], d["len_cur"]), ("prog_cur", program_hash([tuple(i) for i in rec["constructors"][arm]["rows"]["cur"]["128"]["prog"]]), d["prog_cur"])):
+                    ok = ours == th
+                    bad += not ok
+                    print(rec["id"][-4:], cell, name, ours, th, "OK" if ok else "MISMATCH")
+            elif c["policy"] == "cur":
                 b128 = next(r for r in crow if r["id"] == rec["id"] and r["stage"] == "build128" and r["arm"] == arm)
                 sel = next(r for r in crow if r["id"] == rec["id"] and r["stage"] == "select" and r["arm"] == arm)
                 for name, ours, th in (("sha128", c["sha128"], b128["sha"]), ("len128", c["len128"], b128["physical"]),
@@ -275,6 +281,9 @@ def cmd_report(a):
     C = {r["id"]: cells_of(r) for r in recs}
     V = table(recs, lns, P)
     st = STRATA
+    if SPLIT != "c14":        # derived, not selected: stressed = A or C has a non-exact width-128 allocation
+        st = dict(stressed=[i for i in ids if C[i]["A"]["exact128"] is not True or C[i]["C"]["exact128"] is not True],
+                  both_exact=[i for i in ids if C[i]["A"]["exact128"] is True and C[i]["C"]["exact128"] is True])
     o = []
     # verification
     bad = 0
