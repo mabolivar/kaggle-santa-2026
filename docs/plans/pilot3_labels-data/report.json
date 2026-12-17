@@ -1,0 +1,4108 @@
+{
+ "unique_all": {
+  "n": 59,
+  "nonanchor_old": 12,
+  "nonanchor_new": 13,
+  "reversals": 1,
+  "rev_0to1": 1,
+  "rev_1to0": 0,
+  "ties_old": 27,
+  "ties_new": 28,
+  "states_with_cost_change": 3,
+  "puzzles_reversed": 1,
+  "puzzles": 12,
+  "mean_abs_margin_old": 2.5084745762711864,
+  "mean_abs_margin_new": 1.0677966101694916,
+  "sum_regret_old_label_under_r8": 1.0
+ },
+ "labels_all": {
+  "n": 160,
+  "nonanchor_old": 38,
+  "nonanchor_new": 42,
+  "reversals": 4,
+  "rev_0to1": 4,
+  "rev_1to0": 0,
+  "ties_old": 75,
+  "ties_new": 77,
+  "states_with_cost_change": 10,
+  "puzzles_reversed": 1,
+  "puzzles": 12,
+  "mean_abs_margin_old": 2.5084745762711864,
+  "mean_abs_margin_new": 1.0677966101694916,
+  "sum_regret_old_label_under_r8": 4.0
+ },
+ "unreconstructible": [],
+ "replay_mismatch": [],
+ "unique_r6_12": {
+  "n": 25,
+  "nonanchor_old": 9,
+  "nonanchor_new": 9,
+  "reversals": 0,
+  "rev_0to1": 0,
+  "rev_1to0": 0,
+  "ties_old": 9,
+  "ties_new": 9,
+  "states_with_cost_change": 0,
+  "puzzles_reversed": 0,
+  "puzzles": 12,
+  "mean_abs_margin_old": 1.4,
+  "mean_abs_margin_new": 1.4,
+  "sum_regret_old_label_under_r8": 0.0
+ },
+ "labels_r6_12": {
+  "n": 80,
+  "nonanchor_old": 28,
+  "nonanchor_new": 28,
+  "reversals": 0,
+  "rev_0to1": 0,
+  "rev_1to0": 0,
+  "ties_old": 32,
+  "ties_new": 32,
+  "states_with_cost_change": 0,
+  "puzzles_reversed": 0,
+  "puzzles": 12,
+  "mean_abs_margin_old": 1.4,
+  "mean_abs_margin_new": 1.4,
+  "sum_regret_old_label_under_r8": 0.0
+ },
+ "unique_r18_24": {
+  "n": 34,
+  "nonanchor_old": 3,
+  "nonanchor_new": 4,
+  "reversals": 1,
+  "rev_0to1": 1,
+  "rev_1to0": 0,
+  "ties_old": 18,
+  "ties_new": 19,
+  "states_with_cost_change": 3,
+  "puzzles_reversed": 1,
+  "puzzles": 12,
+  "mean_abs_margin_old": 3.323529411764706,
+  "mean_abs_margin_new": 0.8235294117647058,
+  "sum_regret_old_label_under_r8": 1.0
+ },
+ "labels_r18_24": {
+  "n": 80,
+  "nonanchor_old": 10,
+  "nonanchor_new": 14,
+  "reversals": 4,
+  "rev_0to1": 4,
+  "rev_1to0": 0,
+  "ties_old": 43,
+  "ties_new": 45,
+  "states_with_cost_change": 10,
+  "puzzles_reversed": 1,
+  "puzzles": 12,
+  "mean_abs_margin_old": 3.323529411764706,
+  "mean_abs_margin_new": 0.8235294117647058,
+  "sum_regret_old_label_under_r8": 4.0
+ },
+ "unique_di6": {
+  "n": 12,
+  "nonanchor_old": 4,
+  "nonanchor_new": 4,
+  "reversals": 0,
+  "rev_0to1": 0,
+  "rev_1to0": 0,
+  "ties_old": 4,
+  "ties_new": 4,
+  "states_with_cost_change": 0,
+  "puzzles_reversed": 0,
+  "puzzles": 12,
+  "mean_abs_margin_old": 1.25,
+  "mean_abs_margin_new": 1.25,
+  "sum_regret_old_label_under_r8": 0.0
+ },
+ "unique_di12": {
+  "n": 13,
+  "nonanchor_old": 5,
+  "nonanchor_new": 5,
+  "reversals": 0,
+  "rev_0to1": 0,
+  "rev_1to0": 0,
+  "ties_old": 5,
+  "ties_new": 5,
+  "states_with_cost_change": 0,
+  "puzzles_reversed": 0,
+  "puzzles": 12,
+  "mean_abs_margin_old": 1.5384615384615385,
+  "mean_abs_margin_new": 1.5384615384615385,
+  "sum_regret_old_label_under_r8": 0.0
+ },
+ "unique_di18": {
+  "n": 17,
+  "nonanchor_old": 2,
+  "nonanchor_new": 3,
+  "reversals": 1,
+  "rev_0to1": 1,
+  "rev_1to0": 0,
+  "ties_old": 10,
+  "ties_new": 11,
+  "states_with_cost_change": 2,
+  "puzzles_reversed": 1,
+  "puzzles": 12,
+  "mean_abs_margin_old": 2.3529411764705883,
+  "mean_abs_margin_new": 0.7647058823529411,
+  "sum_regret_old_label_under_r8": 1.0
+ },
+ "unique_di24": {
+  "n": 17,
+  "nonanchor_old": 1,
+  "nonanchor_new": 1,
+  "reversals": 0,
+  "rev_0to1": 0,
+  "rev_1to0": 0,
+  "ties_old": 8,
+  "ties_new": 8,
+  "states_with_cost_change": 1,
+  "puzzles_reversed": 0,
+  "puzzles": 12,
+  "mean_abs_margin_old": 4.294117647058823,
+  "mean_abs_margin_new": 0.8823529411764706,
+  "sum_regret_old_label_under_r8": 0.0
+ },
+ "reversed_states_obs_neighbours": [
+  {
+   "puzzle": "practice_0012",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "dir": "0->1",
+   "nn_linf": 0.03125,
+   "near_neighbours": [
+    {
+     "puzzle": "practice_0060",
+     "key": [
+      0,
+      0
+     ],
+     "old_a": 0,
+     "new_a": 0,
+     "linf": 0.03125
+    },
+    {
+     "puzzle": "practice_0060",
+     "key": [
+      0,
+      1
+     ],
+     "old_a": 0,
+     "new_a": 0,
+     "linf": 0.03125
+    }
+   ]
+  }
+ ],
+ "per_state": [
+  {
+   "puzzle": "practice_0188",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    203,
+    205
+   ],
+   "recorded_v": [
+    203.0,
+    205.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    203.0,
+    205.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    203.0,
+    205.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -2.0,
+   "margin_new": -2.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 20.109
+  },
+  {
+   "puzzle": "practice_0188",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    203,
+    202
+   ],
+   "recorded_v": [
+    203.0,
+    202.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    203.0,
+    202.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    203.0,
+    202.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 1.0,
+   "margin_new": 1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 8.701
+  },
+  {
+   "puzzle": "practice_0188",
+   "key": [
+    0,
+    1
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    202,
+    203
+   ],
+   "recorded_v": [
+    202.0,
+    203.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    202.0,
+    203.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    202.0,
+    203.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 6.409
+  },
+  {
+   "puzzle": "practice_0188",
+   "key": [
+    0,
+    1,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    202,
+    203
+   ],
+   "recorded_v": [
+    202.0,
+    203.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    202.0,
+    203.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    202.0,
+    203.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 3.622
+  },
+  {
+   "puzzle": "practice_0058",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    247,
+    248
+   ],
+   "recorded_v": [
+    247.0,
+    248.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    247.0,
+    248.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    247.0,
+    248.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 20.55
+  },
+  {
+   "puzzle": "practice_0058",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    247,
+    241
+   ],
+   "recorded_v": [
+    247.0,
+    241.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    247.0,
+    241.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    247.0,
+    241.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 6.0,
+   "margin_new": 6.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 10.249
+  },
+  {
+   "puzzle": "practice_0058",
+   "key": [
+    0,
+    1
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    241,
+    241
+   ],
+   "recorded_v": [
+    241.0,
+    259.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    241.0,
+    259.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    241.0,
+    241.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": true,
+   "margin_old": -18.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    -18.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "pressure-exact"
+   ],
+   "build_cpu": 6.468
+  },
+  {
+   "puzzle": "practice_0058",
+   "key": [
+    0,
+    1,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    241,
+    241
+   ],
+   "recorded_v": [
+    241.0,
+    241.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    241.0,
+    241.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    241.0,
+    241.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.59
+  },
+  {
+   "puzzle": "practice_0023",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    174,
+    173
+   ],
+   "recorded_v": [
+    174.0,
+    173.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    174.0,
+    173.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    174.0,
+    173.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 1.0,
+   "margin_new": 1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 14.927
+  },
+  {
+   "puzzle": "practice_0023",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    174,
+    170
+   ],
+   "recorded_v": [
+    174.0,
+    170.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    174.0,
+    170.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    174.0,
+    170.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 4.0,
+   "margin_new": 4.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 6.276
+  },
+  {
+   "puzzle": "practice_0023",
+   "key": [
+    0,
+    1
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    170,
+    170
+   ],
+   "recorded_v": [
+    170.0,
+    170.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    170.0,
+    170.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    170.0,
+    170.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 4.903
+  },
+  {
+   "puzzle": "practice_0023",
+   "key": [
+    0,
+    1,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    170,
+    170
+   ],
+   "recorded_v": [
+    170.0,
+    170.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    170.0,
+    170.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    170.0,
+    170.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.034
+  },
+  {
+   "puzzle": "practice_0023",
+   "key": [
+    1
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    173,
+    173
+   ],
+   "recorded_v": [
+    173.0,
+    173.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    173.0,
+    173.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    173.0,
+    173.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 6.975
+  },
+  {
+   "puzzle": "practice_0023",
+   "key": [
+    1,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    173,
+    173
+   ],
+   "recorded_v": [
+    173.0,
+    173.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    173.0,
+    173.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    173.0,
+    173.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 5.098
+  },
+  {
+   "puzzle": "practice_0023",
+   "key": [
+    1,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    173,
+    173
+   ],
+   "recorded_v": [
+    173.0,
+    173.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    173.0,
+    173.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    173.0,
+    173.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.083
+  },
+  {
+   "puzzle": "practice_0075",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    184,
+    185
+   ],
+   "recorded_v": [
+    184.0,
+    185.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    184.0,
+    185.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    184.0,
+    185.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 15.523
+  },
+  {
+   "puzzle": "practice_0075",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    184,
+    184
+   ],
+   "recorded_v": [
+    184.0,
+    184.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    184.0,
+    184.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    184.0,
+    184.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 6.523
+  },
+  {
+   "puzzle": "practice_0075",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    184,
+    184
+   ],
+   "recorded_v": [
+    184.0,
+    184.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    184.0,
+    184.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    184.0,
+    184.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 5.482
+  },
+  {
+   "puzzle": "practice_0075",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    184,
+    184
+   ],
+   "recorded_v": [
+    184.0,
+    184.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    184.0,
+    184.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    184.0,
+    184.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.786
+  },
+  {
+   "puzzle": "practice_0060",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    238,
+    239
+   ],
+   "recorded_v": [
+    238.0,
+    239.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    238.0,
+    239.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    238.0,
+    239.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 17.955
+  },
+  {
+   "puzzle": "practice_0060",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    238,
+    238
+   ],
+   "recorded_v": [
+    238.0,
+    238.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    238.0,
+    238.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    238.0,
+    238.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 8.144
+  },
+  {
+   "puzzle": "practice_0060",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 3,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    238,
+    238
+   ],
+   "recorded_v": [
+    238.0,
+    238.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    238.0,
+    238.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    238.0,
+    238.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 5.909
+  },
+  {
+   "puzzle": "practice_0060",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 3,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    238,
+    239
+   ],
+   "recorded_v": [
+    238.0,
+    239.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    238.0,
+    239.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    238.0,
+    239.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.043
+  },
+  {
+   "puzzle": "practice_0060",
+   "key": [
+    0,
+    1
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 1,
+   "sources": [
+    [
+     0,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    238,
+    238
+   ],
+   "recorded_v": [
+    238.0,
+    238.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    238.0,
+    238.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    238.0,
+    238.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 5.849
+  },
+  {
+   "puzzle": "practice_0060",
+   "key": [
+    0,
+    1,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 1,
+   "sources": [
+    [
+     0,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    238,
+    238
+   ],
+   "recorded_v": [
+    238.0,
+    238.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    238.0,
+    238.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    238.0,
+    238.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.302
+  },
+  {
+   "puzzle": "practice_0180",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    147,
+    145
+   ],
+   "recorded_v": [
+    147.0,
+    145.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    147.0,
+    145.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    147.0,
+    145.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 2.0,
+   "margin_new": 2.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 10.714
+  },
+  {
+   "puzzle": "practice_0180",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    147,
+    144
+   ],
+   "recorded_v": [
+    147.0,
+    144.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    147.0,
+    144.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    147.0,
+    144.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 3.0,
+   "margin_new": 3.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 4.901
+  },
+  {
+   "puzzle": "practice_0180",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 3,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ]
+   ],
+   "virtual": [
+    147,
+    147
+   ],
+   "recorded_v": [
+    147.0,
+    147.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    147.0,
+    147.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    147.0,
+    147.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 3.934
+  },
+  {
+   "puzzle": "practice_0180",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 3,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ]
+   ],
+   "virtual": [
+    147,
+    147
+   ],
+   "recorded_v": [
+    147.0,
+    147.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    147.0,
+    147.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    147.0,
+    147.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.706
+  },
+  {
+   "puzzle": "practice_0180",
+   "key": [
+    0,
+    1
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 1,
+   "sources": [
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    144,
+    144
+   ],
+   "recorded_v": [
+    144.0,
+    144.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    144.0,
+    144.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    144.0,
+    144.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 4.596
+  },
+  {
+   "puzzle": "practice_0180",
+   "key": [
+    0,
+    1,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 1,
+   "sources": [
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    144,
+    146
+   ],
+   "recorded_v": [
+    144.0,
+    146.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    144.0,
+    146.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    144.0,
+    146.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -2.0,
+   "margin_new": -2.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 3.201
+  },
+  {
+   "puzzle": "practice_0052",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    192,
+    192
+   ],
+   "recorded_v": [
+    192.0,
+    192.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    192.0,
+    192.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    192.0,
+    192.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 16.548
+  },
+  {
+   "puzzle": "practice_0052",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    192,
+    193
+   ],
+   "recorded_v": [
+    192.0,
+    193.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    192.0,
+    193.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    192.0,
+    193.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 7.242
+  },
+  {
+   "puzzle": "practice_0052",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    192,
+    192
+   ],
+   "recorded_v": [
+    192.0,
+    192.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    192.0,
+    192.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    192.0,
+    192.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 5.768
+  },
+  {
+   "puzzle": "practice_0052",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    192,
+    195
+   ],
+   "recorded_v": [
+    192.0,
+    195.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    192.0,
+    195.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    192.0,
+    195.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -3.0,
+   "margin_new": -3.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.722
+  },
+  {
+   "puzzle": "practice_0135",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    313,
+    309
+   ],
+   "recorded_v": [
+    313.0,
+    309.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    313.0,
+    309.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    313.0,
+    309.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 4.0,
+   "margin_new": 4.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 27.403
+  },
+  {
+   "puzzle": "practice_0135",
+   "key": [
+    1
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    309,
+    311
+   ],
+   "recorded_v": [
+    309.0,
+    311.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    309.0,
+    311.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    309.0,
+    311.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -2.0,
+   "margin_new": -2.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 10.953
+  },
+  {
+   "puzzle": "practice_0135",
+   "key": [
+    1,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    309,
+    315
+   ],
+   "recorded_v": [
+    309.0,
+    315.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    309.0,
+    315.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    309.0,
+    315.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -6.0,
+   "margin_new": -6.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 6.652
+  },
+  {
+   "puzzle": "practice_0135",
+   "key": [
+    1,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 2,
+   "sources": [
+    [
+     0,
+     "demo",
+     "expert"
+    ],
+    [
+     1,
+     "demo",
+     "expert"
+    ]
+   ],
+   "virtual": [
+    309,
+    310
+   ],
+   "recorded_v": [
+    309.0,
+    310.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    309.0,
+    310.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    309.0,
+    310.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 3.711
+  },
+  {
+   "puzzle": "practice_0127",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    181,
+    178
+   ],
+   "recorded_v": [
+    181.0,
+    178.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    181.0,
+    178.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    181.0,
+    178.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 3.0,
+   "margin_new": 3.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 14.003
+  },
+  {
+   "puzzle": "practice_0127",
+   "key": [
+    1
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    178,
+    178
+   ],
+   "recorded_v": [
+    178.0,
+    178.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    178.0,
+    178.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    178.0,
+    178.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 6.416
+  },
+  {
+   "puzzle": "practice_0127",
+   "key": [
+    1,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    178,
+    178
+   ],
+   "recorded_v": [
+    178.0,
+    178.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    178.0,
+    178.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    178.0,
+    178.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 5.351
+  },
+  {
+   "puzzle": "practice_0127",
+   "key": [
+    1,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    178,
+    177
+   ],
+   "recorded_v": [
+    178.0,
+    177.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    178.0,
+    177.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    178.0,
+    177.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 1.0,
+   "margin_new": 1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.528
+  },
+  {
+   "puzzle": "practice_0012",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    234,
+    234
+   ],
+   "recorded_v": [
+    234.0,
+    234.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    234.0,
+    234.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    234.0,
+    234.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 17.009
+  },
+  {
+   "puzzle": "practice_0012",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    234,
+    234
+   ],
+   "recorded_v": [
+    234.0,
+    234.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    234.0,
+    234.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    234.0,
+    234.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 7.908
+  },
+  {
+   "puzzle": "practice_0012",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    234,
+    233
+   ],
+   "recorded_v": [
+    234.0,
+    244.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    234.0,
+    244.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    234.0,
+    233.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": true,
+   "dir": "0->1",
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -10.0,
+   "margin_new": 1.0,
+   "regret_old_label_under_r8": 1.0,
+   "regret_new_label_under_old": 10.0,
+   "cost_change": [
+    0.0,
+    -11.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "pressure-exact"
+   ],
+   "build_cpu": 5.602
+  },
+  {
+   "puzzle": "practice_0012",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r1",
+     "static"
+    ],
+    [
+     0,
+     "r1",
+     "dagger"
+    ],
+    [
+     1,
+     "r1",
+     "static"
+    ],
+    [
+     1,
+     "r1",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    234,
+    236
+   ],
+   "recorded_v": [
+    234.0,
+    294.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    234.0,
+    294.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    234.0,
+    236.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -60.0,
+   "margin_new": -2.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    -58.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "pressure-exact"
+   ],
+   "build_cpu": 2.171
+  },
+  {
+   "puzzle": "practice_0028",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    213,
+    213
+   ],
+   "recorded_v": [
+    213.0,
+    213.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    213.0,
+    213.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    213.0,
+    213.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 20.102
+  },
+  {
+   "puzzle": "practice_0028",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    213,
+    214
+   ],
+   "recorded_v": [
+    213.0,
+    214.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    213.0,
+    214.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    213.0,
+    214.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 10.814
+  },
+  {
+   "puzzle": "practice_0028",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 3,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    213,
+    212
+   ],
+   "recorded_v": [
+    213.0,
+    212.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    213.0,
+    212.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    213.0,
+    212.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 1.0,
+   "margin_new": 1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 7.024
+  },
+  {
+   "puzzle": "practice_0028",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 3,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    213,
+    213
+   ],
+   "recorded_v": [
+    213.0,
+    213.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    213.0,
+    213.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    213.0,
+    213.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 3.459
+  },
+  {
+   "puzzle": "practice_0028",
+   "key": [
+    0,
+    1
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 1,
+   "sources": [
+    [
+     0,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    214,
+    215
+   ],
+   "recorded_v": [
+    214.0,
+    215.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    214.0,
+    215.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    214.0,
+    215.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 6.725
+  },
+  {
+   "puzzle": "practice_0028",
+   "key": [
+    0,
+    1,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 1,
+   "sources": [
+    [
+     0,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    214,
+    217
+   ],
+   "recorded_v": [
+    214.0,
+    217.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    214.0,
+    217.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    214.0,
+    217.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -3.0,
+   "margin_new": -3.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 3.111
+  },
+  {
+   "puzzle": "practice_0048",
+   "key": [],
+   "di": 6,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    117,
+    117
+   ],
+   "recorded_v": [
+    117.0,
+    117.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    117.0,
+    117.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    117.0,
+    117.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 5.672
+  },
+  {
+   "puzzle": "practice_0048",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "status": "ok",
+   "n_label_rows": 4,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     0,
+     "r2",
+     "dagger"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    117,
+    115
+   ],
+   "recorded_v": [
+    117.0,
+    115.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    117.0,
+    115.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    117.0,
+    115.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 2.0,
+   "margin_new": 2.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.964
+  },
+  {
+   "puzzle": "practice_0048",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 3,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    117,
+    114
+   ],
+   "recorded_v": [
+    117.0,
+    114.0
+   ],
+   "recorded_a": 1,
+   "old_v": [
+    117.0,
+    114.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    117.0,
+    114.0
+   ],
+   "r8_a": 1,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": 3.0,
+   "margin_new": 3.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.19
+  },
+  {
+   "puzzle": "practice_0048",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 3,
+   "sources": [
+    [
+     0,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "static"
+    ],
+    [
+     1,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    117,
+    117
+   ],
+   "recorded_v": [
+    117.0,
+    117.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    117.0,
+    117.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    117.0,
+    117.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 1.64
+  },
+  {
+   "puzzle": "practice_0048",
+   "key": [
+    0,
+    1
+   ],
+   "di": 18,
+   "status": "ok",
+   "n_label_rows": 1,
+   "sources": [
+    [
+     0,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    115,
+    115
+   ],
+   "recorded_v": [
+    115.0,
+    115.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    115.0,
+    115.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    115.0,
+    115.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": true,
+   "tie_new": true,
+   "margin_old": 0.0,
+   "margin_new": 0.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 2.194
+  },
+  {
+   "puzzle": "practice_0048",
+   "key": [
+    0,
+    1,
+    0
+   ],
+   "di": 24,
+   "status": "ok",
+   "n_label_rows": 1,
+   "sources": [
+    [
+     0,
+     "r2",
+     "dagger"
+    ]
+   ],
+   "virtual": [
+    115,
+    116
+   ],
+   "recorded_v": [
+    115.0,
+    116.0
+   ],
+   "recorded_a": 0,
+   "old_v": [
+    115.0,
+    116.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    115.0,
+    116.0
+   ],
+   "r8_a": 0,
+   "replay_matches_recorded": true,
+   "reversed": false,
+   "dir": null,
+   "tie_old": false,
+   "tie_new": false,
+   "margin_old": -1.0,
+   "margin_new": -1.0,
+   "regret_old_label_under_r8": 0.0,
+   "regret_new_label_under_old": 0.0,
+   "cost_change": [
+    0.0,
+    0.0
+   ],
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "build_cpu": 1.525
+  }
+ ],
+ "case_studies": [
+  {
+   "puzzle": "practice_0121",
+   "key": [],
+   "di": 6,
+   "virtual": [
+    259,
+    256
+   ],
+   "old_v": [
+    259.0,
+    275.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    259.0,
+    256.0
+   ],
+   "r8_a": 1,
+   "r8_used": [
+    "squeeze",
+    "pressure-exact"
+   ],
+   "reversed": true,
+   "cpu": 24.33
+  },
+  {
+   "puzzle": "practice_0121",
+   "key": [
+    1
+   ],
+   "di": 12,
+   "virtual": [
+    256,
+    257
+   ],
+   "old_v": [
+    275.0,
+    257.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    256.0,
+    257.0
+   ],
+   "r8_a": 0,
+   "r8_used": [
+    "pressure-exact",
+    "squeeze"
+   ],
+   "reversed": true,
+   "cpu": 9.12
+  },
+  {
+   "puzzle": "practice_0121",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "virtual": [
+    259,
+    260
+   ],
+   "old_v": [
+    259.0,
+    260.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    259.0,
+    260.0
+   ],
+   "r8_a": 0,
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "reversed": false,
+   "cpu": 8.76
+  },
+  {
+   "puzzle": "practice_0121",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "virtual": [
+    259,
+    258
+   ],
+   "old_v": [
+    259.0,
+    258.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    259.0,
+    258.0
+   ],
+   "r8_a": 1,
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "reversed": false,
+   "cpu": 6.0
+  },
+  {
+   "puzzle": "practice_0121",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "virtual": [
+    259,
+    256
+   ],
+   "old_v": [
+    259.0,
+    256.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    259.0,
+    256.0
+   ],
+   "r8_a": 1,
+   "r8_used": [
+    "squeeze",
+    "squeeze"
+   ],
+   "reversed": false,
+   "cpu": 3.68
+  },
+  {
+   "puzzle": "practice_0113",
+   "key": [],
+   "di": 6,
+   "virtual": [
+    277,
+    280
+   ],
+   "old_v": [
+    299.0,
+    280.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    297.0,
+    280.0
+   ],
+   "r8_a": 1,
+   "r8_used": [
+    "belady(list-pos)",
+    "squeeze"
+   ],
+   "reversed": false,
+   "cpu": 27.02
+  },
+  {
+   "puzzle": "practice_0113",
+   "key": [
+    0
+   ],
+   "di": 12,
+   "virtual": [
+    277,
+    277
+   ],
+   "old_v": [
+    299.0,
+    277.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    297.0,
+    277.0
+   ],
+   "r8_a": 1,
+   "r8_used": [
+    "belady(list-pos)",
+    "squeeze"
+   ],
+   "reversed": false,
+   "cpu": 8.41
+  },
+  {
+   "puzzle": "practice_0113",
+   "key": [
+    0,
+    0
+   ],
+   "di": 18,
+   "virtual": [
+    277,
+    281
+   ],
+   "old_v": [
+    299.0,
+    301.0
+   ],
+   "old_a": 0,
+   "r8_v": [
+    297.0,
+    281.0
+   ],
+   "r8_a": 1,
+   "r8_used": [
+    "belady(list-pos)",
+    "pressure-exact"
+   ],
+   "reversed": true,
+   "cpu": 4.89
+  },
+  {
+   "puzzle": "practice_0113",
+   "key": [
+    0,
+    0,
+    0
+   ],
+   "di": 24,
+   "virtual": [
+    277,
+    277
+   ],
+   "old_v": [
+    299.0,
+    298.0
+   ],
+   "old_a": 1,
+   "r8_v": [
+    297.0,
+    277.0
+   ],
+   "r8_a": 1,
+   "r8_used": [
+    "belady(list-pos)",
+    "pressure-exact"
+   ],
+   "reversed": false,
+   "cpu": 1.82
+  }
+ ],
+ "cpu_total": 545.0,
+ "manifest_hash": "39b05cb02807b42c"
+}
