@@ -570,14 +570,19 @@ estimate than a full rollout per pop.
 `subsets/untouched160.csv` holds 160 IDs sampled with `random.Random(20261217)` from the 901 scored IDs outside
 dev30 ∪ dev80. All weights are 1. Runs used 4 workers at 94356db:
 
-| run | arms | budget | seed | output directory |
-|---|---|---|---|---|
-| 20261217T103035-0b648be3d5 | baseline, lns | 12 s | 1 | `gate_lns_s1` |
-| 20261217T103857-2750f44c3f | lns | 12 s | 2 | `gate_lns_s2` |
-| 20261217T104658-cef6844830 | tf_beam_lns: 2 s beam build, then 10 s LNS | 12 s | 2 | `gate_tf_s2` |
+| run | arms | exact `--seconds` | wall per puzzle | seed | output directory |
+|---|---|---|---|---|---|
+| 20261217T103035-0b648be3d5 | baseline, lns | 12 | 12 s | 1 | `gate_lns_s1` |
+| 20261217T103857-2750f44c3f | lns | 12 | 12 s | 2 | `gate_lns_s2` |
+| 20261217T104658-cef6844830 | tf_beam_lns | **10** | 12 s: `_then_lns` adds its fixed 2 s build on top of `--seconds` | 2 | `gate_tf_s2` |
 
-Beam is deterministic, so the seed affects only LNS. tf_beam_lns at seed 2 differs from lns at seed 2 only in
-its starting program.
+The same convention holds for every `_then_lns` arm in Milestone 8: `tf_beam_lns` and `bd_beam_bits_lns` ran
+with `--seconds 10`, and the wrapper added a 2 s build, so their rows carry the `overrun` flag. Their
+v18 + LNS controls ran with `--seconds 12`.
+
+Beam is deterministic, so the seed affects only LNS. **Budget framing (corrected after the owner's review):** the equal
+total budget compares two strategies, 2 s construction + 10 s LNS against 12 s LNS. It does not isolate the
+starting program, because the tf arm also gets 2 s less LNS.
 
 | arm | actual CPU s (160 puzzles) | raw sum | retained sum | wins over v18 | saved |
 |---|---:|---:|---:|---:|---:|
@@ -604,11 +609,17 @@ All are scored_ IDs.
 
 Directly, at the same LNS seed, tf_beam_lns vs lns is 13/19/128 raw and 13/135/12 retained.
 
-**Reading.** On untouched IDs the diversity gain holds at matched actual CPU: 42 vs 28 saved, net −14 on 160
-puzzles. It is not concentrated on one puzzle, since the largest single delta is −5. It is small: 0.06% of the
-subset's instructions. The paired count of 13 against 9 is not significant on its own (sign test p ≈ 0.5); the
-magnitude asymmetry carries the result (−25 vs +11). The gate is passed as "keep as a portfolio member", not as
-evidence for a full run. A larger untouched sample, or a second LNS seed pair, would be needed before
+**Reading.** On untouched IDs at matched actual CPU the point estimate favours the mixed portfolio: 42 vs 28
+saved, net −14 on 160 puzzles. It is not concentrated on one puzzle (largest single delta −5), and it is small:
+0.06% of the subset's instructions.
+
+It is **not statistically significant**:
+
+- Two-sided sign test on 13 against 9: p ≈ 0.523.
+- Exact sign-flip test on the summed deltas (−25 vs +11, 22 nonzero IDs, signs exchangeable): two-sided
+  p ≈ 0.161, one-sided 0.081. This is exploratory; the owner computed the same value.
+
+tf_beam therefore stays a *candidate* diversity seed; this is not evidence for a full run. A larger untouched sample, or a second LNS seed pair, would be needed before
 committing 1000-puzzle compute.
 
 ### Open
@@ -616,6 +627,53 @@ committing 1000-puzzle compute.
 - Live opposite labels (two-frontier joins): not implemented.
 - Subset dominance (D1 ⊆ D2 failure transfer): not tested.
 - A queue with a completion estimate cheaper than a full rollout.
+
+## Milestone 10 — subset dominance in exact reverse search (2026-12-17)
+
+Code at 3e3d317. `exact_search(..., dominance=True)` adds a `SubsetIndex` beside the exact-key failure memo.
+
+**What the index stores.** Only *unconditional, completely excluded* pairs (D, b), meaning no program from the
+starts under the limit produces all of D within b writes. These are:
+
+- clean failures, i.e. subtrees with no path-dependent cut;
+- certified U2 prefix misses.
+
+**What it never stores.** Elementarity or rollback skips, partial enumeration, and anything interrupted by a
+budget. An interrupted visit raises before it can store its entry.
+
+**What it rejects.** (E, r) is rejected when a stored D ⊆ E has b ≥ r. The converse is never used: from {2} at
+limit 10, {1,4} needs 2 writes while each singleton needs 1. Entries are bucketed by min(D), so a lookup scans
+only the buckets of E's elements. The index is bound to (starts, limit) and refuses reuse for another key.
+
+**Tests** (`tests/test_target_pulse.py::TestDominance`, plus two new arms in the 5,430-case BFS check):
+
+- superset rejected at equal and at smaller budgets;
+- not rejected at a larger budget;
+- converse not applied;
+- cache isolation: another start set or limit raises;
+- entries after interrupted runs (node budgets of 50 and 400) are all true exclusions under the independent BFS
+  reference.
+
+`PYTHONPATH=src python3 scripts/target_pulse_tiny.py --repeat 5 --arms backward backward_dom ordered ordered_dom join2_bound join2_bound_dom`
+runs all 5,430 cases. Every answer matches BFS and every witness replays. CPU is the minimum over 5 untraced
+passes, and peak memory is the largest per-case traced peak.
+
+| arm | expansions | calls | dominance hits | index checks | lookup CPU s | total CPU s | decisions / CPU s | peak KiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| backward (exact-key memo) | 72,099 | 1,411,666 | — | — | — | 1.345 | 4,038 | 85.6 |
+| backward + dominance | 66,828 (−7.3%) | 1,267,054 | 7,830 | 194,570 | 0.046 | 1.310 (−2.6%) | 4,144 | 85.6 |
+| ordered | 64,479 | 979,691 | — | — | — | 1.117 | 4,861 | 71.0 |
+| ordered + dominance | 58,045 (−10.0%) | 815,055 | 9,737 | 131,694 | 0.039 | 1.084 (−3.0%) | 5,010 | 69.2 |
+| join2 + bound | 17,540 | 336,125 | — | — | — | 0.754 | 7,198 | 58.4 |
+| join2 + bound + dominance | 14,927 (−14.9%) | 252,142 | 9,737 | 97,018 | 0.046 | 0.733 (−2.8%) | 7,407 | 57.7 |
+
+The dominance hits are identical with and without the join. Joins and bounds change how a low-budget failure is
+established, not which (D, b) pairs end up excluded.
+
+**Decision: keep, opt-in, in the exact engine.** It pays for itself in all three arms, with 7–15% fewer
+expansions and 2.6–3.0% less total CPU including lookups. The CPU margin is small. On these tiny sets the lookup
+cost is about 5% of total CPU, and the saving should grow with deeper budgets and larger demand sets. It is not
+a score lever: it changes no answer.
 
 ## Final summary
 
