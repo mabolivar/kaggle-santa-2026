@@ -54,6 +54,7 @@ python scripts/merge_min.py /tmp/check.csv submissions/v18.csv            # re-v
 | `report/gap_analysis.md` | Our 30% gap is structural: Horner/radix chains vs balanced products of shared half-size helpers; registers ≤ 0.3% |
 | `report/split_beam.md` | Balanced-split builder (lever 1): −10% vs v16 on 30 hard puzzles; pool size K = 128 is the lever; learned cost-to-go no gain |
 | `report/direction_review.md` | Expert review: remaining gap is in the *basis* (which shared helpers exist); per-target moves exhausted; ≥ 20% unlikely with current direction alone |
+| `report/dev_subset.md` | Stratified dev subsets (`subsets/dev80.csv`, `dev30.csv`) with weights; estimate full totals within 0.5% / 0.6%: use them to screen new approaches |
 | `report/oracle_tests.md` | Witness-based behavioural test set for oracles: new oracle misses squaring and balanced splits from sparse pools |
 | `report/split_beam_lookahead.md` | Look-ahead across targets: neutral (−0.32%), likely because the pricing oracle is weak |
 | `report/split_beam_portfolio.md` | Settings portfolio: −3.0% raw (min of 10) vs default; 3 settings chosen, full run not yet done |
