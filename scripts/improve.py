@@ -74,6 +74,26 @@ def _work(args):
                     errors.append(f"lns: {e!r}")
                 if "last_error" in st:
                     errors.append(f"lns: {st['last_error']}")
+        if opts["method"] in ("pulse", "pulse_hybrid"):
+            from santa import pulse_repair   # opt-in Pulse window repair (plan U3)
+            if opts["method"] == "pulse_hybrid":
+                st = {}
+                try:
+                    prog = value_lns.improve(puzzle, [best] + pool, time_limit=time_limit / 2,
+                                             seed=opts["seed"], stats=st)
+                    prog = [tuple(i) for i in prog]
+                    if len(prog) < len(best) and _valid(puzzle, prog):
+                        best = prog
+                except Exception as e:
+                    errors.append(f"lns: {e!r}")
+            left = t_end - time.time()
+            if left > 0.05:
+                try:
+                    prog = pulse_repair.improve(puzzle, best, time_limit=left, seed=opts["seed"])
+                    if len(prog) < len(best) and _valid(puzzle, prog):
+                        best = prog
+                except Exception as e:
+                    errors.append(f"pulse: {e!r}")
     except _Timeout:
         errors.append("timeout")
     finally:
@@ -95,7 +115,7 @@ def main():
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--ids", nargs="+", default=None, help="only these puzzle ids (after --start/--limit)")
-    ap.add_argument("--method", choices=("pr", "lns", "both"), default="both")
+    ap.add_argument("--method", choices=("pr", "lns", "both", "pulse", "pulse_hybrid"), default="both")
     ap.add_argument("--pr-share", type=float, default=0.25,
                     help="with --method both: at most this fraction of --time for path relinking")
     ap.add_argument("--lineages", type=int, default=1, help="LNS start programs per puzzle")

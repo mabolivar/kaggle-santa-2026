@@ -40,9 +40,7 @@ def prove(p, incumbent, seconds, kmax, bound=None):
         return row, None
     t0 = time.monotonic()
     d = decide(q, k, Limits.seconds(seconds), bound=bound)
-    L = n + d.exhausted + 1
-    if d.status == "infeasible":
-        L = max(L, U)  # every budget below the incumbent excluded
+    L = n + d.exhausted + 1        # sound: helpers 0..exhausted completely excluded
     row.update(L=L, exhausted=d.exhausted, status=d.status, seconds=round(time.monotonic() - t0, 3),
                nodes=d.stats.get("nodes"), closures=d.stats.get("closures"), proved=(L == U))
     better = None
