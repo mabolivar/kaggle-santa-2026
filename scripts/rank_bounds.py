@@ -88,6 +88,52 @@ def process_puzzle(p, rec, man_hash, out_rows, out_sum, stats):
     stats["total_cpu"] += time.process_time() - t_start
 
 
+def fullcmp(a):
+    """For states whose pilot summary has a certified pair with BOTH actions still only bounded: re-run the same
+    window with enumeration to optimality (k up to 4, 200k nodes per call, capped) and record the CPU and whether
+    every action became optimal, i.e. whether full enumeration was affordable (and cheaper than bound-and-stop)."""
+    out = Path(a.out)
+    summ = [json.loads(l) for l in open(out / "states_summary.jsonl")]
+    want = {(s["puzzle"], s["decision"], s["window"]): s for s in summ if s["both_bounded"] > 0}
+    puzzles = {p.id: p for p in load_puzzles(Path(__file__).resolve().parents[1] / "data" / "practice_puzzles.csv")}
+    res = []
+    for pid in sorted({k[0] for k in want}):
+        p = puzzles[pid]
+        targets = frozenset(p.targets)
+        decs = {k[1] for k in want if k[0] == pid}
+
+        def hook(dec):
+            if dec.index in decs:
+                lists = alternatives(dec.pool, dec.t, dec.steps, NALT, targets, 8, 10, 7.0, 2)
+                S = frozenset(set(dec.pool.starts) | set(dec.pool.defs))
+                others = [u for c, u, su in sorted(dec.prices, key=lambda x: (x[0], x[1])) if u != dec.t and su is not None]
+                for w in (2, 3):
+                    if (pid, dec.index, w) not in want:
+                        continue
+                    D = frozenset([dec.t] + others[: w - 1]) - S
+                    acts = [rb.ActionBound(rm.chash(N), S, D, dec.pool.L, [list(x) for x in N]) for _, N in lists]
+                    t0 = time.process_time()
+                    for x in acts:
+                        x.greedy_ub(dec.pool)
+                    for k in (0, 1, 2, 3, 4):
+                        for x in acts:
+                            x.refine(k, a.nodes)
+                        if all(x.optimal for x in acts):
+                            break
+                    res.append(dict(puzzle=pid, decision=dec.index, window=w, full_cpu=round(time.process_time() - t0, 3),
+                                    all_optimal=all(x.optimal for x in acts), n_optimal=sum(x.optimal for x in acts),
+                                    n=len(acts), bound_stop_cpu=want[(pid, dec.index, w)]["cpu_bounds"]))
+            if dec.index >= max(decs):
+                raise _Stop
+        try:
+            rm.run_loop(p, K=128, nalt=1, hook=hook)
+        except _Stop:
+            pass
+    json.dump(res, open(out / "fullcmp.json", "w"), indent=1)
+    for r in res:
+        print(r)
+
+
 def pilot(a):
     man = json.load(open(MANIFEST))
     mh = man["manifest_hash"]
@@ -126,8 +172,11 @@ def main():
     pp = sub.add_parser("pilot")
     pp.add_argument("--out", default="submissions/rank_bounds")
     pp.add_argument("--max-cpu", type=float, default=600.0, help="process-CPU seconds per invocation")
+    fp = sub.add_parser("fullcmp")
+    fp.add_argument("--out", default="submissions/rank_bounds")
+    fp.add_argument("--nodes", type=int, default=100000)
     a = ap.parse_args()
-    smoke() if a.cmd == "smoke" else pilot(a)
+    {"smoke": lambda a: smoke(), "pilot": pilot, "fullcmp": fullcmp}[a.cmd](a)
 
 
 if __name__ == "__main__":
