@@ -22,6 +22,8 @@ MODES = {
     "rollback_memo_clean": dict(order=True, join=2, bound=True, rollback=True),
     "elementary_plain": dict(elementary=True),
     "elementary_no_memo": dict(order=True, join=2, bound=True, memo=False, elementary=True),
+    "backward_dom": dict(dominance=True),
+    "join2_bound_dom": dict(order=True, join=2, bound=True, dominance=True),
 }
 
 
@@ -73,11 +75,9 @@ class TestAgainstBFS(unittest.TestCase):
         print()
         for name, c in totals.items():
             print(f"  {name:20s} expanded={c['expanded']:7d} calls={c['calls']:7d} joins={c['joins']} "
-                  f"prefix_cuts={c['prefix_cuts']} elementary={c['elementary_cuts']} rollback={c['rollback']}")
+                  f"prefix_cuts={c['prefix_cuts']} elementary={c['elementary_cuts']} rollback={c['rollback']} "
+                  f"dominance={c['dominance_hits']}")
 
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestJoinBudget(unittest.TestCase):
@@ -143,3 +143,55 @@ class TestQueueSwitches(unittest.TestCase):
                     self.assertEqual(st["reopens"], 0)
                 else:
                     self.assertEqual(st["rejected_cheaper"], 0)
+
+
+class TestDominance(unittest.TestCase):
+    """M10: subset index over unconditional exclusions; only supersets at budgets <= b."""
+
+    def test_directions_and_budgets(self):
+        from santa.target_pulse import SubsetIndex
+        ix = SubsetIndex({2}, 10)
+        ix.add(frozenset({1, 4}), 1)                  # {1,4} needs 2 writes from {2}
+        self.assertIsNotNone(ix.dominated(frozenset({1, 4, 5}), 1))   # superset, same budget
+        self.assertIsNotNone(ix.dominated(frozenset({1, 4, 5}), 0))   # superset, smaller budget
+        self.assertIsNone(ix.dominated(frozenset({1, 4, 5}), 2))      # larger budget: unknown
+        self.assertIsNone(ix.dominated(frozenset({1}), 1))            # converse is unsafe
+        self.assertIsNone(ix.dominated(frozenset({4}), 1))
+        w1, _, _ = exact_search({2}, {1}, 10, 4, index=ix)
+        w4, _, _ = exact_search({2}, {4}, 10, 4, index=ix)
+        self.assertEqual((w1, w4), (1, 1))
+        with self.assertRaises(ValueError):
+            ix.add(frozenset(), 3)
+
+    def test_cache_isolation(self):
+        from santa.target_pulse import SubsetIndex
+        ix = SubsetIndex({2}, 10)
+        exact_search({2}, {1, 4}, 10, 4, index=ix)
+        with self.assertRaises(ValueError):
+            exact_search({3}, {1, 4}, 10, 4, index=ix)
+        with self.assertRaises(ValueError):
+            exact_search({2}, {1, 4}, 12, 4, index=ix)
+        with self.assertRaises(ValueError):
+            exact_search({2}, {1, 4}, 10, 4, memo=False, dominance=True)
+
+    def test_entries_are_true_exclusions_even_when_interrupted(self):
+        from santa.pulse_types import BudgetExceeded, Limits
+        from santa.target_pulse import SubsetIndex
+        checked = 0
+        for S, T in (({2}, {7, 9, 10}), ({3}, {1, 7, 8}), ({2, 5}, {1, 8, 9}), ({4}, {3, 5, 9})):
+            for budget in (50, 400, None):
+                ix = SubsetIndex(S, 10)
+                lim = Limits(max_nodes=budget) if budget else Limits()
+                try:
+                    exact_search(S, T, 10, 8, order=True, join=2, bound=True, index=ix, limits=lim)
+                except BudgetExceeded:
+                    pass
+                for D, b in ix.best.items():
+                    h = relaxed_helpers(frozenset(S), D, 10, contract=True)
+                    self.assertTrue(h is None or len(D - frozenset(S)) + h > b, (S, D, b))
+                    checked += 1
+        self.assertGreater(checked, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

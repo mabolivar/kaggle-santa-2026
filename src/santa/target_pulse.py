@@ -17,10 +17,15 @@ Switches (each isolated so it can be benchmarked on/off):
   rollback     D0 -> D1 -> D2 with D0 <= D2: skip the detour (path-dependent)
   memo         cache failures per demand set; only *clean* failures are cached: a subtree that
                saw any path-dependent cut is incomplete and never recorded
+  dominance    (needs memo) subset index over the same clean failures: a completely excluded
+               (D, b) rejects (E, r) whenever D <= E and r <= b. The converse is unsafe ({2},
+               limit 10: {1,4} needs 2 writes, each singleton 1). Pass `index=SubsetIndex(...)`
+               to inspect or reuse it; it is bound to (starts, limit).
 Recipes: every legal recipe of v over 1..limit (tiny limits only; complete).
 """
 from __future__ import annotations
 
+import time
 from collections import Counter
 from functools import lru_cache
 
@@ -45,14 +50,60 @@ def all_recipes(v: int, limit: int):
     return out
 
 
+class SubsetIndex:
+    """Unconditional exclusions (D, b): no program from `starts` under `limit` produces every
+    value of D within b writes. Superset queries only. Bucketed by min(D): every stored D <= E has
+    its minimum in E, so a lookup scans only the buckets of E's elements."""
+
+    def __init__(self, starts, limit):
+        self.key = (frozenset(starts), limit)
+        self.best = {}        # D -> largest excluded budget
+        self.buckets = {}     # min(D) -> list of D
+        self.checks = 0
+
+    def add(self, D, b):
+        if not D:
+            raise ValueError("the empty demand set is never excluded")
+        old = self.best.get(D)
+        if old is None:
+            self.buckets.setdefault(min(D), []).append(D)
+        if old is None or b > old:
+            self.best[D] = b
+
+    def dominated(self, E, r):
+        """Some stored D <= E with budget >= r (E itself included)."""
+        best = self.best
+        if best.get(E, -1) >= r:
+            return E
+        for x in E:
+            for D in self.buckets.get(x, ()):
+                self.checks += 1
+                if best[D] >= r and D <= E:
+                    return D
+        return None
+
+    def __len__(self):
+        return len(self.best)
+
+
 class _Found(Exception):
     def __init__(self, recipes):
         self.recipes = recipes
 
 
 def exact_search(starts, goals, limit, cap, *, order=False, join=0, bound=False,
-                 elementary=False, rollback=False, memo=True, limits: Limits | None = None):
+                 elementary=False, rollback=False, memo=True, limits: Limits | None = None,
+                 dominance=False, index: SubsetIndex | None = None):
     S = frozenset(starts)
+    if dominance and not memo:
+        raise ValueError("dominance stores the clean failures that memo records")
+    if index is not None:
+        if index.key != (S, limit):
+            raise ValueError("SubsetIndex bound to other starts or limit")
+        dominance = True
+    elif dominance:
+        index = SubsetIndex(S, limit)
+    clock = time.perf_counter
     need0 = frozenset(goals) - S
     stats = Counter()
     limits = limits or Limits()
@@ -80,6 +131,11 @@ def exact_search(starts, goals, limit, cap, *, order=False, join=0, bound=False,
 
     excluded: dict = {}
 
+    def exclude(D, left):
+        excluded[D] = max(excluded.get(D, -1), left)
+        if dominance:
+            index.add(D, left)
+
     def visit(D, left, path, parent):
         """Returns clean flag; raises _Found on success."""
         stats["calls"] += 1
@@ -94,6 +150,14 @@ def exact_search(starts, goals, limit, cap, *, order=False, join=0, bound=False,
         if memo and excluded.get(D, -1) >= left:
             stats["memo_hits"] += 1
             return True
+        if dominance:
+            t = clock()
+            hit = index.dominated(D, left)
+            stats["lookup_ns"] += int((clock() - t) * 1e9)
+            stats["lookups"] += 1
+            if hit is not None:
+                stats["dominance_hits"] += 1
+                return True
         if join:
             recs, certified = join_cost(D, left)
             if recs is not None:
@@ -102,7 +166,7 @@ def exact_search(starts, goals, limit, cap, *, order=False, join=0, bound=False,
             if bound and left <= join and certified:
                 stats["prefix_cuts"] += 1
                 if memo:
-                    excluded[D] = max(excluded.get(D, -1), left)
+                    exclude(D, left)
                 return True
         stats["expanded"] += 1
         clean = True
@@ -125,14 +189,20 @@ def exact_search(starts, goals, limit, cap, *, order=False, join=0, bound=False,
                 raise _Found(f.recipes + (r,))
             clean = clean and c
         if memo and clean:
-            excluded[D] = max(excluded.get(D, -1), left)
+            exclude(D, left)
         return clean
 
     for budget in range(len(need0), cap + 1):
         try:
             visit(need0, budget, frozenset(), None)
         except _Found as f:
+            if dominance:
+                stats["index_size"] = len(index)
+                stats["index_checks"] = index.checks
             return budget, _dedup(f.recipes), stats
+    if dominance:
+        stats["index_size"] = len(index)
+        stats["index_checks"] = index.checks
     return None, (), stats
 
 
