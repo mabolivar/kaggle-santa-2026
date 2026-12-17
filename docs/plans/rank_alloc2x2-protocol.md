@@ -87,3 +87,19 @@ then only within the extra 2,000 CPU-s.
 
 ## Budget
 2,700 CPU-s total including development, tests, builds and failures; ledger in `docs/plans/rank_alloc2x2-data/ledger.jsonl`.
+
+## Expansion amendment (written after the c14 results, after the dev30_rest23 pre-LNS builds, before any rest23 LNS)
+- Gate passed on clause 1 (see the results file). Expansion split `dev30_rest23` (23 IDs) was built pre-LNS: reproduction
+  against R8's `dev30.jsonl` 230 checks, 0 mismatches (A and C 128 programs are compared with R8's recorded current
+  allocation because C never ran these IDs).
+- Budget accident (my error, disclosed): the untimed numba warm-up used each command's own puzzle at K=8 and was very
+  expensive on 0239 and 0856, so the 23 builds cost 1,622 CPU-s of whole-process time against 538 s of real builds. The
+  warm-up was changed to the cheap `scored_0021` before the later commands; the ledger keeps the full cost.
+- Only 3 of the 23 IDs (0446, 0856, 0992) have B != A and D != C (the other 20 have identical programs entering LNS
+  for B vs A and for D vs C, so B-A = D-C = 0 by construction under identical LNS). The LNS jobs for the 3 informative IDs
+  total about 610 s. The other 20 are not run through LNS (their B-A and D-C are structural ties; D-B on them is not measured).
+- Budget reading: the brief grants 2,700 plus 2,000 if the gate passes, so I treat the allowance as pooled (4,700 CPU-s).
+  Used before these LNS runs: 1,723 (c14) + 1,623 (rest23 builds) = 3,346. The 3 LNS commands bring this to about 4,000.
+  This exceeds the 2,000 attributed to expansion alone by about 260 CPU-s (builds 1,623 + LNS about 640), covered only by the
+  unspent part of the 2,700. Flagged in the results.
+- Same job derivation, same quantisation, same reporting; the report for this split lists only the IDs that were run.

@@ -71,6 +71,7 @@ def puzzles(ids):
 def cmd_build(a):
     ids = ORDER if a.all else [a.id]
     P = puzzles(ids)
+    warm_p = puzzles(["scored_0021"])["scored_0021"]       # cheap, already-exposed c14 puzzle for the untimed numba warm-up
     f = OUT / "builds.jsonl"
     done = {r["id"] for r in jl(f)}
     warmed = False
@@ -81,7 +82,7 @@ def cmd_build(a):
         p = P[pid]
         if not warmed:                               # untimed warm-up (numba cache load), charged to the ledger
             for arm in ("anchor", "exact"):
-                ra.build_pool(p, arm, 8)
+                ra.build_pool(warm_p, arm, 128)
             warmed = True
         c0 = time.process_time()
         rec = dict(id=pid, split=SPLIT, manifest_hash=MHASH, solver_sha=SOLVER, constructors={})
