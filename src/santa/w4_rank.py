@@ -45,6 +45,12 @@ SCHEMA_HASH = hashlib.sha256((SCHEMA + "|" + ",".join(FEATURES)).encode()).hexdi
 
 
 # ---------------------------------------------------------------------------------------------- environment
+def teacher_content_key(values, remaining_goals, limit, scope) -> str:
+    """Identical to w4_teacher.content_key: sha256 of canonical (sorted values, sorted REMAINING goals, limit, scope)[:16]."""
+    return C.sha({"values": sorted(int(v) for v in values), "remaining": sorted(int(v) for v in remaining_goals),
+                  "limit": int(limit), "scope": scope})[:16]
+
+
 @dataclass(frozen=True)
 class State:
     starts: tuple
@@ -61,8 +67,8 @@ class State:
 
     @property
     def content_key(self) -> str:
-        """Path-independent key: depends on the value set, remaining goals and limit only."""
-        return C.sha({"values": list(self.values), "goals": list(self.goals), "limit": self.limit})
+        """Path-independent join key, T's exact formula (w4_teacher.content_key, scope relaxed_full)."""
+        return teacher_content_key(self.values, self.remaining, self.limit, "relaxed_full")
 
     @property
     def prefix_hash(self) -> str:
@@ -579,3 +585,76 @@ def synthetic_parents(n: int, seed: int, limit: int = 12, max_goals: int = 3, mi
             continue
         out.append((parent_dict([1], g, limit), C.synthetic_split([1], g, limit)))
     return out
+
+
+# ---------------------------------------------------------------------------------------------- T's released labels
+class JoinError(RuntimeError):
+    pass
+
+
+class TeacherReleaseLabels:
+    """Exact labels read from T's tiny relaxed release (w4_teacher exchange v1), keyed by content_key.
+    Proof status is carried per query; only EXACT rows with lower == upper give Q. A silent empty join is a failure."""
+    scope = "relaxed_full"
+
+    def __init__(self, directory, expect_sums_sha="2be2b0e9042336e4004727b59a05a7e948a979b1c732d9073c099b136c76b47d"):
+        import lzma
+        from pathlib import Path
+        d = Path(directory)
+        got = hashlib.sha256((d / "SHA256SUMS").read_bytes()).hexdigest()
+        if got != expect_sums_sha:
+            raise JoinError(f"SHA256SUMS mismatch {got}")
+        for line in (d / "SHA256SUMS").read_text().splitlines():
+            h, name = line.split()
+            if hashlib.sha256((d / name).read_bytes()).hexdigest() != h:
+                raise JoinError(f"file hash mismatch {name}")
+        rd = lambda n: (json.loads(l) for l in lzma.open(d / f"w4_teacher_tiny_v1_relaxed_{n}.jsonl.xz", "rt"))   # noqa: E731
+        self.state_ck = {}
+        self.index = {}
+        for r in rd("index"):
+            self.state_ck[r["state_key"]] = r["content_key"]
+            self.index[r["content_key"]] = {"V": int(r["V"]), "status": r["proof_status"], "parent": r["parent"], "split": r["split"],
+                                            "depth": int(r["depth"]), "state_key": r["state_key"]}
+        self.rows = {}
+        for r in rd("queries"):
+            ck = self.state_ck[r["state_key"]]
+            self.rows.setdefault(ck, {})[r["action_id"]] = (r["proof_status"], int(r["lower"]), int(r["upper"]))
+        self.roots = {}
+        self.states = {}
+        for r in rd("states"):
+            self.states[r["state_key"]] = r
+        for ck, ix in self.index.items():
+            if ix["depth"] == 0:
+                st = self.states[ix["state_key"]]
+                par = parent_dict([1], [int(g) for g in st["remaining_goals"]], int(st["value_limit"]))
+                self.roots[ix["parent"]] = (par, ix["split"])
+        self.calls = self.joined = self.missed = 0
+        self.cpu = 0.0
+
+    def parents(self):
+        return [self.roots[k] for k in sorted(self.roots)]
+
+    def label(self, st: State, pool: list[dict]) -> Label:
+        self.calls += 1
+        ck = st.content_key
+        ix, rows = self.index.get(ck), self.rows.get(ck)
+        q = np.full(len(pool), np.nan)
+        if ix is None or rows is None:
+            self.missed += 1
+            return Label("withheld", None, q, np.zeros(len(pool), bool))
+        self.joined += 1
+        if ix["status"] != "EXACT":
+            return Label("withheld", None, q, np.zeros(len(pool), bool))
+        for i, a in enumerate(pool):
+            r = rows.get(a["action_id"])
+            if r and r[0] == "EXACT" and r[1] == r[2]:
+                q[i] = r[1]
+        V = ix["V"]
+        opt = q == V
+        if opt.any():
+            return Label("certified", V, q, opt)
+        return Label("coverage_miss" if not np.isnan(q).any() and len(pool) else "withheld", V, q, opt)
+
+    def assert_joined(self):
+        if self.joined == 0:
+            raise JoinError(f"empty join: {self.calls} queries, 0 joined")

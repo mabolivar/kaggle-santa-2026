@@ -83,6 +83,46 @@ def smoke(a):
     print("cpu", res["cpu_total"])
 
 
+def teacher_fixture(a):
+    """S/D/R on T's exact tiny relaxed labels (w4_teacher exchange v1). Fixture diagnostic: relaxed scope, tiny domain."""
+    t0 = time.process_time()
+    OUT.mkdir(parents=True, exist_ok=True)
+    env = R.ArithEnv(registers=6)
+    T = R.TeacherReleaseLabels(ROOT / "docs/plans/w4_exchange/w4_teacher")
+    allp = T.parents()
+    train = [(p, s) for p, s in allp if s == "train"]
+    held = [(p, s) for p, s in allp if s == "heldout"]
+    for p, s in allp:
+        assert s == C.synthetic_split(p["starts"], p["goals"], p["limit"]), "T split != contract split"
+    nd, nr = a.demo, a.per_round
+    demo, r1, r2 = train[:nd], train[nd:nd + nr], train[nd + nr:nd + 2 * nr]
+    assert len(r2) == nr
+    res = {"labels": "w4_teacher tiny v1 relaxed_full, SHA256SUMS sha 2be2b0e9...", "scope": "relaxed_full", "proof_status": "EXACT only",
+           "parents": {"total": len(allp), "train": len(train), "heldout": len(held), "demo": nd, "per_round": nr},
+           "steps": a.steps, "arms": {}, "checkpoints": {}}
+    H = R.HeuristicPolicy(env)
+    evH = R.evaluate(env, held, H, True)
+    res["H_heldout"] = summarize_eval(evH)
+    for seed in a.seeds:
+        m0, ds0, info = R.make_common(seed, env, T, demo, a.steps)
+        res["checkpoints"][f"seed{seed}/common"] = m0.save(OUT / f"tfix_seed{seed}_common.json")
+        res["arms"][f"seed{seed}/common"] = {"heldout": summarize_eval(R.evaluate(env, held, R.LearnedPolicy(m0, env), True)),
+                                             "label_stats": R.stats_fraction(ds0)}
+        for arm, w in (("S", "regret"), ("D", "regret"), ("R", "regret"), ("R", "unweighted")):
+            name = arm if w == "regret" else "Runw"
+            out = R.run_arm(arm, seed, env, T, demo, [r1, r2], a.steps, common=(m0, ds0), weight=w)
+            res["checkpoints"][f"seed{seed}/{name}"] = out["model"].save(OUT / f"tfix_seed{seed}_{name}_final.json")
+            res["arms"][f"seed{seed}/{name}"] = {"log": out["log"], "label_stats": R.stats_fraction(out["ds"]),
+                                                 "heldout": summarize_eval(R.evaluate(env, held, R.LearnedPolicy(out["model"], env), True)),
+                                                 "episodes": [{"outcomes": [e["outcome"] for e in eps], "mistakes": [len(e["mistakes"]) for e in eps]} for eps in out["episodes"]]}
+    T.assert_joined()
+    res["join"] = {"queries": T.calls, "joined": T.joined, "missed": T.missed}
+    res["cpu_total"] = round(time.process_time() - t0, 2)
+    json.dump(res, open(OUT / "teacher_fixture_results.json", "w"), indent=1)
+    print(json.dumps({k: (v["heldout"]) for k, v in res["arms"].items()}, indent=0)[:3000])
+    print("H", res["H_heldout"], "join", res["join"], "cpu", res["cpu_total"])
+
+
 def evaluate_cmd(a):
     env = R.ArithEnv(registers=6)
     m = R.Scorer.load(a.checkpoint)
@@ -103,6 +143,12 @@ if __name__ == "__main__":
     s.add_argument("--per-round", type=int, default=6)
     s.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     s.set_defaults(f=smoke)
+    t = sp.add_parser("teacher-fixture")
+    t.add_argument("--steps", type=int, default=300)
+    t.add_argument("--demo", type=int, default=8)
+    t.add_argument("--per-round", type=int, default=12)
+    t.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    t.set_defaults(f=teacher_fixture)
     e = sp.add_parser("evaluate")
     e.add_argument("--checkpoint", required=True)
     e.set_defaults(f=evaluate_cmd)

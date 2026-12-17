@@ -369,5 +369,74 @@ class TestLibraryRegression(unittest.TestCase):
                 self.assertEqual(lib, mine, (beta, seed))
 
 
+REL = os.path.join(os.path.dirname(__file__), "..", "docs/plans/w4_exchange/w4_teacher")
+
+
+class TestTeacherJoin(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.T = R.TeacherReleaseLabels(REL)                  # verifies SHA256SUMS sha 2be2b0e9... and every file
+
+    def test_content_key_matches_teacher_on_every_released_state(self):
+        from santa import w4_teacher as WT
+        n = 0
+        for sk, st in self.T.states.items():
+            ck = self.T.state_ck[sk]
+            vals = [int(v) for v in st["registers"]]
+            rem = [int(g) for g in st["remaining_goals"]]
+            lim = int(st["value_limit"])
+            self.assertEqual(R.teacher_content_key(vals, rem, lim, "relaxed_full"), ck)
+            self.assertEqual(WT.content_key(vals, rem, lim, "relaxed_full"), ck)
+            n += 1
+        self.assertEqual(n, len(self.T.state_ck))
+        self.assertGreater(n, 2000)
+
+    def test_env_state_key_equals_index_for_all_reachable_states(self):
+        env = R.ArithEnv()
+        seen = joined = 0
+        for par, split in self.T.parents():
+            frontier = [env.reset(par)]
+            visited = set()
+            while frontier:
+                st = frontier.pop()
+                if st.values in visited or env.terminal(st):
+                    joined += st.content_key in self.T.index
+                    seen += 1
+                    continue
+                visited.add(st.values)
+                self.assertIn(st.content_key, self.T.index)
+                seen += 1
+                joined += 1
+                for a in env.pool(st):
+                    frontier.append(env.step(st, a))
+        self.assertGreater(seen, 0)
+        self.assertEqual(joined, seen)                          # 100% of states the environment can visit
+
+    def test_labels_agree_with_brute_force_and_join_nonzero(self):
+        env = R.ArithEnv()
+        bf = R.SyntheticRelaxedLabels()
+        for par, split in self.T.parents()[:20]:
+            st = env.reset(par)
+            while not env.terminal(st):
+                pool = env.pool(st)
+                a, b = self.T.label(st, pool), bf.label(st, pool)
+                self.assertEqual((a.status, a.V), (b.status, b.V))
+                np.testing.assert_array_equal(a.q, b.q)
+                np.testing.assert_array_equal(a.opt, b.opt)
+                st = env.step(st, pool[int(np.flatnonzero(a.opt)[0])])
+        self.T.assert_joined()
+        self.assertEqual(self.T.missed, 0)
+        self.assertGreater(self.T.joined, 0)
+
+    def test_empty_join_is_an_error(self):
+        T2 = R.TeacherReleaseLabels(REL)
+        with self.assertRaises(R.JoinError):
+            T2.assert_joined()
+
+    def test_bad_sums_rejected(self):
+        with self.assertRaises(R.JoinError):
+            R.TeacherReleaseLabels(REL, expect_sums_sha="0" * 64)
+
+
 if __name__ == "__main__":
     unittest.main()
