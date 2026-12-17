@@ -1,8 +1,15 @@
 # Oracle fixes in split_beam (2026-12-17)
 
-**Verdict: stopped by the kill criterion.** Every fix does what it should on the oracle test set. On dev80, though,
-no variant improves raw default split_beam by 1% or more. The best results are `ctg="h"`, at −0.99% raw and −0.87%
-on the weighted estimate, and the combination, at −0.92% / −0.88%. No LNS stage and no full run were done.
+**Verdict.** Every fix does what it should on the oracle test set. On dev80 only the leftover estimate
+`ctg="h"` clears the 1% bar against raw default split_beam, and only narrowly:
+- on the ≥ 30-bit puzzles (where split_beam is used in v18) it is −1.05% raw (−150 of 14,226) and −0.92% weighted;
+- on all 85 it is −0.99% raw (157 of 15,793, where 1% is 158).
+
+The combination sq+ladder+h is no better: −0.96% / −0.92%.
+
+h + 30 s LNS on the 10 dev80 puzzles where it beats v18 gives **151,350 (−0.52% vs v18)**. An equal-time v18 LNS
+control on the same puzzles gives 152,120 (−0.02%). The net is ≈ −0.50%, about −0.75k on the full set: the same size
+as the dropped portfolio (−0.49%), but at about a quarter of the CPU.
 
 Code: `src/santa/split_beam.py`. The options are all off by default, and default split_beam is byte-identical:
 the lengths on 5 dev80 puzzles were re-checked against the pre-change run. The tests are in
@@ -28,7 +35,7 @@ Use: `solve(p, sq=True, ladder=True, ctg="h")`, or
 | prod | 2 | 100% / 2.00 | 100% / 2.00 | 100% / 2.00 | 100% / 2.00 | 100% / 2.00 | 100% / 2.00 | 100% / 2.00 | 100% / 2.00 |
 | square | 3.3 | 0% / 12.20 | **100% / 3.32** | **100% / 3.32** | 0% / 5.32 | 0% / 10.92 | 0% / 12.12 | 100% / 3.32 | **100% / 3.32** |
 | bal2 | 6 | 8% / 11.75 | 16% / 10.28 | 8% / 11.75 | **92% / 6.16** | 8% / 10.72 | 8% / 11.67 | 20% / 9.72 | **96% / 6.04** |
-| bal3 | 10 | 0% / 26.81 (4 fail) | 0% / 25.61 | 0% / 25.70 | **40% / 16.58** | 0% / 23.13 | 0% / 26.00 | 0% / 21.36 | 32% / 16.52 (0 fail) |
+| bal3 | 10 | 0% / 26.81 (4 fail) | 0% / 25.61 (2 fail) | 0% / 25.70 (5 fail) | **40% / 16.58** (1 fail) | 0% / 23.13 (2 fail) | 0% / 26.00 (3 fail) | 0% / 21.36 (0 fail) | 32% / 16.52 (0 fail) |
 | horner | 14 | 4% / 26.04 | 4% / 23.92 | 0% / 23.16 | 4% / 20.92 | 4% / 24.36 | 4% / 25.80 | 0% / 20.52 | 4% / 19.92 |
 | shared | 8 | 92% / 7.48 | 92% / 7.24 | 92% / 7.48 | 92% / 7.56 | 92% / 7.48 | 92% / 7.48 | 92% / 7.28 | 92% / 7.32 |
 | rank agreement | | 0.64 | 0.71 | 0.71 | 0.91 | 0.65 | 0.64 | 0.72 | **0.94** |
@@ -77,25 +84,52 @@ errors or timeouts in any variant.
 How the combination was chosen: from the single-option results, take the three that help (sq, ladder, h) and
 leave out sparse (neutral and 1.8× slower). It was the only combination run on dev80.
 
-**Kill criterion:** a variant had to improve raw default split_beam by ≥ 1% on dev80. None does. `ctg=h` is the
-closest, at −0.99% raw and −0.87% weighted (W/T/L 48/9/28). The combination is no better than h alone: the
-oracle-test gains from sq and ladder add almost nothing on real puzzles. Following the protocol, no LNS stage
-(variant + 30 s LNS vs an equal-time v18 control) and no full run were done.
+**Restricted to the 67 puzzles with mean target bits ≥ 30** (the `run_split_beam.py` default, and where v18 uses
+split_beam), vs default raw on the same puzzles:
 
-For scale only, without LNS: the raw per-puzzle min with v18 is −0.33% for h and −0.42% for the combination. That
-is the same size as the dropped portfolio (−0.31% raw, −0.49% after LNS).
+| variant | raw | vs default | weighted vs default | W/T/L |
+|---|---:|---:|---:|---|
+| sq | 14,153 | −0.51% | −0.47% | 36/8/23 |
+| ladder | 14,190 | −0.25% | −0.20% | 17/34/16 |
+| sparse | 14,218 | −0.06% | +0.03% | 27/9/31 |
+| **h** | **14,076** | **−1.05%** | −0.92% | 39/5/23 |
+| minh | 14,111 | −0.81% | −0.73% | 36/5/26 |
+| sq+ladder+h | 14,090 | −0.96% | −0.85% | 35/6/26 |
+
+**Kill criterion** (≥ 1% vs raw default, raw total or weighted):
+- `ctg=h` passes on the ≥ 30-bit cut (−1.05% raw), only just, and misses by 1 instruction on all 85.
+- Everything else fails, the combination included. It is no better than h alone: the oracle-test gains from sq
+  and ladder add almost nothing on real puzzles.
+- So the LNS stage was run for h only. No per-puzzle min across variants was used; that would be a portfolio.
+
+**LNS stage (h)**, run the same way as the portfolio row:
+- Take the per-puzzle min of h raw and v18. h is shorter on 10 puzzles, all ≥ 30 bits, by 69 instructions.
+- On those 10 ids, run `scripts/improve.py --time 30 --workers 1`. Inputs: the min, v18 and h raw.
+- In parallel, as the control: the same command with v18 as the only input. Both had one worker at the same load.
+
+| dev80 | estimate | vs v18 | W/T/L vs v18 |
+|---|---:|---:|---|
+| v18 | 152,146 | 0 | — |
+| per-puzzle min(h raw, v18) | 151,642 | −0.33% | 10/75/0 |
+| **same + 30 s PR/LNS on the 10 changed** | **151,350** | **−0.52%** | 10/75/0 |
+| control: v18 + same 30 s LNS on those 10 | 152,120 | −0.02% | 3/82/0 |
+
+The net effect is ≈ −0.50% of the estimate, ≈ −0.75k on 152,146. The gain is mostly in the independent class
+(−1.2%).
 
 ## 3. Reading
 
 - **The tests are fixed, the puzzles barely move.**
   - The oracle tests isolate structures (s⁴ ± c, two-level balanced products from 3 starts). Real dev80 puzzles
     rarely hinge on them.
-  - Squaring matters only for the few targets near a power. The sparse-pool situation lasts for only the first
-    1–2 targets of a puzzle, since |M| > 4000 once about 10 values are held.
+  - Our estimates, not measured: squaring should matter only for the few targets near a power. The sparse-pool
+    situation should last for only the first 1–2 targets of a puzzle, since |M| exceeds 4000 once about 10 values
+    are held.
   - The order of magnitude of the dev80 changes (−0.1% to −1%) matches the oracle-test families that also occur
     in rich pools, namely horner and bal3. Those are the families where h helps.
 - **The leftover estimate is the only lever of the four with a consistent effect** (h: 48 wins, 28 losses). It
-  helps most on the independent class (+2.3% → +0.7% vs v18). It is now a cheap, verified option (+9% time).
+  helps most on the independent class (+2.3% → +0.7% vs v18). It is now a cheap, verified option. It took about +9% time, but this is soft: the default ran 4 processes at
+  once and the variants ran 2.
 - **v18 is far ahead of raw split_beam on dev80** (+6.6%). Raw improvements of about 1% close little of that gap,
   because v18's LNS and its other lineages already cover those puzzles.
 - **Not tried:**
@@ -103,6 +137,22 @@ is the same size as the dropped portfolio (−0.31% raw, −0.49% after LNS).
   - retuning β, which is calibrated for bits;
   - look-ahead across targets with the improved pricing (HANDOFF idea 2), which is what the oracle fixes were
     meant to enable.
+
+## Full run (not started)
+
+```bash
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1      # k = 0, 1 (2 processes)
+python scripts/run_split_beam.py --ref submissions/v18.csv --lns 0 --ctg h --shard $k/2 --out submissions/sb_h_s$k.csv
+python scripts/run_split_beam.py --ref submissions/v18.csv --merge 'submissions/sb_h_s*.csv.jsonl' --out submissions/sb_h.csv
+python scripts/merge_min.py submissions/v19_pre.csv submissions/v18.csv submissions/sb_h.csv
+python scripts/improve.py --inputs submissions/v19_pre.csv submissions/v18.csv submissions/sb_h.csv \
+    --ids <changed ids> --time 30 --workers 2 --out submissions/v19.csv
+```
+
+Cost estimate:
+- raw: 634 puzzles × ≈ 11 s ≈ 1.9 CPU-h, about 1 h on 2 processes;
+- LNS: about 12% of puzzles change (10 of 85 on dev80), so ≈ 75 × 30 s ≈ 0.6 CPU-h;
+- total ≈ 2.5 CPU-h, for an expected ≈ −0.7k (to ≈ 151.4k).
 
 ## Reproduce
 

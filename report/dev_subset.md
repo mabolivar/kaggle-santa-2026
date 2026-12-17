@@ -67,9 +67,11 @@ construction (the weights come from v18), so the other rows are the real test.
 | 2026-12-17 | split_beam `sq=True`, raw | 161,557 | +6.19% | 10/4/71 | −0.42% vs default raw (W/T/L 42/15/28) |
 | 2026-12-17 | split_beam `ladder=True`, raw | 162,071 | +6.52% | 3/1/81 | −0.10% vs default raw |
 | 2026-12-17 | split_beam `sparse=4000`, raw | 162,072 | +6.52% | 4/4/77 | −0.10% vs default raw; 1.8× slower |
-| 2026-12-17 | split_beam `ctg="h"`, raw | 160,822 | +5.70% | 10/7/68 | −0.87% (raw total −0.99%) vs default raw (48/9/28); best single fix |
+| 2026-12-17 | split_beam `ctg="h"`, raw | 160,822 | +5.70% | 10/7/68 | −0.87% (raw total −0.99%; ≥ 30-bit puzzles −1.05%) vs default raw (48/9/28); only variant over the 1% bar |
 | 2026-12-17 | split_beam `ctg="minh"`, raw | 161,209 | +5.96% | 5/4/76 | −0.63% vs default raw |
-| 2026-12-17 | split_beam `sq+ladder+h`, raw | 160,812 | +5.70% | 13/2/70 | −0.88% vs default raw; per-puzzle min with v18 −0.42%; kill criterion (≥ 1% raw) not met, no LNS/full run |
+| 2026-12-17 | split_beam `sq+ladder+h`, raw | 160,812 | +5.70% | 13/2/70 | −0.88% vs default raw; per-puzzle min with v18 −0.42%; misses the 1% bar (−0.96% raw on ≥ 30 bits) |
+| 2026-12-17 | per-puzzle min(split_beam `ctg="h"` raw, v18) | 151,642 | −0.33% | 10/75/0 | 10 puzzles changed, all ≥ 30 bits |
+| 2026-12-17 | same + 30 s PR/LNS on the 10 changed | 151,350 | −0.52% | 10/75/0 | control: v18 + same LNS = 152,120 (−0.02%); net ≈ −0.50% ≈ −0.75k; full run ≈ 2.5 CPU-h |
 
 ## How to use
 

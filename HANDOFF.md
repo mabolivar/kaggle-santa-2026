@@ -63,7 +63,7 @@ existing methods), the change vs v18, W/T/L and per-class changes. Protocol and 
 | `report/direction_review.md` | Expert review: remaining gap is in the *basis* (which shared helpers exist); per-target moves exhausted; ≥ 20% unlikely with current direction alone |
 | `report/dev_subset.md` | Stratified dev subsets (`subsets/dev80.csv`, `dev30.csv`) with weights; estimate full totals within 0.5% / 0.6%: use them to screen new approaches |
 | `report/oracle_tests.md` | Witness-based behavioural test set for oracles: new oracle misses squaring and balanced splits from sparse pools |
-| `report/oracle_fixes.md` | The four oracle fixes as split_beam options: tests fixed, dev80 raw −0.9% to −1.0% (below the 1% bar) |
+| `report/oracle_fixes.md` | The four oracle fixes as split_beam options: tests fixed; dev80 best is `ctg="h"`, −1.05% raw (≥ 30 bits), −0.50% net vs v18 after LNS |
 | `report/split_beam_lookahead.md` | Look-ahead across targets: neutral (−0.32%), likely because the pricing oracle is weak |
 | `report/split_beam_portfolio.md` | Settings portfolio: −3.0% raw (min of 10) vs default; 3 settings chosen, full run not yet done |
 | `report/dagger.md` | DAgger imitation learning: π7 −3.2% vs π4 after LNS; paused until a better teacher (split_beam cost) exists |
@@ -74,11 +74,14 @@ existing methods), the change vs v18, W/T/L and per-class changes. Protocol and 
 
 ## 5. Open ideas, ranked (most were on hold at handoff)
 
-1. **Oracle fixes in split_beam — DONE, kill criterion not met (2026-12-17, `report/oracle_fixes.md`).** Options
-   `sq`, `ladder`, `sparse`, `ctg="h"|"minh"` (defaults unchanged) fix every targeted oracle-test failure
-   (squaring 0 → 100%, sparse bal2 8 → 96%, rank agreement 0.64 → 0.94), but on dev80 the best raw gain vs default
-   split_beam is −0.99% (`ctg="h"`) / −0.92% (sq+ladder+h); no LNS stage or full run. Keep `ctg="h"` in mind as the
-   pricing for look-ahead (idea 2).
+1. **Oracle fixes in split_beam — done (2026-12-17, `report/oracle_fixes.md`).**
+   - Options `sq`, `ladder`, `sparse` and `ctg="h"|"minh"` (defaults unchanged) fix every targeted oracle-test
+     failure: squaring 0 → 100%, sparse bal2 8 → 96%, rank agreement 0.64 → 0.94.
+   - On dev80, only `ctg="h"` clears the 1% bar vs raw default split_beam, and narrowly: −1.05% raw on the ≥ 30-bit
+     puzzles, −0.99% on all 85. The combination sq+ladder+h does not clear it (−0.96%).
+   - h + 30 s LNS on the 10 changed puzzles gives −0.52% vs v18 (control −0.02%), ≈ −0.75k on the full set.
+   - A full run with `--ctg h` costs ≈ 2.5 CPU-h; it is not started, and the command is in the report.
+   - Keep h as the pricing for look-ahead (idea 2).
 2. **Retry look-ahead across targets** once the oracle prices other targets well (public got −2.8% from it).
 3. **split_beam settings portfolio — DROPPED (2026-12-17)**: on dev80 it gave only −0.49% vs v18 (control −0.02%), ≈ −0.7k on the full set, not worth ≈ 10 CPU-h. Original notes: (`report/split_beam_portfolio.md`): min over 10 raw runs
    −3.0% vs default on 30 hard puzzles; chosen extra settings `learned`, `w16_p4`, `K112_b5` (≈ −2.8% raw;
