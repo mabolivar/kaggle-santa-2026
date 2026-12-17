@@ -125,6 +125,51 @@ def cmd_run(a):
                   flush=True)
 
 
+def cmd_p96(a):
+    """Post hoc: the solve()-style pool-96 retry for an alt arm, only on IDs where its pool-128 squeeze was
+    not exact (as split_beam.solve does for K=(128, 96))."""
+    P = {p.id: p for p in load_puzzles("data/puzzles.csv")}
+    rows = load_rows(a.rows)
+    ids = json.load(open(MANIFEST))["dev30_ids"]
+    mode, k = a.arm.split("-")[1], int(a.arm.split("-K")[1])
+    with open(a.rows, "a") as f:
+        for pid in ids:
+            r0 = rows[(pid, a.arm)]
+            if r0.get("exact_fit") is not False or (pid, a.arm + "-p96") in rows:
+                continue
+            p = P[pid]
+            st: dict = {}
+            r = run_one(p, lambda: construct_alt(p, 96, nalt=k, mode=mode, window=WINDOW, stats=st))
+            row = dict(id=pid, v18=r0["v18"], pool_K=96, window=WINDOW, arm=a.arm + "-p96", mode=mode, nalt=k,
+                       **r, fallback=not r["ok"], stats=st)
+            f.write(json.dumps(row) + "\n")
+            f.flush()
+            print(pid, r0["values"], r0["len"], "->", r.get("values"), r.get("len"), round(r["cpu"], 1), flush=True)
+
+
+def solve_style(rows, pid, arm):
+    """(len, cpu, sha): arm at pool 128; if its squeeze was not exact, also its pool-96 run; shorter wins."""
+    r = rows[(pid, arm)]
+    best, cpu = (r["len"], r["sha"]), r["cpu"]
+    if r.get("exact_fit") is False:
+        if arm == "control":
+            x = [e for e in rows[(pid, "control-extra")]["extras"] if e.get("K") == 96 and "seed" not in e]
+            if not x:
+                return None
+            x = x[0]
+            cpu += x["cpu"]
+            if x.get("len") is not None and x["len"] < best[0]:
+                best = (x["len"], None)
+        else:
+            x = rows.get((pid, arm + "-p96"))
+            if x is None:
+                return None
+            cpu += x["cpu"]
+            if x.get("len") is not None and x["len"] < best[0]:
+                best = (x["len"], x.get("sha"))
+    return best[0], cpu, best[1]
+
+
 def load_rows(fn):
     rows = {}
     for line in Path(fn).read_text().splitlines():
@@ -171,9 +216,9 @@ def cmd_report(a):
         nx = sum(1 for r in R if r.get("exact_fit") is False)
         fb = sum(1 for r in R if r.get("fallback"))
         cpu = sum(r["cpu"] for r in R)
-        wall = sum(r.get("wall") or 0 for r in R)
+        wall = f"{sum(r['wall'] for r in R):.0f}" if all(r.get("wall") is not None for r in R) else "not recorded"
         print(f"| {arm} | {len(R)} | {vs} | {ln} | {wtl('control')} | {wtl('control-extra')} | "
-              f"{wtl('control', 'values')} | {nx} | {fb} | {cpu:.0f} | {wall:.0f} |")
+              f"{wtl('control', 'values')} | {nx} | {fb} | {cpu:.0f} | {wall} |")
     print(f"\nv18 (information only) sum over the same IDs: {sum(rows[(i, 'control')]['v18'] for i in ids)}")
     print("\nFunnel per alt arm (IDs): any round with >1 distinct alternative -> any committed deviation from "
           "split_beam's plan -> virtual (values) < control -> allocation+verify OK -> physical < control")
@@ -196,6 +241,17 @@ def cmd_report(a):
               f"alternatives {rnd}, mean options for first target {nopt / max(1, rnd):.1f}, committed deviations "
               f"{dev}, rounds where joint < greedy on identical lists {jg} (proxy writes saved {ps}), "
               f"max nodes {mx}, non-optimal selections {no}")
+    print("\nSplit by squeeze status (physical, vs control): both exact-fit / either non-exact")
+    for arm in arms[1:]:
+        out = []
+        for both in (True, False):
+            sel = [i for i in ids if (i, arm) in rows and bool(rows[(i, arm)].get("exact_fit")
+                                                                 and rows[(i, "control")].get("exact_fit")) == both]
+            d = [rows[(i, arm)]["len"] - rows[(i, "control")]["len"] for i in sel]
+            out.append(f"{len(sel)} IDs {sum(x < 0 for x in d)}/{sum(x == 0 for x in d)}/{sum(x > 0 for x in d)} "
+                       f"net {sum(d):+d}")
+        print(f"- {arm}: " + "; ".join(out))
+    report_solve_style(rows, ids)
     print("\nPer ID (virtual/physical):")
     print("| id | v18 | " + " | ".join(arms) + " |")
     print("|---|---|" + "---|" * len(arms))
@@ -205,6 +261,27 @@ def cmd_report(a):
             r = rows.get((i, arm))
             cells.append("-" if r is None else f"{r['values']}/{r['len']}" + ("*" if r.get("fallback") else ""))
         print(f"| {i} | {rows[(i, 'control')]['v18']} | " + " | ".join(cells) + " |")
+
+
+def report_solve_style(rows, ids):
+    arms = sorted({arm[:-4] for (_, arm) in rows if arm.endswith("-p96")})
+    if not arms:
+        return
+    print("\nPost hoc, solve()-style pool-96 retry on non-exact squeezes (control's pool-96 run taken from "
+          "control-extra's first extra):")
+    print("| arm | n | physical sum | vs control (same rule) W/T/L | CPU s |")
+    print("|---|---|---|---|---|")
+    base = {i: solve_style(rows, i, "control") for i in ids}
+    print(f"| control | {len(ids)} | {sum(b[0] for b in base.values())} | - | {sum(b[1] for b in base.values()):.0f} |")
+    for arm in arms:
+        x = {i: solve_style(rows, i, arm) for i in ids}
+        if any(v is None for v in x.values()):
+            continue
+        w = sum(x[i][0] < base[i][0] for i in ids)
+        t = sum(x[i][0] == base[i][0] for i in ids)
+        l_ = sum(x[i][0] > base[i][0] for i in ids)
+        print(f"| {arm} | {len(ids)} | {sum(v[0] for v in x.values())} | {w}/{t}/{l_} | "
+              f"{sum(v[1] for v in x.values()):.0f} |")
 
 
 def cmd_lns(a):
@@ -240,6 +317,9 @@ def main():
     r.add_argument("--cpu-cap", type=float, default=600.0)
     r2 = sp.add_parser("report")
     r2.add_argument("--rows", default="submissions/pulse_sbalt/rows.jsonl")
+    r4 = sp.add_parser("p96")
+    r4.add_argument("--rows", default="submissions/pulse_sbalt/rows.jsonl")
+    r4.add_argument("--arm", default="alt-exact-K8")
     r3 = sp.add_parser("lns")
     r3.add_argument("--rows", default="submissions/pulse_sbalt/rows.jsonl")
     r3.add_argument("--ids", default="")
@@ -247,7 +327,7 @@ def main():
     r3.add_argument("--secs", type=float, default=10.0)
     r3.add_argument("--out", default="submissions/pulse_sbalt/lns.jsonl")
     a = ap.parse_args()
-    {"run": cmd_run, "report": cmd_report, "lns": cmd_lns}[a.cmd](a)
+    {"run": cmd_run, "report": cmd_report, "lns": cmd_lns, "p96": cmd_p96}[a.cmd](a)
 
 
 if __name__ == "__main__":

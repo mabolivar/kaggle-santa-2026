@@ -1,0 +1,78 @@
+IDs with rows: 37; re-verification failures: []
+
+| arm | n | virtual sum | physical sum | vs control W/T/L (phys) | vs control-extra W/T/L | virtual vs control W/T/L | non-exact squeeze | fallback/invalid | CPU s | wall s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| control | 37 | 6274 | 6367 | 0/37/0 | 0/31/6 | 0/37/0 | 8 | 0 | 372 | 375 |
+| alt-greedy-K4 | 37 | 6259 | 6374 | 6/26/5 | 5/22/10 | 8/26/3 | 8 | 0 | 442 | 445 |
+| alt-greedy-K8 | 37 | 6259 | 6374 | 6/26/5 | 5/22/10 | 8/26/3 | 8 | 0 | 443 | 446 |
+| alt-greedy-K16 | 37 | 6259 | 6374 | 6/26/5 | 5/22/10 | 8/26/3 | 8 | 0 | 449 | 452 |
+| alt-exact-K4 | 37 | 6240 | 6360 | 15/16/6 | 15/14/8 | 16/18/3 | 8 | 0 | 445 | 448 |
+| alt-exact-K8 | 37 | 6238 | 6376 | 17/16/4 | 17/14/6 | 18/17/2 | 7 | 0 | 449 | 452 |
+| alt-exact-K16 | 37 | 6241 | 6373 | 17/16/4 | 17/14/6 | 18/16/3 | 6 | 0 | 435 | 437 |
+| control-extra | 37 | 6297 | 6335 | 6/31/0 | 0/37/0 | 3/31/3 | 4 | 0 | 623 | not recorded |
+
+v18 (information only) sum over the same IDs: 5957
+
+Funnel per alt arm (IDs): any round with >1 distinct alternative -> any committed deviation from split_beam's plan -> virtual (values) < control -> allocation+verify OK -> physical < control
+- alt-greedy-K4: 37 -> 36 -> 13 -> 8 -> 8 -> 6; rounds with alternatives 987, mean options for first target 3.9, committed deviations 17, rounds where joint < greedy on identical lists 0 (proxy writes saved 0), max nodes 0, non-optimal selections 0
+- alt-greedy-K8: 37 -> 36 -> 13 -> 8 -> 8 -> 6; rounds with alternatives 987, mean options for first target 7.4, committed deviations 17, rounds where joint < greedy on identical lists 0 (proxy writes saved 0), max nodes 0, non-optimal selections 0
+- alt-greedy-K16: 37 -> 36 -> 13 -> 8 -> 8 -> 6; rounds with alternatives 987, mean options for first target 11.7, committed deviations 17, rounds where joint < greedy on identical lists 0 (proxy writes saved 0), max nodes 0, non-optimal selections 0
+- alt-exact-K4: 37 -> 36 -> 23 -> 16 -> 16 -> 14; rounds with alternatives 988, mean options for first target 3.9, committed deviations 39, rounds where joint < greedy on identical lists 40 (proxy writes saved 48), max nodes 23, non-optimal selections 0
+- alt-exact-K8: 37 -> 36 -> 24 -> 18 -> 18 -> 15; rounds with alternatives 988, mean options for first target 7.4, committed deviations 45, rounds where joint < greedy on identical lists 48 (proxy writes saved 57), max nodes 75, non-optimal selections 0
+- alt-exact-K16: 37 -> 36 -> 24 -> 18 -> 18 -> 15; rounds with alternatives 988, mean options for first target 11.8, committed deviations 47, rounds where joint < greedy on identical lists 49 (proxy writes saved 57), max nodes 273, non-optimal selections 0
+
+Split by squeeze status (physical, vs control): both exact-fit / either non-exact
+- alt-greedy-K4: 29 IDs 4/22/3 net -6; 8 IDs 2/4/2 net +13
+- alt-greedy-K8: 29 IDs 4/22/3 net -6; 8 IDs 2/4/2 net +13
+- alt-greedy-K16: 29 IDs 4/22/3 net -6; 8 IDs 2/4/2 net +13
+- alt-exact-K4: 28 IDs 12/13/3 net -22; 9 IDs 3/3/3 net +15
+- alt-exact-K8: 28 IDs 13/14/1 net -24; 9 IDs 4/2/3 net +33
+- alt-exact-K16: 28 IDs 14/13/1 net -29; 9 IDs 3/3/3 net +35
+- control-extra: 29 IDs 2/27/0 net -2; 8 IDs 4/4/0 net -30
+
+Post hoc, solve()-style pool-96 retry on non-exact squeezes (control's pool-96 run taken from control-extra's first extra):
+| arm | n | physical sum | vs control (same rule) W/T/L | CPU s |
+|---|---|---|---|---|
+| control | 37 | 6337 | - | 455 |
+| alt-exact-K8 | 37 | 6287 | 18/15/4 | 550 |
+
+Per ID (virtual/physical):
+| id | v18 | control | alt-greedy-K4 | alt-greedy-K8 | alt-greedy-K16 | alt-exact-K4 | alt-exact-K8 | alt-exact-K16 | control-extra |
+|---|---|---|---|---|---|---|---|---|---|
+| scored_0021 | 39 | 48/48 | 48/48 | 48/48 | 48/48 | 48/48 | 48/48 | 48/48 | 48/48 |
+| scored_0276 | 77 | 86/86 | 85/85 | 85/85 | 85/85 | 85/85 | 85/85 | 85/85 | 86/86 |
+| scored_0968 | 179 | 183/187 | 183/187 | 183/187 | 183/187 | 183/187 | 183/187 | 183/187 | 181/181 |
+| scored_0239 | 191 | 197/197 | 197/197 | 197/197 | 197/197 | 197/197 | 197/197 | 197/197 | 197/197 |
+| scored_0832 | 199 | 203/203 | 203/203 | 203/203 | 203/203 | 203/203 | 203/203 | 203/203 | 203/203 |
+| scored_0912 | 228 | 233/233 | 233/233 | 233/233 | 233/233 | 233/233 | 233/233 | 233/233 | 233/233 |
+| scored_0856 | 238 | 243/255 | 243/255 | 243/255 | 243/255 | 243/255 | 243/255 | 243/255 | 243/255 |
+| scored_0447 | 250 | 255/258 | 252/274 | 252/274 | 252/274 | 252/274 | 252/274 | 252/274 | 255/258 |
+| scored_0357 | 256 | 253/268 | 253/268 | 253/268 | 253/268 | 253/253 | 253/253 | 253/253 | 263/263 |
+| scored_0446 | 277 | 280/296 | 280/296 | 280/296 | 280/296 | 280/296 | 283/294 | 283/294 | 280/296 |
+| scored_0992 | 293 | 296/307 | 292/308 | 292/308 | 292/308 | 293/317 | 293/317 | 293/317 | 301/301 |
+| scored_0255 | 306 | 310/310 | 308/308 | 308/308 | 308/308 | 308/308 | 308/308 | 308/308 | 310/310 |
+| scored_0134 | 26 | 31/31 | 32/32 | 32/32 | 32/32 | 32/32 | 32/32 | 32/32 | 31/31 |
+| scored_0492 | 32 | 36/36 | 36/36 | 36/36 | 36/36 | 36/36 | 36/36 | 36/36 | 36/36 |
+| scored_0275 | 160 | 167/167 | 167/167 | 167/167 | 167/167 | 167/167 | 167/167 | 167/167 | 167/167 |
+| scored_0516 | 174 | 179/179 | 179/179 | 179/179 | 179/179 | 181/181 | 178/178 | 178/178 | 179/179 |
+| scored_0440 | 196 | 199/199 | 199/199 | 199/199 | 199/199 | 197/197 | 197/197 | 197/197 | 199/199 |
+| scored_0759 | 214 | 217/224 | 216/222 | 216/222 | 216/222 | 216/222 | 216/222 | 224/224 | 217/224 |
+| scored_0751 | 236 | 238/238 | 238/238 | 238/238 | 238/238 | 238/269 | 235/294 | 235/294 | 238/238 |
+| scored_0494 | 252 | 249/274 | 248/272 | 248/272 | 248/272 | 244/249 | 244/244 | 244/244 | 261/261 |
+| scored_0930 | 80 | 101/101 | 101/101 | 101/101 | 101/101 | 101/101 | 101/101 | 101/101 | 101/101 |
+| scored_0947 | 90 | 109/109 | 109/109 | 109/109 | 109/109 | 104/104 | 107/107 | 107/107 | 109/109 |
+| scored_0618 | 110 | 125/125 | 125/125 | 125/125 | 125/125 | 124/124 | 124/124 | 124/124 | 125/125 |
+| scored_0907 | 122 | 138/138 | 138/138 | 138/138 | 138/138 | 140/140 | 138/138 | 137/137 | 138/138 |
+| scored_0127 | 118 | 138/138 | 138/138 | 138/138 | 138/138 | 138/138 | 138/138 | 138/138 | 137/137 |
+| scored_0938 | 131 | 147/147 | 147/147 | 147/147 | 147/147 | 146/146 | 146/146 | 146/146 | 147/147 |
+| scored_0461 | 28 | 34/34 | 34/34 | 34/34 | 34/34 | 34/34 | 34/34 | 34/34 | 34/34 |
+| scored_0835 | 120 | 133/133 | 133/133 | 133/133 | 133/133 | 133/133 | 133/133 | 133/133 | 133/133 |
+| scored_0578 | 124 | 145/145 | 145/145 | 145/145 | 145/145 | 144/144 | 144/144 | 144/144 | 145/145 |
+| scored_0996 | 136 | 158/158 | 158/158 | 158/158 | 158/158 | 157/157 | 157/157 | 157/157 | 158/158 |
+| scored_0174 | 151 | 163/163 | 163/163 | 163/163 | 163/163 | 163/163 | 163/163 | 163/163 | 163/163 |
+| scored_0517 | 166 | 183/183 | 180/180 | 180/180 | 180/180 | 178/178 | 178/178 | 174/174 | 183/183 |
+| scored_0136 | 142 | 158/158 | 151/151 | 151/151 | 151/151 | 154/154 | 154/154 | 154/154 | 158/158 |
+| scored_0909 | 167 | 181/181 | 181/181 | 181/181 | 181/181 | 178/178 | 178/178 | 178/178 | 180/180 |
+| scored_0864 | 200 | 202/202 | 207/207 | 207/207 | 207/207 | 202/202 | 202/202 | 202/202 | 202/202 |
+| scored_0424 | 245 | 252/252 | 253/253 | 253/253 | 253/253 | 251/251 | 251/251 | 251/251 | 252/252 |
+| scored_0061 | 4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 |
