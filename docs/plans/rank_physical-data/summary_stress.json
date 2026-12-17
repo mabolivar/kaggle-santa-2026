@@ -1,0 +1,463 @@
+{
+ "fixed_anchor128": {
+  "n": 2,
+  "closure": 492,
+  "physical": 549,
+  "nonexact": 2,
+  "peak_max": 51,
+  "invalid": 0
+ },
+ "fixed_u7_128": {
+  "n": 2,
+  "closure": 499,
+  "physical": 499,
+  "nonexact": 0,
+  "peak_max": 47,
+  "invalid": 0
+ },
+ "fixed_anchor96": {
+  "n": 2,
+  "closure": 517,
+  "physical": 517,
+  "nonexact": 0,
+  "peak_max": 39,
+  "invalid": 0
+ },
+ "retry": {
+  "K128": {
+   "n": 2,
+   "missing": 0,
+   "anchor": 549,
+   "u7": 499,
+   "delta": -50,
+   "wtl": [
+    2,
+    0,
+    0
+   ],
+   "ci": [
+    -54,
+    -46
+   ],
+   "cpu_anchor": 30.1,
+   "cpu_u7": 31.1
+  },
+  "cond96": {
+   "n": 2,
+   "missing": 0,
+   "anchor": 517,
+   "u7": 499,
+   "delta": -18,
+   "wtl": [
+    2,
+    0,
+    0
+   ],
+   "ci": [
+    -28,
+    -8
+   ],
+   "cpu_anchor": 45.3,
+   "cpu_u7": 31.1
+  },
+  "P46": {
+   "n": 0,
+   "missing": 2,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  },
+  "both": {
+   "n": 0,
+   "missing": 2,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  },
+  "K128@common": {
+   "n": 0,
+   "missing": 0,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  },
+  "cond96@common": {
+   "n": 0,
+   "missing": 0,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  },
+  "P46@common": {
+   "n": 0,
+   "missing": 0,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  },
+  "both@common": {
+   "n": 0,
+   "missing": 0,
+   "anchor": 0,
+   "u7": 0,
+   "delta": 0,
+   "wtl": [
+    0,
+    0,
+    0
+   ],
+   "ci": [
+    null,
+    null
+   ],
+   "cpu_anchor": 0.0,
+   "cpu_u7": 0.0
+  }
+ },
+ "width_anchor": {
+  "phys": -32,
+  "closure": 25,
+  "wtl": [
+   2,
+   0,
+   0
+  ]
+ },
+ "forks": {
+  "states": 8,
+  "puzzles": 2,
+  "actions": 24,
+  "nonexact": 16,
+  "invalid": 0,
+  "closure_pairs": 24,
+  "strict_rev": 7,
+  "tie_broken_by_alloc": 6,
+  "local_pairs": 12,
+  "local_rev": 8,
+  "dag_pairs": 12,
+  "dag_rev": 3,
+  "nonexact_list": [
+   [
+    "practice_0002",
+    3,
+    "anchor",
+    0,
+    0,
+    37
+   ],
+   [
+    "practice_0002",
+    3,
+    "alt1",
+    9,
+    -17,
+    11
+   ],
+   [
+    "practice_0002",
+    10,
+    "anchor",
+    0,
+    0,
+    37
+   ],
+   [
+    "practice_0002",
+    10,
+    "alt1",
+    6,
+    -8,
+    23
+   ],
+   [
+    "practice_0002",
+    18,
+    "anchor",
+    0,
+    0,
+    37
+   ],
+   [
+    "practice_0002",
+    25,
+    "anchor",
+    0,
+    0,
+    37
+   ],
+   [
+    "practice_0002",
+    25,
+    "alt1",
+    0,
+    -14,
+    23
+   ],
+   [
+    "practice_0002",
+    25,
+    "alt2",
+    0,
+    0,
+    37
+   ],
+   [
+    "practice_0003",
+    3,
+    "anchor",
+    0,
+    0,
+    20
+   ],
+   [
+    "practice_0003",
+    3,
+    "alt1",
+    -1,
+    -13,
+    8
+   ],
+   [
+    "practice_0003",
+    11,
+    "anchor",
+    0,
+    0,
+    20
+   ],
+   [
+    "practice_0003",
+    19,
+    "anchor",
+    0,
+    0,
+    20
+   ],
+   [
+    "practice_0003",
+    19,
+    "alt1",
+    0,
+    -9,
+    11
+   ],
+   [
+    "practice_0003",
+    27,
+    "anchor",
+    0,
+    0,
+    20
+   ],
+   [
+    "practice_0003",
+    27,
+    "alt1",
+    0,
+    0,
+    20
+   ],
+   [
+    "practice_0003",
+    27,
+    "alt2",
+    0,
+    8,
+    28
+   ]
+  ]
+ },
+ "probe": {
+  "changed": 6,
+  "dphys": -102,
+  "wtl": [
+   2,
+   0,
+   0
+  ],
+  "ci": [
+   -172,
+   -32
+  ],
+  "without_largest_win": -16,
+  "per_puzzle": {
+   "practice_0002": -86,
+   "practice_0003": -16
+  }
+ },
+ "rules": {
+  "VR": {
+   "states_changed": 0,
+   "puzzles_changed": 0,
+   "dphys": 0,
+   "dclos": 0,
+   "wtl": [
+    0,
+    2,
+    0
+   ],
+   "ci": [
+    0,
+    0
+   ],
+   "without_largest_win": 0,
+   "per_puzzle": {
+    "practice_0002": [
+     0,
+     0
+    ],
+    "practice_0003": [
+     0,
+     0
+    ]
+   }
+  },
+  "U7": {
+   "states_changed": 0,
+   "puzzles_changed": 0,
+   "dphys": 0,
+   "dclos": 0,
+   "wtl": [
+    0,
+    2,
+    0
+   ],
+   "ci": [
+    0,
+    0
+   ],
+   "without_largest_win": 0,
+   "per_puzzle": {
+    "practice_0002": [
+     0,
+     0
+    ],
+    "practice_0003": [
+     0,
+     0
+    ]
+   }
+  },
+  "PR": {
+   "states_changed": 1,
+   "puzzles_changed": 1,
+   "dphys": -14,
+   "dclos": 0,
+   "wtl": [
+    1,
+    1,
+    0
+   ],
+   "ci": [
+    -28,
+    0
+   ],
+   "without_largest_win": 0,
+   "per_puzzle": {
+    "practice_0002": [
+     -14,
+     0
+    ],
+    "practice_0003": [
+     0,
+     0
+    ]
+   }
+  },
+  "ORACLE": {
+   "states_changed": 7,
+   "puzzles_changed": 2,
+   "dphys": -179,
+   "dclos": 6,
+   "wtl": [
+    2,
+    0,
+    0
+   ],
+   "ci": [
+    -228,
+    -130
+   ],
+   "without_largest_win": -65,
+   "per_puzzle": {
+    "practice_0002": [
+     -114,
+     11
+    ],
+    "practice_0003": [
+     -65,
+     -5
+    ]
+   }
+  }
+ },
+ "hindsight": {
+  "mean_per_state": -22.375,
+  "states": 8,
+  "best_fork_per_puzzle": {
+   "practice_0002": -36,
+   "practice_0003": -24
+  },
+  "best_fork_sum": -60,
+  "best_fork_sum_wo_largest": -24
+ },
+ "pr_armed": 2,
+ "prefix_peak_max": 52,
+ "cpu": {},
+ "cpu_total": 0
+}

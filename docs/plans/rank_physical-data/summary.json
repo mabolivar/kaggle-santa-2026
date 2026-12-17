@@ -1,0 +1,605 @@
+{
+ "fixed_anchor128": {
+  "n": 24,
+  "closure": 4271,
+  "physical": 4271,
+  "nonexact": 0,
+  "peak_max": 47,
+  "invalid": 0
+ },
+ "fixed_u7_128": {
+  "n": 24,
+  "closure": 4283,
+  "physical": 4353,
+  "nonexact": 1,
+  "peak_max": 50,
+  "invalid": 0
+ },
+ "fixed_anchor96": {
+  "n": 24,
+  "closure": 4368,
+  "physical": 4368,
+  "nonexact": 0,
+  "peak_max": 42,
+  "invalid": 0
+ },
+ "fixed_u7_96": {
+  "n": 17,
+  "closure": 3011,
+  "physical": 3011,
+  "nonexact": 0,
+  "peak_max": 42,
+  "invalid": 0
+ },
+ "retry": {
+  "K128": {
+   "n": 24,
+   "missing": 0,
+   "anchor": 4271,
+   "u7": 4353,
+   "delta": 82,
+   "wtl": [
+    8,
+    8,
+    8
+   ],
+   "ci": [
+    -1,
+    224
+   ],
+   "cpu_anchor": 223.1,
+   "cpu_u7": 271.0
+  },
+  "cond96": {
+   "n": 24,
+   "missing": 0,
+   "anchor": 4271,
+   "u7": 4295,
+   "delta": 24,
+   "wtl": [
+    8,
+    8,
+    8
+   ],
+   "ci": [
+    -2,
+    54
+   ],
+   "cpu_anchor": 223.1,
+   "cpu_u7": 282.1
+  },
+  "P46": {
+   "n": 23,
+   "missing": 1,
+   "anchor": 4024,
+   "u7": 4049,
+   "delta": 25,
+   "wtl": [
+    7,
+    8,
+    8
+   ],
+   "ci": [
+    -1,
+    55
+   ],
+   "cpu_anchor": 241.7,
+   "cpu_u7": 274.5
+  },
+  "both": {
+   "n": 17,
+   "missing": 7,
+   "anchor": 2937,
+   "u7": 2952,
+   "delta": 15,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    35
+   ],
+   "cpu_anchor": 252.1,
+   "cpu_u7": 306.3
+  },
+  "K128@common": {
+   "n": 17,
+   "missing": 0,
+   "anchor": 2937,
+   "u7": 3010,
+   "delta": 73,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    208
+   ],
+   "cpu_anchor": 152.5,
+   "cpu_u7": 185.1
+  },
+  "cond96@common": {
+   "n": 17,
+   "missing": 0,
+   "anchor": 2937,
+   "u7": 2952,
+   "delta": 15,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    35
+   ],
+   "cpu_anchor": 152.5,
+   "cpu_u7": 196.2
+  },
+  "P46@common": {
+   "n": 17,
+   "missing": 0,
+   "anchor": 2937,
+   "u7": 2952,
+   "delta": 15,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    35
+   ],
+   "cpu_anchor": 174.1,
+   "cpu_u7": 205.0
+  },
+  "both@common": {
+   "n": 17,
+   "missing": 0,
+   "anchor": 2937,
+   "u7": 2952,
+   "delta": 15,
+   "wtl": [
+    5,
+    6,
+    6
+   ],
+   "ci": [
+    -2,
+    35
+   ],
+   "cpu_anchor": 252.1,
+   "cpu_u7": 306.3
+  }
+ },
+ "width_anchor": {
+  "phys": 97,
+  "closure": 97,
+  "wtl": [
+   0,
+   3,
+   21
+  ]
+ },
+ "forks": {
+  "states": 43,
+  "puzzles": 12,
+  "actions": 130,
+  "nonexact": 9,
+  "invalid": 0,
+  "closure_pairs": 132,
+  "strict_rev": 6,
+  "tie_broken_by_alloc": 4,
+  "local_pairs": 57,
+  "local_rev": 15,
+  "dag_pairs": 57,
+  "dag_rev": 14,
+  "nonexact_list": [
+   [
+    "practice_0046",
+    11,
+    "alt2",
+    -2,
+    0,
+    2
+   ],
+   [
+    "practice_0023",
+    25,
+    "alt2",
+    0,
+    15,
+    15
+   ],
+   [
+    "practice_0012",
+    3,
+    "alt1",
+    -2,
+    10,
+    12
+   ],
+   [
+    "practice_0012",
+    3,
+    "alt2",
+    -2,
+    3,
+    5
+   ],
+   [
+    "practice_0012",
+    10,
+    "alt1",
+    -1,
+    28,
+    29
+   ],
+   [
+    "practice_0012",
+    10,
+    "alt2",
+    0,
+    20,
+    20
+   ],
+   [
+    "practice_0012",
+    18,
+    "alt1",
+    2,
+    10,
+    8
+   ],
+   [
+    "practice_0012",
+    25,
+    "alt1",
+    1,
+    17,
+    16
+   ],
+   [
+    "practice_0012",
+    25,
+    "alt2",
+    1,
+    14,
+    13
+   ]
+  ]
+ },
+ "probe": {
+  "changed": 19,
+  "dphys": 34,
+  "wtl": [
+   4,
+   3,
+   5
+  ],
+  "ci": [
+   -23,
+   120
+  ],
+  "without_largest_win": 40,
+  "per_puzzle": {
+   "practice_0012": 38,
+   "practice_0023": 1,
+   "practice_0046": -1,
+   "practice_0048": -6,
+   "practice_0052": 0,
+   "practice_0058": 0,
+   "practice_0094": 4,
+   "practice_0120": 6,
+   "practice_0127": -3,
+   "practice_0158": -6,
+   "practice_0180": 1,
+   "practice_0188": 0
+  }
+ },
+ "rules": {
+  "VR": {
+   "states_changed": 0,
+   "puzzles_changed": 0,
+   "dphys": 0,
+   "dclos": 0,
+   "wtl": [
+    0,
+    12,
+    0
+   ],
+   "ci": [
+    0,
+    0
+   ],
+   "without_largest_win": 0,
+   "per_puzzle": {
+    "practice_0012": [
+     0,
+     0
+    ],
+    "practice_0023": [
+     0,
+     0
+    ],
+    "practice_0046": [
+     0,
+     0
+    ],
+    "practice_0048": [
+     0,
+     0
+    ],
+    "practice_0052": [
+     0,
+     0
+    ],
+    "practice_0058": [
+     0,
+     0
+    ],
+    "practice_0094": [
+     0,
+     0
+    ],
+    "practice_0120": [
+     0,
+     0
+    ],
+    "practice_0127": [
+     0,
+     0
+    ],
+    "practice_0158": [
+     0,
+     0
+    ],
+    "practice_0180": [
+     0,
+     0
+    ],
+    "practice_0188": [
+     0,
+     0
+    ]
+   }
+  },
+  "U7": {
+   "states_changed": 1,
+   "puzzles_changed": 0,
+   "dphys": 0,
+   "dclos": 0,
+   "wtl": [
+    0,
+    12,
+    0
+   ],
+   "ci": [
+    0,
+    0
+   ],
+   "without_largest_win": 0,
+   "per_puzzle": {
+    "practice_0012": [
+     0,
+     0
+    ],
+    "practice_0023": [
+     0,
+     0
+    ],
+    "practice_0046": [
+     0,
+     0
+    ],
+    "practice_0048": [
+     0,
+     0
+    ],
+    "practice_0052": [
+     0,
+     0
+    ],
+    "practice_0058": [
+     0,
+     0
+    ],
+    "practice_0094": [
+     0,
+     0
+    ],
+    "practice_0120": [
+     0,
+     0
+    ],
+    "practice_0127": [
+     0,
+     0
+    ],
+    "practice_0158": [
+     0,
+     0
+    ],
+    "practice_0180": [
+     0,
+     0
+    ],
+    "practice_0188": [
+     0,
+     0
+    ]
+   }
+  },
+  "PR": {
+   "states_changed": 0,
+   "puzzles_changed": 0,
+   "dphys": 0,
+   "dclos": 0,
+   "wtl": [
+    0,
+    12,
+    0
+   ],
+   "ci": [
+    0,
+    0
+   ],
+   "without_largest_win": 0,
+   "per_puzzle": {
+    "practice_0012": [
+     0,
+     0
+    ],
+    "practice_0023": [
+     0,
+     0
+    ],
+    "practice_0046": [
+     0,
+     0
+    ],
+    "practice_0048": [
+     0,
+     0
+    ],
+    "practice_0052": [
+     0,
+     0
+    ],
+    "practice_0058": [
+     0,
+     0
+    ],
+    "practice_0094": [
+     0,
+     0
+    ],
+    "practice_0120": [
+     0,
+     0
+    ],
+    "practice_0127": [
+     0,
+     0
+    ],
+    "practice_0158": [
+     0,
+     0
+    ],
+    "practice_0180": [
+     0,
+     0
+    ],
+    "practice_0188": [
+     0,
+     0
+    ]
+   }
+  },
+  "ORACLE": {
+   "states_changed": 17,
+   "puzzles_changed": 10,
+   "dphys": -49,
+   "dclos": -49,
+   "wtl": [
+    10,
+    2,
+    0
+   ],
+   "ci": [
+    -77,
+    -25
+   ],
+   "without_largest_win": -36,
+   "per_puzzle": {
+    "practice_0012": [
+     0,
+     0
+    ],
+    "practice_0023": [
+     -1,
+     -1
+    ],
+    "practice_0046": [
+     -6,
+     -6
+    ],
+    "practice_0048": [
+     -6,
+     -6
+    ],
+    "practice_0052": [
+     -2,
+     -2
+    ],
+    "practice_0058": [
+     -13,
+     -13
+    ],
+    "practice_0094": [
+     0,
+     0
+    ],
+    "practice_0120": [
+     -2,
+     -2
+    ],
+    "practice_0127": [
+     -3,
+     -3
+    ],
+    "practice_0158": [
+     -9,
+     -9
+    ],
+    "practice_0180": [
+     -6,
+     -6
+    ],
+    "practice_0188": [
+     -1,
+     -1
+    ]
+   }
+  }
+ },
+ "hindsight": {
+  "mean_per_state": -1.1395348837209303,
+  "states": 43,
+  "best_fork_per_puzzle": {
+   "practice_0188": -1,
+   "practice_0046": -5,
+   "practice_0023": -1,
+   "practice_0012": 0,
+   "practice_0180": -5,
+   "practice_0094": 0,
+   "practice_0120": -1,
+   "practice_0158": -4,
+   "practice_0052": -2,
+   "practice_0058": -7,
+   "practice_0127": -3,
+   "practice_0048": -6
+  },
+  "best_fork_sum": -35,
+  "best_fork_sum_wo_largest": -28
+ },
+ "pr_armed": 3,
+ "prefix_peak_max": 46,
+ "stress": {
+  "n": 15,
+  "nonexact": 2,
+  "peak_max": 51
+ },
+ "cpu": {
+  "fixed": 740.9,
+  "u96": 121.1,
+  "stress": 250.0,
+  "forks": 671.2
+ },
+ "cpu_total": 1783.2
+}
