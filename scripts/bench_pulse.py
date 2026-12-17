@@ -130,6 +130,20 @@ TF_ARMS = {
     "tf_beam_t8_join4": _tf("beam", theta=8, join=4),
 }
 
+def _then_lns(build, build_seconds=2.0):
+    """Constructor (fixed build budget) followed by value_lns for `seconds` (identical LNS)."""
+    def arm(puzzle, prog, seconds, seed, st):
+        from santa import value_lns
+        built = _stage(st, "build", lambda *a, stats=None, **k: build(puzzle, prog, build_seconds, seed, stats),
+                       prog)
+        return _stage(st, "lns", value_lns.improve, built, puzzle, [built], time_limit=seconds, seed=seed)
+    return arm
+
+
+TF_ARMS["tf_beam_lns"] = _then_lns(TF_ARMS["tf_beam"])
+TF_ARMS["bd_beam_bits_lns"] = _then_lns(lambda p, prog, s_, seed, st: arm_bd_beam_bits(p, prog, s_, seed, st))
+
+
 ARMS = {"baseline": arm_baseline, "bd_search": arm_bd_search, "bd_beam_bits": arm_bd_beam_bits,
         **TF_ARMS, "lns": arm_lns, "pulse": arm_pulse,
         "pulse_hybrid": arm_pulse_hybrid, "dag": arm_dag, "dag_hybrid": arm_dag_hybrid}
@@ -140,7 +154,7 @@ NEEDS = {"lns": ["santa.value_lns"], "pulse": ["santa.pulse_repair"],
          **{k: ["santa.target_pulse", "santa.bd_mitm"] for k in TF_ARMS}}
 
 
-LNS_ARMS = {"lns", "pulse_hybrid", "dag_hybrid"}
+LNS_ARMS = {"lns", "pulse_hybrid", "dag_hybrid", "tf_beam_lns", "bd_beam_bits_lns"}
 
 
 def available(arm):
