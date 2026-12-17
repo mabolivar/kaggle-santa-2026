@@ -1,0 +1,49 @@
+{
+ "physical": [
+  {
+   "R": 2,
+   "dead_states": 0,
+   "parents": 84,
+   "phys_lt_relaxed": 0,
+   "regret_hist": {
+    "0": 14744,
+    "1": 63111,
+    "2": 12176,
+    "3": 1351,
+    "4": 120
+   },
+   "roots_infeasible": 0,
+   "rows": 91502,
+   "states": 8842,
+   "witness_check_fail": 0
+  }
+ ],
+ "relaxed": {
+  "bfs_mismatch": 0,
+  "cache": {
+   "hit_exact": 77832,
+   "miss": 2123
+  },
+  "counters": {
+   "aborted": 0,
+   "bounded": 0,
+   "cpu": 0.06312772399999794,
+   "disproven_witness": 0,
+   "exact": 1198,
+   "false_certificates": 0,
+   "infeasible_proven": 0,
+   "solves": 1198,
+   "unknown_interrupted": 0
+  },
+  "minq_ne_v": 0,
+  "nonterminal": 1198,
+  "parents": 84,
+  "regret_gt1": 0,
+  "regret_hist": {
+   "0": 3941,
+   "1": 73891
+  },
+  "rows": 77832,
+  "states": 2123
+ }
+}
