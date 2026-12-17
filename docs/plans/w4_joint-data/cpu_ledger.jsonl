@@ -1,0 +1,5 @@
+{"cpu": 0.07642741100000001, "ids": ["practice_0038"], "mode": "rebuild", "t": "2026-12-17T22:45:16"}
+{"cpu": 133.748680772, "ids": ["practice_0007", "practice_0023", "practice_0038", "practice_0048", "practice_0058", "practice_0060", "practice_0091", "practice_0106", "practice_0120", "practice_0135", "practice_0155", "practice_0180", "practice_0013", "practice_0041", "practice_0073", "practice_0113", "practice_0129", "practice_0185"], "mode": "rebuild", "t": "2026-12-17T22:47:37"}
+{"cpu": 156.337767462, "ids": ["practice_0012", "practice_0028", "practice_0046", "practice_0052", "practice_0059", "practice_0075", "practice_0094", "practice_0111", "practice_0127", "practice_0143", "practice_0158", "practice_0188", "practice_0025", "practice_0045", "practice_0093", "practice_0121", "practice_0149", "practice_0193"], "mode": "rebuild", "t": "2026-12-17T22:48:19"}
+{"cpu": 0.05365722099999999, "mode": "audit", "t": "2026-12-17T22:49:43"}
+{"cpu": 0.041223735, "mode": "windows", "t": "2026-12-17T22:49:54"}
