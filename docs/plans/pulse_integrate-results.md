@@ -36,9 +36,9 @@ taskset -c 0-2 env PYTHONPATH=src python3 scripts/pulse_integrate.py run --statu
   scored_0618/u4c00014 scored_0864/u4c00012 scored_0517/u4c00007 scored_0174/u4c00011 \
   --out submissions/pulse_integrate/ceiling_h2_full.jsonl
 # hmax 2/3/4 cost wall (one process per call, for ru_maxrss)
-for cut in scored_0947/u4c00012 scored_0517/u4c00007; do for h in 2 3 4; do for c in 5 20 100; do
-  taskset -c 0-2 env PYTHONPATH=src python3 scripts/pulse_integrate.py wall --cut $cut --hmax $h \
-    --node-cap $c --out submissions/pulse_integrate/wall.jsonl; done; done; done
+flock /home/user/wt/bench.lock taskset -c 3 bash -c 'for cut in scored_0947/u4c00012 scored_0517/u4c00007; do for h in 2 3 4; do for c in 5 20 100; do
+  env PYTHONPATH=src python3 scripts/pulse_integrate.py wall --cut $cut --hmax $h \
+    --node-cap $c --out submissions/pulse_integrate/wall.jsonl; done; done; done'
 PYTHONPATH=src python3 scripts/pulse_integrate.py summarize submissions/pulse_integrate/main_unknown.jsonl \
   submissions/pulse_integrate/main_infeasible.jsonl
 ```
@@ -59,16 +59,18 @@ Each cut goes through these stages, and every stage is recorded in its row.
 
 **Why hmax = 2.** The task asked for 3–4 helpers with a node cap, and that was measured (`wall.jsonl`).
 
-- `gen_plans` records plans only at visited nodes. Layer 1 has 8,062–31,171 nodes on these pools, so below |layer 1| + 1 nodes, hmax 3 or 4 returns exactly the plans of hmax 2.
+- `gen_plans` records plans only at visited nodes. Layer 1 has |F(S)| nodes: 8,062–78,905 over the 193 unknown cuts, median 26,044. Below |layer 1| + 1 nodes, hmax 3 or 4 therefore returns exactly the plans of hmax 2.
 - It also costs about 20× the CPU, because it builds the layer-2 frontier:
+
+Measured under the bench lock on core 3, one process per call:
 
 | Cut / goal (\|S\|) | Cap | hmax 2 CPU s / RSS MB | hmax 3 | hmax 4 | Plans |
 |---|---|---|---|---|---|
-| 0947/u4c00012 / 114789808 (80) | 100 | 0.13 / 31 | 2.85 / 328 | 2.89 / 328 | 0 for all |
-| 0517/u4c00007 / 481806864 (89) | 100 | 0.17 / 34 | 3.57 / 408 | 3.73 / 408 | 0 for all |
+| 0947/u4c00012 / 114789808 (80) | 100 | 0.10 / 31 | 2.56 / 328 | 2.94 / 328 | 0 for all |
+| 0517/u4c00007 / 481806864 (89) | 100 | 0.14 / 34 | 3.28 / 408 | 3.23 / 408 | 0 for all |
 
-- Reaching the first hmax-3 node needs all of layer 1: 8–31k nodes at about 3 MB of frontier each. By extrapolation, that is 25–90 GB on a 15 GB machine. This was not run.
-- A complete layer 1 at hmax 2 costs 32–58 CPU-s per 4-goal cut on the smallest pools (\|S\| 80–90). On scored_0968/u4c00010 (\|S\| 168) it costs 109 CPU-s for a single goal.
+- Reaching the first hmax-3 node needs all of layer 1: 8–79k nodes at about 3 MB of frontier each. By extrapolation, that is at least 25 GB on a 15 GB machine. This was not run.
+- A complete layer 1 at hmax 2 costs 32–58 CPU-s per 4-goal cut on the smallest pools (\|S\| 80–90). On scored_0968/u4c00010 (\|S\| 168) it costs 109 CPU-s for a single goal. These are indicative development timings on taskset 0-2, not run under the lock.
 - So the timed arm uses hmax 2 with a deterministic cap of 128 nodes per goal. The coverage ceiling is measured separately, untimed.
 
 ## 3. Results
@@ -103,13 +105,13 @@ On every one of these cuts the oracle had already excluded ≤ 1 helper (`oracle
 
 - Each unknown cut has 3 goals with plans on 83 cuts, 2 on 74, 1 on 31 and 0 on 5.
 - Every goal whose baseline plan uses ≤ 1 helper is covered. Every missing goal is a deeper one, typically at the end of a chain whose baseline derivation passes through the other obligations.
-- At cap 128, only ≤ 1-helper plans are complete. In the complete ≤ 2-helper ceiling below, 5 of 6 such deep goals still have no plan, so they need ≥ 3 values outside S.
+- At cap 128, only ≤ 1-helper plans are complete. In the complete ≤ 2-helper ceiling below, 6 of the 7 goals whose baseline plan uses ≥ 3 helpers still have no plan (5 of 6 at 3 helpers, 1 of 1 at 5), so they need ≥ 3 values outside S.
 
-**Coverage ceiling** (untimed, taskset 0-2, 6 unknown cuts, the smallest pool per ID, complete ≤ 2-helper families with `status = complete` on all 24 goals):
+**Coverage ceiling** (untimed diagnostic on taskset 0-2, not under the lock, so its CPU is indicative; 6 unknown cuts, the smallest pool per ID, complete ≤ 2-helper families with `status = complete` on all 24 goals):
 
 - Only 1 of 6 cuts (scored_0517/u4c00007) has plans for every goal.
 - Its best union is 7, which equals the baseline. Here the capped family beats shortest-first: generated-only exact gives 7 with helper_div against 8 with shortest-first, because goal 4405 has 1,302 complete plans, so K = 16 matters.
-- The other 5 cuts each have a goal with zero plans that need ≤ 2 helpers.
+- The other 5 cuts each have at least one goal with zero plans that need ≤ 2 helpers (scored_0174 has two).
 - Best union minus baseline: 0 on 6/6. Generation cost 32–58 CPU-s per cut, 274.8 s in total.
 
 ### Negative controls: the 376 cuts with oracle status infeasible (287 with k = 1, 89 with k = 2)
@@ -131,7 +133,8 @@ On every one of these cuts the oracle had already excluded ≤ 1 helper (`oracle
 | Control (matched deadline) | 433.4 s | 35.4 s | 468.8 s |
 
 - Per ID, over the 36 IDs with cuts, the arm costs a median of 17.4 CPU-s and a maximum of 77.0 s (scored_0992, 16 cuts).
-- On the plan's 2 CPU-s per ID budget, the arm overruns on almost every ID, because generation alone exceeds it. No ID would fit even a single cut's generation on the larger pools.
+- The 193 gain-eligible cuts span 30 IDs, at a median of 10.1 CPU-s per ID and a maximum of 41.4 s.
+- The arm ran with no per-ID cap. Against the plan's 2 CPU-s per ID budget, 32 of the 36 IDs would overrun, and generation alone accounts for the excess.
 - Peak RSS was 120 MB.
 
 ### Worst counterexample
@@ -178,12 +181,16 @@ On every one of these cuts the oracle had already excluded ≤ 1 helper (`oracle
    - At matched CPU the control re-proves 328 of the 376 infeasible cuts, and the integration arm proves none.
 3. **Computational efficiency: negative.**
    - Selection is negligible: about 0.5 s of U2 time over 569 cuts × 8 runs.
-   - Generation takes 99.9 % of the arm's 870 CPU-s, and it scales with |F(S)|, which is 8k–64k on these pools.
+   - Generation takes 99.9 % of the arm's 870 CPU-s, and it scales with |F(S)|, which is 8k–79k on the unknown cuts.
    - The plan's 2 s per ID budget cannot cover it.
 4. **Negative results and likely explanations.**
    - **(a) Generation coverage.** U1 plans must be self-contained from S, so each obligation is derived from scratch, and the other obligations count as helpers. The deepest obligation of a 4-goal chain needs 3–6 such values, but an affordable generator reaches ≤ 1 complete (cap 128) or ≤ 2 complete (32–58 s).
    - **(b) hmax 3–4 is out of reach.** It is not slow but infeasible here: the first layer-2 node needs the complete layer-1 frontier, about 3 MB per node.
-   - **(c) No cheaper alternative surfaced.** Where coverage succeeds (39 negative controls, 1 ceiling cut), the generated unions never beat the baseline. This is consistent with U4's exact proofs and U1's own finding that v18 already holds the best local plan.
+   - **(c) No cheaper alternative surfaced, but the evidence is thin.**
+     - The 39 fully covered negative controls cannot show slack, because the oracle proved them infeasible.
+     - The only fully covered gain-eligible cut is the single untimed ceiling cut (scored_0517/u4c00007), where the union equals the baseline.
+     - The other 192 unknown cuts remain unknown: this run neither finds nor excludes a 6-write union there.
+     - This is consistent with U1's finding that v18 already holds the best local plan, but it does not prove it.
    - **(d) Greedy is unsafe on mixed lists.** Exact selection matters for safety but not for gain: greedy lost up to 3 writes against exact, and exact only ever recovered the baseline.
    - **(e) Physical scheduling was never reached.** So this run says nothing about allocation losses. U4's sample positive control showed the splice path itself works.
 
@@ -206,7 +213,7 @@ Raw rows are in `submissions/pulse_integrate/` (gitignored). Copies are in `docs
 | `main_unknown.jsonl` (193 rows) | `b0c2dcd730f1270ad2b3a2fde69904711b67bfc54ac86516360c33007e0750fb` |
 | `main_infeasible.jsonl` (376 rows) | `811e7c70976068008752b7315f47548c5a0b99ae79e558a18d62e169e16f7a06` |
 | `ceiling_h2_full.jsonl` (6 rows, untimed) | `e044d1aab73b1cbc56208007b597ba6b1fdedfab6f5209a58db190b18b710c73` |
-| `wall.jsonl` (18 rows, untimed) | `be6be86f8e357aa8c7307ebab2764a75ebdba02577deea3cba51a1807821a622` |
+| `wall.jsonl` (18 rows, bench lock, core 3) | `4d3a7bcd2f7b654f017041777fa573d0c5c29b05cefa3dcb4599e04649a3bac6` |
 | `main_all.summary.json` | `e1c9ccead90582db195a5fa5d2cf3055fb274fe83069ab17087ca805cd4c80f3` |
 
 The timed rows are deterministic except for the CPU columns and the control's deadline-dependent status.
