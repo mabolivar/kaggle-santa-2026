@@ -170,7 +170,7 @@ def states(args):
         split = "train" if pid in m["splits"]["pilot_train"] else "val"
         rec = {"puzzle": pid, "split": split, "family": p.family, "D": D, "indices": idx,
                "states": [seen[i][1] for i in idx], "virtual": len(pool.defs),
-               "physical": None if prog is None else len(prog), "exact_fit": info.get("exact"),
+               "physical": None if prog is None else len(prog), "exact_fit": info.get("exact_fit", info.get("exact")),
                "info": {k: v for k, v in info.items() if isinstance(v, (int, float, bool, str))},
                "cpu_build_s": round(cpu_build, 3), "cpu_s": round(cpu, 3), "manifest": m["manifest_hash"]}
         with open(args.out, "a") as fh:
