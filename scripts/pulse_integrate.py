@@ -183,11 +183,52 @@ def summarize(rows):
     return out
 
 
+def coverage_by_depth(rows, cuts_path):
+    """Goals with a generated plan, by the helper count of the cut's own baseline plan
+    (baseline plan writes - 1; other obligations count as helpers, as in U1)."""
+    depth = {}
+    with open(cuts_path) as fh:
+        for line in fh:
+            r = json.loads(line)
+            for p in r["plans"]:
+                depth[(r["id"], p["goal"])] = len(p["steps"]) - 1
+    tab = collections.defaultdict(lambda: [0, 0])
+    for r in rows:
+        for g, v in r["gen"].items():
+            d = depth[(r["id"], int(g))]
+            tab[d][0] += 1
+            tab[d][1] += v["plans"] > 0
+    return {str(d): {"goals": a, "with_plans": b} for d, (a, b) in sorted(tab.items())}
+
+
 def cmd_summarize(args):
-    rows = [json.loads(l) for f in args.files for l in open(f)]
-    print(json.dumps(summarize(rows), indent=1))
+    rows = []
     for f in args.files:
-        print(f, sha(f))
+        with open(f) as fh:
+            rows += [json.loads(l) for l in fh]
+    out = summarize(rows)
+    out["coverage_by_baseline_helpers"] = coverage_by_depth(rows, args.cuts)
+    print(json.dumps(out, indent=1))
+    for f in args.files:
+        print(f, sha(f), file=sys.stderr)
+    return 0
+
+
+def cmd_wall(args):
+    """One generation call per process (for a clean ru_maxrss): hmax/cap cost wall on one goal."""
+    pairs = pi.load_exchange(args.cuts, args.meta)
+    rec = next(r for r, _ in pairs if r["id"] == args.cut)
+    g = args.goal if args.goal is not None else max(rec["plans"], key=lambda p: len(p["steps"]))["goal"]
+    t = time.process_time()
+    res = pi.generate(rec["S"], [g], rec["limit"], args.hmax, args.node_cap)[g]
+    row = {"cut": args.cut, "goal": g, "S": len(rec["S"]), "hmax": args.hmax, "node_cap": args.node_cap,
+           "status": res["status"], "nodes": res["nodes"], "visited": res["visited"],
+           "layer_sizes": res["layer_sizes"], "helpers_complete": res["helpers_complete"],
+           "plans": sorted(sorted(p) for p in res["plans"]), "cpu": round(time.process_time() - t, 3),
+           "maxrss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
+    with open(args.out, "a") as f:
+        f.write(json.dumps(row) + "\n")
+    print(json.dumps({k: v for k, v in row.items() if k != "plans"} | {"n_plans": len(row["plans"])}))
     return 0
 
 
@@ -210,10 +251,20 @@ def main(argv=None):
             p.add_argument("--control-seconds", type=float, default=None)
             p.add_argument("--no-control", action="store_true")
             p.add_argument("--out", required=True)
+    p = sub.add_parser("wall")
+    p.add_argument("--cuts", default=f"{EX}/u4_cuts_v1.jsonl")
+    p.add_argument("--meta", default=f"{EX}/u4_cuts_meta.jsonl")
+    p.add_argument("--cut", required=True)
+    p.add_argument("--goal", type=int)
+    p.add_argument("--hmax", type=int, required=True)
+    p.add_argument("--node-cap", type=int, required=True)
+    p.add_argument("--out", required=True)
     p = sub.add_parser("summarize")
     p.add_argument("files", nargs="+")
+    p.add_argument("--cuts", default=f"{EX}/u4_cuts_v1.jsonl")
     args = ap.parse_args(argv)
-    return {"validate": cmd_validate, "run": cmd_run, "summarize": cmd_summarize}[args.cmd](args)
+    return {"validate": cmd_validate, "run": cmd_run, "summarize": cmd_summarize,
+            "wall": cmd_wall}[args.cmd](args)
 
 
 if __name__ == "__main__":
