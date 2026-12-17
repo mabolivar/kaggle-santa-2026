@@ -126,9 +126,20 @@ TF_ARMS = {
     "tf_queue2_t12": _tf("queue", pause=2, theta=12),
     "tf_queue2_t12_join": _tf("queue", pause=2, theta=12, join=2),
     "tf_beam_t8": _tf("beam", theta=8),
+    # join=j is an extra-helper budget (prefix <= |R| + j writes); join_total=r a total-write
+    # budget (U2 with r - |R| paid helpers, skipped when negative). Both are start-pool joins.
     "tf_beam_t8_join2": _tf("beam", theta=8, join=2),
     "tf_beam_t8_join4": _tf("beam", theta=8, join=4),
+    "tf_beam_t8_total4": _tf("beam", theta=8, join_total=4),
+    "tf_beam_t8_total6": _tf("beam", theta=8, join_total=6),
 }
+# Queue confounders: pause depth counts macro reductions (one may emit two writes).
+# _order: g + h only orders the heap (no incumbent cuts); _reopen: best-g reopening of D.
+for _name, _mode, _pause in (("tf_queue2", "queue", 2), ("tf_queue4", "queue", 4),
+                             ("tf_promise", "promise", 2)):
+    TF_ARMS[_name + "_order"] = _tf(_mode, pause=_pause, cuts=False)
+    TF_ARMS[_name + "_reopen"] = _tf(_mode, pause=_pause, reopen=True)
+    TF_ARMS[_name + "_order_reopen"] = _tf(_mode, pause=_pause, cuts=False, reopen=True)
 
 def _then_lns(build, build_seconds=2.0):
     """Constructor (fixed build budget) followed by value_lns for `seconds` (identical LNS)."""

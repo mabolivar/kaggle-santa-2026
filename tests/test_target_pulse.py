@@ -78,3 +78,68 @@ class TestAgainstBFS(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestJoinBudget(unittest.TestCase):
+    """Constructor._join: `join` is an extra-helper budget, `join_total` a total-write budget."""
+
+    def setUp(self):
+        from santa.io import Puzzle
+        self.p = Puzzle("t", (2,), (3, 128), 256)
+        self.R = frozenset({3, 128})        # optimum: 4 helpers, 6 writes
+
+    def make(self, **kw):
+        from santa.target_pulse import Constructor
+        return Constructor(self.p, **kw)
+
+    def test_extra_helper_budget(self):
+        from santa.verify import check_program
+        c = self.make(join=4)
+        self.assertEqual(c.join_helpers(self.R), 4)
+        prog = c._join(self.R, [])
+        self.assertIsNotNone(prog)
+        self.assertEqual(len(prog), 6)
+        check_program(self.p, prog)
+        c = self.make(join=2)
+        self.assertIsNone(c._join(self.R, []))
+        self.assertEqual(c.stats["join_miss_certified"], 1)
+
+    def test_total_write_budget(self):
+        from santa.verify import check_program
+        c = self.make(join_total=4)          # k = 4 - |R| = 2: excludes every 4-write completion
+        self.assertEqual(c.join_helpers(self.R), 2)
+        self.assertIsNone(c._join(self.R, []))
+        self.assertEqual(c.stats["join_miss_certified"], 1)
+        c = self.make(join_total=6)
+        self.assertEqual(c.join_helpers(self.R), 4)
+        prog = c._join(self.R, [])
+        self.assertEqual(len(prog), 6)
+        check_program(self.p, prog)
+        c = self.make(join_total=1)          # negative k: skipped, no U2 call
+        self.assertIsNone(c.join_helpers(self.R))
+        self.assertIsNone(c._join(self.R, []))
+        self.assertEqual(c.stats["join_skipped_negative"], 1)
+        self.assertEqual(c.stats["join_queries"], 0)
+
+
+class TestQueueSwitches(unittest.TestCase):
+    """Queue arms with cuts off and best-g reopening return verified programs."""
+
+    def test_modes(self):
+        from santa.io import Puzzle
+        from santa.target_pulse import tf_construct
+        from santa.verify import check_program
+        p = Puzzle("t", (2, 3), (1000, 4097, 77777), 100000)
+        for cuts in (True, False):
+            for reopen in (False, True):
+                st = Counter()
+                prog = tf_construct(p, mode="queue", seconds=0.3, pause=2, cuts=cuts, reopen=reopen,
+                                    stats=st)
+                self.assertIsNotNone(prog)
+                check_program(p, prog)
+                if not cuts:
+                    self.assertEqual(st["insert_cuts"] + st["pop_cuts"], 0)
+                if not reopen:
+                    self.assertEqual(st["reopens"], 0)
+                else:
+                    self.assertEqual(st["rejected_cheaper"], 0)

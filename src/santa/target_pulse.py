@@ -264,11 +264,12 @@ class Constructor:
     then replayed with check_program."""
 
     def __init__(self, p, theta=4, cap=40, xw=0.5, K=3, look=2, join=0, join_seconds=0.05,
-                 deadline=None, stats=None):
+                 deadline=None, stats=None, join_total=0):
         self.p = p
         self.gen = Gen(p, theta, cap, xw, K)
         self.look = look
-        self.join = join
+        self.join = join                # extra-helper budget: prefix has <= |R| + join writes
+        self.join_total = join_total    # total-write budget: prefix has <= join_total writes
         self.join_seconds = join_seconds
         self.deadline = deadline or float("inf")
         self.best = None
@@ -276,6 +277,7 @@ class Constructor:
         self.rate = None
         self.t0 = time.monotonic()
         self.first_feasible = None
+        self.best_found = None
 
     def out_of_time(self):
         return time.monotonic() > self.deadline
@@ -289,7 +291,7 @@ class Constructor:
         fwd = _fwd(node.steps)
         R = {d for d in node.D if d not in self.gen.S}
         prog = None
-        if self.join and R:
+        if (self.join or self.join_total) and R:
             prog = self._join(R, fwd)
         if prog is None:
             self.stats["completions"] += 1
@@ -302,18 +304,33 @@ class Constructor:
         if self.best is None or len(prog) < len(self.best):
             self.best = [tuple(i) for i in prog]
             self.stats["improvements"] += 1
+            self.best_found = round(time.monotonic() - self.t0, 3)
             if self.first_feasible is None:
                 self.first_feasible = round(time.monotonic() - self.t0, 3)
         return len(prog)
 
+    def join_helpers(self, R):
+        """Paid-helper allowance k passed to U2 for residual set R, or None to skip.
+        join_total=r: k = r - |R| (the |R| residual writes are mandatory), skipped when negative.
+        join=j (extra-helper budget): k = j, i.e. up to |R| + j prefix writes."""
+        if self.join_total:
+            k = self.join_total - len(R)
+            return k if k >= 0 else None
+        return self.join
+
     def _join(self, R, fwd):
-        """Exact join: one forward prefix from the starts covering every residual demand with
-        at most |R| + join helpers (U2). Replaces the planner completion when it succeeds."""
+        """Start-pool join (not a live two-frontier join): one forward prefix from the starts
+        covering every residual demand, decided exactly by U2 with join_helpers(R) paid helpers.
+        Replaces the planner completion when it succeeds."""
         from .bd_mitm import complete as bd_complete
         R = frozenset(R)
+        k = self.join_helpers(R)
+        if k is None:
+            self.stats["join_skipped_negative"] += 1
+            return None
         q = Query(self.gen.S, R, R, self.p.value_limit)
         lim = Limits(deadline=min(self.deadline, time.monotonic() + self.join_seconds))
-        d = decide(q, self.join, lim)
+        d = decide(q, k, lim)
         self.stats["join_queries"] += 1
         if d.status != FEASIBLE:
             self.stats["join_miss_certified" if d.status == INFEASIBLE else "join_unknown"] += 1
@@ -357,19 +374,25 @@ class Constructor:
 
 
 def tf_construct(p, mode="pulse", seconds=2.0, seed=1, theta=4, cap=40, look=2, K=3, width=6,
-                 pause=2, join=0, early=True, alpha=1.0, stats=None):
+                 pause=2, join=0, early=True, alpha=1.0, stats=None, join_total=0, cuts=True,
+                 reopen=False):
     """Target-first program from starts and targets only. Modes:
     greedy   repeated randomised greedy rollouts (restarts)
     beam     layer beam on f = g + h(D), width `width`; terminals completed
     dfs      Pulse DFS: children best-first, prune g + alpha*h >= U, early completion of each
              first child chain (rollout) updates U
-    queue    Pulse with pauses: dive `pause` levels, park frontier in a heap on g + alpha*h,
-             resume the best (pause=2 or 4); `early` completes each resumed node by rollout
+    queue    Pulse with pauses: dive `pause` macro reductions (one reduction may emit two
+             writes), park frontier in a heap on g + alpha*h, resume the best; `early`
+             completes each resumed node by rollout
     promise  best-first (queue with pause=1)
+    Queue switches: cuts=False uses g + alpha*h only to order the heap (no incumbent cut at
+    insertion or pop); reopen=True keeps the best g per demand set D and re-inserts a cheaper
+    arrival (stale heap entries are skipped) instead of first-seen D. Both stay heuristic.
     Returns a verified program (never None unless even the first rollout failed)."""
     st = stats if stats is not None else Counter()
     deadline = time.monotonic() + seconds
-    c = Constructor(p, theta=theta, cap=cap, look=look, K=K, join=join, deadline=deadline, stats=st)
+    c = Constructor(p, theta=theta, cap=cap, look=look, K=K, join=join, deadline=deadline, stats=st,
+                    join_total=join_total)
     rng = random.Random(seed)
     c.calibrate()
     U = lambda: len(c.best) if c.best else float("inf")  # noqa: E731
@@ -416,14 +439,20 @@ def tf_construct(p, mode="pulse", seconds=2.0, seed=1, theta=4, cap=40, look=2, 
         dive(c.root())
     elif mode in ("queue", "promise"):
         P = 1 if mode == "promise" else pause
-        heap = [(0.0, 0, c.root())]
+        root = c.root()
+        heap = [(0.0, 0, root)]
         tick = 1
-        seen = set()
+        best_g = {}   # first-seen mode: g of the first arrival; reopen mode: best g
         while heap and not c.out_of_time():
             f, _, n = heapq.heappop(heap)
-            if f >= U():
-                st["bound_cuts"] += 1
+            if reopen and n.g > best_g.get(n.D, n.g):
+                st["stale_pops"] += 1
                 continue
+            if cuts and f >= U():
+                st["bound_cuts"] += 1
+                st["pop_cuts"] += 1
+                continue
+            st["pops"] += 1
             if early and n.depth:
                 c.rollout(n)
                 st["early_completions"] += 1
@@ -437,16 +466,26 @@ def tf_construct(p, mode="pulse", seconds=2.0, seed=1, theta=4, cap=40, look=2, 
                     nxt.extend(ch for _, ch in _children(c.gen, m, c.look))
                 frontier = nxt
             for m in frontier:
-                if m.D in seen:
-                    continue
-                seen.add(m.D)
+                old = best_g.get(m.D)
+                if old is not None:
+                    if m.g >= old:
+                        st["dup_arrivals"] += 1
+                        continue
+                    if not reopen:
+                        st["rejected_cheaper"] += 1     # first-seen D suppresses a cheaper route
+                        continue
+                    st["reopens"] += 1
+                best_g[m.D] = m.g
                 fm = m.g + alpha * c.h(m.D)
-                if fm < U():
-                    heapq.heappush(heap, (fm, tick, m))
-                    tick += 1
+                if cuts and fm >= U():
+                    st["insert_cuts"] += 1
+                    continue
+                heapq.heappush(heap, (fm, tick, m))
+                tick += 1
             st["pauses"] += 1
     else:
         raise ValueError(mode)
     st["gen_calls"] = c.gen.calls
     st["first_feasible_s"] = c.first_feasible
+    st["best_found_s"] = c.best_found
     return c.best
