@@ -724,13 +724,117 @@
    "practice_0046": -2,
    "practice_0023": -15,
    "practice_0012": -103
-  }
+  },
+  "prog_hash_equal_r5": 20
  },
  "ledger": {
-  "dev30": 0.0,
-  "dev30_96": 82.5,
+  "dev30": 0.5,
+  "dev30_96": 82.7,
   "fixtures": 221.4,
-  "counterexample": 15.7,
-  "total": 320.2
+  "counterexample": 15.6,
+  "dev30_rebuild": 199.3,
+  "r3forks": 92.8,
+  "total": 612.3
+ },
+ "dev30_rebuild": {
+  "n": 15,
+  "same_dag": 15,
+  "new_fits": 15,
+  "len_new_equal_lifted": 15,
+  "len_cur_equal_lifted": 15,
+  "reproduces_recorded": 15,
+  "build_cpu_s": 198.9
+ },
+ "r3forks": {
+  "n": 7,
+  "matched": 7,
+  "reproduces_r3": 7,
+  "fits_new": 7,
+  "rows": [
+   {
+    "puzzle": "practice_0046",
+    "decision": 3,
+    "dag": "dcb21da62df5bc2a",
+    "closure": 253,
+    "len_cur": 279,
+    "len_new": 253,
+    "peak_existing_min": 49,
+    "peak_new": 42,
+    "exact_new": true,
+    "rebuilds_cur": 26
+   },
+   {
+    "puzzle": "practice_0058",
+    "decision": 3,
+    "dag": "966a345f18ef5d45",
+    "closure": 234,
+    "len_cur": 241,
+    "len_new": 234,
+    "peak_existing_min": 49,
+    "peak_new": 46,
+    "exact_new": true,
+    "rebuilds_cur": 7
+   },
+   {
+    "puzzle": "practice_0135",
+    "decision": 20,
+    "dag": "4136768fa92b46b8",
+    "closure": 310,
+    "len_cur": 331,
+    "len_new": 310,
+    "peak_existing_min": 50,
+    "peak_new": 46,
+    "exact_new": true,
+    "rebuilds_cur": 21
+   },
+   {
+    "puzzle": "practice_0060",
+    "decision": 3,
+    "dag": "fc26fb0aea830551",
+    "closure": 235,
+    "len_cur": 235,
+    "len_new": 235,
+    "peak_existing_min": 47,
+    "peak_new": null,
+    "exact_new": true,
+    "rebuilds_cur": 0
+   },
+   {
+    "puzzle": "practice_0060",
+    "decision": 3,
+    "dag": "49955c4ec7cc510b",
+    "closure": 236,
+    "len_cur": 260,
+    "len_new": 236,
+    "peak_existing_min": 49,
+    "peak_new": 43,
+    "exact_new": true,
+    "rebuilds_cur": 24
+   },
+   {
+    "puzzle": "practice_0060",
+    "decision": 3,
+    "dag": "b05652d0d1d54821",
+    "closure": 234,
+    "len_cur": 249,
+    "len_new": 234,
+    "peak_existing_min": 49,
+    "peak_new": 47,
+    "exact_new": true,
+    "rebuilds_cur": 15
+   },
+   {
+    "puzzle": "practice_0060",
+    "decision": 18,
+    "dag": "fc6324aab56feb9b",
+    "closure": 237,
+    "len_cur": 248,
+    "len_new": 237,
+    "peak_existing_min": 49,
+    "peak_new": 44,
+    "exact_new": true,
+    "rebuilds_cur": 11
+   }
+  ]
  }
 }

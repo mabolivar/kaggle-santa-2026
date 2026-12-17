@@ -129,6 +129,89 @@ def dev30(args):
               rec["peak_new"], rec["reproduces_recorded"], flush=True)
 
 
+def dev30_rebuild(args):
+    """Rebuild every non-exact dev30 DAG with the real construction (pool.pos) and compare with the lifted one."""
+    P = scored()
+    by = {(r["puzzle"], r["arm"]): r for r in jl(OUT / "dev30.jsonl")}
+    todo = sorted(k for k, r in by.items() if k[1] in ("anchor128", "u7_128") and not r["exact_cur"])
+    done = {(r["puzzle"], r["arm"]) for r in jl(OUT / "dev30_rebuild.jsonl")}
+    cache = {}
+    for pid, arm in todo:
+        if (pid, arm) in done:
+            continue
+        if spent() > args.cap:
+            print("cap reached", flush=True)
+            return
+        lifted = by[(pid, arm)]
+        p = P[pid]
+        c_b = 0.0
+        if lifted["dag"] in cache.get(pid, {}):
+            pool, c_b = cache[pid][lifted["dag"]], 0.0
+        else:
+            kw = dict(K=128, nalt=1) if arm == "anchor128" else dict(K=128, nalt=8, mode="exact", window=3)
+            t0 = time.process_time()
+            pool, _, _ = rm.run_loop(p, **kw)
+            c_b = time.process_time() - t0
+            cache.setdefault(pid, {})[lifted["dag"]] = pool
+        rec = evaluate(p, pool.defs, pool.pos, "dev30_rebuild")
+        rec.update(puzzle=pid, arm=arm, build_cpu_s=round(c_b, 3), lifted_dag=lifted["dag"],
+                   same_dag=rec["dag"] == lifted["dag"], lifted_len_cur=lifted["len_cur"],
+                   lifted_len_new=lifted["len_new"], recorded_len=lifted["recorded_len"],
+                   reproduces_recorded=rec["len_cur"] == lifted["recorded_len"])
+        append(OUT / "dev30_rebuild.jsonl", rec)
+        charge("dev30_rebuild", pid, c_b + rec["cpu_cur_s"] + rec["cpu_new_s"], arm)
+        print(pid, arm, rec["same_dag"], rec["len_cur"], rec["len_new"], rec["peak_new"], rec["reproduces_recorded"],
+              f"build={c_b:.1f} spent={spent():.0f}", flush=True)
+
+
+R3_FORKS = [("practice_0046", 3, "7f25c438fb21a747", 279), ("practice_0058", 3, "c783fab585176f2a", 241),
+            ("practice_0135", 20, "b703359ea1eab416", 331), ("practice_0060", 3, "e62a0cd097ad0605", 235),
+            ("practice_0060", 3, "144dc02b07a01ac6", 260), ("practice_0060", 3, "ea8cdf03fd8be87e", 249),
+            ("practice_0060", 18, "940ba3683a9ee3d7", 248)]     # R3 rollout rows with physical != virtual, not in R5
+
+
+def r3forks(args):
+    """R3's 7 extra non-exact forks: replay rank_plans' window (nalt=8, exact, window 3), match the action hash."""
+    from types import SimpleNamespace
+    from santa import rank_plans as rpl
+    P = practice()
+    done = {(r["puzzle"], r["decision"], r["action_hash"]) for r in jl(OUT / "r3forks.jsonl")}
+    snaps = {}
+    for pid, d, ah, phys in R3_FORKS:
+        if (pid, d, ah) in done:
+            continue
+        if spent() > args.cap:
+            print("cap reached", flush=True)
+            return
+        p = P[pid]
+        t0 = time.process_time()
+        if (pid, d) not in snaps:
+            snaps.clear()
+            snaps[(pid, d)] = rm.snapshot_at(p, d, K=128)
+        sn = snaps[(pid, d)]
+        dec = sn["dec"]
+        dec2 = SimpleNamespace(prices=list(dec.prices), t=dec.t, steps=dec.steps, c=dec.c,
+                               params=dict(dec.params, nalt=8, mode="exact", window=3))
+        _, lists, _ = rpl.window_for(p, sn["pool"], dec2)
+        match = [i for i, (_, N) in enumerate(lists[dec.t]) if rm.chash(rpl.defs_of(N)) == ah]
+        if not match:
+            rec = {"puzzle": pid, "decision": d, "action_hash": ah, "matched": False}
+            append(OUT / "r3forks.jsonl", rec)
+            charge("r3forks", pid, time.process_time() - t0, "no match")
+            print(pid, d, ah, "NO MATCH", flush=True)
+            continue
+        N = lists[dec.t][match[0]][1]
+        pool = rm.continue_from(p, sn, forced={"defs": rpl.defs_of(N)})
+        c_b = time.process_time() - t0
+        rec = evaluate(p, pool.defs, pool.pos, "r3fork")
+        rec.update(puzzle=pid, arm="fork:r3", decision=d, action=f"slot{match[0]}", action_hash=ah, matched=True,
+                   build_cpu_s=round(c_b, 3), r3_physical=phys, reproduces_r3=rec["len_cur"] == phys)
+        append(OUT / "r3forks.jsonl", rec)
+        charge("r3forks", pid, c_b + rec["cpu_cur_s"] + rec["cpu_new_s"], f"{d} {ah}")
+        print(pid, d, ah, rec["closure"], rec["len_cur"], rec["len_new"], rec["peak_existing_min"], rec["peak_new"],
+              rec["reproduces_r3"], f"build={c_b:.1f} spent={spent():.0f}", flush=True)
+
+
 def dev30_96(args):
     P = scored()
     rows = {(r["puzzle"], r["arm"]): r for r in jl(OUT / "dev30.jsonl")}
@@ -340,20 +423,36 @@ def report(args):
     for r in rows:
         per.setdefault(r["puzzle"], []).append(r["len_new"] - r["len_cur"])
     out["fixtures"]["per_puzzle_sum_delta_vs_raw"] = {k: sum(v) for k, v in per.items()}
-    out["ledger"] = {}
+    raw = {}
     for r in jl(LEDGER):
-        out["ledger"][r["phase"]] = round(out["ledger"].get(r["phase"], 0) + r["cpu_s"], 1)
-    out["ledger"]["total"] = round(spent(), 1)
+        raw[r["phase"]] = raw.get(r["phase"], 0) + r["cpu_s"]
+    out["ledger"] = {k: round(v, 1) for k, v in raw.items()}
+    out["ledger"]["total"] = round(sum(raw.values()), 1)
+    rb = jl(OUT / "dev30_rebuild.jsonl")
+    out["dev30_rebuild"] = {"n": len(rb), "same_dag": sum(1 for r in rb if r["same_dag"]),
+                            "new_fits": sum(1 for r in rb if r["exact_new"]),
+                            "len_new_equal_lifted": sum(1 for r in rb if r["len_new"] == r["lifted_len_new"]),
+                            "len_cur_equal_lifted": sum(1 for r in rb if r["len_cur"] == r["lifted_len_cur"]),
+                            "reproduces_recorded": sum(1 for r in rb if r["reproduces_recorded"]),
+                            "build_cpu_s": round(sum(r["build_cpu_s"] for r in rb), 1)}
+    r3 = jl(OUT / "r3forks.jsonl")
+    out["r3forks"] = {"n": len(r3), "matched": sum(1 for r in r3 if r["matched"]),
+                      "reproduces_r3": sum(1 for r in r3 if r.get("reproduces_r3")),
+                      "fits_new": sum(1 for r in r3 if r.get("exact_new")),
+                      "rows": [{k: r[k] for k in ("puzzle", "decision", "dag", "closure", "len_cur", "len_new",
+                                                  "peak_existing_min", "peak_new", "exact_new", "rebuilds_cur")}
+                               for r in r3 if r["matched"]]}
+    out["fixtures"]["prog_hash_equal_r5"] = sum(1 for r in fx if r["prog_cur"] == r["r5_prog"])
     (OUT / "summary.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=["dev30", "dev30_96", "fixtures", "counterexample", "report"])
+    ap.add_argument("phase", choices=["dev30", "dev30_96", "dev30_rebuild", "r3forks", "fixtures", "counterexample", "report"])
     ap.add_argument("--cap", type=float, default=CAP)
     a = ap.parse_args()
-    {"dev30": dev30, "dev30_96": dev30_96, "fixtures": fixtures, "counterexample": counterexample, "report": report}[a.phase](a)
+    {"dev30": dev30, "dev30_96": dev30_96, "dev30_rebuild": dev30_rebuild, "r3forks": r3forks, "fixtures": fixtures, "counterexample": counterexample, "report": report}[a.phase](a)
 
 
 if __name__ == "__main__":

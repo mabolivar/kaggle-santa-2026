@@ -111,3 +111,25 @@
 {"phase": "counterexample", "puzzle": "practice_0003", "what": "restarts=200", "cpu_s": 0.524, "core": [3], "t": 1797531143.7507715}
 {"phase": "counterexample", "puzzle": "practice_0003", "what": "restarts=1000", "cpu_s": 2.57, "core": [3], "t": 1797531146.3270566}
 {"phase": "counterexample", "puzzle": "practice_0003", "what": "rebuild", "cpu_s": 12.553, "core": [3], "t": 1797531146.3272924}
+{"phase": "dev30_rebuild", "puzzle": "scored_0357", "what": "anchor128", "cpu_s": 13.275, "core": [2], "t": 1797532070.6718204}
+{"phase": "dev30_rebuild", "puzzle": "scored_0446", "what": "anchor128", "cpu_s": 15.019, "core": [2], "t": 1797532085.7389915}
+{"phase": "dev30_rebuild", "puzzle": "scored_0446", "what": "u7_128", "cpu_s": 19.062, "core": [2], "t": 1797532104.875853}
+{"phase": "dev30_rebuild", "puzzle": "scored_0447", "what": "anchor128", "cpu_s": 12.377, "core": [2], "t": 1797532117.2836342}
+{"phase": "dev30_rebuild", "puzzle": "scored_0447", "what": "u7_128", "cpu_s": 14.587, "core": [2], "t": 1797532131.909524}
+{"phase": "dev30_rebuild", "puzzle": "scored_0494", "what": "anchor128", "cpu_s": 10.907, "core": [2], "t": 1797532142.8359547}
+{"phase": "dev30_rebuild", "puzzle": "scored_0751", "what": "u7_128", "cpu_s": 13.383, "core": [2], "t": 1797532156.2959795}
+{"phase": "dev30_rebuild", "puzzle": "scored_0759", "what": "anchor128", "cpu_s": 11.509, "core": [2], "t": 1797532167.8920572}
+{"phase": "dev30_rebuild", "puzzle": "scored_0759", "what": "u7_128", "cpu_s": 13.945, "core": [2], "t": 1797532181.9402814}
+{"phase": "dev30_rebuild", "puzzle": "scored_0856", "what": "anchor128", "cpu_s": 32.627, "core": [2], "t": 1797532214.71364}
+{"phase": "dev30_rebuild", "puzzle": "scored_0856", "what": "u7_128", "cpu_s": 0.026, "core": [2], "t": 1797532214.7433984}
+{"phase": "dev30_rebuild", "puzzle": "scored_0968", "what": "anchor128", "cpu_s": 8.95, "core": [2], "t": 1797532223.793104}
+{"phase": "dev30_rebuild", "puzzle": "scored_0968", "what": "u7_128", "cpu_s": 0.017, "core": [2], "t": 1797532223.8126402}
+{"phase": "dev30_rebuild", "puzzle": "scored_0992", "what": "anchor128", "cpu_s": 15.807, "core": [2], "t": 1797532239.7684774}
+{"phase": "dev30_rebuild", "puzzle": "scored_0992", "what": "u7_128", "cpu_s": 17.8, "core": [2], "t": 1797532257.6061025}
+{"phase": "r3forks", "puzzle": "practice_0046", "what": "3 7f25c438fb21a747", "cpu_s": 26.28, "core": [2], "t": 1797532284.264264}
+{"phase": "r3forks", "puzzle": "practice_0058", "what": "3 c783fab585176f2a", "cpu_s": 11.6, "core": [2], "t": 1797532295.9078288}
+{"phase": "r3forks", "puzzle": "practice_0135", "what": "20 b703359ea1eab416", "cpu_s": 15.768, "core": [2], "t": 1797532311.7331655}
+{"phase": "r3forks", "puzzle": "practice_0060", "what": "3 e62a0cd097ad0605", "cpu_s": 9.946, "core": [2], "t": 1797532321.751349}
+{"phase": "r3forks", "puzzle": "practice_0060", "what": "3 144dc02b07a01ac6", "cpu_s": 10.18, "core": [2], "t": 1797532331.9719899}
+{"phase": "r3forks", "puzzle": "practice_0060", "what": "3 ea8cdf03fd8be87e", "cpu_s": 8.87, "core": [2], "t": 1797532340.8638031}
+{"phase": "r3forks", "puzzle": "practice_0060", "what": "18 940ba3683a9ee3d7", "cpu_s": 10.179, "core": [2], "t": 1797532351.0863326}

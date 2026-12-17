@@ -7,8 +7,8 @@ Branch `pilot/r8-schedule`, base `6bb6cb3` (solver base `2c0e60a`). Manifest has
 Basis: the plan's gate is "multiple puzzles improve after retry at matched cost". On the 37 exposed dev30 IDs the
 pressure-aware allocator beats conditional retry (cond96) on 7 puzzles (anchor arm) and 6 puzzles (U7 arm), with no
 loss in the U7 arm and one 2-instruction loss in the anchor arm. It costs 0.28 CPU-s in total against 184 CPU-s of
-96-wide rebuilds. On the training stress fixtures it removes all 70 rebuild writes of practice_0135 U7 and 18 of 19 unique
-non-exact DAGs fit exactly. Evidence limits: dev30 is previously exposed (diagnostic only); a single heuristic
+96-wide rebuilds. On the training fixtures it removes all 70 rebuild writes of practice_0135 U7; 31 of 32 unique non-exact DAGs
+(13 dev30 + 19 R5 fixtures) and 6 of 6 extra R3 forks fit exactly, i.e. 37 of 38. Evidence limits: dev30 is previously exposed (diagnostic only); a single heuristic
 failure is preserved below as unknown, not impossible.
 
 ## What was built (opt-in, nothing else changed)
@@ -16,7 +16,9 @@ failure is preserved below as unknown, not impossible.
 `src/santa/rank_schedule.py`:
 - `recover_dag`: the reachable definitions of a physical program (`path_relinking.lift`). A rebuilt value keeps its
   recipe, so the lifted table is the whole closure. Verified: re-running `squeeze` on every recovered DAG reproduces
-  the recorded length and closure (81/81 dev30 rows).
+  the recorded length and closure (81/81 dev30 rows). All 15 non-exact dev30 (puzzle, arm) cases were additionally rebuilt with the real construction
+  (`run_loop`, real `pool.pos`): the DAG hash is identical to the recovered one in 15/15, and the raw length, new length
+  and peaks are identical, so the lifted DAGs and their `pos` do not change any number (`dev30_rebuild.jsonl`).
 - `list_schedule`: greedy list scheduling. Among ready operations take lowest register demand at the step
   (live - operands retired at last use + 1), then lowest net change in live values (retire final uses), then source
   position. Also `dfs_schedule` (Sethi-Ullman-style) and seeded randomised restarts (frozen 40, tried only when the
@@ -39,6 +41,8 @@ taskset -c 0-1 python3 scripts/rank_schedule.py dev30                    # ~1 s,
 L="flock -n /home/user/wt3/bench2.lock taskset -c 2"                     # or bench3 / core 3
 $L python3 scripts/rank_schedule.py dev30_96                             # 8 anchor K=96 builds, 83 CPU-s
 $L python3 scripts/rank_schedule.py fixtures                             # 20 rebuilds, 221 CPU-s
+$L python3 scripts/rank_schedule.py dev30_rebuild                         # confirmation, 199 CPU-s
+$L python3 scripts/rank_schedule.py r3forks                                # 7 forks, 93 CPU-s
 $L python3 scripts/rank_schedule.py counterexample                       # 16 CPU-s
 taskset -c 0-1 python3 scripts/rank_schedule.py report                   # writes summary.json
 ```
@@ -51,29 +55,38 @@ Outputs `docs/plans/rank_schedule-data/` (sha256):
 | dev30_96.jsonl | c6e3818820c41cbd4ba85cee2201587898cff17929c008b02891d851ba2cda3a |
 | fixtures.jsonl | 1a1e6b9e8d89643eaf4b34f35a223c6d2522e9b7c6f0644414c9ac1c299fd636 |
 | counterexample_practice_0003_d27_alt1.json | fbfd68109842bc03feb819772884b86fa645470fe20a8208d66896eb927609d5 |
-| summary.json / ledger.jsonl | abee6fcf...5029 / 9433744b...f4e4 |
+| dev30_rebuild.jsonl | 1953f14c5554ddbd141ffbd058d42d584366d0897d23d9126f3c754f764f1964 |
+| r3forks.jsonl | b7bd28f5169a2d527aff5408c10ff6484502217034ad92faa36d548ec81b274a |
+| summary.json | 1bbcb00a9dc185fdd5ca2e581f0fcf66abf8b270d5283b98363a7aa7430dccd6 |
+| ledger.jsonl (hash as of this commit) | 73d59d6d51ceb3558186acd3b1c93390c966358ab288965e0c1343f2157c1d9d |
 
 Rows carry puzzle, arm, DAG hash, closure, current length/rebuilds/peaks per realise order, new length/peak/order,
 programs hashes, CPU, and the retry baselines. Seeds: none needed (deterministic); restarts use seeds 0 (default), 1, 2.
 
-## Inputs and predeclared subset
+## Inputs and subset (exhaustive over the sources, not pre-registered)
 
 - **dev30 (diagnostic only, no construction):** all 37 `dev30_diagnostic` IDs, two arms each: control (anchor K=128
   nalt=1) and `alt-exact-K8` (U7: nalt=8 exact window 3, K=128), DAGs recovered from the physical programs in the
-  local U7 rows file (so no 10 to 20 s rebuild was needed). 74 DAGs + 7 U7 K=96 programs as cond96 baselines. For the
+  local U7 rows file, then the 15 non-exact cases rebuilt to confirm (199 CPU-s). 74 DAGs + 7 U7 K=96 programs as cond96 baselines. For the
   8 non-exact anchors the K=96 anchor was built (`run_loop(K=96, nalt=1)`, 82.6 CPU-s). The reserved 100 IDs were never
   selected or evaluated (the scored CSV is filtered to the dev30 IDs on load).
 - **Fixtures (training/practice, rebuilt deterministically):** practice_0135 U7 (R5's 378-instruction case),
   practice_0002 and practice_0003 anchors, and every non-exact non-anchor fork in R5 `forks.jsonl` (9, pilot) and
-  `stress/forks.jsonl` (8). 20 rebuilt, 19 unique DAGs after hashing (0002 d25 alt2 has the same DAG as the 0002 anchor). Every rebuilt DAG reproduces R5's closure and physical length and
-  program hash (20/20).
-- Missing: R3's 7 extra non-exact forks (0058, 0060, 0135): the action hashes are not stored with a replay recipe,
-  not reconstructed. Forks have no cond96 baseline (R5 did not build them); only whole-program baselines exist.
+  `stress/forks.jsonl` (8). 20 rebuilt, 19 unique DAGs after hashing (0002 d25 alt2 has the same DAG as the 0002 anchor). Every rebuilt DAG reproduces R5's closure, physical length and
+  program hash (20/20 each, `prog_cur == r5_prog`).
+- **R3 extra forks (7).** Reconstructed by replaying `rank_plans.window_for` (nalt=8, exact, window 3) at
+  `snapshot_at`, matching the R3 row's action hash, then `continue_from(forced={"defs": ...})`: 7/7 matched and all 7
+  reproduce R3's physical length. One (0060 d3, 235 vs 236 virtual) is exact (the virtual count includes a dead
+  definition), so 6 are non-exact. Results in `r3forks.jsonl` (below).
+- Forks have no cond96 baseline (neither R5 nor R3 built them); only whole-program baselines exist.
+- The subset was not pre-registered: selection was exhaustive (all 37 dev30 IDs, every non-exact R5 fork, all R3
+  non-exact forks), and the scheduler was not changed after the first dev30 results (`list_schedule` tie rules and the
+  restart count are as first written).
 - Only non-exact DAGs can change; exact ones are returned unchanged (tested, and 0 differences on all exact dev30 DAGs).
 
 ## Results: dev30 (37 puzzles, both arms; lengths are pre-LNS construction+allocation)
 
-Non-exact before: 8 anchors, 7 U7 programs (15 DAGs, 13 unique: the 0856 and 0968 anchor and U7 DAGs are identical). After: **all 15 fit with zero rebuilds**
+Non-exact before: 8 anchors, 7 U7 programs (15 (puzzle, arm) cases, 13 unique DAGs: the 0856 and 0968 anchor and U7 DAGs are identical). After: **all 15 fit with zero rebuilds**
 (`new` = closure). Zero-intervention check: identical program on every DAG that already fit.
 
 | comparison (paired by puzzle) | n | base sum | new sum | delta | W/T/L | without largest win | 95% CI of sum (puzzle bootstrap) | largest win / loss |
@@ -125,9 +138,27 @@ state-level opportunity over distinct forks, not program savings.
 | practice_0002 anchor | 235 | 272 (37) | 249 (cond96) | own anchor | **235** (-14 vs cond96) |
 | practice_0003 anchor | 257 | 277 (20) | 268 (cond96) | own anchor | **257** (-11 vs cond96) |
 
-Against R5's best exact forks: 0002 best fork was 236 and 0003 253 (different DAGs, hindsight); the new anchors at 235
-and 257 are within that range; this says nothing about construction choices. Peak live drops 50 -> 43 (0135 U7),
+Against R5's best exact forks (hindsight, different DAGs): 0002 236 and 0003 253. The new 0002 anchor (235) is below
+the best fork, the new 0003 anchor (257) is above it; this says nothing about construction choices. Peak live drops 50 -> 43 (0135 U7),
 50 -> 45 (0002), 51 -> 48 (0003 anchor).
+
+### R3's extra forks (6 non-exact of 7, replayed)
+
+| puzzle d | closure | raw | new | peak old -> new |
+|---|---|---|---|---|
+| 0046 d3 | 253 | 279 | 253 | 49 -> 42 |
+| 0058 d3 | 234 | 241 | 234 | 49 -> 46 |
+| 0135 d20 | 310 | 331 | 310 | 50 -> 46 |
+| 0060 d3 (2 forks) | 236 / 234 | 260 / 249 | 236 / 234 | 49 -> 43 / 47 |
+| 0060 d18 | 237 | 248 | 237 | 49 -> 44 |
+
+## Verdicts on every non-exact DAG (dev30 13 unique, R5 fixtures 19, R3 forks 6 = 38)
+
+| verdict | count |
+|---|---|
+| fits without rebuild after pressure-aware scheduling | 37 |
+| certified no-rebuild miss (lower bound > 48) | 0 |
+| unknown (heuristic misses; falls back to the existing result with rebuilds, i.e. recomputation) | 1 (0003 d27 alt1, 277) |
 
 ## Counterexample (preserved, smallest non-fitting DAG; unknown, not impossible)
 
@@ -139,9 +170,9 @@ fits at peak 48.
 
 ## Correctness validation
 
-- Every program (current and new, 81 dev30 + 20 fixtures + 8 K=96 builds) re-checked with `check_program`: 0 invalid.
+- Every program (current and new, 81 dev30 + 15 rebuilt dev30 + 20 fixtures + 7 R3 forks + 8 K=96 builds) re-checked with `check_program`: 0 invalid.
 - Recovered DAGs reproduce recorded closure/length (81/81); rebuilt fixtures reproduce R5 closure, physical length
-  and program hash (20/20). One discrepancy was found and fixed during the run: a fork DAG with a dead definition
+  and program hash (20/20); R3 forks reproduce physical length (7/7). One discrepancy was found and fixed during the run: a fork DAG with a dead definition
   counted 236 vs 235; closure is now restricted to reachable definitions (the row was recomputed).
 - Zero intervention: identical programs whenever `squeeze` was exact (tested on random DAGs, and every exact dev30 row).
 - Tests (6): repeated operand and last-use overwrite in 2 registers; targets consumed later; topological
@@ -153,11 +184,13 @@ fits at peak 48.
 
 | phase | CPU-s |
 |---|---|
-| dev30 recovery + allocation (74+7 DAGs) | ~1 |
+| dev30 recovery + allocation (74+7 DAGs) | 0.5 |
 | K=96 anchor builds for cond96 (8) | 82.5 |
+| dev30 rebuild confirmation (15 cases, 13 builds) | 199.3 |
 | fixture rebuilds + allocation (20, includes one recomputed) | 221.4 |
+| R3 extra forks (7) | 92.8 |
 | counterexample rebuild and deep search | 15.7 |
-| **total ledger** | **320.2 of 1,800** (plus ~5 s of development/tests on cores 0-1) |
+| **total ledger** | **612.3 of 1,800** (plus ~5 s of development/tests on cores 0-1) |
 
 The allocator itself costs 0.01 to 0.13 CPU-s per non-exact DAG (0.28 s for all 15 on dev30) against 4.6 to 30.8 s
 per 96-wide rebuild (mean 10.3 s anchor; 14.5 s mean recorded for U7 K=96, total 184 CPU-s for dev30). The comparison
@@ -165,12 +198,11 @@ is therefore at much less than matched cost, so no LNS budget re-balancing is ne
 
 ## Limits, negative results and what can be concluded
 
-- The gain is conditional on non-exact allocation: 8/37 anchor and 7/37 U7 dev30 programs, 1/24 practice pilot
-  anchors-plus-U7 (0135). On exact DAGs nothing changes. dev30 is exposed data, so this is diagnostic; confirmation on fresh IDs is
+- The gain is conditional on non-exact allocation: 8/37 anchor and 7/37 U7 dev30 programs, 1 of 24 practice U7 programs (0135) and 2 of 15 screened practice anchors (stress 0002/0003). On exact DAGs nothing changes. dev30 is exposed data, so this is diagnostic; confirmation on fresh IDs is
   C's/the coordinator's decision. LNS interaction is untested (C owns it); savings measured here are pre-LNS lengths.
-- The winning order was always the first deterministic variant (`list-pos`); DFS and restarts were never needed on the
-  other 14 DAGs of the 15 non-exact fixtures and dev30 programs that fit. They only matter on the one counterexample, where they did not help. The extra machinery is cheap but
-  currently unevidenced.
+- On the 37 DAGs that fit, the first deterministic order tried (`list-pos`, early stop) fit every time, so DFS and
+  randomised restarts are untested contributions; the one DAG where they were needed they did not help. The extra
+  machinery is cheap but currently unevidenced.
 - A cond96 retry can still win on arithmetic (0968, +2): "new allocator then cond96 if non-exact" is the right
   composition and is a no-op unless the new allocator misses.
 - Not concluded: whether any order fits the counterexample; whether the scheduler matters for K=192+ (not tested);

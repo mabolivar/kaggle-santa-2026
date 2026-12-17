@@ -80,7 +80,7 @@ class Scheduling(unittest.TestCase):
 
     def test_never_longer_than_squeeze_and_identical_when_exact(self):
         rng = random.Random(7)
-        n_exact = n_fit_better = 0
+        n_exact = n_fit_better = n_fallback = 0
         for trial in range(120):
             vals = [1, 2, 3]
             defs = {}
@@ -113,7 +113,11 @@ class Scheduling(unittest.TestCase):
                 elif info["new_exact"]:
                     self.assertEqual(len(b), len(nd))
                     n_fit_better += 1
+                else:
+                    n_fallback += 1
         self.assertGreater(n_exact, 20)
+        self.assertGreater(n_fit_better, 0, "the pressure-order path was never exercised")
+        self.assertGreater(n_fallback, 0, "the fallback path was never exercised")
 
     def fan_dag(self, m):
         """m chain values each consumed twice (a forward and a reverse reducer chain): about m live at once."""
