@@ -294,3 +294,160 @@ from 6d5e305 and the depth-two inverse union from 034fde3), as 4 parallel parts 
 Per puzzle, L is higher in the fixed run on 518 puzzles and lower on none, so the pre-fix bound was not
 inflated by the cache bug on these queries; the increase comes from the faster depth-two search (more helper
 levels excluded in the same 5 s). **32,073 supersedes 31,555** as the certified bound.
+
+## Milestone 8 — target-first Pulse and ESP switches (2026-12-17)
+
+Brief: [2026-12-16-2315-feat-target-first-pulse-plan.md](2026-12-16-2315-feat-target-first-pulse-plan.md).
+Code: `src/santa/target_pulse.py` and `tests/test_target_pulse.py` (50f2447), plus bench arms in
+`scripts/bench_pulse.py` (50f2447, ab23027). The constructor starts from the targets with no v18 trace; v18 is
+used only as the comparison row. Every length below is from a program replayed by `check_program`.
+
+### Part A — exact reverse demand search, tiny reference (implemented, tested)
+
+`exact_search(starts, goals, limit, cap, ...)` runs iterative deepening over reverse demand sets D, with
+D' = (D − {v}) ∪ ({a, b} − S) at cost 1 per arc. It uses the mandatory bound |D| ≤ remaining writes. Each switch
+is a separate argument, and every arm returns a physical witness that is replayed. Check:
+`python3 tests/test_target_pulse.py -v` covers 8 arms × the 5,430 cases (starts of size 1–2 from 1..10,
+1–3 targets, limit 10). **Every arm matches the independent BFS length on all 5,430 cases.** The test also
+checks the regressions: start 4 with targets {12,16} at limit 16 takes 2 writes with any last demand; start 2
+with {1,4} takes 2 writes, so prefix labels are not unioned. F2 ({2,3} → {10,12}, limit 60) takes 3 writes.
+
+| arm (each adds one switch to the row named) | expansions | vs its control |
+|---|---:|---|
+| backward (plain reverse DFS, exact failure memo) | 72,099 | — |
+| ordered (demands ordered by size, generator ranked) | 64,479 | −10.6% vs backward |
+| join2 (exact forward prefix: U2 with j − \|D\| helpers, positive joins) | 52,055 | −19.3% vs ordered |
+| join2_bound (+ certified misses: budget-indexed U2 exclusions) | 17,540 | **−66.3% vs join2** |
+| elementary (+ reject a repeated full D on the active path) | 17,540 | 0 cuts, ±0 |
+| no_memo (join2_bound, failure memo off) | 24,737 | control for rollback |
+| rollback (no_memo + D0 ⊆ D2 detour skip) | 24,235 | −2.0% vs no_memo |
+| rollback_memo_clean (rollback, memo only for clean subtrees) | 22,765 | +29.8% vs join2_bound |
+
+These counts are expansions, not time. Preprocessing is the U2 calls inside the join, which are counted. The
+budget-indexed bound is the only ESP mechanism with a large effect. Elementarity never fires: under iterative
+deepening with |D| ≤ left and the exact failure memo, a repeated full demand set on the active path does not
+occur in this suite. Rollback is a small gain with matched (disabled) failure memory. It conflicts with failure
+caching because its cuts depend on the path, so only clean subtrees can be cached, and the net effect is worse
+than memo without rollback.
+
+### Part B — standalone constructor on real puzzles (implemented, screened)
+
+At real scale exhaustive reverse enumeration is impossible (subtraction admits almost the whole value range).
+`tf_construct` therefore uses a fixed, restricted generator: the `bd_mitm._reduce` family v = u·q, u + r,
+u·q + r, u·(q+1) − s, plus direct pool joins, top K = 3 per demand. Demands are scored by
+φ(x) = max(0, bits(x) − θ). The completion routine is `bd_mitm.complete`, the same one the bd_* controls use. The
+remaining-cost estimate h(D) = Σφ / rate is calibrated per puzzle inside the 2 s budget, so preprocessing is
+charged. The arms share the generator and completion and differ only in search control:
+
+- `greedy`: repeated rollouts.
+- `beam`: anytime, width doubles per pass.
+- `dfs`: Pulse DFS, prunes g + h ≥ U.
+- `queue2` / `queue4`: Pulse with pause after 2 or 4 levels, frontier heap, early completion rollouts.
+- `promise`: queue ordered by g + h, then estimate.
+
+All are heuristic constructors; none claims a bound.
+
+**Screen V1 (protocol):** dev30, 37 IDs, **1 worker**, seed 1, 2 s soft wall. Run 20261217T052112-8c530fdb6a,
+sha ab23027:
+`PYTHONPATH=src python3 scripts/bench_pulse.py --set subsets/dev30.csv --arms baseline bd_search bd_beam_bits tf_greedy tf_beam tf_dfs tf_queue2 tf_queue4 tf_promise --seconds 2 --workers 1 --seed 1`
+
+| arm | valid | raw sum | W/T/L vs bd_search | W/T/L vs bd_beam_bits | W/T/L vs tf_greedy | CPU s | peak MB | wins over v18 |
+|---|---|---:|---|---|---|---:|---:|---:|
+| v18 (comparison only) | 37/37 | 5,957 | | | | | | |
+| bd_search (control) | 37/37 | 7,739 | — | 0/18/19 | 17/4/16 | 24 | 64 | 0 |
+| bd_beam_bits (control) | 37/37 | 7,484 | 19/18/0 | — | 27/3/7 | 40 | 168 | 0 |
+| tf_greedy | 37/37 | 7,817 | 16/4/17 | 7/3/27 | — | 74 | 63 | 0 |
+| **tf_beam** | 37/37 | **7,497** | **29/3/5** | 17/5/15 | 34/2/1 | 74 | 70 | 0 |
+| tf_dfs (Pulse DFS) | 37/37 | 7,978 | 6/3/28 | 1/3/33 | 2/3/32 | 72 | 67 | 0 |
+| tf_queue2 (pause 2) | 37/37 | 7,751 | 16/3/18 | 5/2/30 | 19/3/15 | 66 | 86 | 0 |
+| tf_queue4 (pause 4) | 37/37 | 7,750 | 15/5/17 | 5/4/28 | 19/4/14 | 68 | 112 | 0 |
+| tf_promise (best promise) | 37/37 | 7,751 | 16/4/17 | 6/3/28 | 23/4/10 | 65 | 73 | 0 |
+
+The same screen on 4 workers (20261217T042653-db99ea73ab, sha 79a9782) gave the same sums within ±7. That run
+also had these arms:
+
+| arm | result |
+|---|---|
+| `tf_queue2_noearly` (early completion off) | 2 puzzles without any program, raw 7,410 on the other 35 |
+| `tf_queue2_t12` / `_t12_join` | 8,010 / 8,028, 1 error each on scored_0446 |
+
+Early completion is therefore required for the paused queue. No constructor arm beats v18 on any dev30 puzzle;
+across all arms only one puzzle has a constructor equal to v18.
+
+**Exact forward prefix join and bridges** (20261217T043029-c67bdc2fcd, 2 workers, 2 s):
+
+| arm | raw sum | W/T/L vs tf_beam_t8 | join hit rate |
+|---|---:|---|---|
+| tf_beam (θ = 4) | 7,505 | 21/5/11 | — |
+| tf_beam_t8 (θ = 8, no join) | 7,612 | — | — |
+| + join2 (U2 prefix, ≤ 2 helpers, 0.05 s) | 7,612 | 9/24/4 | 97% |
+| + join4 (bridge allowance 4) | 7,623 | 15/16/6 | 99% |
+
+The exact join closes almost every residual it is offered. It gives no net length gain over the existing
+`complete`, and it costs wall time (max 2.7–2.8 s against 2.2 s).
+
+**Confirmation:**
+
+| run | tf_beam | bd_beam_bits | bd_search | tf_queue2 | tf_beam W/T/L vs bd_beam_bits | vs bd_search |
+|---|---:|---:|---:|---:|---|---|
+| dev30 seed 2 (544d2e2b67) | 7,497 | 7,484 | 7,739 | 7,751 | 17/5/15 | 29/3/5 |
+| dev30 seed 3 (6e8097337e) | 7,501 | 7,484 | 7,739 | 7,753 | 17/5/15 | 29/3/5 |
+| dev80 seed 1 (909eaf2bbd), v18 15,018 | **18,885** | 18,955 | 19,458 | 19,533 | 48/10/27 | 71/3/11 |
+| dev30 10 s, 2 workers (38e8a11b21) | **7,335** | 7,484 | 7,739 | 7,684 | 29/2/6 | 34/1/2 |
+
+The 10 s row is not compute-matched: bd_beam_bits has no time knob and stops after about 1 s per puzzle
+(CPU 40 s against 368 s for tf_beam). The seed variance is small; the controls are deterministic.
+
+### Part C — identical LNS after each constructor (score test)
+
+The arms `tf_beam_lns` and `bd_beam_bits_lns` run a 2 s constructor stage, then `value_lns.improve` for 10 s
+with the same seed. The control is v18 → `lns` for 12 s, the same total wall time. The constructor+LNS arms
+are flagged `overrun` because the 2 s build is counted on top of the 10 s budget. The runs on 50f2447 executed
+the `_then_lns` code that is committed unchanged in ab23027. "Wins" are puzzles where the raw LNS output is
+shorter than v18. The weighted saving uses the subset weights. "Portfolio" takes the per-puzzle minimum of v18
+and the arms listed.
+
+| subset, seed (run ids) | v18 + LNS 12 s | bd_beam_bits + LNS | tf_beam + LNS | portfolio v18 + LNS ∪ tf | ∪ bd | ∪ both |
+|---|---|---|---|---|---|---|
+| dev30 s1 (bfec3f568d, 9612f7a65b) | 5 wins, −6, w 152 | 3 wins, −19, w 694 | 3 wins, −21, w 701 | 5,930, w 853 | 5,932, w 846 | 5,922, w 1,181 |
+| dev30 s2 (4a0f5c3ce2, dc857a5520) | 5 wins, −9, w 284 | 2 wins, −9, w 273 | 3 wins, −24, w 819 | 5,924, w 1,103 | 5,939, w 558 | 5,923, w 1,110 |
+| dev80 s1 (dce1666757, fbd6f60896) | 9 wins, −13, w 146 | 5 wins, −14, w 190 | 5 wins, −28, w 404 | 14,978, w 531 | 14,992, w 325 | 14,972, w 632 |
+
+Per-puzzle wins of tf_beam + LNS over v18:
+
+| run | wins |
+|---|---|
+| dev30 s1 | scored_0136 142→123, scored_0174 151→150, scored_0930 80→79 |
+| dev30 s2 | scored_0136 142→122, scored_0174 151→148, scored_0618 110→109 |
+| dev80 s1 | scored_0136 142→129, scored_0772 128→119, scored_0295 132→129, scored_0125 114→112, scored_0216 159→158 |
+
+The v18 + LNS wins are all −1 to −4 and fall on different puzzles. On raw length the fresh constructions plus
+LNS are far worse than v18 + LNS: tf_beam_lns is 16,891 on dev80 against 15,005. They beat v18 on only 5–9% of
+puzzles. Paired tf_beam_lns vs bd_beam_bits_lns is 32/8/45 on dev80 and 11/8/18 on dev30 s2, but tf_beam_lns
+has the larger wins over v18 in all three runs. The weighted estimates overlap across runs (scored_0136 is in
+both subsets) and come from one 12 s budget per puzzle. They are screen numbers, not a projected leaderboard
+score.
+
+### Keep / defer per switch
+
+| switch | status | decision | reason, revisit condition |
+|---|---|---|---|
+| target-first beam constructor (`tf_beam`) | implemented, tested, screened | **keep** (score, as a diversity seed for LNS) | Beats bd_search in every run. Against bd_beam_bits at 2 s: dev30 sum +13 (paired 17/5/15), dev80 sum −70 (48/10/27). Gives the largest LNS wins over v18 in all 3 runs. |
+| Pulse DFS (`tf_dfs`) | implemented, screened | defer | Worst arm (1/3/33 vs bd_beam_bits). Likely cause (not profiled): h is inadmissible and weak, so the first deep dives use most of the budget. Revisit with an admissible bound strong enough to prune. |
+| pause 2 / pause 4 queue | implemented, screened | defer | ≈ tied with greedy, far behind beam. Requires early completion. Revisit if the estimate improves. |
+| best-promise order | implemented, screened | defer | Same as the queue (7,751). |
+| early completions | implemented, screened | keep inside queue arms | Without them 2/37 puzzles have no program. |
+| exact forward prefix join (U2) | implemented, tested, screened | defer for score; keep in the exact search | Tiny suite −19% expansions; real puzzles 97% hits but no length gain over `complete`. |
+| certified misses (budget-indexed U2 bounds) | implemented, tested | **keep** | −66% expansions in the exact search; sound by construction (U2 exclusions). |
+| bridges, U2 with r − \|M\| helpers | implemented (join4), screened | defer | No gain over join2. |
+| live opposite labels (two-frontier) | not implemented | defer | The static exact prefix already closes 97–99% of residuals. A live frontier can only reach the remaining 1–3%. Revisit once there is a reverse generator whose residuals `complete` handles badly. |
+| elementarity | implemented, tested | defer (harmless) | 0 cuts under iterative deepening with memo. |
+| rollback | implemented, tested | defer | −2% with memo off; +30% vs memo on (path-dependent cuts block caching). |
+| subset dominance (D1 ⊆ D2) | not tested | open | Not run in this round. |
+
+**Conclusion.** Exact target-first Pulse is correct on the tiny reference, and its useful pruning is the
+budget-indexed bound. As a real-scale constructor, the Pulse-style search controls (DFS, pauses, best promise)
+lose to a plain anytime beam over the same generator. No constructor alone comes near v18: +25–26% instructions
+at 2 s. The one repeatable score signal is diversity. A fresh target-first construction followed by the same LNS
+finds large wins (up to −19) on puzzles where v18 + LNS finds none. It does so in 3 of 3 runs, so a portfolio
+min(v18 + LNS, tf_beam + LNS) is the candidate to scale.
