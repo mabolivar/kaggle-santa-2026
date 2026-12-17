@@ -54,3 +54,13 @@ R-wave status: R6 phase 1 is done. R1–R5 pilots are running. Results will be p
 | `pilot3/d3-labels` | `d659b6f` | 1 of 59 labels reverses under R8; defer |
 | `pilot3/g2-generators` | `f6cefe6` | A fails the gate, S is longer; defer |
 | `pilot3/integration` | merges of the three above | `docs/plans/pilot3_consolidated-report.md` |
+
+## Wave 4
+
+| Branch | Final head | Result |
+|---|---|---|
+| `wave4/integration` (contract) | `4f43fca` | shared contract v1, frozen manifest a15d13346d09a76e, banked c14 wins |
+| `wave4/teacher` | `60161d8` | exact teacher audited; 4 window corrections at J's coordinates, 0 in own scan; redesign |
+| `wave4/joint` | `6fa2828` | joint repair −7 of 4,271 train writes; repeat ceiling 0; redesign or stop |
+| `wave4/learning` | `5b8c167` | join fixed; fixtures saturated; practice S/D/R gated, unrun (coverage) |
+| `wave4/integration` | merges of the three above | `docs/plans/wave4_consolidated-report.md` |
