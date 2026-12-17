@@ -277,3 +277,20 @@ every win is attributed to an LNS stage. Pulse stages: 0 verified savings in bot
    repair of v18; keep Pulse as the certificate and correctness tool for the windows LNS touches.
 3. The cheap U4 joint-helper screen in Milestone 4, and forward vs backward joins/bridges on the
    unresolved larger DAG cones, with total CPU and per-ID wins reported.
+
+## Milestone 7 — certification rerun with the fixed code (2026-12-17)
+
+Rerun of `scripts/pulse_prove.py --seconds 5` on all 1000 puzzles at head a5e1fb7 (query-bound failure cache
+from 6d5e305 and the depth-two inverse union from 034fde3), as 4 parallel parts of 250 puzzles.
+
+| quantity | pre-fix run (f52c154) | fixed code (a5e1fb7) |
+|---|---:|---:|
+| certified lower bound, sum of L | 31,555 | **32,073** |
+| mandatory target count | 26,898 | 26,898 |
+| incumbent v18 (sum of U) | 152,146 | 152,146 |
+| proved optimal | 16 | 16 |
+| improved | 0 | 0 |
+
+Per puzzle, L is higher in the fixed run on 518 puzzles and lower on none, so the pre-fix bound was not
+inflated by the cache bug on these queries; the increase comes from the faster depth-two search (more helper
+levels excluded in the same 5 s). **32,073 supersedes 31,555** as the certified bound.
