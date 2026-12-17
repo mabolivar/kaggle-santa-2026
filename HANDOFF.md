@@ -45,6 +45,15 @@ python scripts/merge_min.py /tmp/check.csv submissions/v18.csv            # re-v
 - Policies are pluggable in `src/santa/policies.py` (`POLICIES` dict).
 - LNS stops on wall-clock time: don't run more workers than free cores.
 
+## 3a. Next version on hold: v19 candidate (not submitted)
+
+`artifacts/v19_candidate.csv.xz` = per-puzzle min of v18 and the verified dev80 programs from the split_beam
+portfolio (+30 s LNS) and from split_beam `ctg="h"` (+30 s LNS): **151,994** (−152 vs v18, 16 puzzles changed,
+every program verified). Kept on hold by decision of 2026-12-17: no full runs for the portfolio or `ctg="h"`.
+dev80 estimates of what full runs would add: portfolio −0.49% (≈ −0.7k), `ctg="h"` −0.52% (≈ −0.75k); see
+`report/dev_subset.md` and `report/oracle_fixes.md`. The `ctg="h"` option is in `src/santa/split_beam.py`
+(off by default).
+
 ## 3b. Evaluation set (main)
 
 **dev80** (`subsets/dev80.csv`, 85 stratified puzzles with weights) is the main evaluation set for new
