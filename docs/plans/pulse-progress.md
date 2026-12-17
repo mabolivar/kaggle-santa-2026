@@ -222,7 +222,7 @@ full rerun would raise sum L further (not run, to save shared CPU).
 | bench: replay vs search success | per-stage in/out length, CPU and swallowed errors (`status = stage_error`); dag_hybrid keeps both stages | 6d5e305 |
 | bench: matched-compute gate | each job in its own killable process with a parent watchdog; timeout keeps the incumbent; per-job peak RSS; screens labelled soft wall-time | 6d5e305 |
 | depth-two inverse union (experiment) | adopted after benchmarking real cases: 62 k=2 cases, 0 disagreements; windows 5.91 vs 2.10 decisions/CPU-s; DAG 9 vs 2 of 14 completed in 10 s; same peak memory (61 MB) | 034fde3 |
-| U4 stopping argument | reasoning corrected (Milestone 4); U4 deferred on cost, not refuted | this commit |
+| U4 stopping argument | reasoning corrected (Milestone 4); U4 deferred on cost, not refuted | 516e286 |
 
 Clean dev30 rerun with the fixed driver and oracle (run 20261217T034833-8c530fdb6a, sha 034fde3,
 2 s soft wall budget, watchdog 13 s, seed 1, 1 worker):
