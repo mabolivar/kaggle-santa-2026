@@ -1,0 +1,348 @@
+{
+ "manifest": "5748e84942a8603d",
+ "puzzles": 24,
+ "states": 96,
+ "cpu": {
+  "replay": 267.0,
+  "teacher": 15.1,
+  "verify": 35.6,
+  "forks": 66.1,
+  "total": 383.8
+ },
+ "states_with_triples": 95,
+ "states_lt2_partners": 1,
+ "first_list_singleton": 1,
+ "distinct_hist": {
+  "1": 90,
+  "2": 5,
+  "0": 1
+ },
+ "distinct_total": 100,
+ "u7_equivalent": {
+  "True": 95,
+  "False": 0,
+  "None": 1
+ },
+ "not_optimal_triples": 0,
+ "u7_action_is_anchor": 93,
+ "fork_missing": 0,
+ "fork_invalid": 0,
+ "local": {
+  "u7": {
+   "states": 95,
+   "changes_u7_action": 0,
+   "changes_u7_partners": 0,
+   "sum_local_savings": 16
+  },
+  "random": {
+   "states": 95,
+   "changes_u7_action": 2,
+   "changes_u7_partners": 77,
+   "sum_local_savings": 6
+  },
+  "pairaff": {
+   "states": 95,
+   "changes_u7_action": 1,
+   "changes_u7_partners": 23,
+   "sum_local_savings": 47
+  },
+  "pairaff_i": {
+   "states": 95,
+   "changes_u7_action": 1,
+   "changes_u7_partners": 6,
+   "sum_local_savings": 21
+  },
+  "teacher": {
+   "states": 95,
+   "changes_u7_action": 1,
+   "changes_u7_partners": 23,
+   "sum_local_savings": 47
+  }
+ },
+ "pin_minus_free_pos": 16,
+ "pin_minus_free_triples": 766,
+ "vs_u7": {
+  "pairaff": {
+   "states_covered": 95,
+   "states_missing": 0,
+   "states_action_changed": 1,
+   "puzzles": 24,
+   "puzzles_action_changed": 1,
+   "W": 0,
+   "T": 23,
+   "L": 1,
+   "phys_saving_total": -4,
+   "virt_saving_total": -4,
+   "alloc_overhead_delta": 0,
+   "largest_win": [
+    "practice_0188",
+    0
+   ],
+   "largest_loss": [
+    "practice_0094",
+    -4
+   ],
+   "saving_drop_largest_win": -4,
+   "boot95": [
+    -12,
+    0
+   ],
+   "per_puzzle": {
+    "practice_0188": 0,
+    "practice_0052": 0,
+    "practice_0038": 0,
+    "practice_0046": 0,
+    "practice_0058": 0,
+    "practice_0135": 0,
+    "practice_0023": 0,
+    "practice_0127": 0,
+    "practice_0075": 0,
+    "practice_0012": 0,
+    "practice_0060": 0,
+    "practice_0028": 0,
+    "practice_0180": 0,
+    "practice_0048": 0,
+    "practice_0007": 0,
+    "practice_0094": -4,
+    "practice_0155": 0,
+    "practice_0059": 0,
+    "practice_0120": 0,
+    "practice_0111": 0,
+    "practice_0143": 0,
+    "practice_0158": 0,
+    "practice_0091": 0,
+    "practice_0106": 0
+   }
+  },
+  "random": {
+   "states_covered": 95,
+   "states_missing": 0,
+   "states_action_changed": 2,
+   "puzzles": 24,
+   "puzzles_action_changed": 2,
+   "W": 0,
+   "T": 23,
+   "L": 1,
+   "phys_saving_total": -4,
+   "virt_saving_total": -4,
+   "alloc_overhead_delta": 0,
+   "largest_win": [
+    "practice_0188",
+    0
+   ],
+   "largest_loss": [
+    "practice_0094",
+    -4
+   ],
+   "saving_drop_largest_win": -4,
+   "boot95": [
+    -12,
+    0
+   ],
+   "per_puzzle": {
+    "practice_0188": 0,
+    "practice_0052": 0,
+    "practice_0038": 0,
+    "practice_0046": 0,
+    "practice_0058": 0,
+    "practice_0135": 0,
+    "practice_0023": 0,
+    "practice_0127": 0,
+    "practice_0075": 0,
+    "practice_0012": 0,
+    "practice_0060": 0,
+    "practice_0028": 0,
+    "practice_0180": 0,
+    "practice_0048": 0,
+    "practice_0007": 0,
+    "practice_0094": -4,
+    "practice_0155": 0,
+    "practice_0059": 0,
+    "practice_0120": 0,
+    "practice_0111": 0,
+    "practice_0143": 0,
+    "practice_0158": 0,
+    "practice_0091": 0,
+    "practice_0106": 0
+   }
+  },
+  "teacher": {
+   "states_covered": 95,
+   "states_missing": 0,
+   "states_action_changed": 1,
+   "puzzles": 24,
+   "puzzles_action_changed": 1,
+   "W": 0,
+   "T": 23,
+   "L": 1,
+   "phys_saving_total": -4,
+   "virt_saving_total": -4,
+   "alloc_overhead_delta": 0,
+   "largest_win": [
+    "practice_0188",
+    0
+   ],
+   "largest_loss": [
+    "practice_0094",
+    -4
+   ],
+   "saving_drop_largest_win": -4,
+   "boot95": [
+    -12,
+    0
+   ],
+   "per_puzzle": {
+    "practice_0188": 0,
+    "practice_0052": 0,
+    "practice_0038": 0,
+    "practice_0046": 0,
+    "practice_0058": 0,
+    "practice_0135": 0,
+    "practice_0023": 0,
+    "practice_0127": 0,
+    "practice_0075": 0,
+    "practice_0012": 0,
+    "practice_0060": 0,
+    "practice_0028": 0,
+    "practice_0180": 0,
+    "practice_0048": 0,
+    "practice_0007": 0,
+    "practice_0094": -4,
+    "practice_0155": 0,
+    "practice_0059": 0,
+    "practice_0120": 0,
+    "practice_0111": 0,
+    "practice_0143": 0,
+    "practice_0158": 0,
+    "practice_0091": 0,
+    "practice_0106": 0
+   }
+  },
+  "pairaff_i": {
+   "states_covered": 95,
+   "states_missing": 0,
+   "states_action_changed": 1,
+   "puzzles": 24,
+   "puzzles_action_changed": 1,
+   "W": 0,
+   "T": 23,
+   "L": 1,
+   "phys_saving_total": -4,
+   "virt_saving_total": -4,
+   "alloc_overhead_delta": 0,
+   "largest_win": [
+    "practice_0188",
+    0
+   ],
+   "largest_loss": [
+    "practice_0094",
+    -4
+   ],
+   "saving_drop_largest_win": -4,
+   "boot95": [
+    -12,
+    0
+   ],
+   "per_puzzle": {
+    "practice_0188": 0,
+    "practice_0052": 0,
+    "practice_0038": 0,
+    "practice_0046": 0,
+    "practice_0058": 0,
+    "practice_0135": 0,
+    "practice_0023": 0,
+    "practice_0127": 0,
+    "practice_0075": 0,
+    "practice_0012": 0,
+    "practice_0060": 0,
+    "practice_0028": 0,
+    "practice_0180": 0,
+    "practice_0048": 0,
+    "practice_0007": 0,
+    "practice_0094": -4,
+    "practice_0155": 0,
+    "practice_0059": 0,
+    "practice_0120": 0,
+    "practice_0111": 0,
+    "practice_0143": 0,
+    "practice_0158": 0,
+    "practice_0091": 0,
+    "practice_0106": 0
+   }
+  },
+  "hindsight": {
+   "states_covered": 95,
+   "states_missing": 0,
+   "states_action_changed": 1,
+   "puzzles": 24,
+   "puzzles_action_changed": 1,
+   "W": 1,
+   "T": 23,
+   "L": 0,
+   "phys_saving_total": 2,
+   "virt_saving_total": 2,
+   "alloc_overhead_delta": 0,
+   "largest_win": [
+    "practice_0007",
+    2
+   ],
+   "largest_loss": [
+    "practice_0188",
+    0
+   ],
+   "saving_drop_largest_win": 0,
+   "boot95": [
+    0,
+    6
+   ],
+   "per_puzzle": {
+    "practice_0188": 0,
+    "practice_0052": 0,
+    "practice_0038": 0,
+    "practice_0046": 0,
+    "practice_0058": 0,
+    "practice_0135": 0,
+    "practice_0023": 0,
+    "practice_0127": 0,
+    "practice_0075": 0,
+    "practice_0012": 0,
+    "practice_0060": 0,
+    "practice_0028": 0,
+    "practice_0180": 0,
+    "practice_0048": 0,
+    "practice_0007": 2,
+    "practice_0094": 0,
+    "practice_0155": 0,
+    "practice_0059": 0,
+    "practice_0120": 0,
+    "practice_0111": 0,
+    "practice_0143": 0,
+    "practice_0158": 0,
+    "practice_0091": 0,
+    "practice_0106": 0
+   }
+  }
+ },
+ "groups": {
+  "alt_triples": 681,
+  "change_action": 15,
+  "improve": 3,
+  "tie": 8,
+  "worsen": 4,
+  "unforked": 0
+ },
+ "gate": {
+  "rule": "pairaff",
+  "puzzles_action_changed": 1,
+  "puzzles_improved": 0,
+  "saving_drop_largest_win": -4,
+  "pass": false
+ },
+ "time_charge": {
+  "state_mean_s": 0.132,
+  "state_max_s": 0.498,
+  "lists_mean_s": 0.121,
+  "extrapolated_sum_s": 96.5,
+  "anchor_construct_sum_s": 239.4
+ }
+}
