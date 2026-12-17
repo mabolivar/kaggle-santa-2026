@@ -34,3 +34,13 @@ R-wave status: R6 phase 1 is done. R1–R5 pilots are running. Results will be p
 | `pilot/g-generate` | `bf71197` | arithmetic generation (#7): defer |
 | `pilot/c-pipeline` | `02cadd8` | portfolio + LNS (#8): defer U7 |
 | `pilot/integration` | merges of the four above | `docs/plans/pilot_wave-consolidated-report.md` |
+
+## pilot2 (owner next steps, issuecomment-7817801760), base `pilot/integration` @ `a80daa0`
+
+| Branch | Final head | Result |
+|---|---|---|
+| `pilot2/manifest` | `1d770db` | frozen manifest, spec copy, brief |
+| `pilot2/s-alloc2x2` | `ca4d218` | allocation 2×2: gain only from avoiding the 96 retry (2 IDs), unconfirmed; guards in `rank_schedule` |
+| `pilot2/i-incidence` | `0876386` | fresh incidence 1/40 per constructor; R8 0/40 |
+| `pilot2/d2-dagger-rep` | `28b5191` | DAgger seed 1 does not replicate |
+| `pilot2/integration` | merges of the three above | `docs/plans/pilot2_consolidated-report.md` |
