@@ -1,0 +1,16 @@
+{
+ "baseline": "v19b",
+ "baseline_total": 151941,
+ "ids": [
+  "scored_0357",
+  "scored_0447",
+  "scored_0494",
+  "scored_0751",
+  "scored_0938",
+  "scored_0968"
+ ],
+ "saving": 20,
+ "arithmetic_total_if_patched": 151921,
+ "status": "each program verified with check_program; full-portfolio replay NOT performed (not authorized); v19b remains the Wave 4 baseline; no submission",
+ "note": "retrospective best-of from stored pilot2/pilot3 LNS outputs on exposed c14 IDs; portfolio value only, not a method effect"
+}
