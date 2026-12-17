@@ -130,6 +130,35 @@ class TestCutSemantics(unittest.TestCase):
         self.assertFalse(po.private_cone_shaped(st2, frozenset({2, 3, 4, 5}), 12))
 
 
+class TestControlShapeAgainstSampler(unittest.TestCase):
+    def test_every_sampled_control_neighbourhood_is_control_shaped(self):
+        """Record the N sets pulse_dag.improve passes to try_neighbourhood; each must classify
+        as control-shaped (no false 'differs from control')."""
+        from santa import pulse_dag
+        orig = pulse_dag.try_neighbourhood
+        seen = []
+
+        def wrap(st, N, lim, *a, **k):
+            seen.append((st, frozenset(N)))
+            return orig(st, N, lim, *a, **k)
+
+        pulse_dag.try_neighbourhood = wrap
+        try:
+            rng = random.Random(11)
+            total = 0
+            for _ in range(15):
+                pz, prog = random_puzzle(rng, limit=200, n=14, starts=(1, 2, 3))
+                for cap in (4, 12):
+                    seen.clear()
+                    pulse_dag.improve(pz, prog, 0.05, seed=0, cap=cap, stats={})
+                    for st, N in seen:
+                        self.assertTrue(po.private_cone_shaped(st, N, cap), sorted(N))
+                    total += len(seen)
+            self.assertGreater(total, 50)
+        finally:
+            pulse_dag.try_neighbourhood = orig
+
+
 def random_puzzle(rng, limit=40, n=8, starts=(1, 2)):
     """Random straight-line value program; targets = 2-3 written values."""
     have = list(starts)

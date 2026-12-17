@@ -18,6 +18,9 @@ fixture v1 for the U1×U2 integration.
 ## 1. Branch, commits, reproduction
 
 - Branch `pulse/u4-overlap`, base `a55465e` (solver baseline `93a4bc5`).
+- Bench lock: the v18 screen held it for about 7 minutes. The sample positive-control screen
+  held it for about 22 minutes, over the 20-minute guideline, because the control arms overran
+  by up to 15×.
 - Commits: `5feb9d7` (module, driver and export), `311af84` (tests), and the results commit that
   adds this file (see `git log`).
 - Manifest: `/home/user/wt/manifest.json`, recorded below.
@@ -27,7 +30,7 @@ fixture v1 for the U1×U2 integration.
 - Python 3.13.18. No new dependencies.
 
 ```bash
-# tests (16; includes the brute-force reference)
+# tests (17; includes the brute-force reference and the control-sampler check)
 taskset -c 0-2 env PYTHONPATH=src python -m unittest tests/test_pulse_overlap.py
 # fixture v1 export (+ 1 s oracle status per cut in the sidecar)
 taskset -c 0-2 env PYTHONPATH=src python scripts/pulse_overlap.py export --oracle-seconds 1.0
@@ -56,7 +59,7 @@ PYTHONPATH=src python scripts/pulse_overlap.py summarize --out submissions/pulse
 | Cuts | Anchors are shared helpers (≥ 2 users) and targets that have users. Roots are 2–4 targets below the anchor, or the anchor's direct users. All groups are taken when there are ≤ 10 candidates; otherwise consecutive windows plus pairs among the first 10. |
 | Core | `{anchor} ∪ roots ∪ (desc(anchor) ∩ anc(roots))`, built both with and without the anchor. It is extended by private non-target operand cones (the control's rule), then made convex. The cap is 12 nodes, the same as the control. |
 | Obligations and pool | D is the removed targets plus removed values with an outside user. S is the starts plus the kept non-descendants of N. k = \|N\| − 1 − \|D\|. Negative k is skipped. k ≤ kmax (1 or 2) is eligible, and larger k is excluded and tracked. |
-| Validation | Every S value is re-executed from the starts by its kept definition, in source order. A definition that reads N rejects the cut. D ∩ S must be empty. The baseline plan of every goal must be self-contained from S and replay. On v18, 0 of 111,431 distinct cuts were invalid. |
+| Validation | Every S value is re-executed from the starts by its kept definition, in source order. A definition that reads N rejects the cut. D ∩ S must be empty. The baseline plan of every goal must be self-contained from S and replay. 0 invalid cuts among the 24,769 examined in the committed diagnostic. A development pass that described all 111,431 distinct v18 cuts (not committed) also found 0. |
 | Oracle | `helper_pulse.decide(Query(S, D, D, limit), k)`, the exact relaxed helper search. k ≤ 1 shares the arm's budget; k = 2 is capped at 0.5 s per decision, as in the control. |
 | Splice and verify | The witness is replayed independently. N is replaced, and the cycle check uses `closure`. Then `virtual_registers.squeeze` (with `info` to separate exact fit from Belady), then `check_program` on the whole puzzle. The cut is accepted only if the program is strictly shorter; otherwise the incumbent is kept. |
 | Order | k, then \|N\|, then values. The arm restarts after each acceptance. |
@@ -81,6 +84,15 @@ A cut is in the control's family if `DagState.neighbourhood(seeds, 12) == N` for
 of ≤ 3 nodes. The control samples 1–3 seeds. Every node that is a target, has an outside user,
 or is not an operand of N must be a seed.
 
+This rule was checked against the real sampler. Every neighbourhood that `pulse_dag.improve`
+passed to `try_neighbourhood` was recorded and classified:
+
+- **v18:** 3,020 neighbourhoods over 6 dev30 IDs (0021, 0968, 0947, 0461, 0255, 0930), 1 s
+  each, seed 0. 1 of them hit the 12-node cap.
+- **Random tiny programs:** caps 4 and 12, in a test.
+
+All were classified as control-shaped, with no false "differs".
+
 ### Files
 
 Raw rows are in `submissions/pulse_overlap/` (gitignored). Copies are in
@@ -89,10 +101,24 @@ Raw rows are in `submissions/pulse_overlap/` (gitignored). Copies are in
 | File | sha256 |
 |---|---|
 | `screen_v18.jsonl` | `d6c721611bafc96d34b86af7500a03d326772628ee8ece932c1eddb94303fed7` |
-| `screen_sample.jsonl` (2.1 MB, not committed; the committed copy `screen_sample_noprog.jsonl` drops programs) | `b289babd…` / `b6e5d82e…` |
+| `screen_sample.jsonl` (2.1 MB, not committed) | `b289babde4125ff9f42456f5201d7ebf9b8ab0bc92c62956301896b7b96b4170` |
+| `screen_sample_noprog.jsonl` (committed copy without programs) | `b6e5d82e7dbe89d5e52bcaba1abf0ec374fd5f48d5663a532d772341cadf33b5` |
 | `diag_v18.jsonl` | `3554bae3721b40cc66a35baac0dbc38f662aa8f51bffe6556321010cd41008fd` |
 | `u4_cuts_v1.jsonl` (exchange) | `5f74fa1d60484febc75dc5aeb6f4fd876b8c72b8d1f5c3ee36bef8850a05bc43` |
 | `u4_cuts_meta.jsonl` (exchange, with oracle status) | `fcc481162d087f6be549c72cc51047274dfa24db0c98f200694a396a49212bd4` |
+
+The fixture hash is deterministic. The sidecar hash is not reproducible bit for bit: its oracle
+statuses come from a 1 s wall-clock cap per cut, so a borderline k = 2 cut can flip between
+unknown and infeasible.
+
+In the timed arms' raw rows, `differs_from_control` is always 0 because those arms do not
+compute it (they flag only feasible cuts, and there were none). The diagnostic computes it for
+every examined cut.
+
+The manifest hashes in full: puzzles
+`b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428`, v18
+`9df5e8b6bf6fa03e4180f39024b7cff5b03306ffc19f8d83a31ec3324720a799`, dev30
+`9807ee7ae60c90efa8b09f7dc08a516d0cfb481dda4cc0146a3fbfd03e62a21b`.
 
 ## 3. Results
 
@@ -164,9 +190,11 @@ stage that blocks is the oracle itself. Every completed decision is a clean loca
   `squeeze` also drops the sample's dead writes and rebuilds. Only 8 of the 1,002 accepted cuts
   were outside the control's family. So this control demonstrates the pipeline, not a
   shared-boundary advantage.
-- **Control overruns.** The control's wall-clock deadline is checked only between
-  neighbourhoods, and one `squeeze` of a 2,000-instruction DAG costs seconds. That is why the
-  control arms run up to 30 s on a 2 s budget.
+- **Control overruns (measured).** The control builds `DagState.index` (`enumerate_recipes`
+  over every held value) on every restart, and nothing interrupts it. On the sample it costs
+  8.9 s (scored_0968, 1,422 values) and 17.3 s (scored_0751, 1,963 values). `squeeze` of the
+  same DAGs costs 0.01 s. That is why the control arms run up to 30 s on a 2 s budget. The
+  overlap arm does not build that index.
 
 ### Worst counterexample
 
@@ -179,7 +207,7 @@ These remain "unknown". They do not certify a miss.
 
 ## 4. Correctness validation
 
-The test file is `tests/test_pulse_overlap.py`: 16 tests, OK.
+The test file is `tests/test_pulse_overlap.py`: 17 tests, OK.
 
 - **Independent reference.** `tests/pulse_reference.relaxed_writes` does a BFS over value sets
   with independently derived arithmetic. It was compared with the repair decision (feasible
@@ -217,10 +245,12 @@ The test file is `tests/test_pulse_overlap.py`: 16 tests, OK.
    - Some k = 2 cuts are still unknown. The timed screen left 8 unknown, and the 0.5 s/200k-node
      diagnostic left 1,174. About 9,100 k = 2 cuts were not reached in the diagnostic.
 3. **Computational efficiency.** At the same CPU, overlap_k1 decides 15,884 cuts against the
-   control's 9,991 completed proofs. Batched generation with bitmask k lets the cheap k ≤ 1
-   decisions run first. On large incumbents the overlap arm respects the CPU budget (0 overruns
-   on the sample, max 2.18 s on v18), where the control overruns by up to 15×. This is a budget
-   and accounting fix, not a quality result on v18.
+   control's 9,991 completed proofs, but CPU was not equal (64.4 s against 45.7 s, because the
+   control stops early on small IDs). Per CPU-second that is about 247 decisions against about
+   219 proofs, which is comparable throughput. On large incumbents the overlap arm respects the
+   CPU budget (0 overruns on the sample, max 2.18 s on v18). The control overruns by up to 15×,
+   because its uninterruptible pool-wide recipe index takes 9–17 s per build. This is a budget
+   and accounting observation, not a quality result on v18.
 4. **Negative results and likely explanations.**
    - **v18 has no virtual slack to remove.** Needed definitions equal program length, and the
      no-op squeeze reproduces v18 exactly, so a gain must come from a cheaper derivation.
@@ -230,6 +260,9 @@ The test file is `tests/test_pulse_overlap.py`: 16 tests, OK.
    - **The useful region may be at k ≥ 3, which this unit excluded.** Of the distinct cuts,
      57,362 have 3 ≤ k ≤ 9. At k = 2 the oracle already costs 0.5 s or more per decision on a
      roughly 200-value pool.
+   - **Coverage is incomplete.** 254,292 of the 452,720 generated groups exceeded the 12-node
+     cap and were never tested. The diagnostic also left about 9,100 k = 2 cuts unexamined. The
+     claim therefore covers cuts of at most 12 nodes in the examined part of the queue.
    - **Construction already exploits shared helpers.** Milestone 4 found that the constructor
      (`split_beam` with look-ahead and LNS) already uses shared structure.
 
@@ -264,7 +297,9 @@ diagnose.
 
 **Fixture notes for consumers:**
 
-- T = D, which holds every removed original target.
+- **Deviation: T = D.** The plan says "T containing all original targets", and I read that as
+  the removed targets of the cut, which are all in D. If the coordinator wants every puzzle
+  target (minus starts) in T, it is a one-line re-export. T is used only for ranking in U1.
 - The sidecar lists `N`, `k`, `baseline_writes`, `removed_targets`, `anchor`, `roots`, `kind`,
   `with_anchor`, `differs_from_control`, `incumbent_len` and the oracle status and scope.
 - A strict improvement for a cut means a replayable union of ≤ `baseline_writes` − 1 writes from
