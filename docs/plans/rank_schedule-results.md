@@ -65,8 +65,7 @@ programs hashes, CPU, and the retry baselines. Seeds: none needed (deterministic
   selected or evaluated (the scored CSV is filtered to the dev30 IDs on load).
 - **Fixtures (training/practice, rebuilt deterministically):** practice_0135 U7 (R5's 378-instruction case),
   practice_0002 and practice_0003 anchors, and every non-exact non-anchor fork in R5 `forks.jsonl` (9, pilot) and
-  `stress/forks.jsonl` (8). 20 rebuilt, 19 unique DAGs after hashing (the 0856 anchor and U7 DAG are identical on dev30
-  too: 74 dev30 DAGs include that duplicate). Every rebuilt DAG reproduces R5's closure and physical length and
+  `stress/forks.jsonl` (8). 20 rebuilt, 19 unique DAGs after hashing (0002 d25 alt2 has the same DAG as the 0002 anchor). Every rebuilt DAG reproduces R5's closure and physical length and
   program hash (20/20).
 - Missing: R3's 7 extra non-exact forks (0058, 0060, 0135): the action hashes are not stored with a replay recipe,
   not reconstructed. Forks have no cond96 baseline (R5 did not build them); only whole-program baselines exist.
@@ -74,7 +73,7 @@ programs hashes, CPU, and the retry baselines. Seeds: none needed (deterministic
 
 ## Results: dev30 (37 puzzles, both arms; lengths are pre-LNS construction+allocation)
 
-Non-exact before: 8 anchors, 7 U7 programs (15 DAGs, 14 unique). After: **all 15 fit with zero rebuilds**
+Non-exact before: 8 anchors, 7 U7 programs (15 DAGs, 13 unique: the 0856 and 0968 anchor and U7 DAGs are identical). After: **all 15 fit with zero rebuilds**
 (`new` = closure). Zero-intervention check: identical program on every DAG that already fit.
 
 | comparison (paired by puzzle) | n | base sum | new sum | delta | W/T/L | without largest win | 95% CI of sum (puzzle bootstrap) | largest win / loss |
@@ -89,8 +88,7 @@ Non-exact before: 8 anchors, 7 U7 programs (15 DAGs, 14 unique). After: **all 15
 | (before) U7 cond96 vs anchor cond96 | 37 | 6,337 | 6,287 | -50 | 18/15/4 | -33 | [-99, -7] | 0494 -17 / 0447 +6 |
 
 The raw baseline is the existing `squeeze` on the same DAG; cond96 is "keep the shorter of the 128 allocation and the
-K=96 build" applied only after a non-exact allocation (U7 uses the 7 recorded K=96 programs; the one non-exact U7 DAG
-without a K=96 row does not exist: all 7 have one). The cond96 loss on 0968 is arithmetic: the 96-wide anchor has 181
+K=96 build" applied only after a non-exact allocation (U7 uses the 7 recorded K=96 programs, one per non-exact U7 DAG). The cond96 loss on 0968 is arithmetic: the 96-wide anchor has 181
 values against 183 on the 128 DAG, so a retry after the new allocator ("new then cond96") would still be worth 2 there;
 that combination never fires because the new allocator is always exact. Savings are not additive with LNS (not run).
 
@@ -171,11 +169,10 @@ is therefore at much less than matched cost, so no LNS budget re-balancing is ne
   anchors-plus-U7 (0135). On exact DAGs nothing changes. dev30 is exposed data, so this is diagnostic; confirmation on fresh IDs is
   C's/the coordinator's decision. LNS interaction is untested (C owns it); savings measured here are pre-LNS lengths.
 - The winning order was always the first deterministic variant (`list-pos`); DFS and restarts were never needed on the
-  14 other DAGs. They only matter on the one counterexample, where they did not help. The extra machinery is cheap but
+  other 14 DAGs of the 15 non-exact fixtures and dev30 programs that fit. They only matter on the one counterexample, where they did not help. The extra machinery is cheap but
   currently unevidenced.
 - A cond96 retry can still win on arithmetic (0968, +2): "new allocator then cond96 if non-exact" is the right
   composition and is a no-op unless the new allocator misses.
-- Rebuilds are not an allocation failure per se: mean saving per removed rebuild is 1 instruction by construction.
 - Not concluded: whether any order fits the counterexample; whether the scheduler matters for K=192+ (not tested);
   effect on the final submission score.
 
