@@ -675,6 +675,68 @@ expansions and 2.6–3.0% less total CPU including lookups. The CPU margin is sm
 cost is about 5% of total CPU, and the saving should grow with deeper budgets and larger demand sets. It is not
 a score lever: it changes no answer.
 
+## Milestone 11 — live two-frontier Pulse (2026-12-17, in progress)
+
+Spec: [m11-spec.md](m11-spec.md) (a3d487d). Engine: `src/santa/bidir_pulse.py` (d8e7c84). Three arms share one
+reverse generator, one candidate budget and one fallback:
+
+- `start`: start-pool completion only (the control);
+- `meet`: start plus direct meets, D ⊆ A for one live forward prefix A, probed on arrival from both sides;
+- `bridge`: meet plus a bounded bridge, M = D ∖ A, skipped when r < |M|, otherwise U2 from A with
+  k = r − |M|; prefixes are never combined.
+
+### 11.1 Tiny exact mode (implemented, tested)
+
+`bidir_exact` runs a layered BFS on both sides with complete recipe lists and first-found labels. Its certificate:
+with fully expanded depths F and B and closure budget e (join 2 for start, 0 for meet, bridge 2 for bridge), every
+solution of length ≤ F + B + e is found as a meet. The search stops at best ≤ F + B + e + 1, so the returned
+length is optimal. Interrupted U2 calls raise instead of counting as misses.
+
+`tests/test_bidir_pulse.py` (8 tests, about 7 s) covers:
+
+- the BFS match for all 3 arms on 5,430 cases, with every witness replayed;
+- the forward label arriving last ({2}→{8}, schedule r then f, meet recorded as `arrival=forward`);
+- the reverse label arriving last;
+- single prefix with no union ({2}→{1,4} takes 2);
+- the owner regressions;
+- bridge provenance;
+- interrupt behaviour.
+
+`PYTHONPATH=src python3 scripts/target_pulse_tiny.py --repeat 3 --arms bd_start bd_meet bd_bridge join2_bound join2_bound_dom`.
+Every answer matches BFS. CPU is the minimum of 3 passes. Each case ends in a certified optimum (a definitive
+decision).
+
+| arm | CPU s | decisions / CPU s | peak KiB | reverse expansions | forward labels | reverse labels | probes | meets (forward / reverse arrival) | U2 queries | U2 certified pair misses / CPU s |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| bd_start (start-pool U2 join, total 2) | 4.182 | 1,298 | 267.7 | 107,737 | — | 480,170 | 485,600 | 7,712 joins | 34,737 | 6,462 |
+| bd_meet (direct meets) | 0.672 | 8,080 | 101.0 | 5,732 | 100,950 | 100,959 | 21,797 | 4,548 / 882 | — | — |
+| **bd_bridge** (meets + bridge r = 2) | **0.441** | **12,325** | **27.4** | 1,766 | 14,523 | 34,925 | 163,763 | 7,590 bridge meets | 18,795 | 25,576 |
+| exact_search join2 + bound (M8 control) | 0.728 | 7,459 | 58.5 | 17,540 | — | — | — | — | — | — |
+| join2 + bound + dominance (M10) | 0.735 | 7,387 | 57.9 | 14,927 | — | — | — | — | — | — |
+
+**Reading (tiny mode).** On this suite the live forward frontier is a proof-efficiency win:
+
+- Direct meets are 6.2× faster than the start-only control built in the same layered framework. 84% of meets
+  are completed by a forward label arriving last.
+- Bridges add another 1.5×. bd_bridge decides 12,325 cases per CPU second against 7,459 for the strongest
+  earlier exact engine (iterative-deepening `exact_search` with join and bound), at half the peak memory.
+
+The tiny model favours forward enumeration: limit 10 allows at most 2^10 pools. The exact layered engine does
+not scale; the start arm at limit 256 ran out of memory in a smoke test. The real-scale question is answered
+by the heuristic large mode (section 11.2). **Proof decision:** keep `bidir_exact` with bridges as the exact
+engine's reference for tiny and small instances. Scaling it to real proof queries is open.
+
+### 11.2 Large-instance arms (pending)
+
+`bidir_construct` and the bench arms `bd2_start`, `bd2_meet` and `bd2_bridge` are being built against the spec.
+The dev30 screen protocol:
+
+- 1 worker, seed 1, 2 s soft wall per arm, plus a `tf_beam` reference;
+- raw lengths on the common valid IDs, with missing and failed rows listed separately;
+- paired W/T/L against bd2_start and tf_beam;
+- direct meets and unique bridge wins (`improved_by_*`), first-feasible time, actual CPU and peak memory;
+- portfolio savings reported separately.
+
 ## Final summary
 
 **What was implemented.**
