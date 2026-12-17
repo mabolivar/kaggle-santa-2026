@@ -1,0 +1,1242 @@
+{
+ "manifest": "w4_manifest a15d13346d09a76e",
+ "schema_hash": "8f0518ec0f7ee292",
+ "features": [
+  "op_plus",
+  "op_minus",
+  "op_times",
+  "op_div",
+  "bl_a",
+  "bl_b",
+  "bl_res",
+  "target_hit",
+  "res_divides_goal",
+  "goal_divides_res",
+  "goal_adjacent",
+  "goal_closeness",
+  "remaining_frac",
+  "free_slot_frac",
+  "step_frac",
+  "operand_share"
+ ],
+ "steps": 300,
+ "betas": [
+  0.5,
+  0.0
+ ],
+ "parents": {
+  "train_total": 43,
+  "heldout_total": 17,
+  "demo": 6,
+  "per_round": 6
+ },
+ "arms": {
+  "seed0/S": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 24,
+     "total_states": 50,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0013118117713207067,
+     "fit_cpu": 0.053,
+     "roll_in": "frozen_common"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 27,
+     "total_states": 77,
+     "mistakes": 1,
+     "fallbacks": 0,
+     "fit_loss": 0.0005942303430327316,
+     "fit_cpu": 0.054,
+     "roll_in": "frozen_common"
+    }
+   ],
+   "label_stats": {
+    "states": 77,
+    "status": {
+     "certified": 77
+    },
+    "pair_states": 46,
+    "all_tie_states": 13,
+    "all_tie_fraction": 0.22033898305084745
+   },
+   "teacher_calls": 51,
+   "teacher_cpu": 0.218,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.235294117647059,
+    "mean_excess_over_opt": 0.058823529411764705,
+    "opt_hits": 16
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      5,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      5,
+      6,
+      4
+     ]
+    }
+   ]
+  },
+  "seed0/D": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 24,
+     "total_states": 50,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0013118117713207067,
+     "fit_cpu": 0.053,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 28,
+     "total_states": 78,
+     "mistakes": 2,
+     "fallbacks": 0,
+     "fit_loss": 0.0022320437718753405,
+     "fit_cpu": 0.053,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 78,
+    "status": {
+     "certified": 78
+    },
+    "pair_states": 46,
+    "all_tie_states": 14,
+    "all_tie_fraction": 0.23333333333333334
+   },
+   "teacher_calls": 52,
+   "teacher_cpu": 0.02,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.294117647058823,
+    "mean_excess_over_opt": 0.11764705882352941,
+    "opt_hits": 15
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      5,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "lengths": [
+      5,
+      4,
+      4,
+      5,
+      6,
+      4
+     ]
+    }
+   ]
+  },
+  "seed0/R": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 24,
+     "total_states": 50,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0050341795117694235,
+     "fit_cpu": 0.088,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 28,
+     "total_states": 78,
+     "mistakes": 2,
+     "fallbacks": 0,
+     "fit_loss": 0.0019526369971794104,
+     "fit_cpu": 0.086,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 78,
+    "status": {
+     "certified": 78
+    },
+    "pair_states": 46,
+    "all_tie_states": 14,
+    "all_tie_fraction": 0.23333333333333334
+   },
+   "teacher_calls": 52,
+   "teacher_cpu": 0.01,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.235294117647059,
+    "mean_excess_over_opt": 0.058823529411764705,
+    "opt_hits": 16
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      5,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "lengths": [
+      5,
+      4,
+      4,
+      5,
+      6,
+      4
+     ]
+    }
+   ]
+  },
+  "seed1/S": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 25,
+     "total_states": 51,
+     "mistakes": 1,
+     "fallbacks": 0,
+     "fit_loss": 0.0005627118310800749,
+     "fit_cpu": 0.051,
+     "roll_in": "frozen_common"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 26,
+     "total_states": 77,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.002904180018834155,
+     "fit_cpu": 0.049,
+     "roll_in": "frozen_common"
+    }
+   ],
+   "label_stats": {
+    "states": 77,
+    "status": {
+     "certified": 77
+    },
+    "pair_states": 46,
+    "all_tie_states": 13,
+    "all_tie_fraction": 0.22033898305084745
+   },
+   "teacher_calls": 51,
+   "teacher_cpu": 0.062,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.294117647058823,
+    "mean_excess_over_opt": 0.11764705882352941,
+    "opt_hits": 15
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      6,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      5,
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  "seed1/D": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 25,
+     "total_states": 51,
+     "mistakes": 1,
+     "fallbacks": 0,
+     "fit_loss": 0.0005627118310800749,
+     "fit_cpu": 0.049,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 28,
+     "total_states": 79,
+     "mistakes": 2,
+     "fallbacks": 0,
+     "fit_loss": 0.004647911422525403,
+     "fit_cpu": 0.053,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 79,
+    "status": {
+     "certified": 79
+    },
+    "pair_states": 45,
+    "all_tie_states": 16,
+    "all_tie_fraction": 0.26229508196721313
+   },
+   "teacher_calls": 53,
+   "teacher_cpu": 0.0,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.294117647058823,
+    "mean_excess_over_opt": 0.11764705882352941,
+    "opt_hits": 15
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      6,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "lengths": [
+      5,
+      4,
+      4,
+      5,
+      6,
+      4
+     ]
+    }
+   ]
+  },
+  "seed1/R": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 25,
+     "total_states": 51,
+     "mistakes": 1,
+     "fallbacks": 0,
+     "fit_loss": 0.003921485034224565,
+     "fit_cpu": 0.087,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 28,
+     "total_states": 79,
+     "mistakes": 2,
+     "fallbacks": 0,
+     "fit_loss": 0.002261954408770243,
+     "fit_cpu": 0.088,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 79,
+    "status": {
+     "certified": 79
+    },
+    "pair_states": 45,
+    "all_tie_states": 16,
+    "all_tie_fraction": 0.26229508196721313
+   },
+   "teacher_calls": 53,
+   "teacher_cpu": 0.004,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.294117647058823,
+    "mean_excess_over_opt": 0.11764705882352941,
+    "opt_hits": 15
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      6,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "lengths": [
+      5,
+      4,
+      4,
+      5,
+      6,
+      4
+     ]
+    }
+   ]
+  },
+  "seed2/S": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 24,
+     "total_states": 50,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0015341327780300604,
+     "fit_cpu": 0.05,
+     "roll_in": "frozen_common"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 28,
+     "total_states": 78,
+     "mistakes": 2,
+     "fallbacks": 0,
+     "fit_loss": 0.005299642203167037,
+     "fit_cpu": 0.05,
+     "roll_in": "frozen_common"
+    }
+   ],
+   "label_stats": {
+    "states": 78,
+    "status": {
+     "certified": 78
+    },
+    "pair_states": 47,
+    "all_tie_states": 13,
+    "all_tie_fraction": 0.21666666666666667
+   },
+   "teacher_calls": 52,
+   "teacher_cpu": 0.014,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.176470588235294,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 17
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      5,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lengths": [
+      6,
+      4,
+      4,
+      5,
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  "seed2/D": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 24,
+     "total_states": 50,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0015341327780300604,
+     "fit_cpu": 0.05,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 28,
+     "total_states": 78,
+     "mistakes": 2,
+     "fallbacks": 0,
+     "fit_loss": 0.0026179543760526318,
+     "fit_cpu": 0.053,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 78,
+    "status": {
+     "certified": 78
+    },
+    "pair_states": 46,
+    "all_tie_states": 14,
+    "all_tie_fraction": 0.23333333333333334
+   },
+   "teacher_calls": 52,
+   "teacher_cpu": 0.0,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.235294117647059,
+    "mean_excess_over_opt": 0.058823529411764705,
+    "opt_hits": 16
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      5,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "lengths": [
+      5,
+      4,
+      4,
+      5,
+      6,
+      4
+     ]
+    }
+   ]
+  },
+  "seed2/R": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 6,
+     "new_states": 24,
+     "total_states": 50,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00487869764281666,
+     "fit_cpu": 0.088,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 6,
+     "new_states": 28,
+     "total_states": 78,
+     "mistakes": 2,
+     "fallbacks": 0,
+     "fit_loss": 0.003307178863188178,
+     "fit_cpu": 0.09,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 78,
+    "status": {
+     "certified": 78
+    },
+    "pair_states": 46,
+    "all_tie_states": 14,
+    "all_tie_fraction": 0.23333333333333334
+   },
+   "teacher_calls": 52,
+   "teacher_cpu": 0.005,
+   "heldout": {
+    "n": 17,
+    "solved": 17,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 4.294117647058823,
+    "mean_excess_over_opt": 0.11764705882352941,
+    "opt_hits": 15
+   },
+   "episodes": [
+    {
+     "round": 1,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "lengths": [
+      4,
+      4,
+      4,
+      5,
+      5,
+      2
+     ]
+    },
+    {
+     "round": 2,
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "lengths": [
+      5,
+      4,
+      4,
+      5,
+      6,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ "checkpoints": {
+  "seed0/common": "fa0702bf3c433d044a3d006d6a19676e30f017da36189cc1597d6514e9ed8915",
+  "seed0/S": "68adec4cf9a14b36a22213574f3126b5eea7aec3090c7a38b4e6a1339183e423",
+  "seed0/D": "7aff98fefc4c51be3f2e0d42dc031b9c8e4d33c96b2602b3a0d98a26d6aac42e",
+  "seed0/R": "bdc27c941d77870b48a85369368405a54fa523e1f5154486958de9b8297b5785",
+  "seed1/common": "068fb468c877c9f39bbbc0edcd99817d42bd9d34de0b961f5d3e44ea70a7b2cb",
+  "seed1/S": "6a3eee775041ad1480475d0f19294986a2a70a5c89364b4b09cac33fc6a0899a",
+  "seed1/D": "56d7f67e67e49cc2874ec36eb2a6306239d54142c24568b35e1757f401b2b2aa",
+  "seed1/R": "10a72ec129ac6566d8dda670e58cbbc1baab7ef88c8472a7cb7ce22e7e1e6949",
+  "seed2/common": "0b4dc8244b5bb53a416c7fe1dd7ad75b13dc2549d03ad84b306f9756b054643c",
+  "seed2/S": "16b5b948395f49f566a1da7a31cc4438c2c3f2e3bee7d8738ba41b186e05809b",
+  "seed2/D": "f2961e6ceeec2cb974a3508dab699ed1ef0492c98bf3885d76cdde770116d1be",
+  "seed2/R": "776036b37378498c73e4be8ec1541d7154f56a0fc864861658a4797b7f9aed45"
+ },
+ "H_heldout": {
+  "n": 17,
+  "solved": 17,
+  "step_cap_or_empty": 0,
+  "mean_len_solved": 4.176470588235294,
+  "mean_excess_over_opt": 0.0,
+  "opt_hits": 17
+ },
+ "seed0_common": {
+  "fit_loss": 0.0032586862353637266,
+  "fit_cpu": 0.054,
+  "episodes": 6,
+  "states": 26,
+  "label_stats": {
+   "states": 26,
+   "status": {
+    "certified": 26
+   },
+   "pair_states": 15,
+   "all_tie_states": 5,
+   "all_tie_fraction": 0.25
+  },
+  "heldout": {
+   "n": 17,
+   "solved": 17,
+   "step_cap_or_empty": 0,
+   "mean_len_solved": 4.411764705882353,
+   "mean_excess_over_opt": 0.23529411764705882,
+   "opt_hits": 13
+  }
+ },
+ "seed1_common": {
+  "fit_loss": 0.001925054040685376,
+  "fit_cpu": 0.052,
+  "episodes": 6,
+  "states": 26,
+  "label_stats": {
+   "states": 26,
+   "status": {
+    "certified": 26
+   },
+   "pair_states": 15,
+   "all_tie_states": 5,
+   "all_tie_fraction": 0.25
+  },
+  "heldout": {
+   "n": 17,
+   "solved": 17,
+   "step_cap_or_empty": 0,
+   "mean_len_solved": 4.411764705882353,
+   "mean_excess_over_opt": 0.23529411764705882,
+   "opt_hits": 13
+  }
+ },
+ "seed2_common": {
+  "fit_loss": 0.003897625635797225,
+  "fit_cpu": 0.05,
+  "episodes": 6,
+  "states": 26,
+  "label_stats": {
+   "states": 26,
+   "status": {
+    "certified": 26
+   },
+   "pair_states": 15,
+   "all_tie_states": 5,
+   "all_tie_fraction": 0.25
+  },
+  "heldout": {
+   "n": 17,
+   "solved": 17,
+   "step_cap_or_empty": 0,
+   "mean_len_solved": 4.176470588235294,
+   "mean_excess_over_opt": 0.0,
+   "opt_hits": 17
+  }
+ },
+ "corrected_trajectory": {
+  "seed": 1,
+  "episode_outcome": "solved",
+  "rows": [
+   {
+    "step": 0,
+    "proposed": {
+     "schema": "w4.action.v1",
+     "op": "+",
+     "inputs": [
+      "1",
+      "1"
+     ],
+     "result": "2",
+     "action_id": "5fefac2da1174cc8"
+    },
+    "executed": {
+     "schema": "w4.action.v1",
+     "op": "+",
+     "inputs": [
+      "1",
+      "1"
+     ],
+     "result": "2",
+     "action_id": "5fefac2da1174cc8"
+    },
+    "intervention": {
+     "source": "expert",
+     "expert_unavailable": false,
+     "mistake": false,
+     "label_status": "certified"
+    },
+    "state_key": "36878f5c1fe0"
+   },
+   {
+    "step": 1,
+    "proposed": {
+     "schema": "w4.action.v1",
+     "op": "+",
+     "inputs": [
+      "1",
+      "2"
+     ],
+     "result": "3",
+     "action_id": "11d1f2cfd247af52"
+    },
+    "executed": {
+     "schema": "w4.action.v1",
+     "op": "+",
+     "inputs": [
+      "1",
+      "2"
+     ],
+     "result": "3",
+     "action_id": "11d1f2cfd247af52"
+    },
+    "intervention": {
+     "source": "student",
+     "expert_unavailable": false,
+     "mistake": true,
+     "label_status": "certified",
+     "recovery_of": "54ad0985f9f3788c5c428f20d7d4d351f0d7dc25aa19875eb2392d6dc92eb8bb",
+     "recovery_successor_content_key": "2d5da392ad6e6400c7820e9a5d38c4f08b712174f99e782be3c1302c9f2b9aad"
+    },
+    "state_key": "54ad0985f9f3"
+   },
+   {
+    "step": 2,
+    "proposed": {
+     "schema": "w4.action.v1",
+     "op": "+",
+     "inputs": [
+      "3",
+      "3"
+     ],
+     "result": "6",
+     "action_id": "f96b83e5dc1008f8"
+    },
+    "executed": {
+     "schema": "w4.action.v1",
+     "op": "+",
+     "inputs": [
+      "3",
+      "3"
+     ],
+     "result": "6",
+     "action_id": "f96b83e5dc1008f8"
+    },
+    "intervention": {
+     "source": "student",
+     "expert_unavailable": false,
+     "mistake": false,
+     "label_status": "certified"
+    },
+    "state_key": "1f4ee57c612e"
+   },
+   {
+    "step": 3,
+    "proposed": {
+     "schema": "w4.action.v1",
+     "op": "*",
+     "inputs": [
+      "2",
+      "6"
+     ],
+     "result": "12",
+     "action_id": "2909c2783b4e67e4"
+    },
+    "executed": {
+     "schema": "w4.action.v1",
+     "op": "*",
+     "inputs": [
+      "2",
+      "6"
+     ],
+     "result": "12",
+     "action_id": "2909c2783b4e67e4"
+    },
+    "intervention": {
+     "source": "student",
+     "expert_unavailable": false,
+     "mistake": false,
+     "label_status": "certified"
+    },
+    "state_key": "e9935005b66d"
+   },
+   {
+    "step": 4,
+    "proposed": {
+     "schema": "w4.action.v1",
+     "op": "-",
+     "inputs": [
+      "12",
+      "2"
+     ],
+     "result": "10",
+     "action_id": "6c2984daf24a7108"
+    },
+    "executed": {
+     "schema": "w4.action.v1",
+     "op": "-",
+     "inputs": [
+      "12",
+      "2"
+     ],
+     "result": "10",
+     "action_id": "6c2984daf24a7108"
+    },
+    "intervention": {
+     "source": "student",
+     "expert_unavailable": false,
+     "mistake": false,
+     "label_status": "certified"
+    },
+    "state_key": "24c1287d11ee"
+   },
+   {
+    "step": 5,
+    "proposed": {
+     "schema": "w4.action.v1",
+     "op": "-",
+     "inputs": [
+      "12",
+      "1"
+     ],
+     "result": "11",
+     "action_id": "a9439ab9816e88d3"
+    },
+    "executed": {
+     "schema": "w4.action.v1",
+     "op": "-",
+     "inputs": [
+      "12",
+      "1"
+     ],
+     "result": "11",
+     "action_id": "a9439ab9816e88d3"
+    },
+    "intervention": {
+     "source": "expert",
+     "expert_unavailable": false,
+     "mistake": false,
+     "label_status": "certified"
+    },
+    "state_key": "766a7c15be6b"
+   }
+  ]
+ },
+ "cpu_total": 2.21
+}

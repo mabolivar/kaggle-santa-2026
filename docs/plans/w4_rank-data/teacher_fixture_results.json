@@ -1,0 +1,1387 @@
+{
+ "labels": "w4_teacher tiny v1 relaxed_full, SHA256SUMS sha 2be2b0e9...",
+ "scope": "relaxed_full",
+ "proof_status": "EXACT only",
+ "parents": {
+  "total": 84,
+  "train": 63,
+  "heldout": 21,
+  "demo": 8,
+  "per_round": 12
+ },
+ "steps": 300,
+ "arms": {
+  "seed0/common": {
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "label_stats": {
+    "states": 21,
+    "status": {
+     "certified": 21
+    },
+    "pair_states": 6,
+    "all_tie_states": 6,
+    "all_tie_fraction": 0.5
+   }
+  },
+  "seed0/S": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00025826168822586483,
+     "fit_cpu": 0.052,
+     "roll_in": "frozen_common"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00016793380843351246,
+     "fit_cpu": 0.051,
+     "roll_in": "frozen_common"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed0/D": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00025826168822586483,
+     "fit_cpu": 0.051,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00016890417866992713,
+     "fit_cpu": 0.051,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed0/R": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00025361414981566637,
+     "fit_cpu": 0.079,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0001232337248124761,
+     "fit_cpu": 0.082,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed0/Runw": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00025361414981566637,
+     "fit_cpu": 0.082,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0001232337248124761,
+     "fit_cpu": 0.082,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed1/common": {
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "label_stats": {
+    "states": 21,
+    "status": {
+     "certified": 21
+    },
+    "pair_states": 6,
+    "all_tie_states": 6,
+    "all_tie_fraction": 0.5
+   }
+  },
+  "seed1/S": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00015029727026175728,
+     "fit_cpu": 0.051,
+     "roll_in": "frozen_common"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0001086087328832811,
+     "fit_cpu": 0.051,
+     "roll_in": "frozen_common"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed1/D": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00015029727026175728,
+     "fit_cpu": 0.051,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00010862566083462096,
+     "fit_cpu": 0.051,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed1/R": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00011689330978806229,
+     "fit_cpu": 0.081,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00016088230199277803,
+     "fit_cpu": 0.079,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed1/Runw": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00011689330978806229,
+     "fit_cpu": 0.081,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00016088230199277803,
+     "fit_cpu": 0.079,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed2/common": {
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "label_stats": {
+    "states": 21,
+    "status": {
+     "certified": 21
+    },
+    "pair_states": 6,
+    "all_tie_states": 6,
+    "all_tie_fraction": 0.5
+   }
+  },
+  "seed2/S": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0002515916131018073,
+     "fit_cpu": 0.051,
+     "roll_in": "frozen_common"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 9.43368192506922e-05,
+     "fit_cpu": 0.05,
+     "roll_in": "frozen_common"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed2/D": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.0002515916131018073,
+     "fit_cpu": 0.051,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 9.150381665668129e-05,
+     "fit_cpu": 0.051,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed2/R": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00020248598816119948,
+     "fit_cpu": 0.082,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00010646310834162868,
+     "fit_cpu": 0.079,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "seed2/Runw": {
+   "log": [
+    {
+     "round": 1,
+     "beta": 0.5,
+     "parents": 12,
+     "new_states": 35,
+     "total_states": 56,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00020248598816119948,
+     "fit_cpu": 0.082,
+     "roll_in": "current"
+    },
+    {
+     "round": 2,
+     "beta": 0.0,
+     "parents": 12,
+     "new_states": 36,
+     "total_states": 92,
+     "mistakes": 0,
+     "fallbacks": 0,
+     "fit_loss": 0.00010646310834162868,
+     "fit_cpu": 0.082,
+     "roll_in": "current"
+    }
+   ],
+   "label_stats": {
+    "states": 92,
+    "status": {
+     "certified": 92
+    },
+    "pair_states": 37,
+    "all_tie_states": 22,
+    "all_tie_fraction": 0.3728813559322034
+   },
+   "heldout": {
+    "n": 21,
+    "solved": 21,
+    "step_cap_or_empty": 0,
+    "mean_len_solved": 2.8095238095238093,
+    "mean_excess_over_opt": 0.0,
+    "opt_hits": 21
+   },
+   "episodes": [
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "outcomes": [
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved",
+      "solved"
+     ],
+     "mistakes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "checkpoints": {
+  "seed0/common": "508ee41a4133d1c97f1d2f7ffe914f4a95b7f03a7bbf7a2bd8c8ce55df43955e",
+  "seed0/S": "36a3da8eb16c47326173a48a2c47db4a9a71a4a4be0acecf6d4d745556795d97",
+  "seed0/D": "5d765b79e617d020ec939ce20b8c9e22a31297b45bab82130869692d3f08a548",
+  "seed0/R": "27d5e11fcbad976036375c5bbb6af03e3f6a127676428d7940c6d468775deced",
+  "seed0/Runw": "27d5e11fcbad976036375c5bbb6af03e3f6a127676428d7940c6d468775deced",
+  "seed1/common": "0bb5ad62369d4a8da8de7c310de3ca7fc0f11ae583ead23bdc5725fe548a2439",
+  "seed1/S": "3c901009b5841aad20c3c0ed4449b0f3bd0ce9c2f0421346f44cb34dcd34dcda",
+  "seed1/D": "b39df12f50124cdaaf1a51bce8da1f7bae7478d743ab556ba67608a08c49de98",
+  "seed1/R": "b606c1c3697faac03032b958a38c5de0e660dfef67addf5d4f93d54cb5ae1fb0",
+  "seed1/Runw": "b606c1c3697faac03032b958a38c5de0e660dfef67addf5d4f93d54cb5ae1fb0",
+  "seed2/common": "ed1a17e3dc8fbeeeab1fc04153a168dda8b1f81612ed1d51a3ebbbff86df06c9",
+  "seed2/S": "c994a93913c41b64537e2816bd6a61911a6fb04c1deae7c698cff43e7e23d773",
+  "seed2/D": "e1a19fcd25a9ad94ad6398e3529d9d0514760f09e6373317cbd85e77eb1a5e4b",
+  "seed2/R": "0f851e0b12afcbe0acec6e289efb9f4f46793ec2670e3e8709ae17207b9b8224",
+  "seed2/Runw": "0f851e0b12afcbe0acec6e289efb9f4f46793ec2670e3e8709ae17207b9b8224"
+ },
+ "H_heldout": {
+  "n": 21,
+  "solved": 21,
+  "step_cap_or_empty": 0,
+  "mean_len_solved": 2.8095238095238093,
+  "mean_excess_over_opt": 0.0,
+  "opt_hits": 21
+ },
+ "join": {
+  "queries": 915,
+  "joined": 915,
+  "missed": 0
+ },
+ "cpu_total": 2.63
+}
