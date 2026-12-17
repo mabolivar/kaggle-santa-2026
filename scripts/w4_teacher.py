@@ -348,13 +348,90 @@ def cmd_audit(a):
     print(json.dumps(out, indent=1, default=str)[:3500])
 
 
+def _score(goals_rem, a):
+    return (min(abs(g - a["result"]) for g in goals_rem), a["result"], a["op"], a["inputs"])
+
+
+def cmd_episodes(a):
+    import random
+    t0 = time.process_time()
+    cache, cnt = T.TeacherCache(), T.Counters()
+    out = DATA / "episodes_tiny.jsonl"
+    open(out, "w").close()
+    stats = {}
+    n_ep = 0
+    ident_bad = 0
+    for starts, goals, L in T.tiny_parents():
+        par, split = parent_name(starts, goals, L), C.synthetic_split(starts, goals, L)
+        Vroot = T.solve_relaxed(starts, goals, L, cache=cache, counters=cnt).upper
+        for pol in ("demo", "baseline", "student_s0", "student_s1", "student_s2"):
+            seed = int(pol[-1]) if pol.startswith("student") else 0
+            rng = random.Random(int(hashlib.sha256(f"{par}|{seed}".encode()).hexdigest()[:12], 16))
+            A = frozenset(starts)
+            step, wasted, first_pos, mass, rows = 0, 0, None, 0, []
+            while not set(goals) <= A and step < Vroot + 6:
+                depth_state = relaxed_state(par, split, A, goals, L, step)
+                lab = T.label_state(A, goals, L, cache=cache, counters=cnt)
+                acts = [r for r in lab["rows"]]
+                rem = [g for g in goals if g not in A]
+                newv = [r for r in acts if not r["repeat"]]
+                if pol == "demo":
+                    prop = min((r for r in acts if r["minimiser"]), key=lambda r: _score([1], r["action"]) if False else (r["action"]["result"], r["action"]["op"], r["action"]["inputs"]))
+                else:
+                    prop = min(newv, key=lambda r: _score(rem, r["action"]))
+                ex = prop
+                if pol.startswith("student") and rng.random() < 0.3:
+                    ex = rng.choice([r for r in acts if r is not prop])
+                offered = {r["action"]["action_id"] for r in sorted(newv, key=lambda r: _score(rem, r["action"]))[:3]}
+                miss = not (offered & set(lab["minimisers"]))
+                nxt = A | {ex["action"]["result"]}
+                Vpost = T.solve_relaxed(nxt, goals, L, cache=cache, counters=cnt).upper
+                reg = ex["regret"]
+                ep = C.make_episode(parent=par, split=split, episode=n_ep, policy_version=pol, beta=0.3 if pol.startswith("student") else 0,
+                                    step=step, state_key=depth_state["state_key"], proposed_action=prop["action"],
+                                    executed_action=ex["action"], expert_queried=True,
+                                    parent_snapshot=dict(state_key=depth_state["state_key"], values=sorted(A), scope="relaxed_full"),
+                                    intervention=dict(rewind=dict(V=lab["V"].upper, Q=ex["q_upper"], regret=reg, minimisers=lab["minimisers"],
+                                                                  proposed_regret=prop["regret"], status=T.EXACT),
+                                                      recovery=dict(V_post=Vpost), generator_miss_top3=miss))
+                with open(out, "a") as fh:
+                    fh.write(C.dumps(ep) + "\n")
+                k = (pol, L)
+                d = stats.setdefault(k, dict(steps=0, strict_err=0, prop_opt=0, mass=0, miss=0, nonterm=0, episodes=0, ident_bad=0))
+                d["steps"] += 1
+                d["strict_err"] += reg > 0
+                d["prop_opt"] += prop["regret"] == 0
+                d["mass"] += reg
+                d["miss"] += miss
+                mass += reg
+                if reg > 0 and first_pos is None:
+                    first_pos = step
+                A, step = nxt, step + 1
+            d = stats.setdefault((pol, L), dict(steps=0, strict_err=0, prop_opt=0, mass=0, miss=0, episodes=0, ident_bad=0))
+            d["episodes"] += 1
+            done = set(goals) <= A
+            if done:
+                d["ident_bad"] += (mass != step - Vroot)
+            n_ep += 1
+    summ = {f"{k[0]}|L{k[1]}": v for k, v in sorted(stats.items())}
+    pols = {}
+    for (pol, L), v in stats.items():
+        q = pols.setdefault(pol, dict(steps=0, strict_err=0, prop_opt=0, mass=0, miss=0, episodes=0, ident_bad=0))
+        for kk in q:
+            q[kk] += v.get(kk, 0)
+    json.dump(dict(by_policy=pols, by_size=summ, counters=vars(cnt)), open(DATA / "episodes_tiny_summary.json", "w"), indent=1)
+    ledger("episodes_tiny", time.process_time() - t0)
+    print(json.dumps(pols, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("fixture")
     sp.add_parser("audit")
+    sp.add_parser("episodes")
     a = ap.parse_args()
-    {"fixture": cmd_fixture, "audit": cmd_audit}[a.cmd](a)
+    {"fixture": cmd_fixture, "audit": cmd_audit, "episodes": cmd_episodes}[a.cmd](a)
 
 
 if __name__ == "__main__":

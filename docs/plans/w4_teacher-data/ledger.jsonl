@@ -5,3 +5,22 @@
 {"step": "backfill_incumbent_build_practice_0188", "cpu_s": 10.0, "note": "rank_baseline.run_control anchor K=128 (sha reproduced), exploratory", "solver": "n/a"}
 {"step": "backfill_probe1_suffix_decide_practice_0188", "cpu_s": 72.0, "note": "exploratory suffix windows k=3..8 decide(); known at freeze", "solver": "n/a"}
 {"step": "backfill_pytest_5430", "cpu_s": 6.0, "note": "existing bidir suite timing", "solver": "n/a"}
+{"step": "build_practice_0038", "cpu_s": 0.078, "note": "sha_reproduced=True physical=36", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0052", "cpu_s": 10.552, "note": "sha_reproduced=True physical=192", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0012", "cpu_s": 11.707, "note": "sha_reproduced=True physical=234", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0048", "cpu_s": 3.261, "note": "sha_reproduced=True physical=117", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0091", "cpu_s": 12.5, "note": "sha_reproduced=True physical=203", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0046", "cpu_s": 24.704, "note": "sha_reproduced=True physical=254", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0106", "cpu_s": 8.479, "note": "sha_reproduced=True physical=155", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0058", "cpu_s": 11.852, "note": "sha_reproduced=True physical=247", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0135", "cpu_s": 15.83, "note": "sha_reproduced=True physical=313", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0023", "cpu_s": 7.446, "note": "sha_reproduced=True physical=174", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "build_practice_0127", "cpu_s": 7.993, "note": "sha_reproduced=True physical=181", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "windows_a", "cpu_s": 0.271, "note": "{\"solves\": 34, \"exact\": 34, \"bounded\": 0, \"infeasible_proven\": 0, \"unknown_interrupted\": 0, \"disproven_witness\": 0, \"false_certificates\": 0, \"aborted\": 0, \"cpu\": 0.24173709900000012}", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "windows_b", "cpu_s": 3.135, "note": "{\"solves\": 81, \"exact\": 81, \"bounded\": 0, \"infeasible_proven\": 0, \"unknown_interrupted\": 0, \"disproven_witness\": 0, \"false_certificates\": 0, \"aborted\": 0, \"cpu\": 3.0499997059999995}", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "windows_ext_a", "cpu_s": 30.59, "note": "{\"solves\": 7, \"exact\": 3, \"bounded\": 0, \"infeasible_proven\": 0, \"unknown_interrupted\": 4, \"disproven_witness\": 0, \"false_certificates\": 0, \"aborted\": 4, \"cpu\": 30.579327491}", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "windows_ext_b", "cpu_s": 126.84, "note": "stopped at cap", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "mistake", "cpu_s": 0.011, "note": "", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "mistake", "cpu_s": 0.031, "note": "", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "forced", "cpu_s": 60.304, "note": "episodes=992", "solver": "w4t1+bidir6549a984+helper5735325f"}
+{"step": "episodes_tiny", "cpu_s": 0.737, "note": "", "solver": "w4t1+bidir6549a984+helper5735325f"}

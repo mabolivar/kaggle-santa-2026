@@ -1,0 +1,412 @@
+{
+ "by_policy": {
+  "demo": {
+   "steps": 235,
+   "strict_err": 0,
+   "prop_opt": 235,
+   "mass": 0,
+   "miss": 0,
+   "episodes": 84,
+   "ident_bad": 0
+  },
+  "baseline": {
+   "steps": 235,
+   "strict_err": 0,
+   "prop_opt": 235,
+   "mass": 0,
+   "miss": 0,
+   "episodes": 84,
+   "ident_bad": 0
+  },
+  "student_s0": {
+   "steps": 318,
+   "strict_err": 84,
+   "prop_opt": 318,
+   "mass": 84,
+   "miss": 0,
+   "episodes": 84,
+   "ident_bad": 0
+  },
+  "student_s1": {
+   "steps": 330,
+   "strict_err": 95,
+   "prop_opt": 330,
+   "mass": 95,
+   "miss": 0,
+   "episodes": 84,
+   "ident_bad": 0
+  },
+  "student_s2": {
+   "steps": 345,
+   "strict_err": 110,
+   "prop_opt": 345,
+   "mass": 110,
+   "miss": 0,
+   "episodes": 84,
+   "ident_bad": 0
+  }
+ },
+ "by_size": {
+  "baseline|L2": {
+   "steps": 1,
+   "strict_err": 0,
+   "prop_opt": 1,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 1,
+   "ident_bad": 0
+  },
+  "baseline|L3": {
+   "steps": 5,
+   "strict_err": 0,
+   "prop_opt": 5,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 3,
+   "ident_bad": 0
+  },
+  "baseline|L4": {
+   "steps": 12,
+   "strict_err": 0,
+   "prop_opt": 12,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 6,
+   "ident_bad": 0
+  },
+  "baseline|L5": {
+   "steps": 24,
+   "strict_err": 0,
+   "prop_opt": 24,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 10,
+   "ident_bad": 0
+  },
+  "baseline|L6": {
+   "steps": 40,
+   "strict_err": 0,
+   "prop_opt": 40,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 15,
+   "ident_bad": 0
+  },
+  "baseline|L7": {
+   "steps": 64,
+   "strict_err": 0,
+   "prop_opt": 64,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 21,
+   "ident_bad": 0
+  },
+  "baseline|L8": {
+   "steps": 89,
+   "strict_err": 0,
+   "prop_opt": 89,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 28,
+   "ident_bad": 0
+  },
+  "demo|L2": {
+   "steps": 1,
+   "strict_err": 0,
+   "prop_opt": 1,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 1,
+   "ident_bad": 0
+  },
+  "demo|L3": {
+   "steps": 5,
+   "strict_err": 0,
+   "prop_opt": 5,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 3,
+   "ident_bad": 0
+  },
+  "demo|L4": {
+   "steps": 12,
+   "strict_err": 0,
+   "prop_opt": 12,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 6,
+   "ident_bad": 0
+  },
+  "demo|L5": {
+   "steps": 24,
+   "strict_err": 0,
+   "prop_opt": 24,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 10,
+   "ident_bad": 0
+  },
+  "demo|L6": {
+   "steps": 40,
+   "strict_err": 0,
+   "prop_opt": 40,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 15,
+   "ident_bad": 0
+  },
+  "demo|L7": {
+   "steps": 64,
+   "strict_err": 0,
+   "prop_opt": 64,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 21,
+   "ident_bad": 0
+  },
+  "demo|L8": {
+   "steps": 89,
+   "strict_err": 0,
+   "prop_opt": 89,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 28,
+   "ident_bad": 0
+  },
+  "student_s0|L2": {
+   "steps": 1,
+   "strict_err": 0,
+   "prop_opt": 1,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 1,
+   "ident_bad": 0
+  },
+  "student_s0|L3": {
+   "steps": 8,
+   "strict_err": 3,
+   "prop_opt": 8,
+   "mass": 3,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 3,
+   "ident_bad": 0
+  },
+  "student_s0|L4": {
+   "steps": 13,
+   "strict_err": 1,
+   "prop_opt": 13,
+   "mass": 1,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 6,
+   "ident_bad": 0
+  },
+  "student_s0|L5": {
+   "steps": 38,
+   "strict_err": 15,
+   "prop_opt": 38,
+   "mass": 15,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 10,
+   "ident_bad": 0
+  },
+  "student_s0|L6": {
+   "steps": 59,
+   "strict_err": 19,
+   "prop_opt": 59,
+   "mass": 19,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 15,
+   "ident_bad": 0
+  },
+  "student_s0|L7": {
+   "steps": 89,
+   "strict_err": 25,
+   "prop_opt": 89,
+   "mass": 25,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 21,
+   "ident_bad": 0
+  },
+  "student_s0|L8": {
+   "steps": 110,
+   "strict_err": 21,
+   "prop_opt": 110,
+   "mass": 21,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 28,
+   "ident_bad": 0
+  },
+  "student_s1|L2": {
+   "steps": 1,
+   "strict_err": 0,
+   "prop_opt": 1,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 1,
+   "ident_bad": 0
+  },
+  "student_s1|L3": {
+   "steps": 8,
+   "strict_err": 3,
+   "prop_opt": 8,
+   "mass": 3,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 3,
+   "ident_bad": 0
+  },
+  "student_s1|L4": {
+   "steps": 22,
+   "strict_err": 10,
+   "prop_opt": 22,
+   "mass": 10,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 6,
+   "ident_bad": 0
+  },
+  "student_s1|L5": {
+   "steps": 29,
+   "strict_err": 5,
+   "prop_opt": 29,
+   "mass": 5,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 10,
+   "ident_bad": 0
+  },
+  "student_s1|L6": {
+   "steps": 52,
+   "strict_err": 12,
+   "prop_opt": 52,
+   "mass": 12,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 15,
+   "ident_bad": 0
+  },
+  "student_s1|L7": {
+   "steps": 94,
+   "strict_err": 30,
+   "prop_opt": 94,
+   "mass": 30,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 21,
+   "ident_bad": 0
+  },
+  "student_s1|L8": {
+   "steps": 124,
+   "strict_err": 35,
+   "prop_opt": 124,
+   "mass": 35,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 28,
+   "ident_bad": 0
+  },
+  "student_s2|L2": {
+   "steps": 1,
+   "strict_err": 0,
+   "prop_opt": 1,
+   "mass": 0,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 1,
+   "ident_bad": 0
+  },
+  "student_s2|L3": {
+   "steps": 8,
+   "strict_err": 3,
+   "prop_opt": 8,
+   "mass": 3,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 3,
+   "ident_bad": 0
+  },
+  "student_s2|L4": {
+   "steps": 15,
+   "strict_err": 3,
+   "prop_opt": 15,
+   "mass": 3,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 6,
+   "ident_bad": 0
+  },
+  "student_s2|L5": {
+   "steps": 32,
+   "strict_err": 8,
+   "prop_opt": 32,
+   "mass": 8,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 10,
+   "ident_bad": 0
+  },
+  "student_s2|L6": {
+   "steps": 63,
+   "strict_err": 23,
+   "prop_opt": 63,
+   "mass": 23,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 15,
+   "ident_bad": 0
+  },
+  "student_s2|L7": {
+   "steps": 96,
+   "strict_err": 32,
+   "prop_opt": 96,
+   "mass": 32,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 21,
+   "ident_bad": 0
+  },
+  "student_s2|L8": {
+   "steps": 130,
+   "strict_err": 41,
+   "prop_opt": 130,
+   "mass": 41,
+   "miss": 0,
+   "nonterm": 0,
+   "episodes": 28,
+   "ident_bad": 0
+  }
+ },
+ "counters": {
+  "solves": 607,
+  "exact": 607,
+  "bounded": 0,
+  "infeasible_proven": 0,
+  "unknown_interrupted": 0,
+  "disproven_witness": 0,
+  "false_certificates": 0,
+  "aborted": 0,
+  "cpu": 0.03007226200000039
+ }
+}
