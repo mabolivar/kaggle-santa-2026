@@ -301,6 +301,25 @@ def report(args):
                       "saving_drop_largest_win": None if lw is None else tot - max(lw[1], 0),
                       "boot95": boot(list(dl.values())), "per_puzzle": dl}
     summ["vs_u7"] = comp
+    # group level: alternative triples (not U7's own) that change the committed action, and their outcome
+    g = {"alt_triples": 0, "change_action": 0, "improve": 0, "tie": 0, "worsen": 0, "unforked": 0}
+    for rec, st, res in rows:
+        if not st["triples"]:
+            continue
+        ua = st["triples"][st["choice"]["u7"]]["action"]
+        for x, t in enumerate(st["triples"]):
+            if x == st["choice"]["u7"]:
+                continue
+            g["alt_triples"] += 1
+            if t["action"] == ua:
+                continue
+            g["change_action"] += 1
+            if t["action"] not in res or ua not in res:
+                g["unforked"] += 1
+                continue
+            d = res[ua][0] - res[t["action"]][0]
+            g["improve" if d > 0 else "worsen" if d < 0 else "tie"] += 1
+    summ["groups"] = g
     pr = comp[rg.PRIMARY]
     summ["gate"] = {"rule": rg.PRIMARY, "puzzles_action_changed": pr["puzzles_action_changed"],
                     "puzzles_improved": pr["W"], "saving_drop_largest_win": pr["saving_drop_largest_win"],

@@ -323,6 +323,14 @@
    }
   }
  },
+ "groups": {
+  "alt_triples": 681,
+  "change_action": 15,
+  "improve": 3,
+  "tie": 8,
+  "worsen": 4,
+  "unforked": 0
+ },
  "gate": {
   "rule": "pairaff",
   "puzzles_action_changed": 1,

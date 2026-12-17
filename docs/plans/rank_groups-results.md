@@ -2,7 +2,13 @@
 
 Status: complete. The predeclared protocol was committed in 5d99aa0 before any continuation ran. Results follow it.
 
-**Gate (Teacher to R6): DEFER / stop this route.** The primary rule (`pairaff`) changes U7's committed action in 1 of 95 states, on 1 of 24 training puzzles, and that change loses 4 verified instructions. The gate needs at least 5 improved puzzles; we have 0. Comparison basis: the matched control is U7's own next-two-by-price group at the same state, with the identical anchor continuation.
+**Gate (Teacher to R6): DEFER / stop this route.** The primary rule (`pairaff`) changes U7's committed action in 1 of 95 states, on 1 of 24 training puzzles, and that change loses 4 verified instructions. The gate needs at least 5 improved puzzles; we have 0.
+
+The gate fails under every reading of "actionable change". The predeclared rule changes the action on 1 puzzle
+and wins on 0. Even the hindsight minimum has only 5 puzzles with any alternative action at all, wins on 1, and
+saves 0 after its largest win is dropped.
+
+Comparison basis: the matched control is U7's own next-two-by-price group at the same state, with the identical anchor continuation.
 
 ## Predeclared protocol (frozen before outcomes)
 - States: the 4 sampled anchor states of each of the 24 pilot TRAIN puzzles (manifest 5748e84942a8603d,
@@ -48,12 +54,19 @@ Scope: 24 pilot TRAIN puzzles, 96 sampled states.
 | U7's own action equal to the anchor (slot 0) | 93 / 95 |
 | **Distinct first actions per state, counted before any continuation** | 1 action: 90 states. 2 actions: 5 states. 0: 1 state. Total: 100. |
 | Puzzles with any alternative first action from any partner group | 5 (0052, 0038, 0127, 0007, 0094) |
+| **Alternative groups (all non-U7 triples) that change the committed action** | 15 of 681 |
+| Outcome of those 15 groups | improve verified length: 3 (all at 0007 @17, +2); tie: 8; worsen: 4 (all at 0094 @3, −4) |
+| Groups that improve and survive the time charge | 0. The charge fails the predeclared criterion (see Time charge). |
 
 Changing i's partners almost never changes i's committed plan. Exact local optima do move: `pairaff` changes
 the partner pair in 23 of 95 states, and summed local savings rise from 16 (U7's pairs) to 47 writes. Almost all
 of that gain is on the partners' side. It does not change what is committed now, because i's anchor plan stays
 optimal inside the better group. Only 16 of 766 triples have `pin_minus_free > 0`, i.e. pinning i to its anchor
 costs anything.
+
+Caveat on tie-breaking. The distinct-action count uses U7's own tie-breaking: the exact search starts from the
+greedy incumbent, which favours the anchor. The tie-independent figure is the pin diagnostic, 16 of 766 triples
+with `pin_minus_free > 0`. That count is what the conclusion rests on.
 
 ### Rules against U7 at the same state
 
@@ -101,15 +114,20 @@ anchor's 313.
 - Anchor-action forks reproduce the r0_states lengths in all 15 verified states (0038, 0007, 0127, 0094: 36,
   93, 181, 129). For the remaining anchor actions the r0 lengths are reused, marked `source="r0"` in rows.
 - All 6 non-anchor forks pass `squeeze` and `check_program`. Invalid: 0. Missing: 0.
-- Tests (`tests/test_rank_groups.py`, 6 tests):
+- Tests (`tests/test_rank_groups.py`, 7 tests):
   - synthetic shared vs independent families;
   - equal-cost partners, where the tie goes to price order;
   - pairwise affinity missing three-way reuse: all pair affinities are 0, the triple saves 1, `pairaff` falls
     back to U7's pair and the teacher finds it;
   - the random rule is deterministic, and fewer than 2 partners falls back to the original control;
   - the U7 equivalence on a real puzzle;
-  - the online contract: `candidates(dec)` features equal the published row features at the same state hash,
-    and argmin(base) reproduces U7's own commitment definition for definition.
+  - the online contract: `candidates(dec)` features equal the committed row features at the same state hash,
+    and argmin(base) reproduces U7's own commitment definition for definition;
+  - the whole program: forcing argmin(base) at every decision round via a `run_loop` hook rebuilds
+    `construct_alt(nalt=8, exact, window=3)` definition for definition (2 tiny puzzles and practice_0038). This
+    covers the fewer-than-2-partners fallback.
+- Join key: for all 6 non-anchor forks, the rollout `action` equals `chash(first-action defs)`, the same
+  canonical form as `rank_manifest.action_defs`.
 
 ## CPU (pilot budget 1800 s; used 383.8 s, all on bench lanes 2/3)
 | part | CPU s | kind |
@@ -142,6 +160,7 @@ Coverage is complete: every distinct action of every state was forked or verifie
   - In both, argmin(base) is the control.
 - Online: `santa.rank_groups.candidates(dec) -> (actions, phi, base)`. `actions` are forced dicts
   (`{"steps"}` for the anchor slot, else `{"defs"}`).
+- `stagea.jsonl` is committed to `docs/plans/rank_groups-data/`. Run logs are gitignored (`*.log`).
 - Local outputs (gitignored), with sha256:
   - `submissions/rank_groups/stagea.jsonl` `449099351f64c90a…`
   - `forks.jsonl` `604b99eb061044c6…`

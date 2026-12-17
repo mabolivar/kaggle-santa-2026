@@ -110,7 +110,7 @@ class OnPuzzle(unittest.TestCase):
         import json
         prac = {x.id: x for x in load_puzzles(DATA)}
         p = prac["practice_0038"]                       # pilot TRAIN puzzle, cheap
-        rows_path = Path("/home/user/wt2/exchange/rank_groups_rows_v1.jsonl")
+        rows_path = Path(__file__).resolve().parents[1] / "docs/plans/rank_groups-data/rank_groups_rows_v1.jsonl"
         rows = [json.loads(l) for l in open(rows_path)] if rows_path.exists() else []
         checked = 0
         for d in (1, 3):
@@ -138,6 +138,24 @@ class OnPuzzle(unittest.TestCase):
                 checked += 1
         if rows:
             self.assertGreater(checked, 0)
+
+    def test_argmin_base_policy_reproduces_u7_program(self):
+        """Forcing argmin(base) of candidates(dec) at EVERY decision round rebuilds construct_alt's program."""
+        from santa.pulse_sbalt import construct_alt
+        prac = load_puzzles(DATA)
+        ps = [x for x in prac if x.family == "tiny"][:2] + [x for x in prac if x.id == "practice_0038"]
+
+        def hook(dec):
+            actions, _, base = rg.candidates(dec)
+            a = actions[min(range(len(base)), key=base.__getitem__)]
+            return a                                   # None (fewer than 2 partners): U7's own window decides
+
+        for p in ps:
+            a, _, _ = rm.run_loop(p, K=128, nalt=8, mode="exact", window=3, hook=hook)
+            b = construct_alt(p, 128, nalt=8, mode="exact", window=3)
+            da = [(v, *d) for v, d in sorted(a.defs.items(), key=lambda kv: a.pos[kv[0]])]
+            db = [(v, *d) for v, d in sorted(b.defs.items(), key=lambda kv: b.pos[kv[0]])]
+            self.assertEqual(da, db, p.id)
 
 
 if __name__ == "__main__":
