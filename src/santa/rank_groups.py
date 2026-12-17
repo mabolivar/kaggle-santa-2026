@@ -156,3 +156,42 @@ def toy_pool(starts, limit, targets):
 def toy_lists(plans: dict) -> dict:
     """{goal: [[(r, op, a, b), ...], ...]} -> lists in alternatives() shape (slot 0 = anchor)."""
     return {g: [(None, [tuple(s) for s in p]) for p in ps] for g, ps in plans.items()}
+
+
+# ------------------------------------------------------------------------------ online contract (R6 reader)
+FEATURES = ("aff_ij", "aff_ik", "aff_jk", "rank_j", "rank_k", "C_i", "C_j", "C_k", "nalt_i", "n_partners")
+
+
+def triple_features(res: dict, x: int) -> list:
+    """Fixed-length pre-decision feature vector of triple x of a group_eval/evaluate_state result. Uses only the
+    live state's frozen lists and their exact union costs (online cost charged as the state's teacher CPU)."""
+    t = res["triples"][x]
+    i, (j, k) = res["order"][0], t["partners"]
+    C = {int(g): s["cost"] for g, s in res["single"].items()}
+    nalt = {int(g): n for g, n in res["nalt"].items()}
+    return [*t["aff"], *t["ranks"], C[i], C[j], C[k], nalt[i], len(res["order"]) - 1]
+
+
+def triple_base(x: int) -> int:
+    """Control score: the triples are enumerated in price-order combinations, so index 0 is U7's next-two group
+    and argmin(base) is the control. Lower wins."""
+    return x
+
+
+def forced_of(res: dict, x: int, dec_steps) -> dict:
+    t = res["triples"][x]
+    return {"steps": dec_steps} if t["first_is_anchor"] else {"defs": [tuple(s) for s in t["first"]]}
+
+
+def candidates(dec, node_cap: int = 200_000, seed: int = 0):
+    """Online candidate generator for a run_loop Decision: (actions, phi, base), one entry per partner triple.
+    With fewer than two eligible partners there are no alternative groups: returns the anchor-forced action with
+    an all-zero feature vector and base 0 (U7's own window then decides; callers should not force it)."""
+    from .rank_manifest import state_hash
+    res = evaluate_state(dec.pool, dec.puzzle, dec.t, dec.steps, dec.prices, state_hash(dec.pool, dec.rem),
+                         node_cap=node_cap, seed=seed)
+    if not res["triples"]:
+        return [None], [[0] * len(FEATURES)], [0]
+    n = len(res["triples"])
+    return ([forced_of(res, x, dec.steps) for x in range(n)], [triple_features(res, x) for x in range(n)],
+            [triple_base(x) for x in range(n)])

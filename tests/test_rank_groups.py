@@ -104,6 +104,41 @@ class OnPuzzle(unittest.TestCase):
             checked += 1
         self.assertGreater(checked, 0)
 
+    def test_candidates_contract(self):
+        """phi from candidates(dec) equals the published row features at the same state hash; argmin(base)
+        forced reproduces U7's own first commitment definition for definition."""
+        import json
+        prac = {x.id: x for x in load_puzzles(DATA)}
+        p = prac["practice_0038"]                       # pilot TRAIN puzzle, cheap
+        rows_path = Path("/home/user/wt2/exchange/rank_groups_rows_v1.jsonl")
+        rows = [json.loads(l) for l in open(rows_path)] if rows_path.exists() else []
+        checked = 0
+        for d in (1, 3):
+            snap = rm.snapshot_at(p, d)
+            dec = snap["dec"]
+            actions, phi, base = rg.candidates(dec)
+            self.assertEqual(len({len(f) for f in phi}), 1)
+            self.assertEqual(len(phi[0]), len(rg.FEATURES))
+            if actions == [None]:
+                continue
+            ctrl = min(range(len(base)), key=base.__getitem__)
+            forced = rm.continue_from(p, snap, forced=actions[ctrl], stop_at=d + 1)
+            pool = copy.deepcopy(snap["pool"])
+            base_n = len(pool.defs)
+            u7, _, _ = rm.run_loop(p, K=128, nalt=8, mode="exact", window=3, pool=pool, rem=set(snap["rem"]),
+                                   start_index=d, stop_at=d + 1)
+            n = len(rm.action_defs(snap["pool"], **({"steps": actions[ctrl]["steps"]} if "steps" in actions[ctrl]
+                                                     else {"defs": actions[ctrl]["defs"]})))
+            got = [[v, *u7.defs[v]] for v in sorted(u7.defs, key=u7.pos.get)][base_n: base_n + n]
+            want = [[v, *forced.defs[v]] for v in sorted(forced.defs, key=forced.pos.get)][base_n: base_n + n]
+            self.assertEqual(got, want)
+            mine = [r for r in rows if r["state"] == snap["state"] and r["scope"] == "fixed_lists"]
+            if mine:
+                self.assertEqual(sorted((r["base"], r["features"]) for r in mine), sorted(zip(base, phi)))
+                checked += 1
+        if rows:
+            self.assertGreater(checked, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

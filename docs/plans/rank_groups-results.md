@@ -1,6 +1,8 @@
 # R4 group teacher (rank_groups): results
 
-Status: PREDECLARATION. Committed before any continuation (fork) was run. Results are added below later.
+Status: complete. The predeclared protocol was committed in 5d99aa0 before any continuation ran. Results follow it.
+
+**Gate (Teacher to R6): DEFER / stop this route.** The primary rule (`pairaff`) changes U7's committed action in 1 of 95 states, on 1 of 24 training puzzles, and that change loses 4 verified instructions. The gate needs at least 5 improved puzzles; we have 0. Comparison basis: the matched control is U7's own next-two-by-price group at the same state, with the identical anchor continuation.
 
 ## Predeclared protocol (frozen before outcomes)
 - States: the 4 sampled anchor states of each of the 24 pilot TRAIN puzzles (manifest 5748e84942a8603d,
@@ -34,3 +36,146 @@ Status: PREDECLARATION. Committed before any continuation (fork) was run. Result
   bound. A gain "survives the time charge" when the rule's cost, extrapolated to all D decision rounds, is
   at most 25% of the anchor construction CPU for that puzzle. This is a single-state intervention with an
   anchor continuation, not a policy applied every round.
+
+## Headline numbers
+Scope: 24 pilot TRAIN puzzles, 96 sampled states.
+
+| | count |
+|---|---|
+| States with at least 2 eligible partners (triples enumerated) | 95. In 1 state (practice_0038 @7) i is the only remaining target. |
+| Triples evaluated (exact, all `optimal` under the 200k node cap) | 776. Node-capped: 0. |
+| Original-triple action equal to the real U7 first commitment (`run_loop(nalt=8, exact, window=3)`), definition for definition | 95 / 95 |
+| U7's own action equal to the anchor (slot 0) | 93 / 95 |
+| **Distinct first actions per state, counted before any continuation** | 1 action: 90 states. 2 actions: 5 states. 0: 1 state. Total: 100. |
+| Puzzles with any alternative first action from any partner group | 5 (0052, 0038, 0127, 0007, 0094) |
+
+Changing i's partners almost never changes i's committed plan. Exact local optima do move: `pairaff` changes
+the partner pair in 23 of 95 states, and summed local savings rise from 16 (U7's pairs) to 47 writes. Almost all
+of that gain is on the partners' side. It does not change what is committed now, because i's anchor plan stays
+optimal inside the better group. Only 16 of 766 triples have `pin_minus_free > 0`, i.e. pinning i to its anchor
+costs anything.
+
+### Rules against U7 at the same state
+
+Verified physical length under the `anchor_nalt1` continuation. Values are paired per puzzle, summed over its
+states.
+
+| rule | states where action changed | puzzles changed | W/T/L (puzzles) | physical saving | virtual saving | alloc-overhead delta | bootstrap 95% (sum over puzzles) | largest win | largest loss | saving after dropping largest win |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `pairaff` (primary) | 1 | 1 | 0/23/1 | −4 | −4 | 0 | [−12, 0] | none | 0094: −4 | −4 |
+| `pairaff_i` | 1 | 1 | 0/23/1 | −4 | −4 | 0 | [−12, 0] | none | 0094: −4 | −4 |
+| `teacher` (max local savings) | 1 | 1 | 0/23/1 | −4 | −4 | 0 | [−12, 0] | none | 0094: −4 | −4 |
+| `random` (seed 0) | 2 | 2 | 0/23/1 | −4 | −4 | 0 | [−12, 0] | none | 0094: −4 | −4 |
+| hindsight min over distinct actions (upper estimate only) | 1 | 1 | 1/23/0 | +2 | +2 | 0 | [0, +6] | 0007: +2 | none | 0 |
+
+Notes on the table:
+- `random` also changes the action at 0127 @11, to the anchor. That is a tie: 181 vs 181.
+- Physical length equals virtual length in every fork (exact fit). Allocation overhead plays no role here.
+- The bootstrap resamples the 24 puzzles.
+
+### Per-state detail: every state with more than one distinct action
+
+| puzzle @ decision | U7 action → length | alternative → length | which groups produce the alternative |
+|---|---|---|---|
+| 0094 @3 | anchor → 129 | c1fd → **133** | the 4 triples with local savings 1 and pin>0. `pairaff`, `teacher` and `random` all pick it. |
+| 0007 @17 | anchor → 93 | 9d99 → **91** | triples (2,3), (3,4), (3,5), each with local savings 1 and pin>0. No predeclared rule picks it: `pairaff` and `teacher` tie-break to (1,3), which keeps the anchor. |
+| 0127 @11 | 0efb (U7 deviates) → 181 | anchor d757 → 181 | groups without partner 1 |
+| 0052 @26 | anchor → 192 | 8c85 → 192 | (2,3) |
+| 0038 @1 | anchor → 36 | 6552 → 36 | (3,5) |
+
+Side information, not a gate comparison. U7's own deviation from the anchor at 0135 @28 gives 312 against the
+anchor's 313.
+
+### Time charge
+- Measured teacher cost per state: mean 0.132 s, max 0.50 s. Building the 6 lists is 0.121 s of that. All
+  singles, pairs and triples together add about 0.01 s.
+- Extrapolated to every decision round, the full per-state charge totals 96.5 s against 239.4 s for anchor
+  construction, i.e. 40%. That fails the predeclared 25% criterion.
+- The marginal cost over U7, which already builds 3 of the 6 lists, is about half of that, roughly 19%.
+- Either way, no gain exists to survive the charge: 0 of 1 changed actions improves.
+
+## Correctness validation
+- All 96 state hashes match r0_states.jsonl, and the teacher never mutates a snapshot (hash re-checked).
+- Original-triple first action equals the real U7 first commitment in 95/95 states. This is checked from the
+  snapshot with `run_loop(nalt=8, mode="exact", window=3)`.
+- Anchor-action forks reproduce the r0_states lengths in all 15 verified states (0038, 0007, 0127, 0094: 36,
+  93, 181, 129). For the remaining anchor actions the r0 lengths are reused, marked `source="r0"` in rows.
+- All 6 non-anchor forks pass `squeeze` and `check_program`. Invalid: 0. Missing: 0.
+- Tests (`tests/test_rank_groups.py`, 6 tests):
+  - synthetic shared vs independent families;
+  - equal-cost partners, where the tie goes to price order;
+  - pairwise affinity missing three-way reuse: all pair affinities are 0, the triple saves 1, `pairaff` falls
+    back to U7's pair and the teacher finds it;
+  - the random rule is deterministic, and fewer than 2 partners falls back to the original control;
+  - the U7 equivalence on a real puzzle;
+  - the online contract: `candidates(dec)` features equal the published row features at the same state hash,
+    and argmin(base) reproduces U7's own commitment definition for definition.
+
+## CPU (pilot budget 1800 s; used 383.8 s, all on bench lanes 2/3)
+| part | CPU s | kind |
+|---|---|---|
+| anchor replays to reach the states (stage A + fork passes) | 267.0 | offline infrastructure |
+| teacher: 6 lists + all exact selections, 96 states | 15.1 | offline labeling (per-state online upper charge) |
+| U7 equivalence verification | 35.6 | verification |
+| continuations: 6 non-anchor forks + 15 anchor verification forks | 66.1 | offline labeling |
+
+Coverage is complete: every distinct action of every state was forked or verified via r0. Nothing is missing.
+
+## Rows, features and the online function
+- Rows: `/home/user/wt2/exchange/rank_groups_rows_v1.jsonl`, 976 rows.
+  - sha256 `6986f72ca050184d3855b8f4393c97e6a4634671009559c043b90a81bb28656d`, with a `.sha256` sidecar.
+  - Copy in `docs/plans/rank_groups-data/`. Manifest `5748e84942a8603d`.
+- Row types:
+  - 776 `scope=fixed_lists`, `units=joint_minus_standalone_writes` (= −local savings; lower is better), all
+    `status=optimal`. These are certified, restricted to the frozen lists.
+  - 100 + 100 `scope=rollout` rows, `units=physical_len` / `virtual_len`, `status=observed`, ub only,
+    `continuation=anchor_nalt1`. These are empirical, one seed, and deterministic.
+- Features: a fixed length of 10, pre-decision, the same order in every row. Sidecar:
+  `/home/user/wt2/exchange/rank_groups_features_v1.json`.
+  - The names are `aff_ij, aff_ik, aff_jk, rank_j, rank_k, C_i, C_j, C_k, nalt_i, n_partners`.
+  - The affinities and C are exact restricted union costs. Their online cost is the row's `cpu_s`, the
+    per-state teacher CPU.
+  - Rollout rows carry the features of the lowest-index triple that commits that action.
+- `base`:
+  - fixed_lists rows: the triple index in price-order combinations. 0 is U7's next-two group.
+  - rollout rows: 0 for U7's action, else 1 + the lowest triple index committing it.
+  - In both, argmin(base) is the control.
+- Online: `santa.rank_groups.candidates(dec) -> (actions, phi, base)`. `actions` are forced dicts
+  (`{"steps"}` for the anchor slot, else `{"defs"}`).
+- Local outputs (gitignored), with sha256:
+  - `submissions/rank_groups/stagea.jsonl` `449099351f64c90a…`
+  - `forks.jsonl` `604b99eb061044c6…`
+  - `summary.json` `d9465333bd7eb8d5…`
+
+## Reproduce
+```
+cd <worktree>; E="env OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src"
+taskset -c 0-1 $E python3 -m pytest -q tests/test_rank_groups.py
+taskset -c 0-1 $E python3 scripts/rank_groups.py smoke
+flock /home/user/wt2/bench2.lock taskset -c 2 $E python3 scripts/rank_groups.py stagea --manifest /home/user/wt2/rank_manifest.json
+flock /home/user/wt2/bench3.lock taskset -c 3 $E python3 scripts/rank_groups.py forks --verify-anchor --ids practice_0038,practice_0007,practice_0127,practice_0094
+flock /home/user/wt2/bench3.lock taskset -c 3 $E python3 scripts/rank_groups.py forks
+$E python3 scripts/rank_groups.py report; $E python3 scripts/rank_groups.py rows --publish
+```
+
+## Negative results and what we can and cannot conclude
+- **Main negative.** Within U7's frozen lists (nalt=8, 5 candidate partners), the first target's committed
+  plan is essentially partner-invariant: 90/95 states have one distinct first action across all 10 partner
+  pairs. Partner choice reorganises the partners' plans, which U7 regenerates next round anyway. It does not
+  change i's commitment. That also explains why U7 itself deviates from the anchor so rarely (2/95 here).
+- **The one deployable change hurts.** At 0094 @3 the triple with the highest local savings (+1 write) forces
+  i off its anchor. The finished program is 4 instructions longer. Exact local savings did not predict
+  downstream length here.
+- **The one hindsight win is unreachable by the predeclared rules.** At 0007 @17 (+2) the winning action came
+  from groups the tie-break did not select. A post hoc "pick a group with pin_minus_free > 0" rule would have
+  taken both the +2 and the −4: net −2 on 2 puzzles. This is not a predeclared result and shows no signal.
+- **Cannot conclude:**
+  - anything about a policy applying group choice every round (this measures a single intervention with an
+    anchor continuation, at 4 states per puzzle);
+  - anything about wider lists or more partners;
+  - anything about generators that produce more distinct plans for i.
+- **Can conclude:** at the U7 list width, a partner-group ranker has almost no decisions to learn. Training one
+  would fit labels that are constant in about 95% of states. R6 should not train on R4 rows. They remain
+  available as certified fixed-list local labels and as a negative control.
+- **Direction.** If the opportunity is worth revisiting, it lies in list diversity for i (plan-generator
+  diversity, cf. the plan's deferred extensions), not in partner selection.

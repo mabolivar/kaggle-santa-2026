@@ -346,11 +346,13 @@ def rows_cmd(args):
             j, k = t["partners"]
             val = -t["local_savings"]           # cost units: joint - sum of standalone minima (lower is better)
             ok = t["optimal"]
-            feats = t["aff"] + t["ranks"] + [Ci, st["single"][str(j)]["cost"], st["single"][str(k)]["cost"]]
+            x = st["triples"].index(t)
+            feats = rg.triple_features(st, x)
             out.append(rm.make_row(manifest=mh, puzzle=rec["puzzle"], split="train", policy="anchor", iteration=0,
                                    state=st["state"], task="group", action=rm.chash({"partners": [j, k]}),
                                    candidates=cand, witness=t["action"], features=feats, teacher="R4",
                                    scope="fixed_lists", units="joint_minus_standalone_writes",
+                                   base=rg.triple_base(x),
                                    lb=val if ok else None, ub=val, status="optimal" if ok else "unknown",
                                    continuation="none", cpu_s=round(st["cpu_s"] + st["cpu_lists_s"], 4), seed=0,
                                    verified=bool(st["u7_equivalent"]), partners=[j, k], first_target=i,
@@ -365,11 +367,15 @@ def rows_cmd(args):
             phys, virt, src = res[a]
             info = st["actions"][a]
             rules = [r for r, x in st["choice"].items() if st["triples"][x]["action"] == a]
+            xa = min(info["triples"])                     # lowest-base triple committing this action
+            ua = st["triples"][st["choice"]["u7"]]["action"]
             for units, v in (("physical_len", phys), ("virtual_len", virt)):
                 out.append(rm.make_row(manifest=mh, puzzle=rec["puzzle"], split="train", policy="anchor",
                                        iteration=0, state=st["state"], task="group", action=a, candidates=acand,
                                        witness=fk[a]["program_sha"] if a in fk else "r0_states:anchor",
-                                       features=[int(info["first_is_anchor"]), len(info["triples"])],
+                                       features=rg.triple_features(st, xa),
+                                       base=0 if a == ua else 1 + xa, first_is_anchor=info["first_is_anchor"],
+                                       n_triples=len(info["triples"]),
                                        teacher="R4", scope="rollout", units=units, lb=None, ub=v,
                                        status="observed" if v is not None else "invalid", continuation=CONT,
                                        cpu_s=fk[a]["cpu_s"] if a in fk else rec["anchor_cpu_s"], seed=0,
@@ -387,6 +393,12 @@ def rows_cmd(args):
         h = hashlib.sha256(dst.read_bytes()).hexdigest()
         Path(str(dst) + ".sha256").write_text(f"{h}  {dst.name}\n")
         print("published", dst, h)
+        fz = Path("/home/user/wt2/exchange/rank_groups_features_v1.json")
+        fz.write_text(json.dumps({"names": list(rg.FEATURES), "base": "fixed_lists rows: triple index in price-order "
+                                  "combinations (0 = U7 next-two control); rollout rows: 0 for U7's action, else 1 + "
+                                  "lowest triple index committing it. Lower wins.",
+                                  "rollout_features": "features of the lowest-index triple committing that action",
+                                  "online": "santa.rank_groups.candidates(dec)"}, indent=1) + "\n")
 
 
 def smoke_cmd(_):

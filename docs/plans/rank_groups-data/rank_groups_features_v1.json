@@ -1,0 +1,17 @@
+{
+ "names": [
+  "aff_ij",
+  "aff_ik",
+  "aff_jk",
+  "rank_j",
+  "rank_k",
+  "C_i",
+  "C_j",
+  "C_k",
+  "nalt_i",
+  "n_partners"
+ ],
+ "base": "fixed_lists rows: triple index in price-order combinations (0 = U7 next-two control); rollout rows: 0 for U7's action, else 1 + lowest triple index committing it. Lower wins.",
+ "rollout_features": "features of the lowest-index triple committing that action",
+ "online": "santa.rank_groups.candidates(dec)"
+}
