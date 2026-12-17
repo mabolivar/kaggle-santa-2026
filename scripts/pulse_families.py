@@ -44,17 +44,20 @@ def atomic_write_lines(path: Path, rows):
 def cmd_tiny(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    tracemalloc.start()
+    if a.trace:
+        tracemalloc.start()
     c0, w0 = time.process_time(), time.perf_counter()
     summary, rows = pf.evaluate_tiny()
     cpu, wall = time.process_time() - c0, time.perf_counter() - w0
-    peak = tracemalloc.get_traced_memory()[1]
-    tracemalloc.stop()
+    peak = None
+    if a.trace:
+        peak = tracemalloc.get_traced_memory()[1]
+        tracemalloc.stop()
     summary.update(cpu_total=round(cpu, 3), wall_total=round(wall, 3), tracemalloc_peak_bytes=peak,
                    maxrss_kb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
-    p = out / "tiny_cases.jsonl"
+    p = out / f"tiny_cases{a.tag}.jsonl"
     atomic_write_lines(p, rows)
-    (out / "tiny_summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True))
+    (out / f"tiny_summary{a.tag}.json").write_text(json.dumps(summary, indent=1, sort_keys=True))
     print(json.dumps(summary, indent=1, sort_keys=True))
     print("cases", len(rows), "sha256", sha256(p))
     if a.fixture:
@@ -118,6 +121,7 @@ def cmd_real(a):
         w0 = time.perf_counter()
         pair_rows = []
         gens = {}
+        ref_total = 0.0
 
         def gen(S, g):
             key = (frozenset(S), g)
@@ -158,11 +162,27 @@ def cmd_real(a):
                 r.update(pf.score_pair(S, x, y, p.value_limit, gx, gy))
                 r["gen"] = [{k: gx[k] for k in ("status", "nodes", "helpers_complete", "visited")},
                             {k: gy[k] for k in ("status", "nodes", "helpers_complete", "visited")}]
+                if a.reference:      # exact reference for the same cut; not charged to the arm
+                    from santa.helper_pulse import decide
+                    from santa.pulse_types import Limits, Query
+                    t = time.process_time()
+                    d = decide(Query(S, frozenset({x, y}), frozenset({x, y}), p.value_limit),
+                               len(R) - 2, Limits(max_nodes=a.ref_nodes))
+                    rc = round(time.process_time() - t, 3)
+                    ref_total += rc
+                    ref = {"status": d.status, "helper_lb": d.helper_lb, "cpu": rc}
+                    if d.status == "feasible":
+                        ref["writes"] = len({q.result for q in d.recipes})
+                        ref["witness_ok"] = True
+                        from santa.pulse_types import replay_recipes
+                        replay_recipes(S, d.recipes, p.value_limit)
+                    r["reference"] = ref
                 pair_rows.append(r)
                 if r["status"] == "ok":
                     fixtures += real_fixture_rows(f"real-cut-{pid}-{x}-{y}", p, S, x, y, gx, gy,
                                                   [("helper_div", 16), ("shortest", 4)])
-        idrow["cpu_arm"] = round(time.process_time() - c0, 3)
+        idrow["cpu_arm"] = round(time.process_time() - c0 - ref_total, 3)
+        idrow["cpu_reference"] = round(ref_total, 3)
         idrow["wall_arm"] = round(time.perf_counter() - w0, 3)
         idrow["overrun_2s"] = idrow["cpu_arm"] > 2.0
         rows.append({"kind": "id", **idrow})
@@ -174,12 +194,116 @@ def cmd_real(a):
     print("rows", len(rows), "sha256", sha256(path))
 
 
+def cmd_analyze(a):
+    from collections import Counter, defaultdict
+    d = Path(a.out)
+    rows = [json.loads(l) for l in open(d / "tiny_cases_timed.jsonl")]
+    pols = ("shortest", "helper", "helper_div")
+    print("## tiny: retained-list coverage (hits of %d)" % len(rows))
+    for pol in pols:
+        for K in (4, 8, 16):
+            miss = [r for r in rows if r[f"{pol}_{K}"] != r["opt"]]
+            print(f"{pol:11s} K={K:2d} hit={len(rows)-len(miss):4d} miss={len(miss):3d} "
+                  f"excess_sum={sum(r[f'{pol}_{K}']-r['opt'] for r in rows)}")
+    print("## smallest K recovering the optimum (per policy): max, histogram")
+    for pol in pols:
+        ks = [r["kmin_" + pol] for r in rows]
+        b = Counter("<=1" if k <= 1 else "<=2" if k <= 2 else "<=4" if k <= 4 else "<=8" if k <= 8
+                    else "<=16" if k <= 16 else ">16" for k in ks)
+        print(pol, "max", max(ks), dict(b))
+    print("## misses at K=8 by pool (helper_div / helper / shortest)")
+    bypool = defaultdict(Counter)
+    for r in rows:
+        for pol in pols:
+            if r[f"{pol}_8"] != r["opt"]:
+                bypool[tuple(r["S"])][pol] += 1
+    for k, v in sorted(bypool.items()):
+        print(k, dict(v))
+    print("## misses at K=8 by write-slack class")
+    cls = defaultdict(Counter)
+    for r in rows:
+        for pol in pols:
+            if r[f"{pol}_8"] != r["opt"]:
+                cls[(r["slack_write"], r["slack_helper"])][pol] += 1
+    for k, v in sorted(cls.items()):
+        print("slack(write,helper)=", k, dict(v))
+    print("## worst counterexample at K=8 (largest excess, then pool/pair)")
+    for pol in pols:
+        w = max(rows, key=lambda r: (r[f"{pol}_8"] - r["opt"], -r["x"]))
+        print(pol, {k: w[k] for k in ("S", "x", "y", "opt", "nplans", f"{pol}_4", f"{pol}_8", f"{pol}_16",
+                                      "kmin_" + pol, "slack_write", "slack_helper")})
+    for arm in ("start", "boundary"):
+        f = d / f"real_{arm}.jsonl"
+        if not f.exists():
+            continue
+        R = [json.loads(l) for l in open(f)]
+        ids = [r for r in R if r["kind"] == "id"]
+        prs = [r for r in R if r["kind"] == "pair"]
+        print(f"## real arm={arm}: ids={len(ids)} v18_valid={sum(r['v18_valid'] for r in ids)} "
+              f"pairs={len(prs)} overruns>2s={sum(r['overrun_2s'] for r in ids)} "
+              f"cpu_arm sum={sum(r['cpu_arm'] for r in ids):.1f} max={max(r['cpu_arm'] for r in ids):.2f}")
+        print(" status", dict(Counter(r["status"] for r in prs)))
+        print(" gen status", dict(Counter(g["status"] for r in prs for g in r["gen"])),
+              "helpers_complete", dict(Counter(g["helpers_complete"] for r in prs for g in r["gen"])))
+        ok = [r for r in prs if r["status"] == "ok"]
+        if ok:
+            ctl = sum(r["control_union"] for r in ok)
+            print(f" ok pairs={len(ok)} control_union_sum={ctl} generated_union_sum="
+                  f"{sum(r['generated_union'] for r in ok)} truncated={sum(r['generated_truncated'] for r in ok)}")
+            for pol in pols:
+                for K in (4, 8, 16):
+                    k = f"{pol}_{K}"
+                    w = sum(r[k] < r["control_union"] for r in ok)
+                    gap = sum(r[k] > r["generated_union"] for r in ok)
+                    print(f"  {k:14s} sum={sum(r[k] for r in ok)} better_than_control={w} "
+                          f"worse_than_generated={gap}")
+            lost = [r for r in ok if r["control_union"] > r["generated_union"]]
+            print(" overlap exists in generated lists but not in control:", len(lost))
+            if arm == "boundary":
+                print(" generated_union < incumbent_R:", sum(r["generated_union"] < r["incumbent_R"] for r in ok),
+                      " == :", sum(r["generated_union"] == r["incumbent_R"] for r in ok),
+                      " > :", sum(r["generated_union"] > r["incumbent_R"] for r in ok))
+                refs = [r for r in prs if "reference" in r]
+                print(" reference", dict(Counter(r["reference"]["status"] for r in refs)))
+                bad = [r for r in ok if r["reference"].get("writes") is not None
+                       and r["generated_union"] < r["reference"]["writes"]]
+                print(" DISCREPANCY generated < exact reference:", len(bad))
+
+
+def cmd_export(a):
+    """Rewrite the whole fixture v1 file atomically: tiny rows, then real rows; every row is
+    validated (keys, replay of every witness) before writing."""
+    d = Path(a.out)
+
+    def rows():
+        for r in pf.tiny_fixture_rows():
+            yield r
+        for arm in ("start", "boundary"):
+            f = d / f"real_{arm}_fixture.jsonl"
+            if f.exists():
+                for line in open(f):
+                    yield json.loads(line)
+    bad = 0
+    n = 0
+
+    def checked():
+        nonlocal bad, n
+        for r in rows():
+            pf.validate_fixture_row(r)
+            n += 1
+            yield r
+    k = atomic_write_lines(Path(a.fixture), checked())
+    print("rows", k, "validated", n, "sha256", sha256(a.fixture))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("tiny")
     t.add_argument("--out", default=str(ROOT / "submissions" / "pulse_families"))
     t.add_argument("--fixture", default=None)
+    t.add_argument("--trace", action="store_true", help="tracemalloc peak (inflates CPU; not for timing)")
+    t.add_argument("--tag", default="")
     t.set_defaults(fn=cmd_tiny)
     r = sub.add_parser("real")
     r.add_argument("--arm", choices=("start", "boundary"), required=True)
@@ -191,7 +315,16 @@ def main():
     r.add_argument("--rmin", type=int, default=4)
     r.add_argument("--rmax", type=int, default=8)
     r.add_argument("--pairs", type=int, default=4)
+    r.add_argument("--reference", action="store_true")
+    r.add_argument("--ref-nodes", type=int, default=30000)
     r.set_defaults(fn=cmd_real)
+    e = sub.add_parser("export")
+    e.add_argument("--out", default=str(ROOT / "submissions" / "pulse_families"))
+    e.add_argument("--fixture", default="/home/user/wt/exchange/u1_families_v1.jsonl")
+    e.set_defaults(fn=cmd_export)
+    z = sub.add_parser("analyze")
+    z.add_argument("--out", default=str(ROOT / "submissions" / "pulse_families"))
+    z.set_defaults(fn=cmd_analyze)
     a = ap.parse_args()
     a.fn(a)
 

@@ -1,0 +1,59 @@
+## tiny: retained-list coverage (hits of 1008)
+shortest    K= 4 hit= 868 miss=140 excess_sum=151
+shortest    K= 8 hit= 955 miss= 53 excess_sum=55
+shortest    K=16 hit= 990 miss= 18 excess_sum=18
+helper      K= 4 hit= 974 miss= 34 excess_sum=35
+helper      K= 8 hit=1005 miss=  3 excess_sum=3
+helper      K=16 hit=1008 miss=  0 excess_sum=0
+helper_div  K= 4 hit= 985 miss= 23 excess_sum=23
+helper_div  K= 8 hit=1006 miss=  2 excess_sum=2
+helper_div  K=16 hit=1008 miss=  0 excess_sum=0
+## smallest K recovering the optimum (per policy): max, histogram
+shortest max 32 {'<=1': 464, '<=2': 230, '<=4': 174, '<=8': 87, '<=16': 35, '>16': 18}
+helper max 12 {'<=1': 643, '<=2': 224, '<=4': 107, '<=8': 31, '<=16': 3}
+helper_div max 9 {'<=1': 643, '<=2': 216, '<=4': 126, '<=8': 21, '<=16': 2}
+## misses at K=8 by pool (helper_div / helper / shortest)
+(2,) {'shortest': 17, 'helper': 1}
+(2, 3) {'shortest': 7}
+(3,) {'shortest': 8, 'helper': 1}
+(4,) {'helper_div': 2, 'shortest': 9, 'helper': 1}
+(5,) {'shortest': 4}
+(7,) {'shortest': 8}
+## misses at K=8 by write-slack class
+slack(write,helper)= (0, 0) {'shortest': 30, 'helper': 2, 'helper_div': 1}
+slack(write,helper)= (1, 0) {'shortest': 23, 'helper': 1, 'helper_div': 1}
+## worst counterexample at K=8 (largest excess, then pool/pair)
+shortest {'S': [2], 'x': 13, 'y': 14, 'opt': 5, 'nplans': [108, 57], 'shortest_4': 7, 'shortest_8': 7, 'shortest_16': 6, 'kmin_shortest': 25, 'slack_write': 0, 'slack_helper': 0}
+helper {'S': [3], 'x': 11, 'y': 13, 'opt': 5, 'nplans': [96, 111], 'helper_4': 6, 'helper_8': 6, 'helper_16': 5, 'kmin_helper': 9, 'slack_write': 0, 'slack_helper': 0}
+helper_div {'S': [4], 'x': 11, 'y': 13, 'opt': 5, 'nplans': [29, 31], 'helper_div_4': 6, 'helper_div_8': 6, 'helper_div_16': 5, 'kmin_helper_div': 9, 'slack_write': 0, 'slack_helper': 0}
+## real arm=start: ids=37 v18_valid=37 pairs=222 overruns>2s=4 cpu_arm sum=35.4 max=2.39
+ status {'no_plans': 216, 'ok': 6}
+ gen status {'complete': 144, 'capped': 300} helpers_complete {4: 144, 3: 300}
+ ok pairs=6 control_union_sum=16 generated_union_sum=14 truncated=0
+  shortest_4     sum=14 better_than_control=2 worse_than_generated=0
+  shortest_8     sum=14 better_than_control=2 worse_than_generated=0
+  shortest_16    sum=14 better_than_control=2 worse_than_generated=0
+  helper_4       sum=14 better_than_control=2 worse_than_generated=0
+  helper_8       sum=14 better_than_control=2 worse_than_generated=0
+  helper_16      sum=14 better_than_control=2 worse_than_generated=0
+  helper_div_4   sum=14 better_than_control=2 worse_than_generated=0
+  helper_div_8   sum=14 better_than_control=2 worse_than_generated=0
+  helper_div_16  sum=14 better_than_control=2 worse_than_generated=0
+ overlap exists in generated lists but not in control: 2
+## real arm=boundary: ids=37 v18_valid=37 pairs=142 overruns>2s=2 cpu_arm sum=37.5 max=2.05
+ status {'ok': 63, 'no_plans': 79}
+ gen status {'capped': 282, 'complete': 2} helpers_complete {2: 282, 3: 2}
+ ok pairs=63 control_union_sum=283 generated_union_sum=280 truncated=0
+  shortest_4     sum=281 better_than_control=2 worse_than_generated=1
+  shortest_8     sum=281 better_than_control=2 worse_than_generated=1
+  shortest_16    sum=280 better_than_control=2 worse_than_generated=0
+  helper_4       sum=281 better_than_control=2 worse_than_generated=1
+  helper_8       sum=281 better_than_control=2 worse_than_generated=1
+  helper_16      sum=280 better_than_control=2 worse_than_generated=0
+  helper_div_4   sum=281 better_than_control=2 worse_than_generated=1
+  helper_div_8   sum=281 better_than_control=2 worse_than_generated=1
+  helper_div_16  sum=280 better_than_control=2 worse_than_generated=0
+ overlap exists in generated lists but not in control: 2
+ generated_union < incumbent_R: 0  == : 63  > : 0
+ reference {'feasible': 59, 'unknown': 83}
+ DISCREPANCY generated < exact reference: 0
