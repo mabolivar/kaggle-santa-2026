@@ -23,3 +23,14 @@ R-wave status: R6 phase 1 is done. R1–R5 pilots are running. Results will be p
 | `rank/r5-physical` | `358b11a` |
 | `rank/r6-fit` | `90fbc98` |
 | `rank/integration` | R0 + R1–R6 merged; consolidated report and committed exchange copies |
+
+## Pilot wave (issues #5–#8), base `rank/integration` @ `2c0e60a`
+
+| Branch | Final head | Decision |
+|---|---|---|
+| `pilot/manifest` | `6bb6cb3` | frozen manifest, plan, issues, brief |
+| `pilot/d-dagger` | `2937091` | DAgger (#5): defer, replicate |
+| `pilot/r8-schedule` | `28224ad` | fixed-DAG allocation (#6): advance to a with-LNS test |
+| `pilot/g-generate` | `bf71197` | arithmetic generation (#7): defer |
+| `pilot/c-pipeline` | `02cadd8` | portfolio + LNS (#8): defer U7 |
+| `pilot/integration` | merges of the four above | `docs/plans/pilot_wave-consolidated-report.md` |
