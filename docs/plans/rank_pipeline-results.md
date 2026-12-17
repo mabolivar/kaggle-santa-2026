@@ -14,13 +14,22 @@ Manifest hash `a7aa78d8eb7b4b19`. Base solver `2c0e60a4e9a410a10a0bfc128d4fbc588
   extra LNS time equal to the other arm's construction CPU minus its own, capped at 30 s (so LNS = 10 s + diff).
   The costlier arm keeps its 10 s result. Identical-LNS and equal-total-cost results are reported separately.
 - `both` (always build 96) is a separate control and is NOT run in this pilot (budget); R1 holds it for practice.
-- Subset (cap makes 37 pairs infeasible: construction alone about 1,000 CPU s for both arms with retries, plus
-  at least 40 s of LNS per ID). Frozen order, stratified by U7 exact-fit status of anchor / U7 arm from
-  `pulse_sbalt-data/rows_noprog.jsonl` (strata interleaved; allocation-stressed IDs first):
-  `scored_0751` (anchor exact, U7 non-exact), `0357` (anchor non-exact, U7 exact), `0968`, `0494` (anchor non-exact,
-  U7 exact), `0447`, `0276`, `0446`, `0618`, `0759`, `0938`, `0992`, `0516`, `0517`, `0909`, `0136`, `0996`, `0255`.
-  `scored_0856` and `scored_0239` are excluded for construction cost (about 75 s and 64 s for one build pair).
-  Run in this order, one ID at a time (complete pairs only), stop when the CPU ledger reaches about 1,600 s; the
-  completed prefix is the denominator and the rest is reported as not run.
+- Subset (amendment before any timed run, made after review: the first draft picked both-exact IDs that U7 had
+  already won, which is outcome-selected). The cap makes 37 pairs infeasible (construction alone about 1,000 CPU s
+  for both arms with retries, plus at least 40 s of LNS per ID). Frozen rule:
+  - allocation-stressed stratum (either arm non-exact in U7 rows): `0751` (anchor exact, U7 non-exact), `0357`,
+    `0494` (anchor non-exact, U7 exact), and the cheapest both-non-exact `0968`, `0447`, `0759`;
+    `0856`, `0239` (and `0446`, `0992`) are not run for construction cost;
+  - both-exact stratum (28 IDs): outcome-blind, seeded shuffle `random.Random(0)` of the both-exact IDs with
+    construction CPU <= 20 s and length > 10 (25 IDs), first 8 taken: `0938, 0021, 0864, 0996, 0275, 0492, 0516, 0947`.
+    Their prior U7-vs-anchor physical W/T/L is 4/4/0 (stratum of 28: 13/14/1), so the sample is mildly favourable.
+  - Order, strata interleaved: `0751, 0938, 0357, 0021, 0968, 0864, 0494, 0996, 0447, 0275, 0759, 0492, 0516, 0947`.
+    One ID at a time (complete pairs only); stop when the whole-process CPU ledger reaches 1,600 s.
+  - The subset deliberately over-represents stressed IDs (6 of 14 vs 9 of 37 in dev30): report per stratum, never as
+    a dev30 estimate.
+- Matched result: the matched-cost arm result is the single longer run (a fresh wall-limited run), never the best of
+  it and the 10 s run.
+- Ledger: whole-process `time.process_time()` per ID run (imports, numba load, warmup, builds, LNS) plus the unit
+  tests and smoke run on the dev cores.
 - Lanes: LNS is wall-limited, so every ID runs under `flock -n` on bench lane 2 or 3. Dev and tests on cores 0-1.
 - Verified: every stored program is replayed with `verify.check_program`. Reserved IDs are never loaded.

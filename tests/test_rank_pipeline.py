@@ -63,9 +63,14 @@ class Pipeline(unittest.TestCase):
             self.assertFalse(r2["hash_ok"])
 
     def test_anchor_equals_control_construct(self):
-        from santa.rank_baseline import run_control
-        p = [q for q in load_puzzles(DATA) if q.family == "tiny"][0]
-        self.assertEqual(rp.build_arm(p, "anchor")["r128"]["sha"], run_control(p, "anchor", 128)["sha"])
+        # independent reference: the raw solver loops, not run_control
+        from santa.pulse_sbalt import construct_alt, program_of
+        from santa.split_beam import construct
+        p = [q for q in load_puzzles(DATA) if q.family == "shared"][0]
+        a, _ = program_of(p, construct(p, 128))
+        b, _ = program_of(p, construct_alt(p, 128, nalt=1, mode="exact", window=3))
+        self.assertEqual(rp.psha(a), rp.psha(b))
+        self.assertEqual(rp.build_arm(p, "anchor")["r128"]["sha"], rp.psha(a))
 
 
 if __name__ == "__main__":
