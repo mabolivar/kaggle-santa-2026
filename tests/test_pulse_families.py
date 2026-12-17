@@ -59,7 +59,7 @@ class TestTiny(unittest.TestCase):
         self.assertEqual(915 + 92, 1007)
 
     def test_joint_opt_against_repo_bfs(self):
-        for s in ((7,), (2, 3), (5,)):
+        for s in pf.TINY_POOLS:
             fam = pf.tiny_families(s)
             self.assertEqual(fam["opt"], repo_bfs_opt(set(s), 20), s)
 
@@ -120,6 +120,59 @@ class TestTiny(unittest.TestCase):
         bad["S"] = [11, 7]
         with self.assertRaises(ValueError):
             pf.validate_fixture_row(bad)
+
+
+class TestReal(unittest.TestCase):
+    def test_gen_plans_matches_tiny_families(self):
+        for S in ((7,), (2, 3), (4,)):
+            fam = pf.tiny_families(S)
+            for g in range(1, 21):
+                if g in S:
+                    continue
+                r = pf.gen_plans(S, g, 20, fam["nmax"] - 1, 10**9)
+                got = {frozenset(p) for p in r["plans"]}
+                exp = {frozenset(pf.bits_of(m)) for m in fam["plans"][g]}
+                exp = {e for e in exp if len(e) <= fam["nmax"]}
+                self.assertEqual(got, exp, (S, g))
+
+    def test_gen_plans_cap_is_deterministic(self):
+        a = pf.gen_plans((3, 9), 200, 10**6, 4, 60)
+        b = pf.gen_plans((3, 9), 200, 10**6, 4, 60)
+        self.assertEqual(a["plans"], b["plans"])
+        self.assertEqual(a["status"], "capped")
+        self.assertEqual(a["nodes"], 60)
+
+    def test_recipe_order_boundary(self):
+        from santa.pulse_types import replay_recipes
+        steps = pf.SHARE7["plans"][1]["steps"]
+        rec = pf.to_recipes(steps)
+        self.assertEqual(rec[0].op, "/")
+        self.assertEqual((rec[3].left, rec[3].right, rec[3].result), (7, 4, 11))
+        self.assertEqual(replay_recipes({7}, rec, 20), {7, 1, 2, 4, 11, 15})
+
+    def test_real_witness_and_fixture(self):
+        S = (3, 9)
+        r = pf.gen_plans(S, 3 * 9 * 9, 10**6, 3, 5000)
+        self.assertTrue(r["plans"])
+        T = 0
+        for P in r["plans"]:
+            w = pf.witness_for_set(S, P, 243, 10**6)
+            row = pf.fixture_row("t", 10**6, S, (243,), (243,), [(243, w)])
+            pf.validate_fixture_row(json.loads(json.dumps(row)))
+            self.assertEqual(len(w), len(P))
+
+    def test_private_cone_and_boundary(self):
+        # starts {2,3}; 5=2+3, 10=5+5, 15=10+5, 8=5+3 ; targets 10,15 -> 5 is shared by both
+        par = {5: ("+", 2, 3), 10: ("+", 5, 5), 15: ("+", 10, 5), 8: ("+", 5, 3)}
+        R = pf.private_cone(par, 10, 15, {8}, {2, 3})
+        self.assertEqual(R, {10, 15})          # 5 also feeds protected target 8
+        R = pf.private_cone(par, 10, 15, set(), {2, 3})
+        self.assertEqual(R, {10, 15})          # 8 is an unprotected consumer of 5
+        del par[8]
+        R = pf.private_cone(par, 10, 15, set(), {2, 3})
+        self.assertEqual(R, {5, 10, 15})
+        S = pf.boundary_pool(par, {10, 15}, (2, 3))
+        self.assertEqual(S, {2, 3, 5})
 
 
 if __name__ == "__main__":
