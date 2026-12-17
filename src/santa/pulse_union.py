@@ -251,6 +251,25 @@ def greedy_restarts(opts: Options, seed=0, max_restarts=10**9, cpu_budget=float(
     return best
 
 
+def greedy_all_orders(opts: Options, max_goals=5) -> Selection:
+    """Best fixed-order greedy over every goal permutation (<= max_goals goals): the strongest
+    order-restart control. Each permutation is charged in `evals`/`cpu_s`."""
+    t0 = time.process_time()
+    best, ev, n = None, 0, 0
+    if len(opts.goals) > max_goals:
+        return Selection(UNKNOWN, None, {}, reason="too many goals")
+    for perm in itertools.permutations(opts.goals):
+        s = greedy_select(opts, perm)
+        if s.status != FEASIBLE:
+            return s
+        n += 1
+        ev += s.evals
+        if best is None or s.cost < best.cost:
+            best = s
+    best.evals, best.nodes, best.cpu_s = ev, n, time.process_time() - t0
+    return best
+
+
 def exact_select(opts: Options, limits: Limits | None = None, incumbent: Selection | None = None) -> Selection:
     t0 = time.process_time()
     limits = limits or Limits()
