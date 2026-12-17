@@ -1,0 +1,43 @@
+{
+ "sample": "submissions/pulse_slack/repair_sample_q1.jsonl",
+ "sample_sha256": "0b240220d66719758b77dd0927675f47c043e71fa392d2d13fc85d343d30828a",
+ "rows": "submissions/pulse_slack/repair_rows_q1.jsonl",
+ "rows_sha256": "09e040addf0df72aadf46c6dfaa31971efd824ee628a2d371e8c6c54b1d08233",
+ "cap_s": 0.5,
+ "qmax": 1,
+ "per_id": 8,
+ "seed": 0,
+ "discrepancies": [],
+ "agg": {
+  "full": {
+   "cpu": 15.756,
+   "infeasible": 285,
+   "k0_infeasible": 104,
+   "k1_infeasible": 92,
+   "k2_infeasible": 89,
+   "k2_unknown": 3,
+   "unknown": 3
+  },
+  "proj": {
+   "cpu": 3.736,
+   "infeasible": 108,
+   "k0_infeasible": 77,
+   "k0_open": 27,
+   "k1_infeasible": 23,
+   "k1_open": 69,
+   "k2_infeasible": 8,
+   "k2_open": 84,
+   "open": 180,
+   "oracle_calls": 1895
+  },
+  "proj_full": {
+   "cpu": 17.926,
+   "infeasible": 283,
+   "k0_infeasible": 104,
+   "k1_infeasible": 92,
+   "k2_infeasible": 87,
+   "k2_unknown": 5,
+   "unknown": 5
+  }
+ }
+}
