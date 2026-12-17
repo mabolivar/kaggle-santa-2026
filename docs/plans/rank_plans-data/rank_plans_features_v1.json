@@ -1,0 +1,22 @@
+{
+ "v": 1,
+ "stem": "rank_plans",
+ "features": [
+  "imm_writes",
+  "slot",
+  "helpers_outside_targets",
+  "n_cands",
+  "price_c",
+  "n_remaining",
+  "n_defs",
+  "shared_with_other_window_lists",
+  "targets_written",
+  "imm_minus_min_imm",
+  "anchor_imm_writes",
+  "bitlen_first_target",
+  "window_size"
+ ],
+ "base": "slot index of the first-target alternative (0 = anchor/split_beam plan); argmin(base) is the control action",
+ "online": "santa.rank_plans.candidates(dec) -> (actions[{'defs':...}], phi, base); slot order, nalt=8, window=3",
+ "note": "features are pre-decision, live state only (no outcomes); same length/order in every row"
+}
