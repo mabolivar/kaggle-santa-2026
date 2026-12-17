@@ -23,6 +23,8 @@ Read [the playbook](references/playbook.md) for the model template, traversal ps
 - Choose forward or reverse expansion based on branching and generation cost. For a reverse model, show every legal solution can be reconstructed. For a join, specify compatibility, overlapping costs and what happens when either frontier arrives last.
 - Before using any incumbent U, replay its witness under the current instance and budget and recompute its cost. Reject or ignore stale, infeasible or unverifiable seeds before pruning. Derive a lower bound LB on remaining cost. For strict improvement prune when accumulated cost plus LB is at least U. Preserve equality when ties matter.
 
+**Replenishment.** If returning to a vertex can restore a resource, model the refill as an explicit transition or arrival rule. Check affordability before applying an arrival refill. Include the resource level, any one-use rights and remaining budget in the label. Prove termination separately from elementarity. Compare with an independent time-expanded reference and include a case where every optimal route revisits a vertex.
+
 ## 3. Justify every shortcut
 
 For each proposed rule, state its assumptions, why it preserves the required solutions, a breaking case if an assumption is removed, and a test. Use the playbook for resource discretization, visited sets and rollback.
@@ -41,7 +43,9 @@ For implementations and audits, report each check below as passed, failed or unt
 3. **Pruning and order.** Compare each shortcut alone and together against the reference. Test forward, reversed and seeded shuffled arc orders (all permutations when small). Vary the initial incumbent between absent, a replayed suboptimal witness and an optimal witness when available. Add a seed feasible only under a looser budget. Require rejection or the same answer as an unseeded run. When the reference has no solution, assert that the solver also has none after exhaustive search. Compare costs, allowing different tied witnesses. Test interruption and cache reuse where supported.
 4. **Proof scope.** State coverage, termination, the bound or exclusion argument and any unresolved work. Tests can expose mistakes. A global certificate still requires a matching valid bound or exhaustive exclusion of every better solution in the original model.
 
-Run `python3 scripts/check_bounds.py` from the skill directory for the [worked regression](references/playbook.md#regression-a-wrong-bound-can-pass-every-route-test). Adapt the checks to the actual solver. Passing the bundled example only validates that example.
+Run `python3 scripts/check_bounds.py` from the skill directory for the [worked regression](references/playbook.md#regression-a-wrong-bound-can-pass-every-route-test). Run `python3 scripts/check_search.py` for the [adversarial cases](references/playbook.md#adversarial-checks) and `python3 scripts/check_charging.py` for legal revisits and refill timing. Adapt the checks to the actual solver. Passing the bundled examples only validates those examples.
+
+Test changes that would break each rule. Disable the visited check on a cyclic fixture, omit history from dominance, and interrupt before and after the first witness. Require a failing counterexample for each unsafe version. When an interruption leaves open work, report unknown and keep any verified incumbent separately. For randomized checks, record the seed and retain the smallest failing input.
 
 ## 5. Report results
 
