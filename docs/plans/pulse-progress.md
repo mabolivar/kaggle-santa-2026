@@ -675,7 +675,7 @@ expansions and 2.6–3.0% less total CPU including lookups. The CPU margin is sm
 cost is about 5% of total CPU, and the saving should grow with deeper budgets and larger demand sets. It is not
 a score lever: it changes no answer.
 
-## Milestone 11 — live two-frontier Pulse (2026-12-17, in progress)
+## Milestone 11 — live two-frontier Pulse (2026-12-17)
 
 Spec: [m11-spec.md](m11-spec.md) (a3d487d). Engine: `src/santa/bidir_pulse.py` (d8e7c84). Three arms share one
 reverse generator, one candidate budget and one fallback:
@@ -726,16 +726,83 @@ not scale; the start arm at limit 256 ran out of memory in a smoke test. The rea
 by the heuristic large mode (section 11.2). **Proof decision:** keep `bidir_exact` with bridges as the exact
 engine's reference for tiny and small instances. Scaling it to real proof queries is open.
 
-### 11.2 Large-instance arms (pending)
+### 11.2 Large-instance arms (implemented, screened)
 
-`bidir_construct` and the bench arms `bd2_start`, `bd2_meet` and `bd2_bridge` are being built against the spec.
-The dev30 screen protocol:
+`bidir_construct` (implementer branch 143b07d, reviewed and merged in 4cf0752).
 
-- 1 worker, seed 1, 2 s soft wall per arm, plus a `tf_beam` reference;
-- raw lengths on the common valid IDs, with missing and failed rows listed separately;
-- paired W/T/L against bd2_start and tf_beam;
-- direct meets and unique bridge wins (`improved_by_*`), first-feasible time, actual CPU and peak memory;
-- portfolio savings reported separately.
+**Review:**
+
+- The diff leaves `bidir_exact` untouched.
+- The full suite passes: 72 tests, none skipped here.
+- The start arm is the tf_beam call pattern; a test checks it with a call-counter budget.
+- Every incumbent goes through `check_program`.
+- A meet is turned into a program only when its distinct-write lower bound is below the incumbent (counted as
+  `meet_pruned`).
+- Known restriction: on forward arrival a bridge is tried only for labels whose max(D) is already in the pool.
+  On reverse arrival it takes the 4 pools covering most of D. Pairs outside both are not probed. Acceptable
+  for a heuristic mode that certifies nothing.
+
+**dev30 screen.** Run 20261217T115745-8c530fdb6a at sha 4cf0752, 1 worker, seed 1, 2 s soft wall, output in
+`submissions/pulse/m11_dev30`. Command:
+`PYTHONPATH=src python3 scripts/bench_pulse.py --set subsets/dev30.csv --arms baseline tf_beam bd2_start bd2_meet bd2_bridge --seconds 2 --workers 1 --seed 1`.
+All arms are valid on 37/37, so there are no missing rows and all comparisons are on the same 37 IDs. v18 is
+5,957; no arm beats v18 on any ID.
+
+| arm | raw sum | W/T/L vs bd2_start | W/T/L vs tf_beam | CPU s | max wall s | peak MB | generator calls | final best from |
+|---|---:|---|---|---:|---:|---:|---:|---|
+| tf_beam (M8 constructor) | 7,500 | 0/35/2 | — | 73.6 | 2.00 | 39 | 825,006 | fallback |
+| bd2_start (control) | 7,493 | — | 2/35/0 | 73.6 | 2.02 | 40 | 843,260 | fallback 37 |
+| bd2_meet | 7,503 | 0/33/4 | 1/33/3 | 73.9 | 2.03 | 62 | 747,115 (−11%) | fallback 37 |
+| bd2_bridge (r = 2) | 7,527 | 1/24/12 | 1/26/10 | 73.8 | 2.03 | 58 | 590,118 (−30%) | bridge 4, fallback 33 |
+
+Counters, summed over 37 puzzles:
+
+| counter | bd2_meet | bd2_bridge |
+|---|---:|---:|
+| forward labels (pools) | 5,175 | 5,175 |
+| reverse labels probed | 302,645 | 241,641 |
+| direct meets found (D ⊆ A) | 7,105 | 6,991 |
+| … pruned (distinct writes ≥ incumbent) | 7,101 | 26,197 (all meets and bridges) |
+| meets verified / incumbent improved mid-run | 4 / 4 | 33 / 32 |
+| meet arrival, forward / reverse (verified) | 3 / 1 | 2 / 31 |
+| bridge U2 queries / hits / certified pair misses | — | 21,963 / 19,239 / 2,724 |
+| unique final wins over bd2_start | 0 | 1 (scored_0239 230 → 229) |
+
+Median first-feasible time is 0.026–0.029 s in every arm (the shared calibration rollout). Portfolio savings,
+reported separately:
+
+| portfolio | raw sum |
+|---|---:|
+| bd2_start alone | 7,493 |
+| min(bd2_start, bd2_meet) | 7,493 |
+| min(bd2_start, bd2_bridge) | 7,492 |
+| min of all four constructors | 7,492 |
+
+The portfolios give 0 wins over v18.
+
+**Reading (real scale).** Direct meets happen: 7,105 single-prefix covers of a reverse label. Almost all are
+worthless, though. Their distinct-write lower bound already matches or exceeds the incumbent, because a reverse
+label is covered only once it is small and late, and by then the fallback has already completed it as well.
+Bridges hit 88% of their U2 queries and briefly improve the incumbent 32 times. They end up best on only 4
+puzzles and beat the control on only 1. The forward frontier and probing take 11–30% of the beam's generator
+calls at equal wall time, so both live arms lose overall: meet +10, bridge +34 instructions.
+
+### 11.3 Decision
+
+| switch | proof | score | decision |
+|---|---|---|---|
+| live direct meets (forward pool vs reverse labels) | tiny: 6.2× more certified decisions per CPU second than the start-only layered control | dev30: 0/33/4 vs control, +10 | **keep in the exact engine (proof)**; **defer for score** |
+| bounded bridges (k = r − \|M\|, single prefix) | tiny: a further 1.5×; 12,325 decisions per CPU s vs 7,459 for the best earlier exact engine, half its peak memory | dev30: 1/24/12, +34, 1 unique win | **keep in the exact engine (proof)**; **defer for score** |
+| subset dominance (M10) | −7 to −15% expansions, about −3% CPU | no answer changes | keep, opt-in |
+
+- **Proof.** The proof-only wins stay in the exact engine (`bidir_exact` with bridges). Scaling them beyond
+  tiny limits is open: exact layered enumeration does not scale to real puzzles.
+- **Score.** Live joins gave no score gain at equal cost, so there is no fresh-ID confirmation.
+- **Revisit** live joins for score only if a reverse generator produces covers earlier than the fallback's
+  completion, i.e. large reverse labels that a short prefix can hold.
+- **Next score hypothesis.** Following the handoff, the small U4 shared-helper screen. Not started in this
+  milestone.
+- **Still on hold:** the full rerun, submission, queue tuning and parallelism.
 
 ## Final summary
 
@@ -787,4 +854,5 @@ The dev30 screen protocol:
    repair of v18; keep Pulse as the certificate and correctness tool for the windows LNS touches.
 3. tf_beam + LNS passed the untouched-ID gate at matched CPU (Milestone 9: 42 vs 28 saved on 160 IDs); confirm
    on a larger untouched sample before a full run. Test subset dominance and a live forward-label arm in the exact search.
-4. The cheap U4 joint-helper screen in Milestone 4.
+4. The small U4 shared-helper screen (Milestone 4). It is the next score hypothesis: in Milestone 11, live
+   joins gave a proof-efficiency gain on tiny instances and no score gain on dev30.
