@@ -77,7 +77,7 @@ existing methods), the change vs v18, W/T/L and per-class changes. Protocol and 
    `scripts/oracle_tests.py`): add E1∘E1 products/squares, charge a repeated factor once, seed squaring ladders
    (s², s⁴, s⁸ …), use h or min(h, bits/β) for the leftover, allow recursive split earlier when the pool is sparse.
 2. **Retry look-ahead across targets** once the oracle prices other targets well (public got −2.8% from it).
-3. **split_beam settings portfolio — ready to run** (`report/split_beam_portfolio.md`): min over 10 raw runs
+3. **split_beam settings portfolio — DROPPED (2026-12-17)**: on dev80 it gave only −0.49% vs v18 (control −0.02%), ≈ −0.7k on the full set, not worth ≈ 10 CPU-h. Original notes: (`report/split_beam_portfolio.md`): min over 10 raw runs
    −3.0% vs default on 30 hard puzzles; chosen extra settings `learned`, `w16_p4`, `K112_b5` (≈ −2.8% raw;
    expect ≈ −1% to −2% vs v18 after LNS, i.e. ≈ −1.3k to −2.6k). About 10–15 CPU-h raw for 634 puzzles:
    ```
@@ -130,6 +130,8 @@ the default setting is already in v18):
 **Expected effect.** About −1% to −2% on those puzzles once compared with v18 (which already has 30 s LNS on top
 of default split_beam): roughly −1.3k to −2.6k on 152,146. The −2.8% is optimistic because the settings were
 selected on the same 30 puzzles.
+
+**Status: dropped 2026-12-17** after the dev80 check (−0.49% vs v18; see `report/dev_subset.md`). Partial full-run outputs `submissions/sb_*` (≈ 25%) were not merged.
 
 **Cost.** About 10–15 CPU-hours raw (≈ 28 + 40 + 18 s per puzzle), plus ≈ 0.5 CPU-hour of LNS per 60 changed
 puzzles. Not started (as of 2026-12-17).
