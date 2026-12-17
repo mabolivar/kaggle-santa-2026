@@ -45,6 +45,13 @@ python scripts/merge_min.py /tmp/check.csv submissions/v18.csv            # re-v
 - Policies are pluggable in `src/santa/policies.py` (`POLICIES` dict).
 - LNS stops on wall-clock time: don't run more workers than free cores.
 
+## 3b. Evaluation set (main)
+
+**dev80** (`subsets/dev80.csv`, 85 stratified puzzles with weights) is the main evaluation set for new
+approaches: `scripts/eval_dev.py` gives an estimate of the full 1000-puzzle total (validated within 0.5% on 8
+existing methods), the change vs v18, W/T/L and per-class changes. Protocol and results log:
+`report/dev_subset.md`. Full runs only for methods that win on dev80.
+
 ## 4. What we learned (the reports, in reading order)
 
 | Report | One-line takeaway |

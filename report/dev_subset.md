@@ -1,5 +1,10 @@
 # Dev subsets for fast iteration (2026-12-17)
 
+> **dev80 (`subsets/dev80.csv`) is the main evaluation set for every new approach.** Report results with
+> `scripts/eval_dev.py` (weighted estimate of the full total, change vs v18, W/T/L, change per class) and append
+> a row to the results log below. dev30 is only a quick first screen; the full 1000 puzzles are used for
+> submissions.
+
 **Why.** Earlier experiments used ad-hoc puzzle sets (30 hard ≥ 30-bit puzzles for split_beam, a different 30 for
 the portfolio, 20 flagged ones for the hub fix, practice puzzles for DAgger). Those sets are biased toward hard
 puzzles and their totals can't be turned into an estimate for the full 1000.
@@ -36,6 +41,26 @@ construction (the weights come from v18), so the other rows are the real test.
 
 - dev80 estimates every full total within 0.5% and every method-vs-v16 difference within 0.4 points.
 - dev30 is within 0.6% / 0.7 points; good for a first screen, but differences below ≈ 1% need dev80.
+
+## Evaluation protocol (main set: dev80)
+
+1. Puzzles file (once): `python scripts/eval_dev.py --write-puzzles` → `data/dev80_puzzles.csv`.
+2. Run the method on it, e.g. `python scripts/solve.py --puzzles data/dev80_puzzles.csv --policies NAME
+   --workers 4 --timeout T --out submissions/dev_NAME.csv`, or `scripts/improve.py --ids $(tail -n +2
+   subsets/dev80.csv | cut -d, -f1) ...` for post-optimisers.
+3. Score: `python scripts/eval_dev.py submissions/dev_NAME.csv` (baseline v18 by default; `--base` to change).
+   Every program is replayed; missing or invalid programs count as the baseline's and are reported.
+4. Compare like with like (raw constructor vs raw constructor; constructor + LNS vs baseline + the same LNS time).
+   Treat differences below ≈ 0.5% of the estimate as noise unless W/T/L is lopsided.
+5. Append a row to the results log. Only a method that wins on dev80 gets a full run.
+
+## Results log (dev80, estimate of the full 1000-puzzle total)
+
+| date | method | estimate | vs v18 | W/T/L vs v18 | note |
+|---|---|---:|---:|---|---|
+| 2026-12-17 | v18 (baseline) | 152,146 | 0 | — | exact by construction |
+| 2026-12-17 | v16 | 161,187 | +5.94% | 0/30/55 | full: 160,885 |
+| 2026-12-17 | detlns_dagger2 (π7 + 30 s LNS) | 161,240 | +5.98% | 0/6/79 | full: 160,961 |
 
 ## How to use
 

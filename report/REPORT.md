@@ -147,3 +147,10 @@ Designs: [`pulse_strategies.md`](pulse_strategies.md). Single-policy results on 
 3. ~~Pulse-inspired policies P3–P7~~ Done (iteration 3); P5 is the strongest.
 4. Fix P4's internal deadline (3 puzzles overran 30 s). Give P5 a larger time limit, and use P3's exact tables for P5's child pricing.
 5. A new construction for independent and mixed targets (shared radix or digit tables). These families are 14× and 11× the lower bound and dominate the remaining gap.
+
+## Evaluation protocol
+
+From 2026-12-17, new approaches are evaluated on **dev80** (`subsets/dev80.csv`, 85 stratified puzzles with
+weights; `scripts/eval_dev.py`), which estimates full-set totals within 0.5%. See `report/dev_subset.md` for
+the protocol and the results log. Full 1000-puzzle runs are reserved for methods that win on dev80 and for
+submissions.
