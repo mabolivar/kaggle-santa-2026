@@ -118,7 +118,7 @@ row features and that following argmin(base) reproduces the anchor program defin
 - **Snapshots.** All 24 pilot snapshot sets reproduce the `r0_states.jsonl` hashes.
 - **Programs.** Every program was squeezed by the real `virtual_registers.squeeze` and re-checked with
   `check_program`. There were 0 invalid outcomes.
-- **Peak live.** The peak-live mirror equals `emit` success on 3,000 random DAG/register cases.
+- **Peak live.** The peak-live mirror equals `emit` success on 3,000 random DAG/register cases (300 DAGs × registers 2–11).
 - **U7 mirror.** The mirrored U7 action reproduces `run_loop(nalt=8)`'s next state. The recipes are distinct after
   deduplication.
 - **R1 cross-check.** U7-exact cond96 − anchor cond96 = +24 (8/8/8) with 0 non-exact fits after the retry. This is
@@ -141,7 +141,7 @@ row features and that following argmin(base) reproduces the anchor program defin
 The 48-register limit is nevertheless close:
 - The median anchor peak is 43 live values.
 - The maximum is 47, on practice_0012 and practice_0060.
-- 13 of 24 anchors peak at 45 or more.
+- 9 of 24 anchors peak at 45 or more.
 
 Pool width changes only the DAG:
 - **K=96.** It always fits exactly, with a lower peak (median 36). It costs +97 closure (W/T/L 0/3/21 for 96).
