@@ -239,46 +239,7 @@ Clean dev30 rerun with the fixed driver and oracle (run 20261217T034833-8c530fdb
 LNS single wins move between runs (first run: hybrid 3, lns 1; this run: lns 2, hybrid 0), and
 every win is attributed to an LNS stage. Pulse stages: 0 verified savings in both runs.
 
-## Final summary
-
-**What was implemented.**
-
-| unit | result |
-|---|---|
-| U1 | exact unordered-pair enumerator with witnesses, incremental `extend`, target closure, inverse candidates; independent ordered-pair reference; Appendix A reproduced exactly (5,430 cases; 274,479 vs 17,711 states) |
-| U2 | exact helper decision oracle (iterative deepening, complete specialised last two levels, failure cache bound to query semantics, restricted first-helper mode); agrees with independent BFS on 5,430 + 400 synthetic and 42 real-scale cases (optima up to 4 helpers) |
-| U3 | forward window repair: relaxed oracle, greedy scheduling, suffix register renaming, full replay; bound B + h checked against physical BFS on 360 tiny windows. Plus DAG-neighbourhood joint regrowth (`pulse_dag.py`). Backward labels, joins and bridges **not** implemented |
-| U5 | `bench_pulse.py` (preflight, per-job watchdog, raw vs retained, per-stage attribution, JSONL), `pulse_prove.py` certification; evaluation log is this file |
-| U6 | CP-SAT complete-envelope and restricted models; agree with U2; ~500x slower on small queries; restricted headroom on v18 is nil; stopped at fixtures |
-| U7 | layers and pair-subset callbacks, admissible; no gain in certification depth at matched time; disabled |
-| U4, U8 | U4 deferred on cost (joint-helper proposals untested); U8 descoped (two workers cannot buy a budget level) |
-
-**Results.**
-- Score: no verified improvement over v18 from any Pulse stage. v18 is locally optimal for every
-  contiguous window and DAG neighbourhood that the oracle could decide (thousands of k <= 1
-  decisions, all completed k = 2 decisions). Positive controls on unpolished programs confirm
-  the improvement path works (sample submission 306 -> 79 on scored_0021).
-- Proof: certified sum L = 31,555 over the 1000 puzzles (mandatory count 26,898); 16 puzzles
-  proved optimal. Score and proof are reported separately; the gap is uncertainty.
-
-**Comments on the plan.**
-- The U5 gate (slack 0-2 windows are common) correctly sent U3 first, but on an LNS-polished
-  incumbent the slack is already exhausted: every decided window is optimal.
-- The relaxed whole-puzzle search is the most productive use of the oracle: it is cheap at the
-  root (small pools) and turns directly into certified lower bounds.
-- Depth two dominates the cost; the full parent inverse union made it 2.8x faster on real windows.
-- U6/U7 add cost without new decisions on this data; their tests remain as references.
-
-**Recommended next steps.**
-1. Rerun `pulse_prove.py` on all 1000 puzzles with the faster oracle (dev30 suggests about +3%
-   on L) and, for proof progress, port `_level2` to a compiled kernel: each extra excluded level
-   adds about 1,000 to the certified total.
-2. If score is the goal, spend compute on LNS diversity (seeds, longer runs) rather than on Pulse
-   repair of v18; keep Pulse as the certificate and correctness tool for the windows LNS touches.
-3. The cheap U4 joint-helper screen in Milestone 4, and forward vs backward joins/bridges on the
-   unresolved larger DAG cones, with total CPU and per-ID wins reported.
-
-## Milestone 7 — certification rerun with the fixed code (2026-12-17)
+## Milestone 7b — certification rerun with the fixed code (2026-12-17)
 
 Rerun of `scripts/pulse_prove.py --seconds 5` on all 1000 puzzles at head a5e1fb7 (query-bound failure cache
 from 6d5e305 and the depth-two inverse union from 034fde3), as 4 parallel parts of 250 puzzles.
@@ -298,7 +259,8 @@ levels excluded in the same 5 s). **32,073 supersedes 31,555** as the certified 
 ## Milestone 8 — target-first Pulse and ESP switches (2026-12-17)
 
 Brief: [2026-12-16-2315-feat-target-first-pulse-plan.md](2026-12-16-2315-feat-target-first-pulse-plan.md).
-Code: `src/santa/target_pulse.py` and `tests/test_target_pulse.py` (50f2447), plus bench arms in
+Code: `src/santa/target_pulse.py` and `tests/test_target_pulse.py` (50f2447; the elementarity check was moved
+ahead of the failure memo, and two isolated arms were added, in the commit after 1ca3555), plus bench arms in
 `scripts/bench_pulse.py` (50f2447, ab23027). The constructor starts from the targets with no v18 trace; v18 is
 used only as the comparison row. Every length below is from a program replayed by `check_program`.
 
@@ -307,7 +269,7 @@ used only as the comparison row. Every length below is from a program replayed b
 `exact_search(starts, goals, limit, cap, ...)` runs iterative deepening over reverse demand sets D, with
 D' = (D − {v}) ∪ ({a, b} − S) at cost 1 per arc. It uses the mandatory bound |D| ≤ remaining writes. Each switch
 is a separate argument, and every arm returns a physical witness that is replayed. Check:
-`python3 tests/test_target_pulse.py -v` covers 8 arms × the 5,430 cases (starts of size 1–2 from 1..10,
+`python3 tests/test_target_pulse.py` covers 10 arms × the 5,430 cases (starts of size 1–2 from 1..10,
 1–3 targets, limit 10). **Every arm matches the independent BFS length on all 5,430 cases.** The test also
 checks the regressions: start 4 with targets {12,16} at limit 16 takes 2 writes with any last demand; start 2
 with {1,4} takes 2 writes, so prefix labels are not unioned. F2 ({2,3} → {10,12}, limit 60) takes 3 writes.
@@ -318,17 +280,21 @@ with {1,4} takes 2 writes, so prefix labels are not unioned. F2 ({2,3} → {10,1
 | ordered (demands ordered by size, generator ranked) | 64,479 | −10.6% vs backward |
 | join2 (exact forward prefix: U2 with j − \|D\| helpers, positive joins) | 52,055 | −19.3% vs ordered |
 | join2_bound (+ certified misses: budget-indexed U2 exclusions) | 17,540 | **−66.3% vs join2** |
-| elementary (+ reject a repeated full D on the active path) | 17,540 | 0 cuts, ±0 |
+| elementary (join2_bound + reject a repeated full D on the active path) | 18,697 | 8,714 cuts, +6.6% vs join2_bound |
+| elementary_plain (backward + elementarity) | 73,678 | 11,705 cuts, +2.2% vs backward |
+| elementary_no_memo (no_memo + elementarity) | 22,606 | 9,033 cuts, **−8.6% vs no_memo** |
 | no_memo (join2_bound, failure memo off) | 24,737 | control for rollback |
 | rollback (no_memo + D0 ⊆ D2 detour skip) | 24,235 | −2.0% vs no_memo |
 | rollback_memo_clean (rollback, memo only for clean subtrees) | 22,765 | +29.8% vs join2_bound |
 
 These counts are expansions, not time. Preprocessing is the U2 calls inside the join, which are counted. The
-budget-indexed bound is the only ESP mechanism with a large effect. Elementarity never fires: under iterative
-deepening with |D| ≤ left and the exact failure memo, a repeated full demand set on the active path does not
-occur in this suite. Rollback is a small gain with matched (disabled) failure memory. It conflicts with failure
-caching because its cuts depend on the path, so only clean subtrees can be cached, and the net effect is worse
-than memo without rollback.
+budget-indexed bound is the only ESP mechanism with a large effect. Elementarity and rollback behave alike.
+Each is a gain with matched (disabled) failure memory: −8.6% and −2.0%. Each is a loss next to the failure
+memo, because their cuts depend on the path, so a subtree containing a cut cannot be cached as a failure.
+
+Under iterative deepening the memo already subsumes elementarity. When D reappears below itself at a smaller
+budget, the previous deepening pass has excluded D at a budget at least as large. An earlier version checked the
+memo first and therefore reported 0 elementary cuts; the check now runs first so its cuts are counted.
 
 ### Part B — standalone constructor on real puzzles (implemented, screened)
 
@@ -363,7 +329,7 @@ sha ab23027:
 | tf_queue4 (pause 4) | 37/37 | 7,750 | 15/5/17 | 5/4/28 | 19/4/14 | 68 | 112 | 0 |
 | tf_promise (best promise) | 37/37 | 7,751 | 16/4/17 | 6/3/28 | 23/4/10 | 65 | 73 | 0 |
 
-The same screen on 4 workers (20261217T042653-db99ea73ab, sha 79a9782) gave the same sums within ±7. That run
+The same screen on 4 workers (20261217T042653-db99ea73ab, sha 79a9782) gave the same sums within 16 instructions (tf_promise 7,767 vs 7,751). That run
 also had these arms:
 
 | arm | result |
@@ -374,7 +340,9 @@ also had these arms:
 Early completion is therefore required for the paused queue. No constructor arm beats v18 on any dev30 puzzle;
 across all arms only one puzzle has a constructor equal to v18.
 
-**Exact forward prefix join and bridges** (20261217T043029-c67bdc2fcd, 2 workers, 2 s):
+**Exact forward prefix join and bridges** (20261217T043029-c67bdc2fcd, 2 workers, 2 s). The "prefix table" is an
+on-demand U2 decision from the start pool (free = goals = residual demands, cached per query), not a precomputed
+table. join4 is a bridge from the start pool only (U2 with 4 − |M| helpers):
 
 | arm | raw sum | W/T/L vs tf_beam_t8 | join hit rate |
 |---|---:|---|---|
@@ -400,6 +368,8 @@ The 10 s row is not compute-matched: bd_beam_bits has no time knob and stops aft
 
 ### Part C — identical LNS after each constructor (score test)
 
+All Part C runs use 4 workers; only screen V1 above is the protocol's 1-worker run.
+
 The arms `tf_beam_lns` and `bd_beam_bits_lns` run a 2 s constructor stage, then `value_lns.improve` for 10 s
 with the same seed. The control is v18 → `lns` for 12 s, the same total wall time. The constructor+LNS arms
 are flagged `overrun` because the 2 s build is counted on top of the 10 s budget. The runs on 50f2447 executed
@@ -412,6 +382,28 @@ and the arms listed.
 | dev30 s1 (bfec3f568d, 9612f7a65b) | 5 wins, −6, w 152 | 3 wins, −19, w 694 | 3 wins, −21, w 701 | 5,930, w 853 | 5,932, w 846 | 5,922, w 1,181 |
 | dev30 s2 (4a0f5c3ce2, dc857a5520) | 5 wins, −9, w 284 | 2 wins, −9, w 273 | 3 wins, −24, w 819 | 5,924, w 1,103 | 5,939, w 558 | 5,923, w 1,110 |
 | dev80 s1 (dce1666757, fbd6f60896) | 9 wins, −13, w 146 | 5 wins, −14, w 190 | 5 wins, −28, w 404 | 14,978, w 531 | 14,992, w 325 | 14,972, w 632 |
+
+**Compute-matched control.** A portfolio of two arms costs two runs. Its fair control is two v18 + LNS 12 s
+runs with different seeds: dev30 seeds 1 and 2; dev80 seeds 1 and 2, the second run 20261217T053643-c0b56545cb.
+The table gives instructions saved against v18, with the weighted saving in parentheses. scored_0136 supplies
+most of the constructor gain and is in both subsets, so it is shown with and without that puzzle.
+
+| subset | v18+LNS s1 ∪ s2 | v18+LNS ∪ tf_beam+LNS (same seed) | same, without scored_0136 | v18+LNS ∪ bd_beam_bits+LNS | without scored_0136 |
+|---|---|---|---|---|---|
+| dev30, seed 1 | 11 (318) | 27 (853) | 8 (221) | 25 (846) | 15 (513) |
+| dev30, seed 2 | 11 (318) | 33 (1,103) | 13 (438) | 18 (558) | 10 (291) |
+| dev80, seed 1 | 24 (281) | 40 (531) | 27 (386) | 26 (325) | 20 (259) |
+| dev80, 3 runs: s1 ∪ s2 ∪ tf | — | 48 (609) | 35 (464) | 36 (447) with bd | 30 (380) |
+
+At matched cost the constructor portfolio wins clearly only because of scored_0136. Without it the result is
+mixed:
+
+| subset | without scored_0136 |
+|---|---|
+| dev30 | 8 and 13 against 11 for a second LNS seed |
+| dev80 | 27 against 24 for a second seed, and 35 against 24 at three runs |
+
+dev80 has independent constructor wins on scored_0772 (−9), scored_0295 (−3) and scored_0125 (−2).
 
 Per-puzzle wins of tf_beam + LNS over v18:
 
@@ -440,14 +432,64 @@ score.
 | exact forward prefix join (U2) | implemented, tested, screened | defer for score; keep in the exact search | Tiny suite −19% expansions; real puzzles 97% hits but no length gain over `complete`. |
 | certified misses (budget-indexed U2 bounds) | implemented, tested | **keep** | −66% expansions in the exact search; sound by construction (U2 exclusions). |
 | bridges, U2 with r − \|M\| helpers | implemented (join4), screened | defer | No gain over join2. |
-| live opposite labels (two-frontier) | not implemented | defer | The static exact prefix already closes 97–99% of residuals. A live frontier can only reach the remaining 1–3%. Revisit once there is a reverse generator whose residuals `complete` handles badly. |
-| elementarity | implemented, tested | defer (harmless) | 0 cuts under iterative deepening with memo. |
+| live opposite labels (two-frontier) | not implemented | inconclusive | Not tested. A 97–99% static join hit rate does not rule out shorter meets from a live forward frontier. Revisit by adding a forward-label arm to `exact_search` and comparing expansions on the tiny suite. |
+| elementarity | implemented, tested | defer | −8.6% expansions with failure memo off, +6.6% with memo on; the memo subsumes it under iterative deepening. Revisit for a search without iterative deepening or memo. |
 | rollback | implemented, tested | defer | −2% with memo off; +30% vs memo on (path-dependent cuts block caching). |
 | subset dominance (D1 ⊆ D2) | not tested | open | Not run in this round. |
 
-**Conclusion.** Exact target-first Pulse is correct on the tiny reference, and its useful pruning is the
-budget-indexed bound. As a real-scale constructor, the Pulse-style search controls (DFS, pauses, best promise)
-lose to a plain anytime beam over the same generator. No constructor alone comes near v18: +25–26% instructions
-at 2 s. The one repeatable score signal is diversity. A fresh target-first construction followed by the same LNS
-finds large wins (up to −19) on puzzles where v18 + LNS finds none. It does so in 3 of 3 runs, so a portfolio
-min(v18 + LNS, tf_beam + LNS) is the candidate to scale.
+**Conclusion.**
+
+- Exact target-first Pulse is correct on the tiny reference, and its useful pruning is the budget-indexed bound.
+- As a real-scale constructor, the Pulse-style search controls (DFS, pauses, best promise) lose to a plain
+  anytime beam over the same generator.
+- No constructor alone comes near v18: +25–26% instructions at 2 s.
+- The score signal is diversity, and it is narrow. A fresh target-first construction followed by the same LNS
+  finds large wins where v18 + LNS finds none: scored_0136 −20, −19 and −13 in all three runs; scored_0772 −9 on
+  dev80. Outside scored_0136, at matched cost, the gain over a second LNS seed is small and mixed.
+- tf_beam + LNS is therefore worth keeping as one portfolio member, not as a replacement. The next test is the
+  full 1000-puzzle portfolio at matched CPU. It is not run here because full reruns are on hold.
+
+## Final summary
+
+**What was implemented.**
+
+| unit | result |
+|---|---|
+| U1 | exact unordered-pair enumerator with witnesses, incremental `extend`, target closure, inverse candidates; independent ordered-pair reference; Appendix A reproduced exactly (5,430 cases; 274,479 vs 17,711 states) |
+| U2 | exact helper decision oracle (iterative deepening, complete specialised last two levels, failure cache bound to query semantics, restricted first-helper mode); agrees with independent BFS on 5,430 + 400 synthetic and 42 real-scale cases (optima up to 4 helpers) |
+| U3 | forward window repair: relaxed oracle, greedy scheduling, suffix register renaming, full replay; bound B + h checked against physical BFS on 360 tiny windows. Plus DAG-neighbourhood joint regrowth (`pulse_dag.py`). Backward labels, joins and bridges are in the target-first round (next row) |
+| target-first (Milestone 8) | exact reverse demand search with isolated ESP switches, exact on 5,430 cases; anytime target-first constructor with DFS, paused queue and best-promise arms; identical-LNS comparison |
+| U5 | `bench_pulse.py` (preflight, per-job watchdog, raw vs retained, per-stage attribution, JSONL), `pulse_prove.py` certification; evaluation log is this file |
+| U6 | CP-SAT complete-envelope and restricted models; agree with U2; ~500x slower on small queries; restricted headroom on v18 is nil; stopped at fixtures |
+| U7 | layers and pair-subset callbacks, admissible; no gain in certification depth at matched time; disabled |
+| U4, U8 | U4 deferred on cost (joint-helper proposals untested); U8 descoped (two workers cannot buy a budget level) |
+
+**Results.**
+- Score: no verified improvement over v18 from any Pulse stage. v18 is locally optimal for every
+  contiguous window and DAG neighbourhood that the oracle could decide (thousands of k <= 1
+  decisions, all completed k = 2 decisions). Positive controls on unpolished programs confirm
+  the improvement path works (sample submission 306 -> 79 on scored_0021).
+- Proof: certified sum L = 32,073 over the 1000 puzzles after the review fixes (Milestone 7b;
+  31,555 before; mandatory count 26,898); 16 puzzles proved optimal.
+- Target-first (Milestone 8): the budget-indexed bound cuts exact reverse expansions by 66%.
+  Elementarity and rollback help only with the failure memo off. Beam beats the Pulse-style DFS,
+  paused-queue and best-promise controls at real scale. No constructor alone reaches v18
+  (+25–26%). After identical LNS, tf_beam finds large wins where v18 + LNS does not, but at
+  matched cost the gain is concentrated on scored_0136. Score and proof are reported separately; the gap is uncertainty.
+
+**Comments on the plan.**
+- The U5 gate (slack 0-2 windows are common) correctly sent U3 first, but on an LNS-polished
+  incumbent the slack is already exhausted: every decided window is optimal.
+- The relaxed whole-puzzle search is the most productive use of the oracle: it is cheap at the
+  root (small pools) and turns directly into certified lower bounds.
+- Depth two dominates the cost; the full parent inverse union made it 2.8x faster on real windows.
+- U6/U7 add cost without new decisions on this data; their tests remain as references.
+
+**Recommended next steps.**
+1. For proof progress, port `_level2` to a compiled kernel: each extra excluded level adds about
+   1,000 to the certified total. (The full rerun with the faster oracle is done: Milestone 7b.)
+2. If score is the goal, spend compute on LNS diversity (seeds, longer runs) rather than on Pulse
+   repair of v18; keep Pulse as the certificate and correctness tool for the windows LNS touches.
+3. Add tf_beam + LNS as one member of a matched-CPU portfolio and measure it at full scale once
+   full reruns are allowed. Test subset dominance and a live forward-label arm in the exact search.
+4. The cheap U4 joint-helper screen in Milestone 4.

@@ -88,12 +88,12 @@ def exact_search(starts, goals, limit, cap, *, order=False, join=0, bound=False,
             raise _Found(())
         if len(D) > left:
             return True
-        if memo and excluded.get(D, -1) >= left:
-            stats["memo_hits"] += 1
-            return True
         if elementary and D in path:
             stats["elementary_cuts"] += 1
             return False
+        if memo and excluded.get(D, -1) >= left:
+            stats["memo_hits"] += 1
+            return True
         if join:
             recs, certified = join_cost(D, left)
             if recs is not None:

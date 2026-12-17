@@ -20,6 +20,8 @@ MODES = {
     "no_memo": dict(order=True, join=2, bound=True, memo=False),
     "rollback": dict(order=True, join=2, bound=True, memo=False, rollback=True),
     "rollback_memo_clean": dict(order=True, join=2, bound=True, rollback=True),
+    "elementary_plain": dict(elementary=True),
+    "elementary_no_memo": dict(order=True, join=2, bound=True, memo=False, elementary=True),
 }
 
 
