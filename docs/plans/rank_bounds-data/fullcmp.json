@@ -1,0 +1,52 @@
+[
+ {
+  "puzzle": "practice_0023",
+  "decision": 3,
+  "window": 2,
+  "full_cpu": 63.076,
+  "all_optimal": false,
+  "n_optimal": 2,
+  "n": 8,
+  "bound_stop_cpu": 0.7057
+ },
+ {
+  "puzzle": "practice_0038",
+  "decision": 3,
+  "window": 2,
+  "full_cpu": 0.912,
+  "all_optimal": true,
+  "n_optimal": 6,
+  "n": 6,
+  "bound_stop_cpu": 0.1245
+ },
+ {
+  "puzzle": "practice_0038",
+  "decision": 5,
+  "window": 2,
+  "full_cpu": 3.864,
+  "all_optimal": true,
+  "n_optimal": 8,
+  "n": 8,
+  "bound_stop_cpu": 0.4253
+ },
+ {
+  "puzzle": "practice_0094",
+  "decision": 10,
+  "window": 2,
+  "full_cpu": 2.968,
+  "all_optimal": true,
+  "n_optimal": 8,
+  "n": 8,
+  "bound_stop_cpu": 2.4373
+ },
+ {
+  "puzzle": "practice_0106",
+  "decision": 10,
+  "window": 2,
+  "full_cpu": 19.583,
+  "all_optimal": false,
+  "n_optimal": 7,
+  "n": 8,
+  "bound_stop_cpu": 1.9001
+ }
+]
