@@ -119,6 +119,23 @@ def _tf(mode, **kw):
     return arm
 
 
+def _bd2(arm, **kw):
+    def run(puzzle, prog, seconds, seed, st):
+        from collections import Counter
+        from santa.bidir_pulse import bidir_construct
+        c = Counter()
+        out = bidir_construct(puzzle, arm=arm, seconds=seconds, seed=seed, stats=c, **kw)
+        st.update({k: v for k, v in c.items()})
+        if out is None:
+            raise RuntimeError("no bidirectional program")
+        return out
+    return run
+
+
+BD2_ARMS = {"bd2_start": _bd2("start"), "bd2_meet": _bd2("meet"),
+            "bd2_bridge": _bd2("bridge", bridge=2)}
+
+
 TF_ARMS = {
     "tf_greedy": _tf("greedy"), "tf_beam": _tf("beam"), "tf_dfs": _tf("dfs"),
     "tf_queue2": _tf("queue", pause=2), "tf_queue4": _tf("queue", pause=4),
@@ -156,13 +173,14 @@ TF_ARMS["bd_beam_bits_lns"] = _then_lns(lambda p, prog, s_, seed, st: arm_bd_bea
 
 
 ARMS = {"baseline": arm_baseline, "bd_search": arm_bd_search, "bd_beam_bits": arm_bd_beam_bits,
-        **TF_ARMS, "lns": arm_lns, "pulse": arm_pulse,
+        **TF_ARMS, **BD2_ARMS, "lns": arm_lns, "pulse": arm_pulse,
         "pulse_hybrid": arm_pulse_hybrid, "dag": arm_dag, "dag_hybrid": arm_dag_hybrid}
 NEEDS = {"lns": ["santa.value_lns"], "pulse": ["santa.pulse_repair"],
          "pulse_hybrid": ["santa.pulse_repair", "santa.value_lns"], "dag": ["santa.pulse_dag"],
          "dag_hybrid": ["santa.pulse_dag", "santa.value_lns"],
          "bd_search": ["santa.bd_mitm"], "bd_beam_bits": ["santa.bd_dist"],
-         **{k: ["santa.target_pulse", "santa.bd_mitm"] for k in TF_ARMS}}
+         **{k: ["santa.target_pulse", "santa.bd_mitm"] for k in TF_ARMS},
+         **{k: ["santa.bidir_pulse", "santa.target_pulse", "santa.bd_mitm"] for k in BD2_ARMS}}
 
 
 LNS_ARMS = {"lns", "pulse_hybrid", "dag_hybrid", "tf_beam_lns", "bd_beam_bits_lns"}

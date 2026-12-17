@@ -189,3 +189,24 @@ The orchestrator reports:
 - Commit on your own branch with `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit`.
   Messages end with the two attribution lines used on this branch. Put no model names in code or messages.
 - Never push to `main`, merge, submit, use credentials or copy public notebook code.
+
+## Implementer notes (large mode)
+
+- **start arm == tf_beam.** The start arm performs no forward work and no label bookkeeping, calls `c.complete(n)` on
+  terminal labels (the same routine and counters as tf_beam) and keeps the same `out_of_time()` call pattern. The test
+  replaces `Constructor.out_of_time` by a call counter so both runs stop at the same point; results are identical
+  programs (synthetic and `scored_0021`). Live arms add `out_of_time()` calls, so equal wall time is the comparison there.
+- **Probe buckets.** A new D is bucketed by its rarest value over stored pools; a new pool A is probed against labels
+  bucketed by max(D) with max(D) in A - S (as the spec says). Consequence: on forward arrival the bridge arm only
+  considers labels whose max(D) is already in A; pairs with max(D) in M are reached only on reverse arrival.
+- **Bridge on reverse arrival** takes the 4 pools covering the most of D, and needs |M| <= r. Pairs with r < |M| are
+  skipped with no query; M empty is a direct meet, not a bridge. k = r - |M|.
+- **Pruning of meets.** A meet is built into a program only if its distinct write count is below the incumbent
+  length (`meet_pruned` counts the rest). It is a lower bound on the program length, so no improving meet is lost.
+  `direct_meets` counts all D <= A meets found, `verified_*` only the programs that passed `check_program`.
+- A meet program that fails `check_program` is counted (`meet_verify_fail`) and dropped rather than raised.
+  `check_program` still guards every incumbent. Fallback programs go through `Constructor.complete`, as in tf_beam.
+- `meets=` (optional list) receives the section 2 provenance per verified meet (prefix, f, demand, b = reverse cost
+  g, kind, arrival, bridge writes, length). Counters stay plain numbers so `st.update` in bench works.
+- `best_source` is the source of the final incumbent; `improved_by_*` counts strict improvements over the incumbent.
+- Smoke run needed `--base` (no `submissions/v18.csv` in this worktree); the reviewer's run uses the real baseline.

@@ -261,14 +261,19 @@ def bidir_exact(starts, goals, limit, cap, *, arm="meet", join=2, bridge=2, sche
 # Large instances: target-first beam + live forward beam
 # =========================================================================== #
 def bidir_construct(p, arm="meet", seconds=2.0, seed=1, theta=4, cap=40, look=2, K=3, width=6,
-                    fwidth=8, fK=4, fdepth=24, bridge=2, bridge_seconds=0.02, stats=None):
+                    fwidth=8, fK=4, fdepth=24, bridge=2, bridge_seconds=0.02, stats=None, meets=None):
     """Target-first beam (the tf_beam reverse generator, width doubling, `complete` fallback on
     terminal labels) plus, for arm meet/bridge, a live forward beam of concrete prefixes from the
     starts. Forward children are writes z = x op y of the pool whose value is demanded by some
     current reverse label (ranked by how many labels demand it); pools are ranked by covered
     demand per write. Every new reverse label probes the stored pools, every new pool probes the
     stored reverse labels; a meet (or a bridge, arm bridge) is turned into a program by the shared
-    `complete` routine and replayed by check_program. Heuristic: nothing is certified."""
+    `complete` routine and replayed by check_program. Heuristic: nothing is certified.
+
+    arm="start" does no forward work and its call pattern is exactly tf_construct(mode="beam").
+    `meets` (optional list) receives one provenance dict per verified meet: prefix (sorted A), f,
+    demand (sorted D), b, kind (direct/bridge), arrival (forward/reverse: the side that arrived
+    last), bridge (number of bridge writes), length."""
     from .bd_mitm import complete as bd_complete
     from .target_pulse import Constructor, Node, _children, _fwd, _terminal
     from .verify import check_program
@@ -284,13 +289,19 @@ def bidir_construct(p, arm="meet", seconds=2.0, seed=1, theta=4, cap=40, look=2,
     src = {"best": "fallback"}
 
     def offer(prog, how):
-        check_program(p, prog)
+        try:
+            check_program(p, prog)
+        except Exception:  # noqa: BLE001
+            st["meet_verify_fail"] += 1
+            return False
         st["verified_" + how] += 1
         if c.best is None or len(prog) < len(c.best):
-            if c.best is not None and how != "fallback":
+            if c.best is not None:
                 st["improved_by_" + how] += 1
             c.best = [tuple(i) for i in prog]
+            c.best_found = round(time.monotonic() - c.t0, 3)
             src["best"] = how
+        return True
 
     # forward beam state
     pools = {S: ((), 0)}                    # pool -> (forward steps, writes)
@@ -301,19 +312,29 @@ def bidir_construct(p, arm="meet", seconds=2.0, seed=1, theta=4, cap=40, look=2,
     demand = Counter()
 
     def meet(A, node, side, mid=()):
+        if c.out_of_time():
+            return
         steps, f = pools[A]
         pre = list(steps) + [(r.result, r.op, r.left, r.right) for r in mid]
+        full = pre + _fwd(node.steps)
+        if c.best is not None and len({x[0] for x in full}) >= len(c.best):
+            st["meet_pruned"] += 1      # distinct writes alone already match the incumbent
+            return
         try:
-            prog = bd_complete(p, set(), pre + _fwd(node.steps))
+            prog = bd_complete(p, set(), full)
         except Exception:  # noqa: BLE001
             st["meet_complete_fail"] += 1
             return
         st["meets_" + side + "_arrival"] += 1
-        offer(prog, "bridge" if mid else "direct")
+        kind = "bridge" if mid else "direct"
+        if offer(prog, kind) and meets is not None:
+            meets.append({"prefix": tuple(sorted(A)), "f": f, "demand": tuple(sorted(node.D)),
+                          "b": node.g, "kind": kind, "arrival": side, "bridge": len(mid),
+                          "length": len(prog)})
 
     def bridge_probe(A, node, side):
         M = frozenset(node.D - A)
-        if not M or len(M) > bridge:
+        if not M or len(M) > bridge or c.out_of_time():
             return
         st["bridge_queries"] += 1
         lim = Limits(deadline=min(deadline, time.monotonic() + bridge_seconds))
@@ -335,12 +356,9 @@ def bidir_construct(p, arm="meet", seconds=2.0, seed=1, theta=4, cap=40, look=2,
         if not D:
             return
         by_max.setdefault(max(D), []).append(node)
-        if not live:
-            return
         st["probes"] += 1
-        if all(x in S or x in by_val for x in D):
-            outside = [by_val[x] for x in D if x not in S]
-            bucket = min(outside, key=len) if outside else [S]
+        if all(x in by_val for x in D):
+            bucket = min((by_val[x] for x in D), key=len)       # bucketed by the rarest value
             for A in bucket:
                 if D <= A:
                     st["direct_meets"] += 1
@@ -362,7 +380,7 @@ def bidir_construct(p, arm="meet", seconds=2.0, seed=1, theta=4, cap=40, look=2,
             by_val.setdefault(x, []).append(A)
         st["forward_labels"] += 1
         st["probes"] += 1
-        for x in A:
+        for x in A - S:
             for node in by_max.get(x, ()):
                 if node.D <= A:
                     st["direct_meets"] += 1
@@ -408,20 +426,17 @@ def bidir_construct(p, arm="meet", seconds=2.0, seed=1, theta=4, cap=40, look=2,
     while not c.out_of_time():
         st["beam_runs"] += 1
         layer = [c.root()]
-        add_r(layer[0])
+        if live:
+            add_r(layer[0])
         while layer and not c.out_of_time():
             nxt = {}
             for n in layer:
                 if _terminal(c.gen, n):
-                    st["completions"] += 1
-                    from .bd_mitm import complete as _cpl
-                    R = {d for d in n.D if d not in S}
-                    try:
-                        prog = _cpl(p, set(R), _fwd(n.steps))
-                    except Exception:  # noqa: BLE001
-                        st["complete_fail"] += 1
-                        continue
-                    offer(prog, "fallback")
+                    before = c.best
+                    if c.complete(n) is not None:          # same routine and counters as tf_beam
+                        st["verified_fallback"] += 1
+                        if c.best is not before:
+                            src["best"] = "fallback"
                     continue
                 for _, ch in _children(c.gen, n, c.look):
                     f_ = ch.g + c.h(ch.D)
@@ -430,16 +445,18 @@ def bidir_construct(p, arm="meet", seconds=2.0, seed=1, theta=4, cap=40, look=2,
                 if c.out_of_time():
                     break
             layer = [x[1] for x in sorted(nxt.values(), key=lambda x: x[0])[:w]]
-            for n in layer:
-                add_r(n)
-                if c.out_of_time():
-                    break
-            if live and not c.out_of_time():
-                forward_layer()
+            if live:
+                for n in layer:
+                    add_r(n)
+                    if c.out_of_time():
+                        break
+                if not c.out_of_time():
+                    forward_layer()
             st["layers"] += 1
         w *= 2
     st["best_source"] = src["best"]
     st["first_feasible_s"] = c.first_feasible
+    st["gen_calls"] = c.gen.calls
     st["pools"] = len(pools)
     st["reverse_labels"] = len(rlabels)
     return c.best
