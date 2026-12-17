@@ -1,0 +1,7 @@
+{"stage": "dev_profiling_estimate", "phases": {}, "cpu_total": 400.0, "extra": {"note": "estimated from printed process times: baseline construct profiles ~185, proxy-expert survey on 4 puzzles ~190, tests/misc ~25; library install not counted"}}
+{"stage": "demo", "phases": {"env": 156.556, "expert": 2.042, "fit": 0.166, "student_inference": 0.002, "verify": 0.034}, "cpu_total": 161.49, "extra": {}}
+{"stage": "demo", "phases": {"fit": 5.601, "student_inference": 0.003}, "cpu_total": 8.6, "extra": {}}
+{"stage": "round1", "phases": {"env": 121.815, "expert": 1.747, "fit": 9.452, "student_inference": 0.026, "verify": 0.037}, "cpu_total": 136.03, "extra": {}}
+{"stage": "round2", "phases": {"env": 144.928, "expert": 1.912, "fit": 8.998, "student_inference": 0.041, "verify": 0.031}, "cpu_total": 158.65, "extra": {}}
+{"stage": "eval", "phases": {"env": 235.505, "expert": 0.941, "student_inference": 0.064, "verify": 0.074}, "cpu_total": 241.89, "extra": {}}
+{"stage": "analyze", "phases": {}, "cpu_total": 1.95, "extra": {}}
