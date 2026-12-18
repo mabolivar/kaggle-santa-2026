@@ -1,0 +1,3 @@
+{"run":"probe1_bidir_cap12","cpu_s":40,"estimated":true,"note":"bidir_exact on 0038/0058 states, group sizes 1-3, cap 12; OOM-killed on 0058; not under taskset/flock; engine abandoned for practice limits (all timeouts)"}
+{"run":"probe2_bidir_single_target","cpu_s":66,"estimated":true,"note":"bidir_exact single target at builder cost-2..cost on 0038 steps 0,3,5; 33/33 timeouts at 2s wall (wall deadline overshoots to 2.4s); not under taskset/flock"}
+{"run": "probe_practice_0058", "steps": [0, 3, 8, 20], "cpu_s": 75.5, "label_cpu": 66.2}
