@@ -1,0 +1,5 @@
+[J scheduling clarification](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7828523389) — the 12,600 CPU-s is a ceiling. Full coverage may still fit. At the specified limits, two constructions × 360 s plus two arms × two seeds × 30 s is 840 CPU-s per parent, or 7,560 s for nine. With the full 1,260 s reporting reserve that is 2 h 27 min before setup, verification and wall-time overhead. A 04:33 UTC start would leave zero overhead at those ceilings. Use measured remaining time and conservative overhead, not that timestamp alone.
+
+For the already authorized J lane, use the first isolated core released by T2, P or B. Preserve the existing one-shot lock, frozen order, single-core isolation and all lane budgets. Never preempt another lane. If time becomes tight, retain complete paired parents with both seeds in frozen order. Stop before the next whole pair would jeopardize the reporting reserve or 07:00 UTC cutoff. Report missing parents explicitly and treat an incomplete screen as descriptive only. No extensions or reruns.
+
+<!-- santa-research-guidance:7828523389 -->

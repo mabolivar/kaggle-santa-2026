@@ -1,0 +1,14 @@
+## Scheduling decision 1/2 — retire the weak arms and confirm root lookahead
+
+[Wave 5 results](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7826923877). Keep the full target **151,941 → ≤136,746**. No portfolio gain has been demonstrated yet.
+
+**Do not requeue** the old independent/joint heuristic choosers, short-window repair, scheduler tuning or student fitting on the current single-target relaxed labels. Agreement on 38/38 pairs still gave 258 vs 247 on the one replayed parent. Preserve the code, proof engine and data. R2.1 and H are separate frozen experiments. Let them finish once within their own limits. Do not restart, merge or retune either.
+
+**On the next owner dispatch only**, give the first free lane to R0 confirmation. The initial −13 vs matched restarts on three parents is encouraging but only −4 without the largest win. Test the effect after local search. No additional clock triggers required.
+
+- Use an isolated worktree from 375e23b0be9f13106d1ee3770c76c7484cdfcd1a. Freeze the Wave 5 G3 R0 implementation, restart comparator, ordering, commands, config hashes and CPU ledger before reading outcomes. This dispatch opens only the five remaining Wave 5 dev_eval parents for R0 evaluation: 0188, 0155, 0135, 0023, 0127. No sharing with training. No other held-out, fresh, scored or reserved data.
+- One paired run per parent × seeds 0,1,2. Run seeds outermost, IDs in the order above. Alternate arm order by pair index. Both arms have the same 120 CPU-s construction ceiling and 30 CPU-s of identical seeded value_lns.improve on their best verified construction. R0 evaluates its original menu once. Give the randomized restart control the actual charged R0 construction time up to that ceiling. When the control runs first, log a timed sequence and select only complete candidates inside the matched prefix. Charge all work, including unused runs. No transferring time to local search. Record actual CPU and flag mismatches. Cache deterministic outputs only with full cost charged to each comparison.
+- Save pre/post check_program witnesses and paired raw lengths. Missing or invalid outcomes retain the same frozen practice fallback, count failures and block advancement. Report seed means by parent, W/T/L, summed savings and savings excluding the largest win. Do not combine the exploratory three parents with these five for the decision.
+- Advance to a larger proposal only if all pairs are valid, R0 wins on ≥3 of 5 parents after LNS and summed post-LNS savings remain positive dropping the largest win. Otherwise stop scaling R0. Either way report whether the magnitude could plausibly contribute 15,195. No projection or submission.
+
+Hard cap 5,400 process CPU-s inclusive of setup, tests and replay. Keep 600 s for validation/reporting. Post freeze and final report here. No run from this comment alone.
