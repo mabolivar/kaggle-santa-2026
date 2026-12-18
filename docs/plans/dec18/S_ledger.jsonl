@@ -1,0 +1,17 @@
+{"label": "S ledger opened", "cpu_s": 0.0, "opened_utc": "2026-12-18T04:18:36.462786+00:00", "basis": "process CPU", "cap": "none (expected ~2,430 CPU-s + overhead)", "admit_by_utc": "2026-12-18T15:40:00+00:00", "hard_deadline_utc": "2026-12-18T16:00:00+00:00"}
+{"label": "test pid15962: setup: imports + toy restarts + value_lns 2 s warm-up on practice_0038", "cpu_s": 11.172, "utc": "2026-12-18T04:18:47.410810+00:00"}
+{"label": "test pid15962: practice_0038 s2: a 30s", "cpu_s": 4.001, "utc": "2026-12-18T04:18:51.411918+00:00", "lns_cpu": 4.0, "lns_wall": 4.0}
+{"label": "test pid15962: practice_0038 s2: b 30s", "cpu_s": 4.005, "utc": "2026-12-18T04:18:55.417609+00:00", "lns_cpu": 4.005, "lns_wall": 4.005}
+{"label": "test pid15962: practice_0038 s2: c probe 05505ea400b0", "cpu_s": 1.003, "utc": "2026-12-18T04:18:56.423955+00:00", "lns_cpu": 1.003, "lns_wall": 1.006}
+{"label": "test pid15962: practice_0038 s2: c probe b44e46a9598f", "cpu_s": 1.0, "utc": "2026-12-18T04:18:57.425033+00:00", "lns_cpu": 1.0, "lns_wall": 1.001}
+{"label": "test pid15962: practice_0038 s2: c probe bb761557f317", "cpu_s": 1.002, "utc": "2026-12-18T04:18:58.427315+00:00", "lns_cpu": 1.002, "lns_wall": 1.002}
+{"label": "test pid15962: practice_0038 s2: c continuation 0.995s", "cpu_s": 0.995, "utc": "2026-12-18T04:18:59.422909+00:00", "lns_cpu": 0.995, "lns_wall": 0.995}
+{"label": "test pid15962: test pool3_dup bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:18:59.423558+00:00"}
+{"label": "test pid15962: practice_0038 s2: a 30s", "cpu_s": 3.976, "utc": "2026-12-18T04:19:03.434607+00:00", "lns_cpu": 3.976, "lns_wall": 4.011}
+{"label": "test pid15962: practice_0038 s2: b 30s", "cpu_s": 3.986, "utc": "2026-12-18T04:19:07.435897+00:00", "lns_cpu": 3.986, "lns_wall": 4.001}
+{"label": "test pid15962: practice_0038 s2: c probe 05505ea400b0", "cpu_s": 1.0, "utc": "2026-12-18T04:19:08.438944+00:00", "lns_cpu": 1.0, "lns_wall": 1.003}
+{"label": "test pid15962: practice_0038 s2: c probe b44e46a9598f", "cpu_s": 0.994, "utc": "2026-12-18T04:19:09.440649+00:00", "lns_cpu": 0.994, "lns_wall": 1.001}
+{"label": "test pid15962: practice_0038 s2: c continuation 2.006s", "cpu_s": 1.997, "utc": "2026-12-18T04:19:11.448545+00:00", "lns_cpu": 1.997, "lns_wall": 2.007}
+{"label": "test pid15962: test pool2 bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:19:11.449249+00:00"}
+{"label": "test pid15962: practice_0038 s2: a 30s", "cpu_s": 3.967, "utc": "2026-12-18T04:19:15.452251+00:00", "lns_cpu": 3.966, "lns_wall": 4.003}
+{"label": "test pid15962: test pool1 bookkeeping", "cpu_s": 0.0, "utc": "2026-12-18T04:19:15.452746+00:00"}

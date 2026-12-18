@@ -1,0 +1,573 @@
+{
+ "lane": "S",
+ "lock": "santa-pr1-dec18-am-v1/S",
+ "directive": [
+  "PR#1 comment 7829934764 (S)",
+  "background 7829880754"
+ ],
+ "base_commit": "945acc7 (J final head)",
+ "branch": "dec18/select-lns",
+ "frozen_utc": "2026-12-18T04:19:20.372004+00:00",
+ "frozen_note": "written before any of the nine parents ran under S; only debug practice_0038 smoke-tested",
+ "parents": {
+  "order": [
+   "practice_0075",
+   "practice_0158",
+   "practice_0111",
+   "practice_0094",
+   "practice_0046",
+   "practice_0059",
+   "practice_0007",
+   "practice_0060",
+   "practice_0012"
+  ],
+  "debug_parent_tests_only": "practice_0038",
+  "source": "data/practice_puzzles.csv filtered to these IDs"
+ },
+ "seeds": [
+  2,
+  3,
+  4
+ ],
+ "pool": {
+  "definition": "distinct pre-LNS programs from J (plain_R0, A matched restart, B two-stage), J programs.jsonl stage=pre_lns; replayed with check_program; sha = w5_contract.program_sha; reused only if replayed sha == J programs.jsonl sha == J rows.jsonl sha and replayed len == recorded len; dedup by full sha256",
+  "per_parent": {
+   "practice_0075": {
+    "candidates": [
+     {
+      "sha256": "17933ddc8b1e40cf9f2004f53b4209373717cd3f73d1eadee9bc61ba5e2048a7",
+      "len": 179,
+      "sources": [
+       "B"
+      ]
+     },
+     {
+      "sha256": "c2b265c9891d0499cb938aaf6e30e194862fba83f21c94433e524993d8dea230",
+      "len": 183,
+      "sources": [
+       "plain_R0"
+      ]
+     },
+     {
+      "sha256": "f1ecf0be221159b89424573506f3eeb3524a37afc2e1c20da6c8007dbd386766",
+      "len": 180,
+      "sources": [
+       "A"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 183,
+      "sha256": "c2b265c9891d0499cb938aaf6e30e194862fba83f21c94433e524993d8dea230",
+      "j_sha256": "c2b265c9891d0499cb938aaf6e30e194862fba83f21c94433e524993d8dea230",
+      "j_rows_sha256": "c2b265c9891d0499cb938aaf6e30e194862fba83f21c94433e524993d8dea230",
+      "j_len": 183
+     },
+     "A": {
+      "status": "ok",
+      "len": 180,
+      "sha256": "f1ecf0be221159b89424573506f3eeb3524a37afc2e1c20da6c8007dbd386766",
+      "j_sha256": "f1ecf0be221159b89424573506f3eeb3524a37afc2e1c20da6c8007dbd386766",
+      "j_rows_sha256": "f1ecf0be221159b89424573506f3eeb3524a37afc2e1c20da6c8007dbd386766",
+      "j_len": 180
+     },
+     "B": {
+      "status": "ok",
+      "len": 179,
+      "sha256": "17933ddc8b1e40cf9f2004f53b4209373717cd3f73d1eadee9bc61ba5e2048a7",
+      "j_sha256": "17933ddc8b1e40cf9f2004f53b4209373717cd3f73d1eadee9bc61ba5e2048a7",
+      "j_rows_sha256": "17933ddc8b1e40cf9f2004f53b4209373717cd3f73d1eadee9bc61ba5e2048a7",
+      "j_len": 179
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 53.682,
+     "A_construction_cpu_incl_r0": 166.107,
+     "B_construction_cpu_incl_r0": 162.144,
+     "union_cpu": 274.569,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   },
+   "practice_0158": {
+    "candidates": [
+     {
+      "sha256": "103fa86034fa315d85b3c3549c2df07fac58e1380c42f970f275a4800e4e7ec6",
+      "len": 212,
+      "sources": [
+       "plain_R0",
+       "A"
+      ]
+     },
+     {
+      "sha256": "60ad8b5006612a7b7cbe56149db3bef950289bb9932b02bae6482a9723d05fa4",
+      "len": 208,
+      "sources": [
+       "B"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 212,
+      "sha256": "103fa86034fa315d85b3c3549c2df07fac58e1380c42f970f275a4800e4e7ec6",
+      "j_sha256": "103fa86034fa315d85b3c3549c2df07fac58e1380c42f970f275a4800e4e7ec6",
+      "j_rows_sha256": "103fa86034fa315d85b3c3549c2df07fac58e1380c42f970f275a4800e4e7ec6",
+      "j_len": 212
+     },
+     "A": {
+      "status": "ok",
+      "len": 212,
+      "sha256": "103fa86034fa315d85b3c3549c2df07fac58e1380c42f970f275a4800e4e7ec6",
+      "j_sha256": "103fa86034fa315d85b3c3549c2df07fac58e1380c42f970f275a4800e4e7ec6",
+      "j_rows_sha256": "103fa86034fa315d85b3c3549c2df07fac58e1380c42f970f275a4800e4e7ec6",
+      "j_len": 212
+     },
+     "B": {
+      "status": "ok",
+      "len": 208,
+      "sha256": "60ad8b5006612a7b7cbe56149db3bef950289bb9932b02bae6482a9723d05fa4",
+      "j_sha256": "60ad8b5006612a7b7cbe56149db3bef950289bb9932b02bae6482a9723d05fa4",
+      "j_rows_sha256": "60ad8b5006612a7b7cbe56149db3bef950289bb9932b02bae6482a9723d05fa4",
+      "j_len": 208
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 93.759,
+     "A_construction_cpu_incl_r0": 260.79,
+     "B_construction_cpu_incl_r0": 252.79,
+     "union_cpu": 419.821,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   },
+   "practice_0111": {
+    "candidates": [
+     {
+      "sha256": "c14add5f60853ccea38842253d24a58cdb43ebbbf668594883a62058fc5563e2",
+      "len": 161,
+      "sources": [
+       "plain_R0",
+       "B"
+      ]
+     },
+     {
+      "sha256": "dceb94f92c2038e8cc47971c498561b0b5bad4a1614594793e9279b0ac36c925",
+      "len": 158,
+      "sources": [
+       "A"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 161,
+      "sha256": "c14add5f60853ccea38842253d24a58cdb43ebbbf668594883a62058fc5563e2",
+      "j_sha256": "c14add5f60853ccea38842253d24a58cdb43ebbbf668594883a62058fc5563e2",
+      "j_rows_sha256": "c14add5f60853ccea38842253d24a58cdb43ebbbf668594883a62058fc5563e2",
+      "j_len": 161
+     },
+     "A": {
+      "status": "ok",
+      "len": 158,
+      "sha256": "dceb94f92c2038e8cc47971c498561b0b5bad4a1614594793e9279b0ac36c925",
+      "j_sha256": "dceb94f92c2038e8cc47971c498561b0b5bad4a1614594793e9279b0ac36c925",
+      "j_rows_sha256": "dceb94f92c2038e8cc47971c498561b0b5bad4a1614594793e9279b0ac36c925",
+      "j_len": 158
+     },
+     "B": {
+      "status": "ok",
+      "len": 161,
+      "sha256": "c14add5f60853ccea38842253d24a58cdb43ebbbf668594883a62058fc5563e2",
+      "j_sha256": "c14add5f60853ccea38842253d24a58cdb43ebbbf668594883a62058fc5563e2",
+      "j_rows_sha256": "c14add5f60853ccea38842253d24a58cdb43ebbbf668594883a62058fc5563e2",
+      "j_len": 161
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 58.43,
+     "A_construction_cpu_incl_r0": 162.919,
+     "B_construction_cpu_incl_r0": 162.877,
+     "union_cpu": 267.366,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   },
+   "practice_0094": {
+    "candidates": [
+     {
+      "sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "len": 128,
+      "sources": [
+       "plain_R0",
+       "A",
+       "B"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 128,
+      "sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_rows_sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_len": 128
+     },
+     "A": {
+      "status": "ok",
+      "len": 128,
+      "sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_rows_sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_len": 128
+     },
+     "B": {
+      "status": "ok",
+      "len": 128,
+      "sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_rows_sha256": "fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad",
+      "j_len": 128
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 40.502,
+     "A_construction_cpu_incl_r0": 116.401,
+     "B_construction_cpu_incl_r0": 112.762,
+     "union_cpu": 188.661,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   },
+   "practice_0046": {
+    "candidates": [
+     {
+      "sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "len": 254,
+      "sources": [
+       "plain_R0",
+       "A",
+       "B"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 254,
+      "sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_rows_sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_len": 254
+     },
+     "A": {
+      "status": "ok",
+      "len": 254,
+      "sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_rows_sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_len": 254
+     },
+     "B": {
+      "status": "ok",
+      "len": 254,
+      "sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_rows_sha256": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+      "j_len": 254
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 24.562,
+     "A_construction_cpu_incl_r0": 48.235,
+     "B_construction_cpu_incl_r0": 28.288,
+     "union_cpu": 51.961,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   },
+   "practice_0059": {
+    "candidates": [
+     {
+      "sha256": "1a713d670a6622b93b6e33fa33f0044507eacad10906d606e43897a59d2072af",
+      "len": 129,
+      "sources": [
+       "A"
+      ]
+     },
+     {
+      "sha256": "367ed3c02f2897b0e9cbd409cd21ba35f7927411764626a1931f05f21f653e8e",
+      "len": 132,
+      "sources": [
+       "plain_R0"
+      ]
+     },
+     {
+      "sha256": "caecb894157f5034ff98ea8bc2a0e35cee0b81075ecc70fd976fd7bf64b5ca50",
+      "len": 129,
+      "sources": [
+       "B"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 132,
+      "sha256": "367ed3c02f2897b0e9cbd409cd21ba35f7927411764626a1931f05f21f653e8e",
+      "j_sha256": "367ed3c02f2897b0e9cbd409cd21ba35f7927411764626a1931f05f21f653e8e",
+      "j_rows_sha256": "367ed3c02f2897b0e9cbd409cd21ba35f7927411764626a1931f05f21f653e8e",
+      "j_len": 132
+     },
+     "A": {
+      "status": "ok",
+      "len": 129,
+      "sha256": "1a713d670a6622b93b6e33fa33f0044507eacad10906d606e43897a59d2072af",
+      "j_sha256": "1a713d670a6622b93b6e33fa33f0044507eacad10906d606e43897a59d2072af",
+      "j_rows_sha256": "1a713d670a6622b93b6e33fa33f0044507eacad10906d606e43897a59d2072af",
+      "j_len": 129
+     },
+     "B": {
+      "status": "ok",
+      "len": 129,
+      "sha256": "caecb894157f5034ff98ea8bc2a0e35cee0b81075ecc70fd976fd7bf64b5ca50",
+      "j_sha256": "caecb894157f5034ff98ea8bc2a0e35cee0b81075ecc70fd976fd7bf64b5ca50",
+      "j_rows_sha256": "caecb894157f5034ff98ea8bc2a0e35cee0b81075ecc70fd976fd7bf64b5ca50",
+      "j_len": 129
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 41.45,
+     "A_construction_cpu_incl_r0": 120.744,
+     "B_construction_cpu_incl_r0": 117.376,
+     "union_cpu": 196.67,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   },
+   "practice_0007": {
+    "candidates": [
+     {
+      "sha256": "2acd80b6ac0ee67c51bafdbe4d3fa9dd62fc195db4e899f2afdf09af7e8fc9a5",
+      "len": 91,
+      "sources": [
+       "B"
+      ]
+     },
+     {
+      "sha256": "d96bcf084044757e7b1d95e591968bdf4a9fee5e31571bc243ea372640b965b0",
+      "len": 93,
+      "sources": [
+       "plain_R0"
+      ]
+     },
+     {
+      "sha256": "e701de6f747900427c977ce849613d200da7466af6206e8c3f36c5cb6864fe7a",
+      "len": 91,
+      "sources": [
+       "A"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 93,
+      "sha256": "d96bcf084044757e7b1d95e591968bdf4a9fee5e31571bc243ea372640b965b0",
+      "j_sha256": "d96bcf084044757e7b1d95e591968bdf4a9fee5e31571bc243ea372640b965b0",
+      "j_rows_sha256": "d96bcf084044757e7b1d95e591968bdf4a9fee5e31571bc243ea372640b965b0",
+      "j_len": 93
+     },
+     "A": {
+      "status": "ok",
+      "len": 91,
+      "sha256": "e701de6f747900427c977ce849613d200da7466af6206e8c3f36c5cb6864fe7a",
+      "j_sha256": "e701de6f747900427c977ce849613d200da7466af6206e8c3f36c5cb6864fe7a",
+      "j_rows_sha256": "e701de6f747900427c977ce849613d200da7466af6206e8c3f36c5cb6864fe7a",
+      "j_len": 91
+     },
+     "B": {
+      "status": "ok",
+      "len": 91,
+      "sha256": "2acd80b6ac0ee67c51bafdbe4d3fa9dd62fc195db4e899f2afdf09af7e8fc9a5",
+      "j_sha256": "2acd80b6ac0ee67c51bafdbe4d3fa9dd62fc195db4e899f2afdf09af7e8fc9a5",
+      "j_rows_sha256": "2acd80b6ac0ee67c51bafdbe4d3fa9dd62fc195db4e899f2afdf09af7e8fc9a5",
+      "j_len": 91
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 13.035,
+     "A_construction_cpu_incl_r0": 34.221,
+     "B_construction_cpu_incl_r0": 33.898,
+     "union_cpu": 55.084,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   },
+   "practice_0060": {
+    "candidates": [
+     {
+      "sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "len": 229,
+      "sources": [
+       "plain_R0",
+       "A",
+       "B"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 229,
+      "sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_rows_sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_len": 229
+     },
+     "A": {
+      "status": "ok",
+      "len": 229,
+      "sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_rows_sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_len": 229
+     },
+     "B": {
+      "status": "ok",
+      "len": 229,
+      "sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_rows_sha256": "5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca",
+      "j_len": 229
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 79.637,
+     "A_construction_cpu_incl_r0": 227.783,
+     "B_construction_cpu_incl_r0": 219.717,
+     "union_cpu": 367.863,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   },
+   "practice_0012": {
+    "candidates": [
+     {
+      "sha256": "281c2d5c5fd01e703af92fa60033a2a7671088fbb9b16f5e61e31a4e4e61ab61",
+      "len": 228,
+      "sources": [
+       "plain_R0",
+       "A"
+      ]
+     },
+     {
+      "sha256": "837ae3521f8f8a445e2fbdc4b1f3d13632f67e5175f8a370a79607d37947ff49",
+      "len": 226,
+      "sources": [
+       "B"
+      ]
+     }
+    ],
+    "provenance": {
+     "plain_R0": {
+      "status": "ok",
+      "len": 228,
+      "sha256": "281c2d5c5fd01e703af92fa60033a2a7671088fbb9b16f5e61e31a4e4e61ab61",
+      "j_sha256": "281c2d5c5fd01e703af92fa60033a2a7671088fbb9b16f5e61e31a4e4e61ab61",
+      "j_rows_sha256": "281c2d5c5fd01e703af92fa60033a2a7671088fbb9b16f5e61e31a4e4e61ab61",
+      "j_len": 228
+     },
+     "A": {
+      "status": "ok",
+      "len": 228,
+      "sha256": "281c2d5c5fd01e703af92fa60033a2a7671088fbb9b16f5e61e31a4e4e61ab61",
+      "j_sha256": "281c2d5c5fd01e703af92fa60033a2a7671088fbb9b16f5e61e31a4e4e61ab61",
+      "j_rows_sha256": "281c2d5c5fd01e703af92fa60033a2a7671088fbb9b16f5e61e31a4e4e61ab61",
+      "j_len": 228
+     },
+     "B": {
+      "status": "ok",
+      "len": 226,
+      "sha256": "837ae3521f8f8a445e2fbdc4b1f3d13632f67e5175f8a370a79607d37947ff49",
+      "j_sha256": "837ae3521f8f8a445e2fbdc4b1f3d13632f67e5175f8a370a79607d37947ff49",
+      "j_rows_sha256": "837ae3521f8f8a445e2fbdc4b1f3d13632f67e5175f8a370a79607d37947ff49",
+      "j_len": 226
+     }
+    },
+    "issues": [],
+    "construction_cost_cpu_s": {
+     "r0_cpu": 79.804,
+     "A_construction_cpu_incl_r0": 227.41,
+     "B_construction_cpu_incl_r0": 220.749,
+     "union_cpu": 368.355,
+     "source": "J rows.jsonl (not recharged to S)"
+    }
+   }
+  },
+  "construction_cost_rule": "reported separately from J rows (r0, A incl r0, B incl r0, union = A + B - r0); never recharged as S CPU"
+ },
+ "arms": {
+  "a": "shortest pool program (tie: lexicographically smallest full sha256); value_lns.improve time_limit=30, seed=s, defaults",
+  "b": "J arm A's pre-LNS program (matched restart); value_lns.improve time_limit=30, seed=s, defaults",
+  "c": "probe each pool program in ascending-sha order: value_lns.improve time_limit=3, seed=s (any failed probe => (c) failed for that seed); select best verified probe by (probe output replayed len, candidate sha); continuation: value_lns.improve on the selected probe's output program, time_limit = 30 - sum of measured probe process CPU, seed = int(sha256('S|{s}|{parent}|{candidate_sha}')[:8], 16); final = shortest replayed program among all verified probe outputs and the continuation (tie: smaller sha). Singleton pool: (c) == (a), shared run, scored a tie."
+ },
+ "resume_rule": "value_lns.improve builds a fresh engine per call and exposes no state, so probes are NOT resumed; the continuation is a fresh deterministic seed started from the probe's output program",
+ "sharing": "an LNS call with identical (input sha, seed, time_limit) within a seed is run once and charged once (e.g. a == b when the shortest program is A's; singleton pools)",
+ "arm_run_order": "per parent, per seed (2,3,4): a, b, then c probes, then c continuation",
+ "failure_rule": "exception, engine errors>0 in improve stats, or replay failure => that arm/seed failed; a parent with any failed arm/seed is incomplete; no reruns; failed cases never replaced",
+ "cpu_check": "process CPU per improve call; flag |cpu - time_limit| > 10% of limit or |cpu - wall| > 10% of wall",
+ "scoring": {
+  "per_parent": "seed mean of replayed final len per arm",
+  "saving_vs_control": "control mean - (c) mean (positive = (c) better); win = strictly > 0",
+  "report": "W/T/L, sum, sum excluding largest win, sum excluding top two wins, vs (a) and vs (b)",
+  "advance_rule": "advance only if all 9 parents complete and valid AND, against EACH of (a) and (b): >= 3 winning parents and sum excluding the largest win > 0. No end-to-end speedup claim."
+ },
+ "replay": "every pool, selected, probe, continuation and final program replayed with check_program; program, len, full sha256 saved in S_programs.jsonl; report re-replays all",
+ "deadline_rules": {
+  "admit_by_utc": "2026-12-18T15:40:00+00:00",
+  "hard_deadline_utc": "2026-12-18T16:00:00+00:00",
+  "admission": "start a parent only if now + max(360 s, 1.2 x max observed parent wall) <= 15:40 UTC and MemAvailable >= 4 GiB",
+  "memory": "before each LNS call wait until MemAvailable >= 4 GiB (pause logged)",
+  "no_reruns": "a parent with a start event in S_events.jsonl is never rerun"
+ },
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "cpu_pin": "taskset -c 3"
+ },
+ "commands": {
+  "freeze": "taskset -c 3 python scripts/dec18_s_select.py --mode freeze",
+  "smoke": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 3 python scripts/dec18_s_select.py --mode test --lns 4 --probe 1 --out docs/plans/dec18/S_test",
+  "eval": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 setsid nohup taskset -c 3 python scripts/dec18_s_select.py --mode eval > docs/plans/dec18/S_eval.log 2>&1 &",
+  "report": "taskset -c 3 python scripts/dec18_s_report.py"
+ },
+ "source_hashes": {
+  "scripts/dec18_s_select.py": "5f158350c224992974c4159698eb178e7e20eccef107ed2dd34218efd0be7e44",
+  "src/santa/value_lns.py": "a13870ca1a1f346cb162a81f2005779df1878c46d376cc169aea7ed124972ca1",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+  "src/santa/io.py": "5bbffc9f3a9d7b994af9bbc31ef077ab1dc948a95d3b5f44d4c54830d6c42192",
+  "src/santa/__init__.py": "8deb43f51712ab85c1efc649579127185514676b6ea93548d806b00c696d6344",
+  "scripts/w5_g3_root.py": "0676581b74f55925f1dda3e10681401b1c5466a55f57faecaaf77479aa01462e",
+  "src/santa/split_beam.py": "a8c35eed90f41ecda503b3fe0cca188bdb39b11225fce58f7e1fb1766cfa8ff1",
+  "docs/plans/night/J_eval/programs.jsonl": "8290139777b18b9ab1504afaaa243a0a4fe6aadab5336be1139212b141399b14",
+  "docs/plans/night/J_eval/rows.jsonl": "0efa06ecd74592d08acd8696f5a85e46f2e4b405fc38443cda5517517fbcddbb",
+  "docs/plans/night/J_ledger.jsonl": "b7706f10ae3058a87a8025e68f9ed1bd1374f4635a254f74ea03dd27d26a7522"
+ },
+ "outputs": {
+  "ledger": "docs/plans/dec18/S_ledger.jsonl",
+  "rows": "docs/plans/dec18/S_rows.jsonl",
+  "programs": "docs/plans/dec18/S_programs.jsonl",
+  "events": "docs/plans/dec18/S_events.jsonl",
+  "results": "docs/plans/dec18/S_results.md"
+ },
+ "data_seals": "practice parents above + practice_0038 only; never data/puzzles.csv, v19b, reserved/fresh/exposed IDs; J_* files read-only; outputs append-only"
+}
