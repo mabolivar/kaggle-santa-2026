@@ -281,7 +281,7 @@ DEFAULT_CFG = {"iters": 3, "queries_per_iter": 40, "traj_cap": 6, "steps_per_ite
 
 
 def run_arm(arm: str, beta: float, seed: int, fit_puzzles, gen, teacher_for, cfg=None, allow_rollout=False,
-            coll: L.Collector | None = None):
+            coll: L.Collector | None = None, starts=None, base_data=None, expert_fallback="student"):
     """arm in {'static','dagger','pairwise'}. static = expert roll-in at every iteration (beta forced to 1).
     pairwise = dagger collection at ``beta`` with the cost-weighted pairwise loss. Same seed -> same init, parent
     order, u draws, number of queries and gradient steps for every arm (the matched design)."""
@@ -291,19 +291,20 @@ def run_arm(arm: str, beta: float, seed: int, fit_puzzles, gen, teacher_for, cfg
     coll = coll or L.Collector(gen, teacher_for, allow_rollout=allow_rollout)
     eff_beta = 1.0 if arm == "static" else beta
     mode = "pairwise" if arm == "pairwise" else "multilabel"
-    order = list(np.random.default_rng(seed).permutation(len(fit_puzzles)))
-    data, upd = [], []
+    order = list(np.random.default_rng(seed).permutation(len(starts) if starts is not None else len(fit_puzzles)))
+    data, upd = list(base_data or []), []
     q_total, j = 0, 0
     for it in range(cfg["iters"]):
         student = L.Student(net, tag=f"{arm}.it{it}")
         spent = 0
         while spent < cfg["queries_per_iter"]:
-            pz = fit_puzzles[order[j % len(order)]]
             rng = np.random.default_rng([seed, it, j])
             n = min(cfg["traj_cap"], cfg["queries_per_iter"] - spent)
             before = coll.queries
-            exs, _, _ = coll.rollin(W.root_state(pz), student, eff_beta, rng, episode=f"{arm}:{seed}:{it}:{j}",
-                                    max_queries=n, source="student" if eff_beta < 1 else "expert")
+            start = starts[order[j % len(order)]] if starts is not None else W.root_state(fit_puzzles[order[j % len(order)]])
+            exs, _, _ = coll.rollin(start, student, eff_beta, rng, episode=f"{arm}:{seed}:{it}:{j}",
+                                    max_queries=n, source="student" if eff_beta < 1 else "expert",
+                                    expert_fallback=expert_fallback)
             spent += max(1, coll.queries - before)
             j += 1
             data += exs

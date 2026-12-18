@@ -316,7 +316,7 @@ class Collector:
         return rows
 
     def rollin(self, root: W.State, student, beta: float, rng, *, episode: str, max_queries: int, source: str,
-               force_at: int | None = None, force_rule=None):
+               force_at: int | None = None, force_rule=None, expert_fallback: str = "student"):
         """Roll from ``root``. Every visited state with a menu is labelled (one query). Returns (examples, decisions,
         states). Expert acts iff u <= beta. ``force_at``: at that step execute a forced_stress deviation chosen by
         force_rule(menu, rows) -> index and mark that decision chooser='forced_stress'."""
@@ -344,6 +344,9 @@ class Collector:
                 chooser = "forced_stress"
             elif u <= beta and rows is not None and ex is not None:
                 i, chooser = expert_index(menu, rows), "teacher"
+            elif u <= beta and expert_fallback == "baseline":
+                # expert drawn but this state is uncertified: the builder's own plan (disclosed reference policy)
+                i, chooser = next(k for k, p in enumerate(menu) if p.kind == "baseline"), "baseline"
             else:
                 try:
                     _, i, _, _ = LP.decide(self.gen, student, s, self.caps, episode=episode, trajectory=source)
