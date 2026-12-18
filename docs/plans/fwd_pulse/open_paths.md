@@ -20,7 +20,7 @@ The objective is unchanged: reduce the verified portfolio from **151,941** (v19b
 - **Next:**
   1. Gate 1: 5,430 tiny cases + 66 E certificates, ceiling 5.5 CPU-h. **Needs owner approval.**
   2. Gate 2: 12 medium practice parents, arms P / B / B+L at 300 s each, 3.0 CPU-h. **Needs separate approval, and runs only after gate 1 passes.**
-  3. U6, the expert interface. It feeds path 2.
+  3. U6, the physical expert interface. It is no longer needed by path 2 (see below) and is deferred.
 - **Open decision:** whether to store the budgets an interrupted `decide` call has fully excluded. This is sound and faster, but the plan's R11 currently forbids it.
 
 ## 2. DAgger with Pulse as the expert (design)
@@ -37,7 +37,18 @@ The objective is unchanged: reduce the verified portfolio from **151,941** (v19b
   - So labels should be sampled along the whole rollout, never only after the first mistake.
   - Pulse from a mistake state can start from the expert's previous plan as its incumbent.
 - **Lane D lesson:** lane D (`frontier/d-dagger`, closed: no advancement) labelled only a narrow window and mostly abstained.
-- **Next:** write the DAgger plan once U6 exists. Missing primary sources: He, Daumé & Eisner 2014, DART, Khalil 2016.
+- **Plan:** `docs/plans/2026-12-18-1749-feat-pulse-dagger-policy-plan.md`.
+- **U6 is not on this path:** with value-set states, `fwd_pulse.search` already runs from any learner state.
+- **Next:** U1–U2 (code only). The U3 size-transfer kill test waits on forward Pulse gate 2.
+- **Papers:** He et al. 2014 and Khalil et al. 2016 are read (research notes, section f). DART is not yet read.
+
+## 4. Learned move order inside forward Pulse (design)
+
+- **What:** a learned score orders Pulse's moves and its queue. Pruning stays bound-only, so proofs stay exact.
+- **Labels:** moves on an optimal path, the oracle of He et al. 2014.
+- **Shared components:** this path creates the labeller, features and ranker that path 2 also uses.
+- **Plan:** `docs/plans/2026-12-18-1748-feat-learned-move-order-plan.md`.
+- **Next:** U1, an oracle-ordering headroom test on development puzzles. It needs owner approval, and the path is killed if a perfect order does not help.
 
 ## 3. Owner's Anytime Pulse plan (warm start from saved programs)
 
