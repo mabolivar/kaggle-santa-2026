@@ -461,6 +461,16 @@ def cmd_one(a):
     ps.RSS_CAP = int(a.rss_gib * (1 << 30))
     cps = tuple(c for c in (5.0, 30.0, 120.0, 600.0) if c <= a.cpu_cap)
     t0 = now_utc().isoformat(timespec="seconds")
+    captured = {}
+    _orig_sched = ps.schedule_witness
+
+    def _capture(pz, recipes):
+        res = _orig_sched(pz, recipes)
+        captured["recipes"] = [list(r) if isinstance(r, (tuple, list)) else
+                               [r.op, r.left, r.right, r.result] for r in recipes]
+        captured["sched"] = res
+        return res
+    ps.schedule_witness = _capture
     rows, final, wits = ps.run_one(q, prog, replay_sha(prog), cpu_cap=a.cpu_cap, checkpoints=cps,
                                    rss_cap=ps.RSS_CAP)
     full_inc = prefix + (to_actual(prog, s2a) if s2a else prog)
@@ -473,6 +483,15 @@ def cmd_one(a):
         final["new_program_full"] = [list(i) for i in prefix + (to_actual(suf, s2a) if s2a else suf)]
         final["new_alloc"] = best
     final["process_cpu_s"] = round(time.process_time(), 3)
+    witnesses = []
+    for name, v in (captured.get("sched") or {}).items():
+        w = dict(alloc=name, ok=v.get("ok"), error=v.get("error"), len=v.get("len"))
+        if v.get("ok"):
+            suf = [tuple(i) for i in v["program"]]
+            w["suffix_actual"] = [list(i) for i in (to_actual(suf, s2a) if s2a else suf)]
+        witnesses.append(w)
+    write_path_record(a.id, p, prefix, full_inc[len(prefix):], final, witnesses, captured.get("recipes"),
+                      source="live")
     with open(a.out, "x") as f:
         for r in sorted(rows, key=lambda r: r["checkpoint_s"]) + [final]:
             f.write(json.dumps(r) + "\n")
@@ -516,6 +535,78 @@ def certify(inst_id, final, meta):
                 excluded_helper_budgets=final["exhausted"], nodes=(final.get("stats") or {}).get("nodes"),
                 cpu_s=final.get("cpu_s"), peak_rss_mb=final.get("peak_rss_mb"), stop=final["stop"],
                 utc=now_utc().isoformat(timespec="seconds"))
+
+
+# ----------------------------------------------------------------------------------------------- paths
+PATHS = Path(os.environ.get("E_PATHS_DIR", str(FR / "E_paths")))
+
+
+def write_path_record(inst_id, p, prefix, inc_suffix, final, witnesses, recipes, source):
+    """Durable replayable record of one instance (owner 7839104377 'E persistence now'); atomic rename."""
+    man = json.load(open(FR / "E_manifest.json"))
+    meta = man["instances"].get(inst_id) or dict(cohort="DEBUG", parent=p.id, split="debug", tier=None, band=None,
+                                                 U=final.get("U_in"), n=final.get("n"))
+    proved = bool(final.get("proved"))
+    scope = ("whole" if meta["cohort"] == "W" else "residual_suffix")
+    rec = dict(
+        schema="E_paths-v1", instance=inst_id, cohort=meta["cohort"], parent=meta["parent"], split=meta["split"],
+        tier=meta["tier"], band=meta["band"],
+        puzzle=dict(ref="data/practice_puzzles.csv", csv_sha256=file_sha(PRACTICE), id=p.id,
+                    starting_values=[str(v) for v in p.starting_values], targets=[str(v) for v in p.targets],
+                    value_limit=str(p.value_limit), registers=p.registers, puzzle_hash=puzzle_hash(p)),
+        rules=dict(ops=["+", "-", "*", "/"], write="(op, src_i, src_j, dst): regs[dst] = regs[src_i] op regs[src_j]; "
+                   "exact division, 0 < value <= value_limit, sources defined; a target counts once produced",
+                   literals="none (instructions use register indices only)", cpu_cap=final.get("cpu_cap")),
+        boundary=len(prefix), prefix=[list(i) for i in prefix], incumbent_suffix=[list(i) for i in inc_suffix],
+        U_in=meta["U"], n=meta["n"], L=final.get("L"), U=final.get("U"), exhausted=final.get("exhausted"),
+        status=final.get("status"), stop=final.get("stop"), proved=proved,
+        proof_scope=(scope if proved else "none"),
+        certified_suffix=(final.get("new_program_full", [])[len(prefix):] if final.get("new_program_full")
+                          else [list(i) for i in inc_suffix]) if proved else None,
+        witnesses=witnesses, relaxed_recipes=recipes,
+        feasible_improvements=[w for w in witnesses if w.get("ok") and w.get("len") is not None
+                               and w["len"] < meta["U"]],
+        source=source, utc=now_utc().isoformat(timespec="seconds"))
+    PATHS.mkdir(exist_ok=True)
+    out = PATHS / f"{inst_id.replace('@', '_at_')}.json"
+    tmp = out.with_suffix(f".tmp{os.getpid()}")
+    with open(tmp, "w") as f:
+        json.dump(rec, f, separators=(",", ":"))
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, out)
+    return out
+
+
+def cmd_backfill(a):
+    """Recover path records for finished rows from retained artifacts only (no search)."""
+    man = json.load(open(FR / "E_manifest.json"))
+    done = {json.loads(x)["id"] for x in open(RESULTS)}
+    n_new = n_flag = 0
+    for iid in sorted(done):
+        out = PATHS / f"{iid.replace('@', '_at_')}.json"
+        if out.exists():
+            continue
+        rp = FR / "E_runs" / f"{iid}.jsonl"
+        if not rp.exists():
+            continue
+        final = [json.loads(x) for x in rp.read_text().splitlines()][-1]
+        p, q, prog, prefix, s2a = instance(iid)
+        full_inc = prefix + (to_actual(prog, s2a) if s2a else prog)
+        witnesses = []
+        wit = final.get("witness")
+        if wit:
+            for name, v in (wit.get("sched") or {}).items():
+                w = dict(alloc=name, ok=v.get("ok"), error=v.get("error"), len=v.get("len"))
+                if final.get("new_alloc") == name and final.get("new_program_full"):
+                    w["suffix_actual"] = final["new_program_full"][len(prefix):]
+                elif v.get("ok"):
+                    w["missing_path"] = "physical schedule not retained (only len/sha); not rerun"
+                    n_flag += 1
+                witnesses.append(w)
+        write_path_record(iid, p, prefix, full_inc[len(prefix):], final, witnesses, None, source="backfill")
+        n_new += 1
+    print(json.dumps(dict(backfilled=n_new, witness_schedules_missing=n_flag)))
 
 
 # ----------------------------------------------------------------------------------------------- worker
@@ -634,11 +725,12 @@ def main():
     s.add_argument("--out", required=True)
     s.add_argument("--cpu-cap", type=float, default=BASE_CAP)
     s.add_argument("--rss-gib", type=float, default=2.2)
+    sub.add_parser("backfill")
     s = sub.add_parser("worker")
     s.add_argument("--name", required=True)
     a = ap.parse_args()
     dict(eligible=cmd_eligible, incumbents=cmd_incumbents, freeze=cmd_freeze, one=cmd_one,
-         worker=cmd_worker)[a.cmd](a)
+         worker=cmd_worker, backfill=cmd_backfill)[a.cmd](a)
 
 
 if __name__ == "__main__":

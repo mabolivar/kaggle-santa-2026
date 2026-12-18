@@ -1,0 +1,29 @@
+{
+ "files": 57,
+ "transitions": 149,
+ "quarantined": 0,
+ "by_scope": {
+  "residual_suffix": {
+   "saved": 44,
+   "replayed_ok": 44,
+   "certified": 44,
+   "transitions": 110,
+   "dup_transitions": 20,
+   "quarantined": 0,
+   "feasible_improvements_ok": 0
+  },
+  "whole": {
+   "saved": 13,
+   "replayed_ok": 13,
+   "certified": 13,
+   "transitions": 39,
+   "dup_transitions": 0,
+   "quarantined": 0,
+   "feasible_improvements_ok": 1
+  }
+ },
+ "transitions_by_split": {
+  "train": 117,
+  "eval": 32
+ }
+}
