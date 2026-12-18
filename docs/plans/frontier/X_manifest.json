@@ -1,0 +1,1358 @@
+{
+ "lane": "X",
+ "dispatch_key": "santa-pr1-frontier-dagger-v1",
+ "directive": "owner comment 7841334013 (context 7841256666)",
+ "branch": "frontier/x-exact-compare",
+ "base": "frontier/e-pulse-tiers @ 717f3e2",
+ "frozen_utc": "2026-12-18T13:19:06+00:00",
+ "frozen_before_outcomes": true,
+ "e_sources": {
+  "E_results.jsonl": "17b51bee15a5dd005877f7dbc2bb2bda79899abf19ea980ff74ef5c50f774381",
+  "E_retry_results.jsonl": "9ce0a30cfbf1e1b9536fd103870122bd095c6bf9390f153d3fbe5b3a192c2075",
+  "E_manifest.json": "66cf49bb754136cc41938ca2db482329a95b33527f1f2022562f4ee4825438ef",
+  "E_split.json": "89bbb887674656bf787fba0a4b6b1bca29bf20ad60da7dabb8bda58936f64736",
+  "E_drain_snapshot.json": "6a6af6bafd33f8491b24737e8a323ee74df36c2a0df689a0b75152bb75e5b819",
+  "E_ledger.jsonl": "e2d3112efa959be153a2952e56c1b95b8f5ae723bdafda39c362071478750137"
+ },
+ "e_ledger_cpu_s_at_freeze": 25200.5,
+ "rules": {
+  "eligible": "E train-split instances (parent in E_split train); U > n; earliest attempt that is a proof or >= 300 CPU-s cpu_timeout; attempt > 1 flagged retry_selected; ids live in the E drain snapshot excluded; residuals: band 1-2/3-4/5-6 (U-n <= 6), n <= 8; wholes: tiny tier",
+  "selection": "seed 20261218; wholes: seeded shuffle, first 6 with distinct parents; residuals: per band seeded shuffle, 4 rounds over bands 1-2,3-4,5-6 (interleaved), each pick prefers the round's status (solved, unresolved, solved, unresolved) with an unused parent (one per parent across the whole sample first), then any unused parent, then a reused parent (spill, disclosed)",
+  "order": "tiny wholes first (selection order), then residuals interleaved by band",
+  "arms": {
+   "arm1": "target_pulse.exact_search(S, goals, limit, cap=U-1, order=True, join=4, bound=True) [memo=True default; = pulse_slack join4_bound control]",
+   "arm2": "bidir_pulse.bidir_exact(S, goals, limit, cap=U-1, arm='bridge', bridge=2)",
+   "arm3": "helper_pulse._Search(Query(S,T,T,limit), bound=pulse_bounds.make_bound('subsets')) iterative budgets 0..U-n-1 (pulse_scale.search loop + bound)"
+  },
+  "proof": "L = U: complete exclusion of <= U-1 writes + incumbent replay (check_program) on the original puzzle; or relaxed optimum w < U with physical schedule of length w replayed on the original puzzle",
+  "feasibility": "arm needs reverse enumeration (arm1: U-1 > join 4; arm2: U-1 > 1 + bridge 2) and estimated first-layer reverse recipes sum_v(v//2 + (limit-v) + limit//v + 2 sqrt v) > 2000000 -> unsupported (feasibility barrier), skipped, never a miss; runtime guard on target_pulse.all_recipes raises before allocation",
+  "budget": "300.0 CPU-s per (arm, case) incl. setup/verification (process rusage); search cap 295.0; checkpoints [3.0, 30.0, 120.0, 300.0]; stop early on proof; counted against 47520.0 minus E ledger",
+  "cores": "arm1 core 1, arm2 core 2, arm3 core 3; taskset, 1 thread, PYTHONHASHSEED=0, prlimit --as 2.5 GiB",
+  "deadlines": "no admission after 15:40 UTC; hard stop 16:00 UTC"
+ },
+ "eligible_counts": {
+  "W": 7,
+  "R": {
+   "1-2": 23,
+   "3-4": 22,
+   "5-6": 21
+  },
+  "R_solved": {
+   "1-2": 23,
+   "3-4": 17,
+   "5-6": 0
+  },
+  "excluded": {
+   "not_train": 26,
+   "R_outside_bands_or_n": 19,
+   "trivial_U_eq_n": 5,
+   "in_flight_at_freeze": 1
+  }
+ },
+ "parent_spill": [],
+ "code_sha256": {
+  "scripts/x_compare.py": "56f3b367d0d3779aacce166d441d9818d5ee00a9d48e4ac9e573bf4316e3bff7",
+  "scripts/e_frontier.py": "8c06cd7dd55f5b794779142a7fa9d770f729ae41b9a6e6c2e05fb3bf799db1d1",
+  "scripts/pulse_scale.py": "c2632197d4c7ec5d56287f65770c6b241af016b060692b179caaa11468b5ad38",
+  "src/santa/target_pulse.py": "26839066f491c1582ceda78fd6dc764c220d74db8a2d22881f737f66baf1775b",
+  "src/santa/bidir_pulse.py": "6549a98437e2b0cc853ea57555db3ffe81e940380cba39c7947dccee4147a8d3",
+  "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191",
+  "src/santa/pulse_bounds.py": "fc599a4f4bfd55e66cf13b7d4711bf429a62a25840917ef679e220396e3271ab",
+  "src/santa/arithmetic.py": "7bd3e27dee4d01d4cab1bf64eddd3a2ae0ca31e3547c7018f3e1c0b98c4dc721",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+  "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+  "tests/pulse_reference.py": "683374da3b27976299d519e71726ef3caf79ed58bcf1dbc0e8f48093790314de"
+ },
+ "arm_code_sha256": {
+  "arm1": {
+   "src/santa/target_pulse.py": "26839066f491c1582ceda78fd6dc764c220d74db8a2d22881f737f66baf1775b",
+   "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191"
+  },
+  "arm2": {
+   "src/santa/bidir_pulse.py": "6549a98437e2b0cc853ea57555db3ffe81e940380cba39c7947dccee4147a8d3",
+   "src/santa/target_pulse.py": "26839066f491c1582ceda78fd6dc764c220d74db8a2d22881f737f66baf1775b",
+   "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191"
+  },
+  "arm3": {
+   "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191",
+   "src/santa/pulse_bounds.py": "fc599a4f4bfd55e66cf13b7d4711bf429a62a25840917ef679e220396e3271ab",
+   "scripts/pulse_scale.py": "c2632197d4c7ec5d56287f65770c6b241af016b060692b179caaa11468b5ad38"
+  }
+ },
+ "cases": [
+  {
+   "id": "practice_0175",
+   "parent": "practice_0175",
+   "cohort": "W",
+   "tier": "tiny",
+   "band": "1-2",
+   "n": 3,
+   "U": 5,
+   "gap": 2,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "relaxed_optimum_physical_match",
+    "L": 4,
+    "U": 4,
+    "cpu_s": 0.11,
+    "cap": 120.0,
+    "exhausted": 0,
+    "checkpoints": {
+     "5.0": 4,
+     "30.0": 4,
+     "120.0": 4
+    },
+    "kind": "newly_shorter_proven"
+   },
+   "order": 0,
+   "value_limit": 16,
+   "live_starts": 2,
+   "prefix_len": 0,
+   "search_puzzle_hash": "d2d8eeb716a0e42982a15b49286508bd3dad568de3fcbea6854b6f8379ab19ef",
+   "puzzle_hash": "d2d8eeb716a0e42982a15b49286508bd3dad568de3fcbea6854b6f8379ab19ef",
+   "incumbent_replay_sha": "af67fce3cc3ce697dc9d182b829d023b24cfb245cd3e8e0939ee246e93d10333",
+   "cap_writes": 4,
+   "arm3_bound_active": true,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 50,
+      "max_per_value": 18
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": true,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 50,
+      "max_per_value": 18
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 50,
+      "max_per_value": 18
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0174",
+   "parent": "practice_0174",
+   "cohort": "W",
+   "tier": "tiny",
+   "band": "1-2",
+   "n": 1,
+   "U": 2,
+   "gap": 1,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.06,
+    "cap": 120.0,
+    "exhausted": 0,
+    "checkpoints": {
+     "5.0": 2,
+     "30.0": 2,
+     "120.0": 2
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 1,
+   "value_limit": 10,
+   "live_starts": 1,
+   "prefix_len": 0,
+   "search_puzzle_hash": "6fed4219ac3ec82e0dd5f4eab82d23db226bc80f970b8846725e8a12507deefa",
+   "puzzle_hash": "6fed4219ac3ec82e0dd5f4eab82d23db226bc80f970b8846725e8a12507deefa",
+   "incumbent_replay_sha": "46a572a4350d2283f9bce104a4d8efbcbf8883c41b4f6c24fb9711f5f17e52bb",
+   "cap_writes": 1,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 16,
+      "max_per_value": 16
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 16,
+      "max_per_value": 16
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 16,
+      "max_per_value": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0050",
+   "parent": "practice_0050",
+   "cohort": "W",
+   "tier": "tiny",
+   "band": "1-2",
+   "n": 2,
+   "U": 3,
+   "gap": 1,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.06,
+    "cap": 600.0,
+    "exhausted": 0,
+    "checkpoints": {
+     "5.0": 3,
+     "30.0": 3,
+     "120.0": 3,
+     "600.0": 3
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 2,
+   "value_limit": 15,
+   "live_starts": 3,
+   "prefix_len": 0,
+   "search_puzzle_hash": "e6fc29951679a2739d6d753f53b31a4715cbf260fd7e68c35569197a8f052bd5",
+   "puzzle_hash": "e6fc29951679a2739d6d753f53b31a4715cbf260fd7e68c35569197a8f052bd5",
+   "incumbent_replay_sha": "4f6591fd3f0c50041032bde654731db6a423df1dab91827be42388ab3a76df0c",
+   "cap_writes": 2,
+   "arm3_bound_active": true,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 31,
+      "max_per_value": 16
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 31,
+      "max_per_value": 16
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 31,
+      "max_per_value": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0072",
+   "parent": "practice_0072",
+   "cohort": "W",
+   "tier": "tiny",
+   "band": "1-2",
+   "n": 4,
+   "U": 5,
+   "gap": 1,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 5,
+    "U": 5,
+    "cpu_s": 0.06,
+    "cap": 120.0,
+    "exhausted": 0,
+    "checkpoints": {
+     "5.0": 5,
+     "30.0": 5,
+     "120.0": 5
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 3,
+   "value_limit": 15,
+   "live_starts": 2,
+   "prefix_len": 0,
+   "search_puzzle_hash": "47009bf33eda23ef7819b1f77886385dc95917e7dae106f2c1be90a717552f08",
+   "puzzle_hash": "47009bf33eda23ef7819b1f77886385dc95917e7dae106f2c1be90a717552f08",
+   "incumbent_replay_sha": "644e8f094d62959c6fd20054c074a1c3cae308cafc73756fdc5fa12bc981088c",
+   "cap_writes": 4,
+   "arm3_bound_active": true,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 68,
+      "max_per_value": 20
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": true,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 68,
+      "max_per_value": 20
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 68,
+      "max_per_value": 20
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0172",
+   "parent": "practice_0172",
+   "cohort": "W",
+   "tier": "tiny",
+   "band": "1-2",
+   "n": 1,
+   "U": 2,
+   "gap": 1,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.06,
+    "cap": 120.0,
+    "exhausted": 0,
+    "checkpoints": {
+     "5.0": 2,
+     "30.0": 2,
+     "120.0": 2
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 4,
+   "value_limit": 9,
+   "live_starts": 1,
+   "prefix_len": 0,
+   "search_puzzle_hash": "03cf351d4925e51f2dc17220828ec0d9fc57cba5ca3f3da02af691e729611060",
+   "puzzle_hash": "03cf351d4925e51f2dc17220828ec0d9fc57cba5ca3f3da02af691e729611060",
+   "incumbent_replay_sha": "46a572a4350d2283f9bce104a4d8efbcbf8883c41b4f6c24fb9711f5f17e52bb",
+   "cap_writes": 1,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 14,
+      "max_per_value": 14
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 14,
+      "max_per_value": 14
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 14,
+      "max_per_value": 14
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0039",
+   "parent": "practice_0039",
+   "cohort": "W",
+   "tier": "tiny",
+   "band": "1-2",
+   "n": 4,
+   "U": 6,
+   "gap": 2,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 6,
+    "U": 6,
+    "cpu_s": 0.07,
+    "cap": 600.0,
+    "exhausted": 1,
+    "checkpoints": {
+     "5.0": 6,
+     "30.0": 6,
+     "120.0": 6,
+     "600.0": 6
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 5,
+   "value_limit": 16,
+   "live_starts": 1,
+   "prefix_len": 0,
+   "search_puzzle_hash": "085882c27bfd57021109883098d8819a2d5e78e9175e0203cab0b826aab08629",
+   "puzzle_hash": "085882c27bfd57021109883098d8819a2d5e78e9175e0203cab0b826aab08629",
+   "incumbent_replay_sha": "41232f6bea734eaab961425be192f6898c1e5707b14ae12fee130a9fb2eac39e",
+   "cap_writes": 5,
+   "arm3_bound_active": true,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": true,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 69,
+      "max_per_value": 18
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": true,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 69,
+      "max_per_value": 18
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 69,
+      "max_per_value": 18
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0020@104",
+   "parent": "practice_0020",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "1-2",
+   "n": 1,
+   "U": 3,
+   "gap": 2,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.06,
+    "cap": 120.0,
+    "exhausted": 1,
+    "checkpoints": {
+     "5.0": 3,
+     "30.0": 3,
+     "120.0": 3
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 6,
+   "value_limit": 3561641603334,
+   "live_starts": 31,
+   "prefix_len": 104,
+   "search_puzzle_hash": "dcc870696d817071aa5221965f4e89af7f483e3d1f9110d27ece8f751ca51b9a",
+   "puzzle_hash": "45c43b65549b582b0def3a7d0032cd558782ff85dfe7a65f3cc9c2aabc4a2da6",
+   "incumbent_replay_sha": "1aea294a169dced41db559031f69b260e7ea184f3ad9744dbf41f19a5a9cf2b8",
+   "cap_writes": 2,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 3058256139955,
+      "max_per_value": 3058256139955
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 3058256139955,
+      "max_per_value": 3058256139955
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 3058256139955,
+      "max_per_value": 3058256139955
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0086@141",
+   "parent": "practice_0086",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "3-4",
+   "n": 1,
+   "U": 4,
+   "gap": 3,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 4,
+    "U": 4,
+    "cpu_s": 0.12,
+    "cap": 120.0,
+    "exhausted": 2,
+    "checkpoints": {
+     "5.0": 4,
+     "30.0": 4,
+     "120.0": 4
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 7,
+   "value_limit": 41724274134002,
+   "live_starts": 35,
+   "prefix_len": 141,
+   "search_puzzle_hash": "0d9118de084ef863357bb117854269ad17f4bec7138a6ff73261ebec67f7fddd",
+   "puzzle_hash": "2f368baca3f85e72c262fec1814cf02eaa82991f2000638aa1f4c2df2a1de04b",
+   "incumbent_replay_sha": "4f77a59975b91f1161acf908e613b13518d8a70c6ff9ec34b67f52170961ac22",
+   "cap_writes": 3,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 34827223008289,
+      "max_per_value": 34827223008289
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 34827223008289,
+      "max_per_value": 34827223008289
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 34827223008289,
+      "max_per_value": 34827223008289
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0055@308",
+   "parent": "practice_0055",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "5-6",
+   "n": 1,
+   "U": 6,
+   "gap": 5,
+   "baseline": {
+    "attempt": 2,
+    "retry_selected": true,
+    "src": "E_retry_results.jsonl",
+    "proved": false,
+    "stop": "cpu_timeout",
+    "L": 4,
+    "U": 6,
+    "cpu_s": 300.09,
+    "cap": 300.0,
+    "exhausted": 2,
+    "checkpoints": {
+     "5.0": 4,
+     "30.0": 4,
+     "120.0": 4,
+     "300.0": 4
+    },
+    "kind": null
+   },
+   "order": 8,
+   "value_limit": 948942297071033722,
+   "live_starts": 47,
+   "prefix_len": 308,
+   "search_puzzle_hash": "b1d11646857e3402d8c9f64ab5afdcc2666e71c2e4ae8166bb1ba1742dae01dd",
+   "puzzle_hash": "7c448080f41301dfc7025bb5cc8aa7a67247ecaa7bb238bd5cfee996ebdc23a4",
+   "incumbent_replay_sha": "4dfd19030f121e5f49b94248692374e2c0131adfb023d967a426d1a98a91bb81",
+   "cap_writes": 5,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 559398942608048284,
+      "max_per_value": 559398942608048284
+     }
+    },
+    "arm2": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 559398942608048284,
+      "max_per_value": 559398942608048284
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 559398942608048284,
+      "max_per_value": 559398942608048284
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0042@168",
+   "parent": "practice_0042",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "1-2",
+   "n": 1,
+   "U": 3,
+   "gap": 2,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.07,
+    "cap": 120.0,
+    "exhausted": 1,
+    "checkpoints": {
+     "5.0": 3,
+     "30.0": 3,
+     "120.0": 3
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 9,
+   "value_limit": 6543658169234777,
+   "live_starts": 43,
+   "prefix_len": 168,
+   "search_puzzle_hash": "0ddcbf5465e4ef760f743426625504f9ed10ddb6e4d0e4240d0e5ea442808688",
+   "puzzle_hash": "830b3fe7f56a427e05182a062b498202f6ba97d35377da1260cd12be23e857a2",
+   "incumbent_replay_sha": "719993c7ac8968389737fc7c8688c635a1a10acacca95f5003de07b344a60bda",
+   "cap_writes": 2,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 5866126650461189,
+      "max_per_value": 5866126650461189
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 5866126650461189,
+      "max_per_value": 5866126650461189
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 5866126650461189,
+      "max_per_value": 5866126650461189
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0183@250",
+   "parent": "practice_0183",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "3-4",
+   "n": 1,
+   "U": 5,
+   "gap": 4,
+   "baseline": {
+    "attempt": 2,
+    "retry_selected": true,
+    "src": "E_retry_results.jsonl",
+    "proved": false,
+    "stop": "cpu_timeout",
+    "L": 4,
+    "U": 5,
+    "cpu_s": 300.08,
+    "cap": 300.0,
+    "exhausted": 2,
+    "checkpoints": {
+     "5.0": 4,
+     "30.0": 4,
+     "120.0": 4,
+     "300.0": 4
+    },
+    "kind": null
+   },
+   "order": 10,
+   "value_limit": 996039359187108688,
+   "live_starts": 48,
+   "prefix_len": 250,
+   "search_puzzle_hash": "e516e9e78462f539d0c0fda6dcd6490be965c34c35f7a602ea6ef4fba26880cb",
+   "puzzle_hash": "4d7c5f2893a392863605fe583e83fe43fbbef2831d2e8c5f830781070f52ba76",
+   "incumbent_replay_sha": "3dae9ef5c88ecd95a024b13f6010aeea57831e4378932a009ce87c8077ab297c",
+   "cap_writes": 4,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 580420996891411664,
+      "max_per_value": 580420996891411664
+     }
+    },
+    "arm2": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 580420996891411664,
+      "max_per_value": 580420996891411664
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 580420996891411664,
+      "max_per_value": 580420996891411664
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0176@283",
+   "parent": "practice_0176",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "5-6",
+   "n": 1,
+   "U": 6,
+   "gap": 5,
+   "baseline": {
+    "attempt": 2,
+    "retry_selected": true,
+    "src": "E_retry_results.jsonl",
+    "proved": false,
+    "stop": "cpu_timeout",
+    "L": 4,
+    "U": 6,
+    "cpu_s": 300.1,
+    "cap": 300.0,
+    "exhausted": 2,
+    "checkpoints": {
+     "5.0": 4,
+     "30.0": 4,
+     "120.0": 4,
+     "300.0": 4
+    },
+    "kind": null
+   },
+   "order": 11,
+   "value_limit": 961841365949369630,
+   "live_starts": 47,
+   "prefix_len": 283,
+   "search_puzzle_hash": "f0410de4b8bb5a1a4e80912c5d88b0ef627632df956c78bd3f202894c9cc29d5",
+   "puzzle_hash": "7a16e9eb8b822b5317fe57616baf402ae674654867debe3bdd1c7e1c3b82df53",
+   "incumbent_replay_sha": "7d9dd002e7f7075ab58f17c958a25016d14efa2ee46c3818700e42b13552b9cb",
+   "cap_writes": 5,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 714598803585654618,
+      "max_per_value": 714598803585654618
+     }
+    },
+    "arm2": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 714598803585654618,
+      "max_per_value": 714598803585654618
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 714598803585654618,
+      "max_per_value": 714598803585654618
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0044@200",
+   "parent": "practice_0044",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "1-2",
+   "n": 1,
+   "U": 2,
+   "gap": 1,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.06,
+    "cap": 120.0,
+    "exhausted": 0,
+    "checkpoints": {
+     "5.0": 2,
+     "30.0": 2,
+     "120.0": 2
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 12,
+   "value_limit": 3358898746353244,
+   "live_starts": 42,
+   "prefix_len": 200,
+   "search_puzzle_hash": "e4fd10b284cb360b8737bf1fee131ff1a64a06eddf8383223f21dce120d5767d",
+   "puzzle_hash": "ac2065c646f561663d148345474e1b6f7d2bf0dc3dd8a4dd3097227e25121134",
+   "incumbent_replay_sha": "f2265af83ac592e40258c32002f5e871b70e8852c81b838b7e15ba427c93b89a",
+   "cap_writes": 1,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 2620822010371586,
+      "max_per_value": 2620822010371586
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 2620822010371586,
+      "max_per_value": 2620822010371586
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 2620822010371586,
+      "max_per_value": 2620822010371586
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0032@121",
+   "parent": "practice_0032",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "3-4",
+   "n": 1,
+   "U": 5,
+   "gap": 4,
+   "baseline": {
+    "attempt": 2,
+    "retry_selected": true,
+    "src": "E_retry_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 5,
+    "U": 5,
+    "cpu_s": 166.07,
+    "cap": 300.0,
+    "exhausted": 3,
+    "checkpoints": {
+     "5.0": 4,
+     "30.0": 4,
+     "120.0": 4,
+     "300.0": 5
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 13,
+   "value_limit": 199289615918781,
+   "live_starts": 38,
+   "prefix_len": 121,
+   "search_puzzle_hash": "1ded1ad4c9cbb667acf5ff85a76208559561ebc465be7e8aa3473d6d25ee4bf1",
+   "puzzle_hash": "c8c762391ef82443f45296ec37526bbb400212b0e8d61348c300a05f0aabf82a",
+   "incumbent_replay_sha": "a55eb875ec788628d8f7a228eb4a683316ca5701aedfbc6e263837e8605f3d37",
+   "cap_writes": 4,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 160055893390413,
+      "max_per_value": 160055893390413
+     }
+    },
+    "arm2": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 160055893390413,
+      "max_per_value": 160055893390413
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 160055893390413,
+      "max_per_value": 160055893390413
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0171@250",
+   "parent": "practice_0171",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "5-6",
+   "n": 1,
+   "U": 6,
+   "gap": 5,
+   "baseline": {
+    "attempt": 2,
+    "retry_selected": true,
+    "src": "E_retry_results.jsonl",
+    "proved": false,
+    "stop": "cpu_timeout",
+    "L": 4,
+    "U": 6,
+    "cpu_s": 300.07,
+    "cap": 300.0,
+    "exhausted": 2,
+    "checkpoints": {
+     "5.0": 4,
+     "30.0": 4,
+     "120.0": 4,
+     "300.0": 4
+    },
+    "kind": null
+   },
+   "order": 14,
+   "value_limit": 966439687167611537,
+   "live_starts": 47,
+   "prefix_len": 250,
+   "search_puzzle_hash": "36e0cd4e3c3ee6541e7bacc462fc553213cb4c24e17c269ea476d4593184b81c",
+   "puzzle_hash": "cb7d9f8a2340d0e92cee437b7a3f61a277daac5804406a0b58acabd3804144f2",
+   "incumbent_replay_sha": "247fa5a15afbc5cf7de3fb80f2545a725b752b59f6b2c7345b2ac504bf9dae0c",
+   "cap_writes": 5,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 485900350784176363,
+      "max_per_value": 485900350784176363
+     }
+    },
+    "arm2": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 485900350784176363,
+      "max_per_value": 485900350784176363
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 485900350784176363,
+      "max_per_value": 485900350784176363
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0104@203",
+   "parent": "practice_0104",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "1-2",
+   "n": 1,
+   "U": 2,
+   "gap": 1,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": true,
+    "stop": "exhausted_search",
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.06,
+    "cap": 120.0,
+    "exhausted": 0,
+    "checkpoints": {
+     "5.0": 2,
+     "30.0": 2,
+     "120.0": 2
+    },
+    "kind": "newly_certified_existing_incumbent"
+   },
+   "order": 15,
+   "value_limit": 3060872350846,
+   "live_starts": 46,
+   "prefix_len": 203,
+   "search_puzzle_hash": "3e9cb93146b9a3883c53baf767ef95a5f096e5fd12338f2085d90acf996a0409",
+   "puzzle_hash": "4096f19e9c02d6e4a751b0e351eb6a2191862c5d3b00b04ea037ead17d83a2dd",
+   "incumbent_replay_sha": "7bc54181d957c964753dfc56bba34e951b30f018cab6a57ed48f40cdd8f4a370",
+   "cap_writes": 1,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 2595535469129,
+      "max_per_value": 2595535469129
+     }
+    },
+    "arm2": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 2595535469129,
+      "max_per_value": 2595535469129
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 2595535469129,
+      "max_per_value": 2595535469129
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0040@177",
+   "parent": "practice_0040",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "3-4",
+   "n": 1,
+   "U": 5,
+   "gap": 4,
+   "baseline": {
+    "attempt": 2,
+    "retry_selected": true,
+    "src": "E_retry_results.jsonl",
+    "proved": false,
+    "stop": "cpu_timeout",
+    "L": 4,
+    "U": 5,
+    "cpu_s": 300.1,
+    "cap": 300.0,
+    "exhausted": 2,
+    "checkpoints": {
+     "5.0": 4,
+     "30.0": 4,
+     "120.0": 4,
+     "300.0": 4
+    },
+    "kind": null
+   },
+   "order": 16,
+   "value_limit": 22915625192107,
+   "live_starts": 45,
+   "prefix_len": 177,
+   "search_puzzle_hash": "ca34ee8c7e4bd43868ccd8a289c805b3eb7701b351bf356ddf6282f668956907",
+   "puzzle_hash": "fac700306a4c065373a1048aef6eec741df06c15c7204d886b74846ba601e2a0",
+   "incumbent_replay_sha": "02265f7ef24da59af03883d3684c89268976bf07d1eca7af37897029ccdff388",
+   "cap_writes": 4,
+   "arm3_bound_active": false,
+   "support": {
+    "arm1": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 22505702572536,
+      "max_per_value": 22505702572536
+     }
+    },
+    "arm2": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 22505702572536,
+      "max_per_value": 22505702572536
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 22505702572536,
+      "max_per_value": 22505702572536
+     }
+    }
+   }
+  },
+  {
+   "id": "practice_0024@24",
+   "parent": "practice_0024",
+   "cohort": "R",
+   "tier": "nontiny",
+   "band": "5-6",
+   "n": 4,
+   "U": 10,
+   "gap": 6,
+   "baseline": {
+    "attempt": 1,
+    "retry_selected": false,
+    "src": "E_results.jsonl",
+    "proved": false,
+    "stop": "cpu_timeout",
+    "L": 9,
+    "U": 10,
+    "cpu_s": 300.1,
+    "cap": 300.0,
+    "exhausted": 4,
+    "checkpoints": {
+     "5.0": 8,
+     "30.0": 8,
+     "120.0": 8,
+     "300.0": 9
+    },
+    "kind": null
+   },
+   "order": 17,
+   "value_limit": 138574331194,
+   "live_starts": 11,
+   "prefix_len": 24,
+   "search_puzzle_hash": "524dfdd19faea3564af639152b55ea3d371103a589cd628d4f4d78f67f2f4d19",
+   "puzzle_hash": "19e3c1f341524ae3e348a5c526be962a7dd5cff2130f54e1c02b42f26229cc09",
+   "incumbent_replay_sha": "2ef6aff413b1540c6c7441822f3d3155606c4d6783d84ed6b10ae184701ffe6e",
+   "cap_writes": 9,
+   "arm3_bound_active": true,
+   "support": {
+    "arm1": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 533000324821,
+      "max_per_value": 138575633992
+     }
+    },
+    "arm2": {
+     "supported": false,
+     "needs_reverse": true,
+     "reason": "unsupported (feasibility barrier)",
+     "estimate": {
+      "first_layer_recipes": 533000324821,
+      "max_per_value": 138575633992
+     }
+    },
+    "arm3": {
+     "supported": true,
+     "needs_reverse": false,
+     "reason": null,
+     "estimate": {
+      "first_layer_recipes": 533000324821,
+      "max_per_value": 138575633992
+     }
+    }
+   }
+  }
+ ],
+ "ids": [
+  "practice_0175",
+  "practice_0174",
+  "practice_0050",
+  "practice_0072",
+  "practice_0172",
+  "practice_0039",
+  "practice_0020@104",
+  "practice_0086@141",
+  "practice_0055@308",
+  "practice_0042@168",
+  "practice_0183@250",
+  "practice_0176@283",
+  "practice_0044@200",
+  "practice_0032@121",
+  "practice_0171@250",
+  "practice_0104@203",
+  "practice_0040@177",
+  "practice_0024@24"
+ ],
+ "parity": {
+  "reference": "tests/pulse_reference.relaxed_helpers (independent BFS, contract=True); limit 10; starts 1-2 of 1..10, 1-3 targets; cap = 10 - |S| writes; witnesses replayed",
+  "every": 1,
+  "utc": "2026-12-18T13:18:44+00:00",
+  "arms": {
+   "arm1": {
+    "cases": 5430,
+    "mismatches": 0,
+    "first": [],
+    "cpu_s": 0.29,
+    "stats": {
+     "prefix_cuts": 4391,
+     "joins": 5430,
+     "memo_hits": 90,
+     "expanded": 348
+    }
+   },
+   "arm2": {
+    "cases": 5430,
+    "mismatches": 0,
+    "first": [],
+    "cpu_s": 0.5,
+    "stats": {
+     "bridge_meets": 7590,
+     "u2_certified_misses": 11279,
+     "expanded": 1766
+    }
+   },
+   "arm3": {
+    "cases": 5430,
+    "mismatches": 0,
+    "first": [],
+    "cpu_s": 0.31,
+    "stats": {
+     "bound_cuts": 619,
+     "nodes": 4252
+    }
+   }
+  },
+  "code_sha256": {
+   "scripts/x_compare.py": "56f3b367d0d3779aacce166d441d9818d5ee00a9d48e4ac9e573bf4316e3bff7",
+   "scripts/e_frontier.py": "8c06cd7dd55f5b794779142a7fa9d770f729ae41b9a6e6c2e05fb3bf799db1d1",
+   "scripts/pulse_scale.py": "c2632197d4c7ec5d56287f65770c6b241af016b060692b179caaa11468b5ad38",
+   "src/santa/target_pulse.py": "26839066f491c1582ceda78fd6dc764c220d74db8a2d22881f737f66baf1775b",
+   "src/santa/bidir_pulse.py": "6549a98437e2b0cc853ea57555db3ffe81e940380cba39c7947dccee4147a8d3",
+   "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191",
+   "src/santa/pulse_bounds.py": "fc599a4f4bfd55e66cf13b7d4711bf429a62a25840917ef679e220396e3271ab",
+   "src/santa/arithmetic.py": "7bd3e27dee4d01d4cab1bf64eddd3a2ae0ca31e3547c7018f3e1c0b98c4dc721",
+   "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+   "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+   "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+   "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+   "tests/pulse_reference.py": "683374da3b27976299d519e71726ef3caf79ed58bcf1dbc0e8f48093790314de"
+  }
+ }
+}

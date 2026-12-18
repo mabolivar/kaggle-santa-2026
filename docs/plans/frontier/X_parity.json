@@ -1,0 +1,55 @@
+{
+ "reference": "tests/pulse_reference.relaxed_helpers (independent BFS, contract=True); limit 10; starts 1-2 of 1..10, 1-3 targets; cap = 10 - |S| writes; witnesses replayed",
+ "every": 1,
+ "utc": "2026-12-18T13:18:44+00:00",
+ "arms": {
+  "arm1": {
+   "cases": 5430,
+   "mismatches": 0,
+   "first": [],
+   "cpu_s": 0.29,
+   "stats": {
+    "prefix_cuts": 4391,
+    "joins": 5430,
+    "memo_hits": 90,
+    "expanded": 348
+   }
+  },
+  "arm2": {
+   "cases": 5430,
+   "mismatches": 0,
+   "first": [],
+   "cpu_s": 0.5,
+   "stats": {
+    "bridge_meets": 7590,
+    "u2_certified_misses": 11279,
+    "expanded": 1766
+   }
+  },
+  "arm3": {
+   "cases": 5430,
+   "mismatches": 0,
+   "first": [],
+   "cpu_s": 0.31,
+   "stats": {
+    "bound_cuts": 619,
+    "nodes": 4252
+   }
+  }
+ },
+ "code_sha256": {
+  "scripts/x_compare.py": "56f3b367d0d3779aacce166d441d9818d5ee00a9d48e4ac9e573bf4316e3bff7",
+  "scripts/e_frontier.py": "8c06cd7dd55f5b794779142a7fa9d770f729ae41b9a6e6c2e05fb3bf799db1d1",
+  "scripts/pulse_scale.py": "c2632197d4c7ec5d56287f65770c6b241af016b060692b179caaa11468b5ad38",
+  "src/santa/target_pulse.py": "26839066f491c1582ceda78fd6dc764c220d74db8a2d22881f737f66baf1775b",
+  "src/santa/bidir_pulse.py": "6549a98437e2b0cc853ea57555db3ffe81e940380cba39c7947dccee4147a8d3",
+  "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191",
+  "src/santa/pulse_bounds.py": "fc599a4f4bfd55e66cf13b7d4711bf429a62a25840917ef679e220396e3271ab",
+  "src/santa/arithmetic.py": "7bd3e27dee4d01d4cab1bf64eddd3a2ae0ca31e3547c7018f3e1c0b98c4dc721",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+  "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+  "tests/pulse_reference.py": "683374da3b27976299d519e71726ef3caf79ed58bcf1dbc0e8f48093790314de"
+ }
+}
