@@ -1,0 +1,19 @@
+{"label": "J budget", "cpu_s": 0.0, "cap_cpu_s": 12600.0, "reserve_cpu_s": 1260.0, "launch_limit_cpu_s": 11340.0, "deadline_utc": "2026-12-18T07:00:00+00:00", "opened_utc": "2026-12-18T03:12:01.956574+00:00", "basis": "process CPU"}
+{"label": "test pid12537: setup: imports + warm-up on practice_0038 (G3.r0, restart, value_lns 2 s)", "cpu_s": 11.835, "utc": "2026-12-18T03:12:13.591918+00:00"}
+{"label": "test pid12537: test: root-pass identity check vs G3.r0 on practice_0038", "cpu_s": 0.836, "utc": "2026-12-18T03:12:14.432666+00:00", "identical": true}
+{"label": "test pid12537: practice_0038: B construction (root pass = R0, then stage 2)", "cpu_s": 1.567, "utc": "2026-12-18T03:12:16.009232+00:00", "b_actual": 1.566, "r0_cpu": 0.66}
+{"label": "test pid12537: practice_0038: A restarts to matched T=1.57 (after R0 0.66)", "cpu_s": 0.961, "utc": "2026-12-18T03:12:16.970649+00:00", "n_restarts": 14}
+{"label": "test pid12537: practice_0038: replay chosen programs", "cpu_s": 0.0, "utc": "2026-12-18T03:12:16.970832+00:00"}
+{"label": "test pid12537: practice_0038: A value_lns.improve 2.0s seed 0", "cpu_s": 1.992, "utc": "2026-12-18T03:12:18.972813+00:00"}
+{"label": "test pid12537: practice_0038: A value_lns.improve 2.0s seed 1", "cpu_s": 1.997, "utc": "2026-12-18T03:12:20.973542+00:00"}
+{"label": "test pid12537: practice_0038: bookkeeping", "cpu_s": 0.002, "utc": "2026-12-18T03:12:20.975213+00:00", "save_post_mean": 0.0, "valid": true}
+{"label": "test pid12537: process tail (residual CPU to exit)", "cpu_s": 0.031, "utc": "2026-12-18T03:12:21.006058+00:00"}
+{"label": "test pid12554: setup: imports + warm-up on practice_0038 (G3.r0, restart, value_lns 2 s)", "cpu_s": 3.012, "utc": "2026-12-18T03:12:32.054222+00:00"}
+{"label": "test pid12554: test: root-pass identity check vs G3.r0 on practice_0038", "cpu_s": 0.833, "utc": "2026-12-18T03:12:32.887134+00:00", "identical": true}
+{"label": "test pid12554: practice_0038: B construction (root pass = R0, then stage 2)", "cpu_s": 1.017, "utc": "2026-12-18T03:12:33.904438+00:00", "b_actual": 1.016, "r0_cpu": 0.642}
+{"label": "test pid12554: practice_0038: A restarts to matched T=1.00 (after R0 0.64)", "cpu_s": 0.36, "utc": "2026-12-18T03:12:34.265312+00:00", "n_restarts": 5}
+{"label": "test pid12554: practice_0038: replay chosen programs", "cpu_s": 0.0, "utc": "2026-12-18T03:12:34.265505+00:00"}
+{"label": "test pid12554: practice_0038: A value_lns.improve 1.0s seed 0", "cpu_s": 1.001, "utc": "2026-12-18T03:12:35.266391+00:00"}
+{"label": "test pid12554: practice_0038: A value_lns.improve 1.0s seed 1", "cpu_s": 1.0, "utc": "2026-12-18T03:12:36.267172+00:00"}
+{"label": "test pid12554: practice_0038: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T03:12:36.268321+00:00", "save_post_mean": 0.0, "valid": true}
+{"label": "test pid12554: process tail (residual CPU to exit)", "cpu_s": 0.03, "utc": "2026-12-18T03:12:36.298203+00:00"}

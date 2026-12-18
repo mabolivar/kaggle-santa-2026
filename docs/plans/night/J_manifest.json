@@ -1,0 +1,129 @@
+{
+ "lane": "J",
+ "dispatch_key": "santa-pr1-night-J-v1",
+ "directive": [
+  "PR#1 comment 7828480577 (J)",
+  "7828536588 (J scheduling)",
+  "7828392744 (R0 decision)"
+ ],
+ "base_commit": "375e23b",
+ "branch": "night/two-stage",
+ "frozen_utc": "before any outcome on the nine parents; only debug parent practice_0038 touched (smoke tests)",
+ "parents": {
+  "order": [
+   "practice_0075",
+   "practice_0158",
+   "practice_0111",
+   "practice_0094",
+   "practice_0046",
+   "practice_0059",
+   "practice_0007",
+   "practice_0060",
+   "practice_0012"
+  ],
+  "source": "data/practice_puzzles.csv (filtered to these IDs + debug parent practice_0038)",
+  "debug_parent_tests_only": "practice_0038",
+  "incumbent_reference": "docs/plans/w5_manifest.json parents.incumbent.per_parent (fallback on failure)"
+ },
+ "seeds": [
+  0,
+  1
+ ],
+ "arms": {
+  "plain_R0": "G3 root pass (scripts/w5_g3_root.py r0 semantics, mirrored in Search.root_pass; identity vs G3.r0 asserted on practice_0038): complete every GroupGenerator().propose(root, menu_max=8) plan with the unchanged builder rollout, schedule_squeeze, check_program, keep min (len, not baseline). Reported separately (pre-LNS only).",
+  "A": "plain R0 root pass + randomized restarts (G3.restart, split_beam.construct K=128 seed=j, j=1,2,...) run until c_R0 + cum >= T_B; eligible restarts: c_R0 + cum_j <= T_B (matched prefix, only restarts complete within that CPU). Chosen = min len over {R0 best, eligible restarts}; ties prefer R0 then lower j.",
+  "B": "two-stage lookahead on the identical G menu (see b_algorithm)"
+ },
+ "b_algorithm": [
+  "1. Root pass = R0 (computed once per parent; it is both A's root pass and B's stage 1; charged to both arms in full).",
+  "2. Keep the baseline plan and the best distinct nonbaseline first plan: min (replayed len, menu index) among eligible nonbaseline root plans whose successor key sha(state_key, covers) differs from the baseline successor. Other root plans are recorded as discarded.",
+  "3. Regenerate menus with the same GroupGenerator instance at both actual successors (alt first, then baseline).",
+  "4. Evaluate second commitments by verified whole-program completions (builder rollout to done, W.finish = schedule_squeeze + check_program, then a second check_program replay), interleaved: alt plan i, baseline plan i, i=0,1,...",
+  "5. Chosen = min replayed len over all eligible verified programs of stage 1 (fallback) and stage 2; ties prefer stage 1, then evaluation order.",
+  "Anytime ceiling: CPU timestamp at every completion measured from the root-pass start; no completion starts at or after 360 CPU-s; a completion finishing after 360 is logged, charged and ineligible. T_B = min(actual B construction CPU, 360).",
+  "No learned pruning. Invalid/incomplete branches are logged with their CPU and never selectable."
+ ],
+ "reuse_rule": "Completions are cached by state_key (prefix + commit boundaries) with each cached state's covers recorded. A cached continuation is reused only when state_key and covers match; the action is the plan's exact writes and the continuation is the deterministic builder path from that state. A covers mismatch is flagged as a validity issue and the completion is recomputed cache-free with the unmemoised builder step. Finished programs are reused only for an identical end state_key. W._BSTEP is cleared and a fresh GroupGenerator created at each parent.",
+ "construction_ceiling_cpu_s_per_arm_per_puzzle": 360.0,
+ "control_budget_rule": "A's total construction CPU (R0 root pass + restarts) is matched to B's actual construction cost T_B (<= 360); the overshooting restart is logged and charged but ineligible.",
+ "lns": {
+  "function": "santa.value_lns.improve",
+  "time_limit_s": 30.0,
+  "seeds": [
+   0,
+   1
+  ],
+  "params": "defaults (lineages=1)",
+  "applied_to": "each arm's chosen program",
+  "identical_programs": "if A and B choose the same program, one LNS run per seed is shared and scored as a tie (charged once in the ledger, attributed to both arms)",
+  "cpu_check": "process CPU measured around each call; flag |cpu-30|>10% or |cpu-wall|>10% of wall",
+  "arm_order": "A first on even parent index, B first on odd"
+ },
+ "outcome_definitions": {
+  "per_parent_score": "seed mean of post-LNS replayed length per arm (failures score the frozen incumbent)",
+  "saving": "A_post_mean - B_post_mean (positive = B better); pre-LNS saving A_pre - B_pre reported too",
+  "winning_parent": "saving > 0 (strict)",
+  "genuine_second_choice": "B's chosen program comes from stage 2 with a nonbaseline second commitment (not the fallback and not the builder continuation)",
+  "fraction_from_second_choices": "sum of savings on parents whose B choice is a genuine second choice / total savings (post-LNS seed means; also pre-LNS)"
+ },
+ "decision_rule": "Propose further study only if (i) >= 3 winning parents, (ii) total post-LNS savings excluding the largest single-parent win > 0, (iii) no unresolved validity issues. Otherwise, if there is no incremental gain, the verdict is: stop deeper rollout expansion. An incomplete screen (missing parents) is descriptive only.",
+ "budget": {
+  "cap_cpu_s": 12600.0,
+  "reporting_reserve_cpu_s": 1260.0,
+  "launch_limit_cpu_s": 11340.0,
+  "basis": "process CPU of every J process incl. tests, failures, replay and reporting; ledger docs/plans/night/J_ledger.jsonl (first line = budget + time)"
+ },
+ "stop_rules": {
+  "per_parent_gate": "start a parent only if ledger_total + proj <= 11340 and now + 1.05*proj <= 07:00 UTC - 20 min reporting wall, with proj = max(924, 1.15 * max observed parent CPU) CPU-s; and MemAvailable >= 4 GiB (else stop, list missing parents, notify coordinator)",
+  "deadline_utc": "2026-12-18T07:00:00Z",
+  "no_reruns": "a parent with a start event but no row is never rerun; complete paired parents only, frozen order, no extensions or transfers"
+ },
+ "outputs": {
+  "rows": "docs/plans/night/J_eval/rows.jsonl",
+  "programs": "docs/plans/night/J_eval/programs.jsonl (pre/post LNS per arm/seed + plain R0; full sha256)",
+  "events": "docs/plans/night/J_eval/events.jsonl",
+  "records": "docs/plans/night/J_records/<parent>.jsonl (state/action/length records; not fed to R2.2 or any lane)",
+  "ledger": "docs/plans/night/J_ledger.jsonl",
+  "results": "docs/plans/night/J_results.md"
+ },
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "NUMBA_NUM_THREADS": "1",
+  "cpu_pin": "taskset -c 3"
+ },
+ "commands": {
+  "eval": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 setsid nohup taskset -c 3 python scripts/night_j_two_stage.py --mode eval > docs/plans/night/J_eval.log 2>&1 &",
+  "smoke_tests": [
+   "... taskset -c 3 python scripts/night_j_two_stage.py --mode test --parents practice_0038 --ceiling 20 --lns 2 --out docs/plans/night/J_test/c20",
+   "... --ceiling 1.0 --lns 1 --out docs/plans/night/J_test/c1"
+  ]
+ },
+ "smoke_tests": {
+  "c20": "identity vs G3.r0 OK on practice_0038; full stage 2 (16 completions, 2 reused continuations); A/B identical program -> shared LNS",
+  "c1": "ceiling path exercised: 5 ok, 1 finished_after_ceiling (ineligible), 10 not_started; matched restarts 4/5 eligible"
+ },
+ "source_hashes": {
+  "scripts/night_j_two_stage.py": "2325280a4713c20e31c86b523df8272fb2ecb75ab5718949de0831f72979f833",
+  "scripts/w5_g3_root.py": "0676581b74f55925f1dda3e10681401b1c5466a55f57faecaaf77479aa01462e",
+  "src/santa/__init__.py": "8deb43f51712ab85c1efc649579127185514676b6ea93548d806b00c696d6344",
+  "src/santa/io.py": "5bbffc9f3a9d7b994af9bbc31ef077ab1dc948a95d3b5f44d4c54830d6c42192",
+  "src/santa/path_relinking.py": "4f815c58f2612274e1dbdcc1c7396494e2381a2aede233f7c2db14ffb3d4f772",
+  "src/santa/pulse_sbalt.py": "c3fcf3058ddc2ea94a5efb0af5b0a2b987180a32d0911839e55139d7172546cb",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/pulse_union.py": "d724f353095eb055e6435a8a7a0ec33f26253392b93cdb92b829c27ba94cf987",
+  "src/santa/rank_manifest.py": "e05574f8e83b6b4ba120e25a63d45a9f717ce31025a316fd525324b5bd75e5d9",
+  "src/santa/rank_physical.py": "c2c2095d823a591c14fb7d3ab83e8a4f8b250367ca370fe10d1f50323bea61e5",
+  "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+  "src/santa/split_beam.py": "a8c35eed90f41ecda503b3fe0cca188bdb39b11225fce58f7e1fb1766cfa8ff1",
+  "src/santa/split_beam_la.py": "323dd8aa6c822149e27993234d96050f84ffd687199d07b1dff02c43eba6adee",
+  "src/santa/value_lns.py": "a13870ca1a1f346cb162a81f2005779df1878c46d376cc169aea7ed124972ca1",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+  "src/santa/w4_contract.py": "fb51d9ed801a62f48cef0b3f9dea928415c89a61048cfd767847b75f9b896a9a",
+  "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+  "src/santa/w5_generate.py": "d124f37ccf04c3eb5f0abd54c7a32899e30c5b255ed8313dfba22833a6117061"
+ },
+ "data_seals": "only the nine IDs + practice_0038; never data/puzzles.csv, v19b, reserved/fresh/exposed scored IDs; outputs append-only, eval refuses to rerun a started parent"
+}
