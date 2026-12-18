@@ -1,0 +1,2 @@
+{"caps": {"checks": 1200, "offline": 2100, "tests": 300}, "cpu_s": 0, "dispatch_key": "santa-pr1-r22-rollout-v1", "historical_r21_cpu_s": 254.77, "label": "budget_declared_before_any_job", "note": "R2.1 historical CPU is reported separately and not charged here", "phase": "budget", "total": 3600, "ts": "2026-12-18T02:36:07Z"}
+{"cpu_s": 0.48, "label": "pytest_w5r_w5r22", "phase": "tests", "rc": 0, "ts": "2026-12-18T02:37:23Z"}
