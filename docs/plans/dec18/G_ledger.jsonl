@@ -1,0 +1,1 @@
+{"label": "G audit (no evaluation): all-ref blob scan for practice IDs, local untracked greps, sha256 of cited logs; not instrumented, upper-bound estimate", "cpu_s": 120.0, "phase": "eligibility_audit", "estimated": true}
