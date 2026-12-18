@@ -1,0 +1,145 @@
+{
+ "amendments": {
+  "1": "offline cap 40 CPU-s; reconfirm 0046 baseline completes (incumbent 254); recheck the 24 cached R2.1 witnesses by key recomputation (parent, prefix, commits, covers, ordered action, config hash), witness sha, check_program replay and length, plus one spot recompute; reuse verified matches only; timeout entry invalidated",
+  "2": "all nine parents kept; singleton root = zero pairs, sole plan executed, next menu regenerated; timeout = missing supervision, never a loss; missing paired comparisons excluded symmetrically at the affected depth only; fitting stops only if a multi-option root lacks a verified baseline or the 2-win/2-loss gate fails",
+  "3": "both revisits, paired S/D, features, optimizer, four sealed checks unchanged; online arms 40 CPU-s each",
+  "4": "3,600 CPU-s total: 2,100 offline, 1,200 checks, 300 tests and reporting"
+ },
+ "base_commit": "b716f950695fcfc8be0bc779f694390600c80145",
+ "branch": "parallel/w5-rollout-r22",
+ "budgets_cpu_s": {
+  "checks": 1200.0,
+  "enforcement": "remaining budget checked before every fresh completion and every online run; no borrowing, no extension",
+  "historical_note": "reported separately, never charged to R2.2",
+  "historical_r21_cpu_s": 254.77,
+  "offline": 2100.0,
+  "offline_completion_cap": 40.0,
+  "offline_includes": "cache verification, collection, fitting, cold starts",
+  "online_arm_cap_per_puzzle": 40.0,
+  "online_note": "baseline B included; counts inference, generation, features, allocation and replay",
+  "tests": 300.0,
+  "total": 3600.0
+ },
+ "caveats": [
+  "rollout labels are conditional on the builder and never certificates",
+  "exploratory screen; no portfolio claim",
+  "Completion and generator memos are shared in-process"
+ ],
+ "code_files": {
+  "scripts/w5r22_run.py": "6626e8a836dab57f6ff8a942badca0a1c8db8967d68475629c274e92cc8950ae",
+  "scripts/w5r_run.py": "766191c7058e7285ba8c7975a62079fa76df086dca3ed33f08f25d569f3d486c",
+  "src/santa/w5r_collect.py": "70fd412144cb4de9cd601b4fcbc7129401bf252ee049144b47d7a9a510c3607b",
+  "src/santa/w5r_features.py": "8a4999fa56336456d189702b0607bccff3a6b55474fc810a5ef2a64ab7e8d1ae",
+  "src/santa/w5r_policy.py": "5b828924f2046b18aacf05d294fe71cee9258134e0162de1e3e3799843e8ddbd",
+  "src/santa/w5r_rank.py": "5e2a69412e1a236143406777d304aaab4aea57a759854f606da83e91b6cc7a67",
+  "tests/test_w5r22_amend.py": "aa17ee7396caf9a57cc7f5e3dce59b5b8abea06aaad5835ac83566a2c18d243c",
+  "tests/test_w5r_collect.py": "b173efe7e10f6c2411a6338b40eef49d472fd73a6f4ff29128f9b3a1185069a8",
+  "tests/test_w5r_features.py": "513c7edf30cb953d409a1c5aec18fe1151a82bc3ba40f3c802218b5b1d17b84c",
+  "tests/test_w5r_rank.py": "8265c625f0dcae428a2889a9740178db78e6df638a8566a95d70b4c32a612c4d"
+ },
+ "code_sha": "e68b3a2bd67d3c64e4bbc332c8a51e17d6215f44",
+ "commands": [
+  "python3 scripts/w5r22_run.py fixtures",
+  "python3 scripts/w5r22_run.py freeze",
+  "python3 scripts/w5r22_run.py verify-cache",
+  "python3 scripts/w5r22_run.py collect-fit --stage round0",
+  "python3 scripts/w5r22_run.py collect-fit --stage round12",
+  "python3 scripts/w5r22_run.py check",
+  "python3 scripts/w5r22_run.py report"
+ ],
+ "dispatch_key": "santa-pr1-r22-rollout-v1",
+ "env": {
+  "dtype": "float64",
+  "lane_env": {
+   "NUMBA_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONHASHSEED": "0"
+  },
+  "numpy": "2.5.3",
+  "python": "3.13.18",
+  "taskset": "taskset -c 1 (core 1; R0 on core 2, T2 on core 3)"
+ },
+ "formulas": {
+  "advancement": "spec section 7 last bullet",
+  "choice": "highest score strictly above 1e-12 else baseline; nonbaseline ties within 1e-12 of max -> smallest (plan_id, action_id)",
+  "features": "w5r-features-v1 (12 features, spec section 3); z=clip((f-f_baseline)/scale,-5,5); scale from the nine round-0 train root menus, nonbaseline candidates",
+  "fit": {
+   "init": "zeros",
+   "l2_grad": "0.1*w once after averaging",
+   "lr": 0.003,
+   "refit_from_zero": true,
+   "steps": 400
+  },
+  "gate": "round 0: strict improvement over baseline on >=2 distinct train parents AND strictly worse alternative on >=2; baseline valid at all roots",
+  "hash": "SHA256 of compact sorted-key JSON; challenger order ascending H([0,round,parent,state_key,action_id,'query'])",
+  "loss": "mean over parents of mean over visits of mean over strict pairs of logaddexp(0,-w.d) + 0.05*sum(w^2)",
+  "menu_order": "baseline first, others sorted by (plan_id, action_id); action_id = SHA256([plan_id, sorted(covers)])",
+  "mix": "round 1: D executes proposal iff first byte of H([0,1,parent,'mix']) >= 128, else baseline; round 2: D always proposal; S always baseline",
+  "score": "s(a)=z(a).w, baseline identically 0",
+  "uniform": "U picks smallest SHA256([seed,parent,step,action_id,'uniform']) over the legal menu including baseline; seeds 0,1,2; mean reported",
+  "visit_definition": "one visit = one (round, arm, depth) snapshot of a parent; round 0 is one shared visit per parent with up to 3 pairs"
+ },
+ "ids": {
+  "check_rule": "per family the last non-debug fit parent in manifest order",
+  "checks": [
+   "practice_0120",
+   "practice_0052",
+   "practice_0048",
+   "practice_0028"
+  ],
+  "debug": [
+   "practice_0058",
+   "practice_0106",
+   "practice_0038"
+  ],
+  "families": {
+   "practice_0007": "multiplicative",
+   "practice_0012": "mixed",
+   "practice_0028": "mixed",
+   "practice_0038": "independent",
+   "practice_0046": "independent",
+   "practice_0048": "multiplicative",
+   "practice_0052": "independent",
+   "practice_0058": "independent",
+   "practice_0059": "multiplicative",
+   "practice_0060": "mixed",
+   "practice_0075": "mixed",
+   "practice_0094": "multiplicative",
+   "practice_0106": "shared",
+   "practice_0111": "shared",
+   "practice_0120": "shared",
+   "practice_0158": "shared"
+  },
+  "source": "docs/plans/w5_manifest.json parents.dev_split.fit",
+  "train": [
+   "practice_0075",
+   "practice_0158",
+   "practice_0111",
+   "practice_0094",
+   "practice_0046",
+   "practice_0059",
+   "practice_0007",
+   "practice_0060",
+   "practice_0012"
+  ]
+ },
+ "lane": "R",
+ "manifest_hash": "1684c606d44ae69cab8071535d8bb927a3c0256f7ad996b9ae47bf24e006949e",
+ "pinned_files": {
+  "docs/plans/r22_specs/owner-comment-7827536766.md": "285bdd4634f3e7ede681929a2c92dcb1d93094cce50a19de05c757a92f8b71c2",
+  "docs/plans/r22_specs/owner-comment-7828208525.md": "41fe7cb81444fd40e32d07c64c2cc04b444c3a96172c31ac348dc20f3dde1494",
+  "docs/plans/r22_specs/w5r21-spec@5ea2a4b.md": "64ca8d9876a8110fa55cc99361fe6b8e652fa789c90393b7d116b221af8d6357",
+  "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+  "src/santa/w5_generate.py": "6e0d16b6f84536f192c6fc3a2866b00e5b6ba40efd72ea10130a4a0b2c754acf",
+  "src/santa/w5_loop.py": "ae39433d3360449a3382ee23dc78f4847f3668aebaeda76ad082d00b13748331"
+ },
+ "r21_code_sha": "ade7aa970277750170049ca1dbd9b19e64382ca1",
+ "r21_manifest_hash": "f183b4a2650c6bfdd04575077d6e4b684f39719070b66a93651461b25b1f887e",
+ "spec": "R2.2 = R2.1 base spec + owner amendment 7827536766, dispatch 7828208525",
+ "status": "FROZEN",
+ "trace_parent": {
+  "id": "practice_0075",
+  "rule": "first train parent in manifest order"
+ }
+}
