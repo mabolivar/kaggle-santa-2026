@@ -1,0 +1,13 @@
+{"script": "w5_generate_compare", "parent": "practice_0038", "arm": "unchanged", "cpu": 0.24, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0038", "arm": "independent", "cpu": 0.1, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0038", "arm": "joint", "cpu": 0.79, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0106", "arm": "unchanged", "cpu": 17.34, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0106", "arm": "independent", "cpu": 0.01, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0106", "arm": "joint", "cpu": 83.71, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0058", "arm": "unchanged", "cpu": 27.52, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0058", "arm": "independent", "cpu": 0.01, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0058", "arm": "joint", "cpu": 162.87, "stage": "ok"}
+{"script": "w5_generate_hindsight", "parent": "practice_0038", "cpu": 1.0, "status": "complete"}
+{"script": "w5_generate_hindsight", "parent": "practice_0106", "cpu": 314.9, "status": "complete"}
+{"script": "w5_generate_hindsight", "parent": "practice_0058", "cpu": 363.7, "status": "stopped at step 20 (cap 320.0 CPU-s)"}
+{"script": "w5_generate_restarts", "cpu": 344.5}
