@@ -5,3 +5,8 @@
 {"label": "test child practice_0038 (incl. imports, J root pass, layers, overlap sampling)", "cpu_s": 1.648, "utc": "2026-12-18T03:46:04.099304+00:00", "rc": 0, "wall_s": 1.7, "child_maxrss_kb": 110240}
 {"label": "test driver pid13927", "cpu_s": 0.003, "utc": "2026-12-18T03:46:04.100423+00:00"}
 {"label": "smoke analysis + manifest writing (short pinned python3 scripts, estimated)", "cpu_s": 1.0, "utc": "2026-12-18T03:46:30Z", "estimated": true}
+{"label": "eval child practice_0075 (incl. imports, J root pass, layers, overlap sampling)", "cpu_s": 56.655, "utc": "2026-12-18T03:47:41.975639+00:00", "rc": 0, "wall_s": 57.6, "child_maxrss_kb": 570612}
+{"label": "eval child practice_0158 (incl. imports, J root pass, layers, overlap sampling)", "cpu_s": 95.845, "utc": "2026-12-18T03:49:18.631454+00:00", "rc": 0, "wall_s": 96.7, "child_maxrss_kb": 710596}
+{"label": "eval child practice_0111 (incl. imports, J root pass, layers, overlap sampling)", "cpu_s": 57.64, "utc": "2026-12-18T03:50:16.803251+00:00", "rc": 0, "wall_s": 58.2, "child_maxrss_kb": 710596}
+{"label": "eval driver pid13986", "cpu_s": 0.187, "utc": "2026-12-18T03:50:16.805475+00:00"}
+{"label": "reporting: F_rows/F_results assembly + checks (pinned short python3 scripts, estimated)", "cpu_s": 2.0, "utc": "2026-12-18T03:51:38Z", "estimated": true}

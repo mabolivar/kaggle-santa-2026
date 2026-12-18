@@ -1,0 +1,7 @@
+{"event": "parent_start", "parent": "practice_0075", "ledger": 6.3, "proj": 250.0, "cpu_rlimit_s": 1613, "wall_timeout_s": 10695, "mem_kb": 14971936, "utc": "2026-12-18T03:46:44.370855+00:00"}
+{"event": "parent_end", "parent": "practice_0075", "rc": 0, "cpu": 56.655, "utc": "2026-12-18T03:47:41.976421+00:00"}
+{"event": "parent_start", "parent": "practice_0158", "ledger": 63.0, "proj": 250.0, "cpu_rlimit_s": 1557, "wall_timeout_s": 10638, "mem_kb": 14550676, "utc": "2026-12-18T03:47:41.977060+00:00"}
+{"event": "parent_end", "parent": "practice_0158", "rc": 0, "cpu": 95.845, "utc": "2026-12-18T03:49:18.631900+00:00"}
+{"event": "parent_start", "parent": "practice_0111", "ledger": 158.9, "proj": 250.0, "cpu_rlimit_s": 1461, "wall_timeout_s": 10541, "mem_kb": 14590884, "utc": "2026-12-18T03:49:18.632403+00:00"}
+{"event": "parent_end", "parent": "practice_0111", "rc": 0, "cpu": 57.64, "utc": "2026-12-18T03:50:16.804104+00:00"}
+{"event": "complete", "utc": "2026-12-18T03:50:16.805059+00:00"}
