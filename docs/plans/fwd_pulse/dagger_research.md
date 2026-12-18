@@ -179,3 +179,62 @@ What the papers prescribe is marked **[paper]**. The rest is **[ours]**, my reco
 
 Caveat [ours]: a relaxed policy still has to be scheduled onto 48 physical registers for submission.
 That scheduling step is outside this loop and should be measured separately.
+
+## (f) Learning inside the search: He, Daumé & Eisner 2014, and Khalil et al. 2016
+
+Both PDFs were supplied by the owner on 2026-12-18 and read in full. Tags: [P] is paper text, [ours] is our reading.
+
+### He, Daumé & Eisner, "Learning to Search in Branch-and-Bound Algorithms" (NIPS 2014)
+
+- **Two learned policies inside B&B** [P, §3]:
+  - node *selection* is a linear ranking of the open nodes in the queue;
+  - node *pruning* is a binary choice (prune or expand) for each popped node.
+  - Branching and bounding stay as in the solver.
+- **Oracle** [P, §3]: it knows the optimal solution of each training instance, which comes from solving it with SCIP first.
+  - It always expands the "optimal node", the one whose subtree contains the optimum, and prunes every other node.
+  - The authors explicitly give up proving optimality, to find a good solution fast.
+- **DAgger** [P, Alg. 1–2]:
+  - Iteration 1 runs the oracle policies. Later iterations run the learned policies.
+  - At every push, the label says the optimal node should rank above every other node in the queue. At every pop, the label is "prune" unless the node is optimal.
+  - Data are aggregated and the best iterate on the dev set is returned.
+  - The training set is split into subsets, one per iteration, for two passes in total. More passes overfit.
+- **Weighting** [P, §5]:
+  - Examples near the root weigh more: weights decay at rate 2.68/D, giving 5 at depth 1 and 1 at 0.6D.
+  - The "prune" class is up-weighted (1–8×) for high precision, because each pruned optimal node loses the optimum.
+- **Results** [P, Tables 1–2]:
+  - 1.2–4.7× faster than SCIP, with an optimality gap under 1% on 3 of 4 libraries (under 10% on CORLAT).
+  - Most of the gain comes from *pruning*; the pruning-only variant is about as good.
+  - Node-selection comparison error was 0.32–0.80, so features could rarely tell the optimal node apart.
+  - Theorem 1 bounds the expected branches in terms of the ranking error ε and the pruning errors ε₁, ε₂. The mean depth of the first wrong prune is 1/ε₂.
+
+### Khalil, Le Bodic, Song, Nemhauser & Dilkina, "Learning to Branch in Mixed Integer Programming" (AAAI 2016)
+
+- **Imitates an expensive expert (strong branching, SB) with a cheap learned ranking, on the fly, within one instance** [P]. This is supervised learning only; there is no DAgger correction.
+- **Three phases** [P, "Overview"]:
+  1. SB decides the first θ = 500 nodes and labels the candidates.
+  2. An SVM-rank model is trained.
+  3. The learned ranking decides the rest of the search.
+- **Labels** [P, Eq. 3]: a candidate is labelled 1 if its SB score is at least (1 − α) × the best score, with α = 0.2. This bipartite ranking takes a relaxed "top", because several candidates can be equally good.
+  - Loss: pairwise ranking, each node weighted by 1/|P_i| [P, Eq. 4–5].
+  - Features: 72 atomic features plus pairwise products, normalised per node.
+- **Results** [P, Tables 2–3]: 36% fewer nodes than pseudocost branching and 16% fewer than SB+PC, at comparable time, and within 3% of CPLEX's default in nodes. The learned models differ a lot between instances (Spearman 0.16).
+
+### What this means for us [ours]
+
+1. **Learned *ordering* inside Pulse is safe; learned *pruning* is not.**
+   - Changing the order in which Pulse tries moves or pops states never affects exactness, because every prune still rests on the admissible bound. So proofs survive.
+   - A learned prune, as in He et al., gives up the proof. It could only be an optional anytime mode, never the proving mode.
+2. **He et al.'s "optimal node" maps exactly onto our states.**
+   - A state S reached with g writes is on an optimal path iff g + V*(S) = OPT.
+   - Because Q* − V* ∈ {0, 1} (section e.1), this is a single Pulse check from S with bound OPT − g.
+   - So the oracle of He et al. is available to us exactly, with no proof-free shortcut.
+3. **Khalil's on-the-fly scheme is a cheap first experiment needing no training corpus:**
+   - inside one instance, Pulse ranks the children of its first θ expansions with the expensive signal, the decide-backed LB (KTD5);
+   - fit a ranking on cheap move features;
+   - then order the remaining moves by the learned score and keep the full bounds.
+   - The measure is expansions or CPU to the same U or proof, compared with the current ψ ordering.
+4. **Three uses of the same Pulse expert, by risk:**
+   - (a) learned move ordering inside Pulse: exact and safe;
+   - (b) a DAgger policy that builds programs on its own: section e, heuristic;
+   - (c) learned pruning for an anytime mode: heuristic, no proof.
+   - (a) is the lowest-risk next step and does not depend on U6.
