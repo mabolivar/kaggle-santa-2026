@@ -1,0 +1,230 @@
+{
+ "lane": "U4",
+ "lock": "santa-pr1-dec18-am-v1/U4",
+ "branch": "dec18/u4-larger-cuts",
+ "base_commit": "945acc7",
+ "directive": [
+  "PR#1 comment 7829956939 (Execute U4 larger cuts on practice, steps 1-4; governing)",
+  "7827972857 (reopening spec)",
+  "7808483215 (original U4 validator, k definition)",
+  "7829934764 (Dec 18 safeguards)",
+  "7830270214 (core 1 released to U4)"
+ ],
+ "frozen": "before any new outcome on the nine parents; only debug parents practice_0038/0058/0106 touched (tests and tiny fixtures, docs/plans/dec18/U4_debug/)",
+ "parents": {
+  "order": [
+   "practice_0075",
+   "practice_0158",
+   "practice_0111",
+   "practice_0094",
+   "practice_0046",
+   "practice_0059",
+   "practice_0007",
+   "practice_0060",
+   "practice_0012"
+  ],
+  "starting_programs": {
+   "practice_0075": {
+    "parent": "practice_0075",
+    "len": 173,
+    "sha256": "74b1284578ae8b95f1f57fde5935a1587a7075521294760d959f517fa7b97fc3",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 0,
+    "arm": "A",
+    "seed": 0,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   },
+   "practice_0158": {
+    "parent": "practice_0158",
+    "len": 197,
+    "sha256": "95cef966b82e1e9b599b78cfbbcb98b8a0cbdfcb2fe259b69beff740ca436469",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 7,
+    "arm": "B",
+    "seed": 0,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   },
+   "practice_0111": {
+    "parent": "practice_0111",
+    "len": 151,
+    "sha256": "f8851e20a08cc4f349e4dfb5a771501a61d6063b49cc9d2c8b72c019312b43b3",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 15,
+    "arm": "B",
+    "seed": 0,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   },
+   "practice_0094": {
+    "parent": "practice_0094",
+    "len": 121,
+    "sha256": "048e3327899fd429c0f69dbd362b68a22003218dda0a9ae7276d320192e9defc",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 21,
+    "arm": "B",
+    "seed": 0,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   },
+   "practice_0046": {
+    "parent": "practice_0046",
+    "len": 251,
+    "sha256": "69d8ab264ff9825df4ec37110f11ad2ff37672435bdd3d9c2247d3545d277eab",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 26,
+    "arm": "A",
+    "seed": 0,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   },
+   "practice_0059": {
+    "parent": "practice_0059",
+    "len": 109,
+    "sha256": "0973fbe61f4e7feb24574c747feb92a61a3c3a2046245a5b7daabf67a101b1b8",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 32,
+    "arm": "A",
+    "seed": 0,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   },
+   "practice_0007": {
+    "parent": "practice_0007",
+    "len": 78,
+    "sha256": "12fb0bc9eef8668f68d58140ad713dbac74b4e9d034499dc1f455bd005256e2c",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 40,
+    "arm": "A",
+    "seed": 1,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   },
+   "practice_0060": {
+    "parent": "practice_0060",
+    "len": 226,
+    "sha256": "5a371f7fbd8b64535ea40d28fd7c5697694abb42c9902a935fbe3c906f76e38b",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 46,
+    "arm": "B",
+    "seed": 1,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   },
+   "practice_0012": {
+    "parent": "practice_0012",
+    "len": 222,
+    "sha256": "3f4bc903012747d3ca9e396b093e95f81e0a883e810cf198a2e8e182a13ae1d4",
+    "source": "docs/plans/night/J_eval/programs.jsonl",
+    "line": 53,
+    "arm": "B",
+    "seed": 1,
+    "stage": "post_lns",
+    "replay": "check_program ok"
+   }
+  },
+  "start_total": 1528,
+  "ten_percent_writes": 153,
+  "selection": "per parent the shortest already-replayed program in docs/plans/night/J_eval/programs.jsonl (immutable, committed, J head 945acc7); ties: smallest sha256 (w5_contract.program_sha convention, recomputed and equal to the stored sha256 for every candidate line); each replayed with verify.check_program",
+  "other_artifacts_scanned": "rank_baseline_controls_v1.jsonl, w5_manifest.json, J_records: none shorter",
+  "debug_parents_tests_only": [
+   "practice_0038",
+   "practice_0058",
+   "practice_0106"
+  ]
+ },
+ "cut_family": {
+  "generator": "santa.pulse_overlap.generate unchanged (anchors = shared helpers with >=2 users or targets with users; roots 2-4 targets below the anchor or the anchor's direct users; core with and without anchor; private_extend; convex), cap 12 nodes",
+  "boundary_rule": "santa.pulse_overlap.describe/validate unchanged: D = removed targets + removed values used outside N (all required outputs and live values across the boundary are obligations); S = starts + kept non-descendants of N, replayed from the starts in source order; D disjoint from S; every baseline plan self-contained and replayed. Invalid cuts are dropped.",
+  "k": "k = |N| - 1 - |D| = paid helper (non-demand write) allowance for a strictly shorter replacement (NOT window length)",
+  "strata": {
+   "k4": "k=4 (primary)",
+   "k3": "k=3 (primary)",
+   "low": "0<=k<=2 (secondary; no prior proofs exist on these practice programs)",
+   "excluded": "k<0, k>4"
+  },
+  "skip_list": "exact (S, D, value_limit, k) matches to previously proved misses only. The 23,595 U4 proofs were on v18 scored dev30 programs and none matches a practice boundary, so the imported skip list is empty. Within a run, completed INFEASIBLE decisions are skipped via the exact cache key below."
+ },
+ "order": "per state: each stratum queue sorted by descending potential savings |N|-|D| (= k+1), then stable content cut ID 'u4:'+sha256(json(sorted N))[:16]; consumed round-robin k4, k3, low (empty queues skipped)",
+ "query": {
+  "oracle": "santa.helper_pulse.decide(Query(S, D, D, limit), k) relaxed exact helper search",
+  "cap_cpu_s": 10.0,
+  "clock": "process CPU (CpuLimits subclass of Limits, checked every 256 expansions); truncated to the arm remainder near the arm end",
+  "unknown": "interrupted = unknown, never a proof, never cached"
+ },
+ "repair_arm": {
+  "budget_cpu_s_per_parent": 300.0,
+  "charged": "lift, no-op squeeze, generation, validation, oracle, splice, squeeze allocation, check_program verification, all inside one process-CPU budget",
+  "accept": "witness replayed independently, splice acyclic, squeeze, check_program on the whole puzzle, strictly shorter than the current program; else current program kept",
+  "after_accept": "regenerate all boundaries on the new state (superset of affected ones); exclusions never reused by cut identity, only through the exact cache key (complete S, D, limit, k, oracle, cap)",
+  "noop_squeeze": "logged per parent (start_len, defs, noop_squeeze_len); any squeeze-only slack is reported separately"
+ },
+ "cache": {
+  "key": "(frozenset S, frozenset D, value_limit, k, 'relaxed_helper_pulse', query cap 10.0)",
+  "stores": "completed FEASIBLE (witness) and INFEASIBLE only",
+  "bound": "LRU 200,000 entries per process; evict half when host MemAvailable < 5 GiB; new parents start only with MemAvailable >= 4 GiB",
+  "recorded": "entries, hits, misses, evictions, peak RSS per parent; arithmetic-expansion cache not implemented (outer exact-query cache only)"
+ },
+ "lns_arm": {
+  "function": "santa.value_lns.improve (defaults, lineages=1)",
+  "seed": 2,
+  "start": "identical starting program",
+  "budget": "value_lns.warmup (JIT) + improve(time_limit = 300 - CPU already used by the arm), total ~300 process CPU-s",
+  "cpu_check": "flag |lns cpu - lns wall| > 10% and |arm cpu - 300| > 10%"
+ },
+ "arm_order": "repair first on even frozen parent index, LNS first on odd",
+ "acceptance": "strict whole-program improvement after physical replay (check_program); failure/exception scores the starting program",
+ "step1_ceiling": {
+  "definition": "per parent |union over valid cuts of the fixed family (0<=k<=4) of (N minus D)|, each removed instruction counted once; also reported for k3+k4 only and per stratum",
+  "gate": "if the combined ceiling over the nine < 10% of 1528 (152.8) skip scaling this fixed cut family (step 2 not run); reported to main immediately",
+  "run": "untimed generation on core 0 at idle priority right after the freeze (taskset -c 0 chrt --idle 0)"
+ },
+ "step4_report": {
+  "retained_savings": "sum over parents of start_len - repair_len (verified)",
+  "advantage": "per parent lns_len - repair_len (positive = repair better); win = advantage > 0",
+  "leave_largest_out": "total advantage minus the largest single-parent advantage",
+  "cpu_per_saved_write": "total repair-arm process CPU / retained repair savings",
+  "decision": "primary 10% candidate iff all of: repair savings >= 10% of 1528 (>=153), wins over LNS on >=3 parents, positive total advantage excluding the largest win; otherwise preserve useful rows separately and stop scaling. Incomplete coverage (missing parents) is descriptive only. No reruns, no follow-on."
+ },
+ "scheduling": {
+  "cores": "claimed via /home/user/wt3/queue/claim_core.py claim U4 (core 1 released by owner comment 7830270214); one worker process per claimed core, taskset -c <core>, single-threaded; distinct parents per core via O_EXCL /home/user/wt3/queue/locks/santa-pr1-dec18-am-v1/parents/U4_<parent>.lock, frozen order",
+  "admission": "a parent starts only if now + 15 min <= 15:40 UTC and MemAvailable >= 4 GiB",
+  "hard_stop": "2026-12-18T16:00:00Z including replay and reporting"
+ },
+ "env": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1",
+ "commands": {
+  "tests": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 0 chrt --idle 0 python3 -m unittest tests.test_u4_larger_cuts tests.test_pulse_overlap",
+  "debug": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 0 chrt --idle 0 python3 scripts/u4_larger_cuts.py run --debug --parents practice_0058 practice_0106 --arm-seconds 30 --core 0 --rows docs/plans/dec18/U4_debug/rows_a30.jsonl ...",
+  "step1": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 0 chrt --idle 0 python3 scripts/u4_larger_cuts.py ceiling",
+  "step2_worker": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 setsid nohup taskset -c <core> python3 scripts/u4_larger_cuts.py run --core <core>"
+ },
+ "outputs": {
+  "ledger": "docs/plans/dec18/U4_ledger.jsonl (first line = lane start time)",
+  "ceiling": "docs/plans/dec18/U4_ceiling.json",
+  "rows": "docs/plans/dec18/U4_rows.jsonl",
+  "programs": "docs/plans/dec18/U4_programs.jsonl (improved programs, len, full sha256, provenance, replay)",
+  "events": "docs/plans/dec18/U4_events.jsonl (every query)",
+  "results": "docs/plans/dec18/U4_results.md"
+ },
+ "debug_observations": "on debug parents k=3/4 queries almost always hit the 10 CPU-s cap (6 of 6 unknown, 9.5-10.07 s); k<=2 queries ~0.1 s; pipeline accepted a k=2 repair on a constructed practice_0058 program (341->339); no-op squeeze == start length on all three debug programs; peak RSS 178-422 MiB",
+ "data_seals": "practice_puzzles.csv filtered to the nine + debug parents (load_practice refuses others); never data/puzzles.csv, v19b, reserved/fresh/exposed IDs; outputs append-only; ceiling refuses to rerun",
+ "source_sha256": {
+  "scripts/u4_larger_cuts.py": "85c9347c1641fd38dfb8b90ad6eaa18a9058c60188314dd08ddd5633661c1912",
+  "tests/test_u4_larger_cuts.py": "46d7fd8c71f4d1adb1e664c5f7b38382a5bf0ccea419284e78166e095f341bce",
+  "src/santa/pulse_overlap.py": "a2fd41475392964384071acfd3313041036cdbad0e037209389b690c966d7971",
+  "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191",
+  "src/santa/pulse_dag.py": "27b88f59b9c253025f100573bd1c795e848e175bcaac13a3a96261fc8be9e707",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/arithmetic.py": "7bd3e27dee4d01d4cab1bf64eddd3a2ae0ca31e3547c7018f3e1c0b98c4dc721",
+  "src/santa/path_relinking.py": "4f815c58f2612274e1dbdcc1c7396494e2381a2aede233f7c2db14ffb3d4f772",
+  "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+  "src/santa/value_lns.py": "a13870ca1a1f346cb162a81f2005779df1878c46d376cc169aea7ed124972ca1",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/io.py": "5bbffc9f3a9d7b994af9bbc31ef077ab1dc948a95d3b5f44d4c54830d6c42192",
+  "tests/test_pulse_overlap.py": "b65a3652998191c8f3040b1f2787fa69fb76e9b02f9657dea9dacca8cc3d4cc9",
+  "tests/pulse_reference.py": "683374da3b27976299d519e71726ef3caf79ed58bcf1dbc0e8f48093790314de",
+  "docs/plans/night/J_eval/programs.jsonl": "8290139777b18b9ab1504afaaa243a0a4fe6aadab5336be1139212b141399b14",
+  "data/practice_puzzles.csv": "a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9"
+ }
+}

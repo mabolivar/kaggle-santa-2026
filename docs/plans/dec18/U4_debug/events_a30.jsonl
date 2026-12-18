@@ -1,0 +1,8 @@
+{"parent":"practice_0058","regen":1,"cut":"u4:009d1620b63aeadf","stratum":"k4","k":4,"n":12,"d":7,"exhausted":1,"nodes":27392,"status":"unknown","q_cpu":10.0709}
+{"parent":"practice_0058","regen":1,"cut":"u4:02c73f9f07ff9d03","stratum":"k3","k":3,"n":6,"d":2,"exhausted":1,"nodes":51456,"status":"unknown","q_cpu":10.0449}
+{"parent":"practice_0058","regen":1,"cut":"u4:004faeda0bdb3d55","stratum":"low","k":2,"n":10,"d":7,"exhausted":0,"nodes":2,"status":"feasible","q_cpu":0.1127,"virtual":[341,339],"physical":[341,339]}
+{"parent":"practice_0058","regen":2,"cut":"u4:009d1620b63aeadf","stratum":"k4","k":4,"n":12,"d":7,"exhausted":1,"nodes":21248,"truncated_by_arm":true,"status":"unknown","q_cpu":8.4767}
+{"parent":"practice_0106","regen":1,"cut":"u4:004d51ee172f3121","stratum":"k4","k":4,"n":12,"d":7,"exhausted":2,"nodes":86784,"status":"unknown","q_cpu":10.0211}
+{"parent":"practice_0106","regen":1,"cut":"u4:053150c13d3aed35","stratum":"k3","k":3,"n":12,"d":8,"exhausted":2,"nodes":582912,"status":"unknown","q_cpu":10.0316}
+{"parent":"practice_0106","regen":1,"cut":"u4:018ef787dba7745e","stratum":"low","k":2,"n":6,"d":3,"exhausted":2,"nodes":10170,"status":"infeasible","q_cpu":0.0934}
+{"parent":"practice_0106","regen":1,"cut":"u4:01c0270cf66c9df2","stratum":"k4","k":4,"n":9,"d":4,"exhausted":2,"nodes":173312,"truncated_by_arm":true,"status":"unknown","q_cpu":9.5682}

@@ -1,0 +1,19 @@
+{"t": "2026-12-18T04:22:14+00:00", "event": "lane_start", "lane": "U4", "lock": "santa-pr1-dec18-am-v1/U4", "branch": "dec18/u4-larger-cuts", "base": "945acc7", "admit_until": "2026-12-18T15:40:00Z", "hard_stop": "2026-12-18T16:00:00Z"}
+{"t":"2026-12-18T04:22:22+00:00","event":"parent_start","pid":16417,"parent":"practice_0038","core":0,"start_len":32,"start_sha256":"1c69c449556b8d7b92cbbeb0fa1f4b6cc1e31457ee3dea2150d8ab8a884ee0c2","mem_available":15183282176}
+{"t":"2026-12-18T04:22:22+00:00","event":"arm_start","pid":16417,"parent":"practice_0038","arm":"repair","mem_available":15183282176}
+{"t":"2026-12-18T04:23:03+00:00","event":"arm_done","pid":16417,"parent":"practice_0038","arm":"repair","cpu":20.002,"len":32,"error":null,"peak_rss":38436864,"mem_available":15112785920}
+{"t":"2026-12-18T04:23:03+00:00","event":"arm_start","pid":16417,"parent":"practice_0038","arm":"lns","mem_available":15108562944}
+{"t":"2026-12-18T04:23:34+00:00","event":"arm_done","pid":16417,"parent":"practice_0038","arm":"lns","cpu":15.748,"len":32,"error":null,"peak_rss":442884096,"mem_available":14982340608}
+{"t":"2026-12-18T04:23:34+00:00","event":"parent_done","pid":16417,"parent":"practice_0038","core":0,"cpu":35.751,"repair_len":32,"lns_len":32,"peak_rss":442884096}
+{"t":"2026-12-18T04:24:35+00:00","event":"parent_start","pid":16569,"parent":"practice_0058","core":0,"start_len":341,"start_sha256":"30954f2191280365a439bbd1204f1c3e284292c9635dd84bf234a03843c0f6d4","mem_available":15674228736}
+{"t":"2026-12-18T04:24:35+00:00","event":"arm_start","pid":16569,"parent":"practice_0058","arm":"repair","mem_available":15674228736}
+{"t":"2026-12-18T04:25:35+00:00","event":"arm_done","pid":16569,"parent":"practice_0058","arm":"repair","cpu":30.107,"len":339,"error":null,"peak_rss":138588160,"mem_available":15579275264}
+{"t":"2026-12-18T04:25:35+00:00","event":"arm_start","pid":16569,"parent":"practice_0058","arm":"lns","mem_available":15579275264}
+{"t":"2026-12-18T04:26:06+00:00","event":"arm_done","pid":16569,"parent":"practice_0058","arm":"lns","cpu":15.164,"len":308,"error":null,"peak_rss":186990592,"mem_available":15515791360}
+{"t":"2026-12-18T04:26:06+00:00","event":"parent_done","pid":16569,"parent":"practice_0058","core":0,"cpu":45.273,"repair_len":339,"lns_len":308,"peak_rss":186990592}
+{"t":"2026-12-18T04:26:06+00:00","event":"parent_start","pid":16569,"parent":"practice_0106","core":0,"start_len":204,"start_sha256":"3e8169c208d22ef84528d0ba55d26bf62e30e462cdb2434f8becbeaa5e128d40","mem_available":15515791360}
+{"t":"2026-12-18T04:26:06+00:00","event":"arm_start","pid":16569,"parent":"practice_0106","arm":"lns","mem_available":15515791360}
+{"t":"2026-12-18T04:26:36+00:00","event":"arm_done","pid":16569,"parent":"practice_0106","arm":"lns","cpu":14.916,"len":179,"error":null,"peak_rss":186990592,"mem_available":15510155264}
+{"t":"2026-12-18T04:26:36+00:00","event":"arm_start","pid":16569,"parent":"practice_0106","arm":"repair","mem_available":15497732096}
+{"t":"2026-12-18T04:27:36+00:00","event":"arm_done","pid":16569,"parent":"practice_0106","arm":"repair","cpu":30.02,"len":204,"error":null,"peak_rss":201056256,"mem_available":15517802496}
+{"t":"2026-12-18T04:27:36+00:00","event":"parent_done","pid":16569,"parent":"practice_0106","core":0,"cpu":44.937,"repair_len":204,"lns_len":179,"peak_rss":201056256}

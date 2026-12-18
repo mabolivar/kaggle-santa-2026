@@ -1,0 +1,117 @@
+{
+ "parents": {
+  "practice_0075": {
+   "parent": "practice_0075",
+   "len": 173,
+   "sha256": "74b1284578ae8b95f1f57fde5935a1587a7075521294760d959f517fa7b97fc3",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 0,
+   "arm": "A",
+   "seed": 0,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  },
+  "practice_0158": {
+   "parent": "practice_0158",
+   "len": 197,
+   "sha256": "95cef966b82e1e9b599b78cfbbcb98b8a0cbdfcb2fe259b69beff740ca436469",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 7,
+   "arm": "B",
+   "seed": 0,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  },
+  "practice_0111": {
+   "parent": "practice_0111",
+   "len": 151,
+   "sha256": "f8851e20a08cc4f349e4dfb5a771501a61d6063b49cc9d2c8b72c019312b43b3",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 15,
+   "arm": "B",
+   "seed": 0,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  },
+  "practice_0094": {
+   "parent": "practice_0094",
+   "len": 121,
+   "sha256": "048e3327899fd429c0f69dbd362b68a22003218dda0a9ae7276d320192e9defc",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 21,
+   "arm": "B",
+   "seed": 0,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  },
+  "practice_0046": {
+   "parent": "practice_0046",
+   "len": 251,
+   "sha256": "69d8ab264ff9825df4ec37110f11ad2ff37672435bdd3d9c2247d3545d277eab",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 26,
+   "arm": "A",
+   "seed": 0,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  },
+  "practice_0059": {
+   "parent": "practice_0059",
+   "len": 109,
+   "sha256": "0973fbe61f4e7feb24574c747feb92a61a3c3a2046245a5b7daabf67a101b1b8",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 32,
+   "arm": "A",
+   "seed": 0,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  },
+  "practice_0007": {
+   "parent": "practice_0007",
+   "len": 78,
+   "sha256": "12fb0bc9eef8668f68d58140ad713dbac74b4e9d034499dc1f455bd005256e2c",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 40,
+   "arm": "A",
+   "seed": 1,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  },
+  "practice_0060": {
+   "parent": "practice_0060",
+   "len": 226,
+   "sha256": "5a371f7fbd8b64535ea40d28fd7c5697694abb42c9902a935fbe3c906f76e38b",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 46,
+   "arm": "B",
+   "seed": 1,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  },
+  "practice_0012": {
+   "parent": "practice_0012",
+   "len": 222,
+   "sha256": "3f4bc903012747d3ca9e396b093e95f81e0a883e810cf198a2e8e182a13ae1d4",
+   "source": "docs/plans/night/J_eval/programs.jsonl",
+   "line": 53,
+   "arm": "B",
+   "seed": 1,
+   "stage": "post_lns",
+   "replay": "check_program ok"
+  }
+ },
+ "order": [
+  "practice_0075",
+  "practice_0158",
+  "practice_0111",
+  "practice_0094",
+  "practice_0046",
+  "practice_0059",
+  "practice_0007",
+  "practice_0060",
+  "practice_0012"
+ ],
+ "total_len": 1528,
+ "ten_percent_writes": 152.8,
+ "j_programs_sha256": "8290139777b18b9ab1504afaaa243a0a4fe6aadab5336be1139212b141399b14"
+}
