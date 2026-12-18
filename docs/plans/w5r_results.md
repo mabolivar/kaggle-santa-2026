@@ -30,7 +30,7 @@ The gate failed on its validity clause. Practice_0046 has a singleton root menu 
 | 0060 | 7 | 238 | 237, 232 | yes | no |
 | 0012 | 7 | 234 | 233, 228 | yes | no |
 
-Coverage: 9 root visits, 9 distinct states, 25 completion attempts (24 verified, 1 timeout), 22 strict pairs available, 0 cache hits, 1 missing label, 0 ties counted as pairs. Raw rollouts found a strictly shorter verified program than the builder at 4 of 8 testable roots (savings 8, 4, 1, 5 and 6 instructions for 0158, 0111, 0060 and 0012 at the best queried alternative: 0158 -8, 0111 -4, 0060 -6, 0012 -6). This is a statement about the first two queried alternatives only.
+Coverage: 9 root visits, 9 distinct states, 25 completion attempts (24 verified, 1 timeout), 22 strict pairs available, 0 cache hits, 1 missing label, 0 ties counted as pairs. Raw rollouts found a strictly shorter verified program than the builder at 4 of 8 testable roots (best queried alternative: 0158 -8, 0111 -4, 0060 -6, 0012 -6 instructions). This is a statement about the first two queried alternatives only.
 
 ## Feasibility result
 - Measured Qroll cost on hard parents is 5-11.5 CPU-s per completion (user+sys), and a hard debug parent (0058) cost about 10-12 s. The spec estimated 4-8 s.
