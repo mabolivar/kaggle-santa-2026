@@ -20,3 +20,10 @@ Ledger total 174.5 CPU-s of 1530 usable (docs/plans/w5_learn-data/ledger.jsonl).
 
 ## Recommendation
 Continue, pending T: swap teacher_for to T's label(), run the G2 label probe on fit parents, then the bounded static vs DAgger diagnostic if >= 2 parents have certified labels at student states.
+
+## Sampling rule for further practice trajectories (fixed before seeing any T label)
+- Ordinary trajectories: student seed 3 (init), GroupGenerator v1, full episodes from the root, on the next fit parents in manifest order after the probe parents: practice_0075, practice_0158, practice_0111 (no label seen for any of them; no parent is chosen by label availability). Together with 0038/0058/0106 this is 6 fit parents.
+- Query states are stratified by remaining targets at the state: <=3, 4-8, >8. Within each stratum take all states for <=3 (late states, where certificates are expected), and every 4th state (by step order, starting at the first) for 4-8 and >8. Same rule for every parent; no state is chosen after looking at a label.
+- Stress rows (chooser forced_stress) are collected separately and only if G2 holds; they never count toward G2.
+- ProofTeacher is called by L only on states T has not labelled, ledgered.
+- Budget amendment (written before any label of these parents was seen): stratum >8 takes every 8th state instead of every 4th. Hard stop of 450 CPU-s for this labelling run. States already labelled by T (probe_traces of 0038, 0058, 0106) are reused from T's exchange, not relabelled by L.
