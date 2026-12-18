@@ -1,7 +1,50 @@
 {
- "utc": "2026-12-18T11:53:51+00:00",
+ "unclaimed": 209,
+ "running": 4,
+ "running_ids": [
+  "practice_0030@125.retry",
+  "practice_0119@231",
+  "practice_0195@238",
+  "practice_0199@261"
+ ],
+ "awaiting_collection": 0,
+ "awaiting_ids": [],
+ "claimed_first_pass": 91,
+ "adopted": [
+  {
+   "id": "practice_0067@158",
+   "state": "collected",
+   "stop": "cpu_timeout",
+   "proved": false,
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0147@165",
+   "state": "collected",
+   "stop": "cpu_timeout",
+   "proved": false,
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0062@281",
+   "state": "collected",
+   "stop": "cpu_timeout",
+   "proved": false,
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0030@125",
+   "state": "collected",
+   "stop": "cpu_timeout",
+   "proved": false,
+   "cap": 120.0
+  }
+ ],
+ "snapshot_started": 88,
+ "started_after_snapshot": 3,
+ "utc": "2026-12-18T12:03:18+00:00",
  "active_workers": 4,
- "done": 87,
+ "done": 88,
  "total": 300,
  "whole": {
   "done": 14,
@@ -34,45 +77,45 @@
   }
  },
  "residual": {
-  "done": 73,
+  "done": 74,
   "of": 166,
-  "proofs": 47,
+  "proofs": 51,
   "newly_shorter": 0,
   "detail": {
    "of": 166,
-   "done": 73,
-   "proofs": 47,
+   "done": 74,
+   "proofs": 51,
    "newly_shorter": 0,
    "shorter_feasible_unproved": 0,
-   "timeouts_unresolved": 26,
+   "timeouts_unresolved": 23,
    "retry": {
     "eligible": 24,
-    "pending_in_flight": 1,
-    "restarted": 3,
+    "pending_in_flight": 0,
+    "restarted": 7,
     "resumed": 0,
-    "newly_proved": 0,
-    "unresolved": 0,
-    "in_flight": 3,
-    "deferred": 21,
+    "newly_proved": 4,
+    "unresolved": 2,
+    "in_flight": 1,
+    "deferred": 17,
     "excluded": {
      "excluded:proved": 47,
-     "excluded:had_full_new_budget": 2,
+     "excluded:had_full_new_budget": 3,
      "excluded:invalid": 0
     },
-    "retry_cpu": 0
+    "retry_cpu": 1315.0
    }
   }
  },
- "timeouts": 26,
+ "timeouts": 23,
  "unresolved_no_physical_match": 0,
  "failures": 0,
- "proofs_beyond_120": 1,
+ "proofs_beyond_120": 5,
  "proofs_beyond_300": 0,
- "search_cpu_used": 4730.7,
- "inflight_reserved": 1500.0,
- "cpu_remaining": 42789.3,
- "unclaimed_first_pass": 212,
- "eta_utc": "2026-12-18T14:52:08+00:00",
+ "search_cpu_used": 6645.8,
+ "inflight_reserved": 1200.0,
+ "cpu_remaining": 40874.2,
+ "unclaimed_first_pass": 209,
+ "eta_utc": "2026-12-18T14:53:36+00:00",
  "caps": {
   "regular": 300.0,
   "hard": 600.0,

@@ -871,22 +871,41 @@ def reserve_state(man):
 
 
 def adopt_orphans(man, core):
-    res = results_map()
+    """Collect finished searches whose launching worker is gone (any owner, both attempts). The O_EXCL
+    .finalized marker makes collection exactly-once even if the owner is still alive."""
+    res, rres = results_map(), retry_map()
     live = live_children()
     for ent in man["queue"]:
         iid = ent["id"]
-        if iid in res or not lock_path(iid).exists() or iid in live:
-            continue
-        try:
-            info = json.loads(lock_path(iid).read_text())
-        except Exception:  # noqa: BLE001
-            continue
-        if str(info.get("worker", "")).startswith("w2"):
-            continue                       # owned by a live amended worker
-        out = FR / "E_runs" / f"{iid}.jsonl"
-        if out.exists():
-            finalize(man, iid, info.get("cap", ent["cap"]), "pre_amendment_cap_fixed_at_launch", 0, 0.0, None, None,
-                     f"w2core{core}", adopted=True, cap_target=info.get("cap", ent["cap"]))
+        for att, lk, done in ((1, lock_path(iid), iid in res), (2, retry_lock(iid), iid in rres)):
+            if done or not lk.exists() or run_name(iid, att) in live:
+                continue
+            out = FR / "E_runs" / f"{run_name(iid, att)}.jsonl"
+            if not out.exists() or time.time() - out.stat().st_mtime < 20:
+                continue                   # still starting, or its owner is collecting it right now
+            try:
+                info = json.loads(lk.read_text())
+            except Exception:  # noqa: BLE001
+                continue
+            if str(info.get("worker", "")).startswith(("w2", "w3")) and pid_alive(info.get("pid")):
+                continue                   # its worker is alive and will collect it
+            finalize(man, iid, info.get("cap", ent["cap"]),
+                     "pre_amendment_cap_fixed_at_launch" if att == 1 and "amendment" not in info else "adopted_after_worker_restart",
+                     0, 0.0, None, None, f"w3core{core}", adopted=True, cap_target=info.get("cap_target", info.get("cap")),
+                     truncated=info.get("truncated"), attempt=att)
+
+
+def pid_alive(pid):
+    if not pid:
+        return False
+    try:
+        os.kill(int(pid), 0)
+    except OSError:
+        return False
+    try:
+        return "worker" in open(f"/proc/{int(pid)}/cmdline").read()
+    except OSError:
+        return False
 
 
 def next_job(man, hard, now):
@@ -894,6 +913,7 @@ def next_job(man, hard, now):
     First-pass coverage (120 s per unclaimed first-pass case) is reserved before any extension or retry."""
     res = results_map()
     rs = retry_status(man, hard, res)
+    live = live_children()
     used, inflight, unclaimed = reserve_state(man)
     left_wall = 4 * max(0.0, (ADMIT_UNTIL - now).total_seconds())
     end_cap = (JOB_END_BY - now).total_seconds() / 1.1
@@ -909,7 +929,8 @@ def next_job(man, hard, now):
                 return None, deferred
             tr = None if cap >= target else dict(target=target, actual=cap, slack=round(slack))
             return dict(id=iid, attempt=1, cap=cap, target=target, truncated=tr), deferred
-        if rs.get(iid, ("",))[0] == "eligible" and not retry_lock(iid).exists():
+        if rs.get(iid, ("",))[0] == "eligible" and not retry_lock(iid).exists() and lock_path(iid).exists() \
+                and iid not in live and (FR / "E_runs" / f"{iid}.finalized").exists():
             others = BASE_CAP * unclaimed
             slack = min(SEARCH_CAP_TOTAL - used - inflight - others, left_wall - others - 0.5 * inflight, end_cap)
             if slack >= target:
@@ -934,7 +955,24 @@ def cmd_worker2(a):
             break
         while mem_available() < (4 << 30):
             time.sleep(15)
-        job, deferred = next_job(man, hard, now)
+        import fcntl
+        alloc = open(LOCKS.parent / "E_alloc.flock", "a")
+        fcntl.flock(alloc, fcntl.LOCK_EX)
+        try:
+            job, deferred = next_job(man, hard, now)
+            claimed = False
+            if job is not None:
+                iid, att = job["id"], job["attempt"]
+                lk = lock_path(iid) if att == 1 else retry_lock(iid)
+                claimed = claim_path(lk, dict(worker=f"w3core{core}", pid=os.getpid(), cap=job["cap"],
+                                              cap_target=job["target"], truncated=job["truncated"], attempt=att,
+                                              amendment=AMEND if att == 1 else RETRY_AMEND,
+                                              utc=now.isoformat(timespec="seconds")))
+        finally:
+            fcntl.flock(alloc, fcntl.LOCK_UN)
+            alloc.close()
+        if job is not None and not claimed:
+            continue
         if job is None:
             # nothing admissible now; wait while others may finish (pending snapshot IDs, released reservations)
             if not deferred and not any(v[0] == "pending" for v in retry_status(man, hard).values()) \
@@ -946,12 +984,6 @@ def cmd_worker2(a):
             time.sleep(10)
             continue
         idle_since = None
-        iid, att = job["id"], job["attempt"]
-        lk = lock_path(iid) if att == 1 else retry_lock(iid)
-        if not claim_path(lk, dict(worker=f"w2core{core}", pid=os.getpid(), cap=job["cap"], cap_target=job["target"],
-                                   attempt=att, amendment=AMEND if att == 1 else RETRY_AMEND,
-                                   utc=now.isoformat(timespec="seconds"))):
-            continue
         rn = run_name(iid, att)
         out = FR / "E_runs" / f"{rn}.jsonl"
         cmd = ["prlimit", f"--as={int(2.5 * (1 << 30))}", sys.executable, str(Path(__file__)), "one", "--id", iid,
@@ -961,7 +993,7 @@ def cmd_worker2(a):
         _, status, ru = os.wait4(proc.pid, 0)
         finalize(man, iid, job["cap"], "amended_cap" if att == 1 else "retry_fresh_full_budget",
                  os.waitstatus_to_exitcode(status), ru.ru_utime + ru.ru_stime, round(time.monotonic() - t0, 1),
-                 round(ru.ru_maxrss / 1024, 1), f"w2core{core}", cap_target=job["target"],
+                 round(ru.ru_maxrss / 1024, 1), f"w3core{core}", cap_target=job["target"],
                  truncated=job["truncated"], attempt=att)
     ledger(f"worker2:core{core}", time.process_time() - c_start, phase="worker_overhead")
 
@@ -1030,7 +1062,24 @@ def progress_snapshot(man):
     rem = min(rem, max(0.0, SEARCH_CAP_TOTAL - used))
     eta = now_utc() + dt.timedelta(seconds=rem / 4)
     allr = list(res.values())
+    rres_ids = set(rres)
+    running, awaiting = [], []
+    for ent in man["queue"]:
+        iid = ent["id"]
+        for att, lk, done in ((1, lock_path(iid), iid in res), (2, retry_lock(iid), iid in rres_ids)):
+            if lk.exists() and not done:
+                (running if run_name(iid, att) in live else awaiting).append(run_name(iid, att))
+    adopted = []
+    for iid in ("practice_0067@158", "practice_0147@165", "practice_0062@281", "practice_0030@125"):
+        r = res.get(iid)
+        st = "collected" if r else ("running" if iid in running else "awaiting_collection")
+        adopted.append(dict(id=iid, state=st, stop=(r or {}).get("stop"), proved=(r or {}).get("proved"),
+                            cap=(r or {}).get("cap")))
+    snapshot_ids = {x["id"] for x in json.load(open(RETRY_SNAPSHOT))["ids"]}
     return dict(
+        unclaimed=unclaimed, running=len(running), running_ids=running, awaiting_collection=len(awaiting),
+        awaiting_ids=awaiting, claimed_first_pass=len(inst) - unclaimed, adopted=adopted,
+        snapshot_started=len(snapshot_ids), started_after_snapshot=len(inst) - unclaimed - len(snapshot_ids),
         utc=now_utc().isoformat(timespec="seconds"), active_workers=len(live), done=len(res), total=len(inst),
         whole=dict(done=coh["W"]["done"], of=coh["W"]["of"], proofs=coh["W"]["proofs"],
                    newly_shorter=coh["W"]["newly_shorter"], detail=coh["W"]),
