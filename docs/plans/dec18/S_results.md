@@ -2,7 +2,7 @@
 
 Lock `santa-pr1-dec18-am-v1/S`. Branch `dec18/select-lns`, based on J's final head 945acc7. Freeze commit **055ac12**: `docs/plans/dec18/S_manifest.json` was pushed and the coordinator was notified before any of the nine parents ran. Only debug parent practice_0038 was smoke-tested.
 
-The eval ran on core 3, single-threaded, from 04:19:40 to 04:50:00 UTC. All nine J practice parents completed in frozen order, with seeds 2, 3 and 4 and no stops.
+The eval ran on core 3, single-threaded. Per S_events.jsonl, parent 0075 started at 04:19:37 UTC and parent 0012 ended at 04:48:08 UTC. All nine J practice parents completed in frozen order, with seeds 2, 3 and 4 and no stops.
 
 Scope: this is a conditional selection test on a common pool that already existed. It is a practice development screen and makes **no end-to-end speedup, score or portfolio claim**.
 
@@ -61,14 +61,21 @@ The "(c) selected / final from" column shows, for each seed, the pool length of 
 
 ## Caveats (post hoc, not part of the gate)
 
-- **The margin against (a) is fragile.** Excluding the top two wins it is +0.33. Most of the (a) gain comes from 0059, where (c) is +4.67. On 0059, seed 3 alone contributed 11 writes: (c) selected the longer plain R0 (132) and reached 105.
-- **(c) usually selected (a)'s own input.** That happened in 11 of 18 multi-candidate seed runs. (c)'s gains on those seeds, for example 0059 s2/s4 and 0158, reflect its 3 s + 27 s restart structure with a second seed, not selection. A control that splits 30 s on (a)'s single input the same way would separate the two effects.
+- **The margin against (a) is fragile.** Excluding the top two wins it is +0.33, and two of the four wins against (a) are below one write per seed (0111 +0.33, 0158 +0.67).
+- **Where the gain against (a) comes from (post hoc).** There are 18 seed-runs on multi-candidate pools.
+  - In 13 of them, (c) selected (a)'s own input. In those runs the 3 s + 27 s split is roughly neutral against (a): the net is +2 writes, and the per-run values are 0, 0, +1, −1, +2, −1, −1, 0, +3, 0, −1, −1, +1.
+  - In the other 5, (c) selected a different candidate, and the net is +20 writes: 0075 s2 −1, 0111 s3 +3, 0059 s3 +11, 0007 s2 +3, 0007 s3 +4. One run, 0059 s3, contributes 11 of those: (c) selected the longer plain R0 (132) and reached 105.
+  - So the gain sits almost entirely in the few seeds where selection changed the pick, and it is dominated by a single run.
 - **The large wins against (b) come from the pool, not from probing.** On 0158 and 0012, (b) is the R0/A program and the pool also contains B's shorter two-stage program. Arm (a) captures that same gain without probing.
-- **Run-to-run noise.** LNS is time-limited by wall clock, so runs are not bit-reproducible. The per-seed spread within an arm is up to 11 writes (0059 c). With three seeds, parent-level differences under about 2 writes are within noise.
+- **Run-to-run noise.** LNS is time-limited by wall clock, so runs are not bit-reproducible. Within one arm, the spread between seeds reaches 7 writes (0059 (c): 112/105/111). With three seeds, parent-level differences under about 2 writes are within noise.
 - Three of the nine parents are singleton ties by construction.
 
 ## Process notes
 
 - The freeze message went to the coordinator after the commit and push, and immediately before launch. The eval launched right after.
 - `scripts/dec18_s_report.py` was written while the eval ran, before the outcomes were read, and is not in the frozen hashes. It implements only the manifest's scoring and replays every saved program.
+- Uncharged CPU:
+  - The `--mode freeze` run (pool replay and manifest write, a few CPU-s) wrote before the ledger existed in eval form and has no ledger line. Estimate: under 5 CPU-s.
+  - The freeze and report commands ran pinned to core 3, but without the four thread variables set. Neither uses multithreaded numerics.
+- The manifest's source_hashes cover the runner, the value_lns/verify/w5_contract/io modules and J's inputs. Freeze commit 055ac12 pins every other file.
 - No reruns. No J_* file was modified. Only practice IDs and the debug parent 0038 were opened.
