@@ -25,7 +25,7 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
    - Then ask for approval for the decide-budget baseline and oracle-headroom runs: ceiling 9.5 CPU-h.
    - **Run the baseline first.** The "181 calls → about 1" headroom claim is unverified until it is beaten.
 3. **U10:** warm start (`initial_program=`) and checkpoint/resume. Code and tests.
-4. **Gate 2:** ask for approval separately, after gate 1 on U8 passes.
+4. **Gate 2: done (2026-12-18), and FAILED** (`gate2/VERDICT.md`). Pulse 587, beam 532, beam + LNS 457 total writes, 0 proofs. Move U10 (warm start from the beam + LNS program) ahead of U9.
 5. **U11:** only if U9 or gate 2 shows that the bound side is the bottleneck (see practice_0187@188).
 
 ## Boundary with the DAgger session
