@@ -1,0 +1,5 @@
+{"run": "fixture_arms", "cmd": "w5_learn.py fixture --iters 3 --q 40", "cpu_s": 3.134, "wall_s": 3.16, "status": "ok", "note": "tiny table teacher", "ts": "2026-12-18T00:32:36Z"}
+{"run": "fixture_arms", "cmd": "w5_learn.py fixture --iters 3 --q 60 --domain mid", "cpu_s": 29.272, "wall_s": 29.36, "status": "ok", "note": "tiny table teacher", "ts": "2026-12-18T00:33:29Z"}
+{"run": "probe_student_episode", "cmd": "w5_learn_probe.py --parent practice_0058 --seed 0", "cpu_s": 23.534, "wall_s": 23.6, "status": "ok", "note": "", "ts": "2026-12-18T00:34:01Z"}
+{"run": "probe_menu_scan", "cmd": "menus first 8 steps 0038,0106,0120", "cpu_s": 2.492, "wall_s": 2.51, "status": "ok", "note": "", "ts": "2026-12-18T00:34:10Z"}
+{"run": "probe_seed_scan", "cmd": "nonbaseline rate by init seed, 8 steps x 3 parents", "cpu_s": 12.239, "wall_s": 12.26, "status": "ok", "note": "", "ts": "2026-12-18T00:34:30Z"}
