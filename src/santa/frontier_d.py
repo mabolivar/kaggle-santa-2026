@@ -229,39 +229,36 @@ def _reach_keys(live, rem, lim):
 
 
 def arith_features(s: State, cands: dict, extra=None):
-    """cands: value -> recipe. Returns (values list, feature matrix)."""
-    vals = list(cands)
+    """cands: value -> recipe; extra: retained off-menu actions. Returns (values list, feature matrix)."""
     if extra:
+        cands = dict(cands)
         for v, r in extra.items():
-            if v not in cands:
-                vals.append(v)
-                cands = dict(cands)
-                cands[v] = r
+            cands.setdefault(v, r)
+    vals = list(cands)
     live = s.live
     rem = s.rem
     lim = s.limit
     LB = math.log2(lim + 1)
     rk = _reach_keys(live, rem, lim)
-    rl = np.array(sorted(math.log2(t) for t in rem)) if rem else np.zeros(0)
-    ll = np.array(sorted(math.log2(x) for x in live))
-    if len(rl):
+    n = len(vals)
+    X = np.zeros((n, len(ARITH_FEAT)))
+    if n == 0:
+        return vals, X
+    lv = np.array([math.log2(v) for v in vals])
+    X[:, 0] = [1.0 if v in rem else 0.0 for v in vals]
+    X[:, 1] = [0.0 if v in s.seen else 1.0 for v in vals]       # not a goal already seen (live values are off-menu)
+    X[:, 2] = np.log2(1 + np.array([rk.get(v, 0) + (2 * v in rem) + (v * v in rem) for v in vals], dtype=float))
+    if rem:
+        rl = np.array([math.log2(t) for t in rem])
+        ll = np.array([math.log2(x) for x in live])
         dt = np.min(np.abs(rl[:, None] - ll[None, :]), axis=1) if len(ll) else np.full(len(rl), 1e9)
-    X = np.zeros((len(vals), len(ARITH_FEAT)))
-    for k, v in enumerate(vals):
-        op, a, b = cands[v]
-        lv = math.log2(v)
-        X[k, 0] = 1.0 if v in rem else 0.0
-        X[k, 1] = 0.0 if v in s.ever else 1.0
-        cnt = rk.get(v, 0)
-        # self-pairs v+v, v*v hitting a target
-        cnt += (2 * v in rem) + (v * v in rem)
-        X[k, 2] = math.log2(1 + cnt)
-        if len(rl):
-            d = np.abs(rl - lv)
-            X[k, 3] = math.log2(1 + int(np.sum(d < dt)))
-            X[k, 6] = float(np.min(d)) / LB
-        X[k, 4] = lv / LB
-        X[k, 5] = math.log2(max(a, b)) / LB
+        D = np.abs(lv[:, None] - rl[None, :])
+        X[:, 3] = np.log2(1 + (D < dt[None, :]).sum(1))
+        X[:, 6] = D.min(1) / LB
+    X[:, 4] = lv / LB
+    ops = [cands[v] for v in vals]
+    X[:, 5] = [math.log2(max(a, b)) / LB for _, a, b in ops]
+    for k, (op, a, b) in enumerate(ops):
         X[k, 7 + OPS.index(op)] = 1.0
         X[k, 11] = 1.0 if a == b else 0.0
     return vals, X
@@ -292,105 +289,215 @@ def dest_features(s: State, dcs, recipe):
     return X
 
 
-# ----------------------------------------------------------------------------------------- ranker
-@dataclass
-class Ranker:
-    wa: np.ndarray
-    wd: np.ndarray
-    mu_a: np.ndarray
-    sd_a: np.ndarray
-    mu_d: np.ndarray
-    sd_d: np.ndarray
+# ----------------------------------------------------------------------------------------- candidates
+FEAT = ARITH_FEAT + DEST_FEAT
+BINARY = {"hit", "novel", "op_add", "op_mul", "op_sub", "op_div", "op_sq", "empty", "dup", "ovw", "ovw_operand",
+          "ovw_seen"}
+CONT = np.array([f not in BINARY for f in FEAT])
+DEST_SHORT = 4
 
-    @staticmethod
-    def default():
-        na, nd = len(ARITH_FEAT), len(DEST_FEAT)
-        wa = np.zeros(na)
-        wa[0] = 1.0
-        wd = np.zeros(nd)
-        wd[0] = 1.0
-        return Ranker(wa, wd, np.zeros(na), np.ones(na), np.zeros(nd), np.ones(nd))
 
-    def score_a(self, X):
-        return ((X - self.mu_a) / self.sd_a) @ self.wa
+def dest_shortlist(s: State):
+    """Destination rule. If an empty register exists, only the canonical lowest empty: it weakly dominates
+    every overwrite (the overwritten register can serve as the empty one later, so any continuation of
+    the overwrite state is available from the empty-write state at equal length). Otherwise the
+    canonical duplicate copy (dominates any unique overwrite likewise) if one exists, else the
+    DEST_SHORT unique values with the lowest (one-step target reach, bits, value): a deterministic
+    state-only shortlist; an expert destination outside it is retained and logged as a menu miss."""
+    dcs = dest_classes(s)
+    if ("E",) in dcs:
+        return [("E",)]
+    if ("D",) in dcs:
+        return [("D",)]
+    rk = _reach_keys(s.live, s.rem, s.limit)
+    ov = sorted((d for d in dcs if d[0] == "O"), key=lambda d: (rk.get(d[1], 0), d[1].bit_length(), d[1]))
+    return ov[:DEST_SHORT]
 
-    def score_d(self, X):
-        return ((X - self.mu_d) / self.sd_d) @ self.wd
+
+OBS_FIELDS = ("regs", "rem", "seen", "limit")    # feature allowlist: the physical observation only
+
+
+def observation(s: State) -> State:
+    """Strip everything but the physical observation (ordered registers incl. empties, remaining targets,
+    goals seen, limit). Prefix, cost, values-ever-held, and any certificate / proof field (optimal
+    remaining, boundary position, expert result) never reach the features."""
+    return State(s.regs, s.rem, s.seen, frozenset(), s.limit, ())
+
+
+def candidates(s: State, extra=()):
+    """Legal candidate writes (value, recipe, dest class) and their feature matrix (arith | dest).
+    extra: (value, recipe, dest class) actions to retain if the menu misses them. Returns
+    (cands, X, n_unassisted) where cands[:n_unassisted] is the unassisted menu."""
+    s = observation(s)
+    menu = arith_menu(s)
+    dsh = dest_shortlist(s)
+    cands = [(v, menu[v], d) for v in menu for d in dsh]
+    n0 = len(cands)
+    have = {(c[0], c[2]) for c in cands}
+    for v, rec, d in extra:
+        if (v, d) not in have:
+            cands.append((v, rec, d))
+            have.add((v, d))
+    if not cands:
+        return cands, np.zeros((0, len(FEAT))), 0
+    vrec = {}
+    for v, rec, _ in cands:
+        vrec.setdefault(v, rec)
+    vals, XA = arith_features(s, vrec)
+    vi = {v: i for i, v in enumerate(vals)}
+    X = np.zeros((len(cands), len(FEAT)))
+    X[:, :len(ARITH_FEAT)] = XA[[vi[c[0]] for c in cands]]
+    nA = len(ARITH_FEAT)
+    base = {}
+    for d in {c[2] for c in cands}:
+        base[d] = dest_features(s, [d], ("+", 0, 0))[0]
+    iop = nA + DEST_FEAT.index("ovw_operand")
+    for k, (v, rec, d) in enumerate(cands):
+        X[k, nA:] = base[d]
+        if d[0] == "O" and d[1] in (rec[1], rec[2]):
+            X[k, iop] = 1.0
+    return cands, X, n0
+
+
+# ----------------------------------------------------------------------------------------- MLP policy
+SEED = 20261218
+
+
+class MLP:
+    """Shared scorer: features -> 64 ReLU -> 32 ReLU -> 1 scalar per candidate write; masked softmax
+    across the candidates of a state; greedy deterministic inference. Plain numpy (no torch offline)."""
+
+    def __init__(self, nin=len(FEAT), seed=SEED):
+        rng = np.random.default_rng(seed)
+        self.p = dict(W1=rng.normal(0, math.sqrt(2 / nin), (nin, 64)), b1=np.zeros(64),
+                      W2=rng.normal(0, math.sqrt(2 / 64), (64, 32)), b2=np.zeros(32),
+                      W3=rng.normal(0, math.sqrt(1 / 32), (32, 1)), b3=np.zeros(1))
+        self.mu = np.zeros(nin)
+        self.sd = np.ones(nin)
+
+    def norm(self, X):
+        Z = X.copy()
+        Z[:, CONT] = (X[:, CONT] - self.mu[CONT]) / self.sd[CONT]
+        return Z
+
+    def forward(self, X, keep=False):
+        p = self.p
+        Z = self.norm(X)
+        H1 = np.maximum(Z @ p["W1"] + p["b1"], 0)
+        H2 = np.maximum(H1 @ p["W2"] + p["b2"], 0)
+        sc = (H2 @ p["W3"] + p["b3"])[:, 0]
+        return (sc, (Z, H1, H2)) if keep else sc
+
+    def backward(self, cache, g):
+        p = self.p
+        Z, H1, H2 = cache
+        gr = {}
+        gr["W3"] = H2.T @ g[:, None]
+        gr["b3"] = np.array([g.sum()])
+        d2 = (g[:, None] @ p["W3"].T) * (H2 > 0)
+        gr["W2"] = H1.T @ d2
+        gr["b2"] = d2.sum(0)
+        d1 = (d2 @ p["W2"].T) * (H1 > 0)
+        gr["W1"] = Z.T @ d1
+        gr["b1"] = d1.sum(0)
+        return gr
 
     def to_json(self):
-        return {k: getattr(self, k).tolist() for k in ("wa", "wd", "mu_a", "sd_a", "mu_d", "sd_d")} | dict(
-            arith_feat=ARITH_FEAT, dest_feat=DEST_FEAT)
+        return dict(arch="mlp 64-32 relu, masked softmax", feat=FEAT, cont=CONT.tolist(), mu=self.mu.tolist(),
+                    sd=self.sd.tolist(), **{k: v.tolist() for k, v in self.p.items()})
 
     @staticmethod
     def from_json(d):
-        return Ranker(*(np.array(d[k], dtype=float) for k in ("wa", "wd", "mu_a", "sd_a", "mu_d", "sd_d")))
+        m = MLP()
+        m.mu, m.sd = np.array(d["mu"]), np.array(d["sd"])
+        m.p = {k: np.array(d[k]) for k in ("W1", "b1", "W2", "b2", "W3", "b3")}
+        return m
 
 
-def propose(r: Ranker, s: State):
-    """Learner proposal at s: (instruction, value, recipe, dest class, menu size). Deterministic ties:
-    highest score, then smallest value; destination highest score, then canonical order."""
-    menu = arith_menu(s)
-    if not menu:
+def propose(net: MLP, s: State):
+    """Greedy proposal: (instruction, value, recipe, dest class, menu size). Ties -> first candidate in
+    canonical order (value insertion order of the menu, then destination shortlist order)."""
+    cands, X, _ = candidates(s)
+    if not cands:
         return None
-    vals, X = arith_features(s, menu)
-    sc = r.score_a(X)
-    k = min(range(len(vals)), key=lambda i: (-round(float(sc[i]), 12), vals[i]))
-    v = vals[k]
-    rec = menu[v]
-    dcs = dest_classes(s)
-    # never overwrite an operand-free... any class is legal; the ranker decides
-    D = dest_features(s, dcs, rec)
-    sd = r.score_d(D)
-    j = min(range(len(dcs)), key=lambda i: (-round(float(sd[i]), 12), i))
-    return make_ins(s, rec, dcs[j]), v, rec, dcs[j], len(vals)
+    sc = net.forward(X)
+    k = int(np.argmax(np.round(sc, 9)))
+    v, rec, d = cands[k]
+    return make_ins(s, rec, d), v, rec, d, len(cands)
 
 
-def fit_ranker(groups_a, groups_d, l2=1e-2, iters=300, lr=0.5, scaling=None):
-    """Pairwise logistic loss. groups_a: list of (X, pos_idx list, neg_idx list) per state; only
-    (pos, certified-neg) pairs enter the loss (unknown alternatives masked; tied positives not
-    contrasted). scaling: frozen (mu_a, sd_a, mu_d, sd_d) from training rows, computed here if None."""
-    na, nd = len(ARITH_FEAT), len(DEST_FEAT)
-
-    def stats(groups, n):
-        rows = [g[0] for g in groups if len(g[0])]
-        if not rows:
-            return np.zeros(n), np.ones(n)
-        A = np.vstack(rows)
-        sd = A.std(0)
-        sd[sd < 1e-9] = 1.0
-        return A.mean(0), sd
-
+def fit_mlp(groups, scaling=None, epochs=10, batch=32, lr=1e-3, wd=1e-4, pair_w=0.1, seed=SEED,
+            n_updates=None):
+    """groups: list of dict(parent, state, pos=[(v,dc)], neg=[(v,dc)], extra=[(v,rec,dc)]).
+    Loss per state: -log sum_{optimal} softmax; + pair_w * mean logistic over proven strict pairs
+    (optimal a, certified-worse b) in the batch (zero if none). AdamW; batches of 32 states sampled
+    parent-uniformly; epochs * ceil(N/32) updates unless n_updates is given. Fresh init each fit."""
+    net = MLP(seed=seed)
+    rng = np.random.default_rng(seed)
+    data = []
+    for g in groups:
+        cands, X, _ = candidates(g["state"], g.get("extra", ()))
+        ix = {(c[0], c[2]): i for i, c in enumerate(cands)}
+        P = sorted({ix[a] for a in g["pos"] if a in ix})
+        N = sorted({ix[b] for b in g["neg"] if b in ix} - set(P))
+        if P:
+            data.append((g["parent"], X.astype(np.float32) if len(X) <= 4000 else None, g, P, N))
+    if not data:
+        return net, dict(states=0, updates=0)
     if scaling is None:
-        mu_a, sd_a = stats(groups_a, na)
-        mu_d, sd_d = stats(groups_d, nd)
+        A = np.vstack([d[1] if d[1] is not None else candidates(d[2]["state"], d[2].get("extra", ()))[1]
+                       for d in data])
+        mu, sd = A.mean(0), A.std(0)
+        sd[sd < 1e-9] = 1.0
     else:
-        mu_a, sd_a, mu_d, sd_d = scaling
-
-    def diffs(groups, mu, sd):
-        D = []
-        for X, P, N in groups:
-            Z = (X - mu) / sd
-            for p in P:
-                for q in N:
-                    D.append(Z[p] - Z[q])
-        return np.array(D) if D else np.zeros((0, len(mu)))
-
-    def solve(D, n, w0):
-        w = w0.copy()
-        if len(D) == 0:
-            return w
-        for _ in range(iters):
-            m = D @ w
-            g = -(D * (1 / (1 + np.exp(np.clip(m, -50, 50))))[:, None]).mean(0) + l2 * w
-            w -= lr * g
-        return w
-
-    base = Ranker.default()
-    Da = diffs(groups_a, mu_a, sd_a)
-    Dd = diffs(groups_d, mu_d, sd_d)
-    wa = solve(Da, na, np.zeros(na))
-    wd = solve(Dd, nd, np.zeros(nd)) if len(Dd) else base.wd * 0 + np.eye(nd)[0]
-    return Ranker(wa, wd, mu_a, sd_a, mu_d, sd_d), dict(pairs_a=len(Da), pairs_d=len(Dd))
+        mu, sd = scaling
+    net.mu, net.sd = mu, sd
+    by_parent = {}
+    for i, d in enumerate(data):
+        by_parent.setdefault(d[0], []).append(i)
+    parents = sorted(by_parent)
+    steps = n_updates if n_updates is not None else epochs * math.ceil(len(data) / batch)
+    m = {k: np.zeros_like(v) for k, v in net.p.items()}
+    v2 = {k: np.zeros_like(v) for k, v in net.p.items()}
+    b1, b2, eps = 0.9, 0.999, 1e-8
+    tot = 0.0
+    for t in range(1, steps + 1):
+        idx = [by_parent[parents[rng.integers(len(parents))]] for _ in range(batch)]
+        idx = [ix_[rng.integers(len(ix_))] for ix_ in idx]
+        grads = {k: np.zeros_like(v) for k, v in net.p.items()}
+        npairs = sum(len(data[i][3]) * len(data[i][4]) for i in idx)
+        lsum = 0.0
+        for i in idx:
+            _, X, g, P, N = data[i]
+            if X is None:
+                X = candidates(g["state"], g.get("extra", ()))[1]
+            sc, cache = net.forward(X, keep=True)
+            z = sc - sc.max()
+            e = np.exp(z)
+            pr = e / e.sum()
+            pp = pr[P].sum()
+            gs = pr.copy()
+            gs[P] -= pr[P] / max(pp, 1e-300)
+            lsum += -math.log(max(pp, 1e-300))
+            if N and npairs:
+                for a in P:
+                    dlt = sc[a] - sc[N]
+                    sg = 1 / (1 + np.exp(np.clip(dlt, -50, 50)))
+                    lsum += pair_w * float(np.sum(np.log1p(np.exp(-np.clip(dlt, -50, 50))))) / npairs * batch
+                    gs[a] -= pair_w * sg.sum() / npairs * batch
+                    gs[N] += pair_w * sg / npairs * batch
+            gr = net.backward(cache, gs / batch)
+            for k in grads:
+                grads[k] += gr[k]
+        tot = lsum / batch
+        for k in net.p:
+            m[k] = b1 * m[k] + (1 - b1) * grads[k]
+            v2[k] = b2 * v2[k] + (1 - b2) * grads[k] ** 2
+            mh = m[k] / (1 - b1 ** t)
+            vh = v2[k] / (1 - b2 ** t)
+            net.p[k] -= lr * (mh / (np.sqrt(vh) + eps) + wd * net.p[k])
+    return net, dict(states=len(data), parents=len(parents), updates=steps, last_batch_loss=round(tot, 4),
+                     pairs=sum(len(d[3]) * len(d[4]) for d in data))
 
 
 # ----------------------------------------------------------------------------------------- scheduling
@@ -533,9 +640,22 @@ def residual(p: Puzzle, s: State, cap=120.0, kmax=40, cache=None) -> Residual:
     if U is not None and U < L:
         raise RuntimeError("U < L: unsound")
     res = Residual(L, U, U is not None and U == L, suf, basis, time.process_time() - c0, ex, stop, lim.snap)
-    if cache is not None:
-        cache[s.key()] = res
+    if cache is not None and res.exact:
+        cache[s.key()] = res          # only exact results: they do not depend on kmax or the cap
     return res
+
+
+def cache_suffix(p: Puzzle, s: State, suffix, cache, basis):
+    """Every state along an optimal suffix is exact with the remaining length (cache exact states only)."""
+    T = frozenset(p.targets)
+    m = len(suffix)
+    for t, ins in enumerate(suffix):
+        if s.key() not in cache:
+            cache[s.key()] = Residual(m - t, m - t, True, list(suffix[t:]), basis, 0.0, -1, "suffix_of_exact")
+        s = apply_ins(s, ins, T)
+    if s.key() not in cache:
+        cache[s.key()] = Residual(0, 0, True, [], "done", 0.0, -1, "done")
+    return s
 
 
 # ----------------------------------------------------------------------------------------- physical BFS
