@@ -12,3 +12,4 @@
 {"run": "survey_practice_0058", "steps": [8, 24], "cpu_s": 91.7}
 {"run": "survey_practice_0106", "steps": [8, 22], "cpu_s": 74.0}
 {"run": "survey_practice_0038", "steps": [1, 3, 5], "cpu_s": 41.2}
+{"run": "lstates_label", "states_labelled": 75, "failures": {}, "cpu_s": 416.5}
