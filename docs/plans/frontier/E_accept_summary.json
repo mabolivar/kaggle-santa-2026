@@ -22,13 +22,13 @@
   }
  },
  "certified_stream": 66,
- "files": 122,
+ "files": 149,
  "transitions": 195,
  "quarantined": 0,
  "by_scope": {
   "residual_unproved": {
-   "saved": 56,
-   "replayed_ok": 56,
+   "saved": 83,
+   "replayed_ok": 83,
    "certified": 0,
    "transitions": 0,
    "dup_transitions": 0,

@@ -1,0 +1,27 @@
+{
+ "sealed_utc": "2026-12-18T13:20:24+00:00",
+ "amendment": "7841334013",
+ "files": {
+  "E_transitions.jsonl": "78a23fb8b728080a3321219d37b5ad28a43ca711005d2340bed4bb94839782a2",
+  "E_transitions_quarantine.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "E_certified.jsonl": "9274df170c7d65e99f49c832b23ca9472400ae7d5d4ce3ac9d06e58a34719762",
+  "E_results.jsonl": "75228438b9de17d8da1f94083fac19d84b9fd03dcd778ec16dca1aa4118f9f63",
+  "E_retry_results.jsonl": "9ce0a30cfbf1e1b9536fd103870122bd095c6bf9390f153d3fbe5b3a192c2075",
+  "E_split.json": "89bbb887674656bf787fba0a4b6b1bca29bf20ad60da7dabb8bda58936f64736",
+  "E_manifest.json": "66cf49bb754136cc41938ca2db482329a95b33527f1f2022562f4ee4825438ef",
+  "E_by_instance.jsonl": "a2f65dbff2aa80f29268d9a86f5dfff160d435fc0eca54e940b0b5c7a88244e7",
+  "E_drain_snapshot.json": "6a6af6bafd33f8491b24737e8a323ee74df36c2a0df689a0b75152bb75e5b819",
+  "E_retry_snapshot.json": "68a75e9ca523e25a23e5ac1d67346dcc28c61188387b710f3d11eb89d7e6986c"
+ },
+ "transitions": 195,
+ "quarantined": 0,
+ "by_split_scope": {
+  "train|whole": 28,
+  "train|residual_suffix": 120,
+  "eval|whole": 16,
+  "eval|residual_suffix": 31
+ },
+ "train_parents": 43,
+ "eval_parents": 12,
+ "rule": "one row per certified write; unproved prefixes excluded; overlapping suffixes deduplicated (also_from); parent split inherited; eval rows are for internal evaluation only, never fitting"
+}

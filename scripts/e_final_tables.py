@@ -88,6 +88,21 @@ def main():
     P(f"\nRetry snapshot {snap['utc']}: started {snap['started']}, retry rows {len(r2)}, newly proved "
       f"{sum(r['proved'] for r in r2.values())}, unresolved {sum(not r['proved'] for r in r2.values())}, resumed 0 "
       f"(all fresh), retry CPU {round(sum(r['cpu_s'] for r in r2.values()), 1)}")
+    # retry denominators (owner 7841256666)
+    P("\n## Retries (one fresh attempt each)\n")
+    P(f"Retry proofs: {sum(r['proved'] for r in r2.values())} / {len(r2)} retried "
+      f"(all retried instances are residuals: {all(inst[i]['cohort'] == 'R' for i in r2)})\n")
+    P("| band | retry-eligible at snapshot or after in-flight exit | retried | retry proofs |")
+    P("|---|---|---|---|")
+    for b in BAND_NAMES:
+        el = [i for i in inst if inst[i]["band"] == b and i in {x["id"] for x in snap["ids"]}
+              and i in r1 and not r1[i]["proved"] and float(r1[i]["cap"]) < (600.0 if i in hard else 300.0)]
+        rt = [i for i in r2 if inst[i]["band"] == b]
+        if el or rt:
+            P(f"| {b} | {len(el)} | {len(rt)} | {sum(r2[i]['proved'] for i in rt)} |")
+    rtr = [t for t in trans if t.get("attempt") == 2]
+    P(f"\nRetry-derived transitions: train {sum(t['split'] == 'train' for t in rtr)}, "
+      f"eval {sum(t['split'] == 'eval' for t in rtr)}")
     # hardest proof / easiest open
     P("\n## Frontier")
     for co in ("W", "R"):
@@ -125,6 +140,55 @@ def main():
     P(f"| all | {len(tw)} | {len(ts)} | union {len(tw | ts)} parents | |")
     ev = {t["parent"] for t in trans if t["split"] == "eval"}
     P(f"Eval parents with labels (not for fitting): {len(ev)}")
+
+    # timeout interpretation (owner 7841179623): deepest fully excluded helper budget vs required U-n-1
+    P("\n## Timeout interpretation (unresolved rows, per attempt)\n")
+    P("Required budget = kmax = U-n-1 (excluding helper budgets 0..kmax proves L = U). 'excl' = deepest fully "
+      "excluded budget; missing depths = kmax - excl. Interruptions (cpu_timeout, incl. truncated caps) are kept "
+      "apart from relaxed optima without a physical match.\n")
+    P("| cohort | band | attempt | stop | rows | truncated cap | mean excl | mean kmax | min missing | median missing "
+      "| max missing | mean nodes | mean cache hits | mean CPU-s |")
+    P("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for co in ("W", "R"):
+        for b in BAND_NAMES:
+            for att, rows in ((1, r1), (2, r2)):
+                un = [r for r in rows.values() if not r["proved"] and inst[r["id"]]["cohort"] == co
+                      and inst[r["id"]]["band"] == b]
+                for stop in sorted({r["stop"] for r in un}):
+                    g = [r for r in un if r["stop"] == stop]
+                    st = []
+                    for r in g:
+                        rn = r["id"] if att == 1 else r["id"] + ".retry"
+                        fp = FR / "E_runs" / f"{rn}.jsonl"
+                        fin = json.loads(fp.read_text().splitlines()[-1]) if fp.exists() else {}
+                        k = fin.get("kmax", r["U_in"] - r["n"] - 1)
+                        ex = fin.get("exhausted", r.get("exhausted"))
+                        stt = fin.get("stats") or {}
+                        st.append((ex, k, k - ex, stt.get("nodes"), stt.get("cache_hits"), r["cpu_s"]))
+                    miss = sorted(x[2] for x in st)
+                    mean = lambda v: round(sum(v) / len(v), 1) if v else None  # noqa: E731
+                    P(f"| {co} | {b} | {att} | {stop} | {len(g)} | {sum(1 for r in g if r.get('truncated'))} | "
+                      f"{mean([x[0] for x in st])} | {mean([x[1] for x in st])} | {miss[0]} | "
+                      f"{miss[len(miss) // 2]} | {miss[-1]} | {mean([x[3] for x in st if x[3] is not None])} | "
+                      f"{mean([x[4] for x in st if x[4] is not None])} | {mean([x[5] for x in st])} |")
+    # per-ID first pass vs best across attempts
+    rows_id = []
+    for i in inst:
+        a, b2 = r1.get(i), r2.get(i)
+        rows_id.append(dict(id=i, cohort=inst[i]["cohort"], band=inst[i]["band"], split=inst[i]["split"],
+                            first_pass=("not_run" if not a else "proved" if a["proved"] else a["stop"]),
+                            retry=(None if not b2 else "proved" if b2["proved"] else b2["stop"]),
+                            best=("proved" if (a and a["proved"]) or (b2 and b2["proved"]) else
+                                  "not_run" if not a else "unresolved"),
+                            L=max([x["L"] for x in (a, b2) if x and x["L"] is not None], default=None),
+                            U=(a or {}).get("U")))
+    with open(FR / "E_by_instance.jsonl", "w") as fh:
+        for r in rows_id:
+            fh.write(json.dumps(r, separators=(",", ":")) + "\n")
+    for co in ("W", "R"):
+        g = [r for r in rows_id if r["cohort"] == co]
+        P(f"\n{co}: first-pass proofs {sum(r['first_pass'] == 'proved' for r in g)}, best-across-attempts proofs "
+          f"{sum(r['best'] == 'proved' for r in g)} of {len(g)} frozen IDs (per-ID list: E_by_instance.jsonl)")
     # CPU by phase
     led = collections.defaultdict(float)
     for r in jl(FR / "E_ledger.jsonl"):
