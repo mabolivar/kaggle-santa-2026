@@ -85,7 +85,7 @@ The frozen DAgger pilot needed an expert that answers at every state. Its expert
 - R8. A state is pruned only when one of these holds:
   - g + LB(state) ≥ U;
   - another state with a superset of values, the same or more targets produced, and no greater g has already been kept;
-  - it is a non-canonical order of two consecutive writes that do not read each other's results.
+  - it is a non-canonical order of two consecutive writes that do not read each other's results, and dominance is off (see KTD3).
 
   Each rule must pass the brute-force check in R13 before it is used for proofs.
 
@@ -202,7 +202,13 @@ The frozen DAgger pilot needed an expert that answers at every state. Its expert
   - Write the last two writes as w1 = (r1 from x1, y1) and w2 = (r2 from x2, y2). If r1 is not an operand of w2, swapping them gives the same state at the same cost.
   - Keep only the order in which r1 < r2.
   - This is partial-order reduction on value sets. It must pass the BFS check in U1 before proofs rely on it.
-  - **Known risk with dominance.** A state can be pruned as dominated while its dominator's next canonical write is itself rejected by this rule. The canonical path to the optimum would then be lost. U2 therefore tests canonical order and dominance together. If any case disagrees, canonical order is switched off whenever dominance is on.
+  - **Never combined with dominance (decided 2026-12-18).**
+    - Each rule is sound on its own, but together they lose the soundness proof.
+    - Canonical order makes the allowed next writes depend on the last write, not only on the state. Dominance compares states only.
+    - A dominated state X can be dropped while its dominator X' forbids X's optimal next write m (m independent of the last write of X', with a smaller key). Reordering that path into canonical form moves m earlier, through other states that dominance may also have dropped.
+    - The papers never meet this: their pulses move on a fixed graph whose successors do not depend on history.
+  - **Rule.** Canonical order is allowed only when dominance is off: the U1 iterative-deepening search and ablations. The engine default is dominance on, canonical order off.
+  - **Later option, only if profiling shows the duplicate orders cost real time.** Restricted dominance: X' may drop X only if X' allows every write X allows, for example both arrived by the same last write. It is provably sound but prunes less. It would need its own BFS parity run before any proof relies on it.
   - Covers R8.
 - **KTD4. Dominance store.**
   - Labels are kept per |S| bucket. A new state (S, A, g) is dropped if a stored (S', A', g') has S' ⊇ S, A' ⊇ A and g' ≤ g.
@@ -254,7 +260,7 @@ root (S0, A0, g=0) ─┐
      ┌──── pop min ψ from heap ◄────────────────────────────┐
      │          │                                            │
      │   dive ≤ 2 writes: complete move list (KTD2), ordered │
-     │     each child: canonical? (KTD3) dominated? (KTD4)   │
+     │     each child: dominated? (KTD4; no canonical KTD3)  │
      │                 g + LB ≥ U ? (KTD5, U2 table)         │
      │          │ survivors                                  │
      │   at depth 2: pause ──► push (ψ, …) ──────────────────┘
@@ -292,7 +298,8 @@ U1 → U2 → U3 → U4 → U5 → U6, with U7 in parallel after U1. Gate 1 need
 - **Requirements:** R8.
 - **Files:** `src/santa/fwd_pulse.py`, `tests/test_fwd_pulse.py`.
 - **Test scenarios:**
-  - BFS parity on the 5,430 cases with R = 1, 4, 64 and unbounded, each with canonical order on and off (KTD3 risk).
+  - BFS parity on the 5,430 cases with R = 1, 4, 64 and unbounded, with canonical order off.
+  - Asking for canonical order and dominance together raises an error (KTD3).
   - A hand case where a cheaper superset arrives second still prunes the costlier first arrival's descendants.
 - **Verification:** `pytest -k u2`.
 
