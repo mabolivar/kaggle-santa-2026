@@ -1,0 +1,5 @@
+{"label": "V ledger opened", "cpu_s": 0.0, "opened_utc": "2026-12-18T04:19:17.390826+00:00", "admit_by_utc": "2026-12-18T15:40:00+00:00", "hard_deadline_utc": "2026-12-18T16:00:00+00:00", "basis": "process CPU (children via RUSAGE_CHILDREN, driver self)"}
+{"label": "test child practice_0038 (imports, F reproduction, completions, LNS, overlap sampling)", "cpu_s": 34.046, "utc": "2026-12-18T04:19:52.062489+00:00", "rc": 0, "wall_s": 34.7, "child_maxrss_kb": 438356}
+{"label": "test driver pid15987", "cpu_s": 0.03, "utc": "2026-12-18T04:19:52.063569+00:00"}
+{"label": "test child practice_0038 (imports, F reproduction, completions, LNS, overlap sampling)", "cpu_s": 24.754, "utc": "2026-12-18T04:20:26.045130+00:00", "rc": 0, "wall_s": 25.2, "child_maxrss_kb": 167916}
+{"label": "test driver pid16097", "cpu_s": 0.02, "utc": "2026-12-18T04:20:26.046347+00:00"}

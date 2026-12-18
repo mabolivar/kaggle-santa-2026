@@ -1,0 +1,115 @@
+{
+ "lane": "V",
+ "lock": "santa-pr1-dec18-am-v1/V",
+ "directive": "PR#1 comment 7829934764 (owner amendment, section 'V \u2014 measure the value of the discarded openings' + Scheduling rules); docs/plans/dec18/owner-comment-7829934764.md",
+ "base_commit": "8211efe (F final head; all F_* and J_* files read-only, unchanged: source hashes equal F_manifest)",
+ "branch": "dec18/discarded-value",
+ "purpose": "descriptive measurement of opportunity: shortest verified completion of the 48 inside-pair vs 136 outside-pair second-layer states of F, before and after identical 30 s value_lns. Unequal candidate counts (16 inside vs 40-48 outside per parent). No policy or score claim; incomplete comparisons are descriptive.",
+ "parents": {
+  "order": [
+   "practice_0075",
+   "practice_0158",
+   "practice_0111"
+  ],
+  "source": "data/practice_puzzles.csv",
+  "debug_parent_tests_only": "practice_0038",
+  "seals": "no data/puzzles.csv, v19b, reserved/fresh/exposed IDs"
+ },
+ "F_reproduction_check": {
+  "procedure": "F child() sequence exactly: no warm-up; J.Search(p, 360).root_pass(); pair-selection lines verbatim from J.Search.stage2; F order (alt, base, remaining first choices in menu order), S.gen.propose(s1, {'menu_max': 8}) at each actual L1 successor, W.apply for each second plan; PYTHONHASHSEED=0 as F",
+  "compared_against": "docs/plans/night/F_eval/records/<parent>.jsonl (test: F_test/run2/records/practice_0038.jsonl)",
+  "fields": "pair (baseline_index, alt_index); root_plans (menu_index, plan_id, kind, status, eligible, len, successor_key); L1 order and (first_plan_id, succ_key, state_key, content_key, second menu plan ids); every L2 in order (first_index, first_plan_id, second_index, second_plan_id, in_pair, succ_key, state_key, content_key); also evaluate()'s successor_key == recorded succ_key per state",
+  "on_mismatch": "that parent's comparison stops before any completion (status stopped_reproduction_mismatch, mismatches logged); next parent proceeds",
+  "smoke_result_practice_0038": "ok: pair (0, 3), 64 states (16 inside, 48 outside), zero mismatches, run1 and run2 rows identical except CPU/wall/vm/utc"
+ },
+ "completion_protocol": {
+  "per_state": "J.Search.evaluate(2, s1, plan2, j, 'inside'|'outside'): W.check_plan, W.apply, J.CovCompletion.complete (unchanged builder rollout, W.builder_step, as in J), W.finish (schedule_squeeze + check_program), check_program replay must equal finish length; status ok = verified",
+  "ceiling": "360 CPU-s ceiling applies only to the root pass/pair selection (as F); S.ceiling = +inf before the L2 completions so every state is completed",
+  "caches": "J's per-parent completion cache (from the root pass) and finish cache are kept and shared across states in the frozen order (lengths unaffected, per-state CPU is order-dependent). Relief rule: if VmSize > 1.6 GiB after a state, clear S.comp caches, S.fin and W._BSTEP (outcome-neutral, builder deterministic). MemoryError inside evaluate -> parent aborted (partial), not a failed state",
+  "order": "F's L2 order (alt branch, base branch, then remaining first choices in menu order; second menu order within)",
+  "streamed": "one fsynced row per state to docs/plans/dec18/V_rows.jsonl: provenance (first/second index and plan id, kinds), in_pair, keys, status, len, full program sha256, CPU, wall, cache reuse, VmSize/VmPeak"
+ },
+ "comparison": {
+  "pools": "inside = L2 states reached via a pair first choice (16 per parent); outside = via a non-pair first choice (40-48). Root completions are not candidates.",
+  "best": "min (replayed len, full program sha256 lexicographic) over status-ok states of each pool; replayed again with check_program",
+  "lns": "J.run_lns(p, prog, seed, 30.0) = value_lns.improve(time_limit=30, seed) (wall-clock limit inside value_lns, unchanged); process CPU and wall recorded; flags if |cpu-30|>3 or |cpu-wall|>10% wall. LNS budget is wall-based; under idle-priority contention CPU may fall short and this is reported.",
+  "seeds": [
+   2,
+   3,
+   4
+  ],
+  "lns_order": "per seed: inside then outside for parent index 0 and 2, outside then inside for index 1",
+  "warmup": "value_lns.improve 2 s on practice_0038 (G3.restart(p38, None) program) in the same process after completions and before the first LNS (numba JIT outside the measured runs)",
+  "identical_programs": "if best inside sha == best outside sha, one run per seed is shared and the gap is 0",
+  "gaps": "pre = best outside len - best inside len; post = mean over seeds of outside post - mean of inside post (negative = outside shorter); per-seed gaps also reported",
+  "lns_nondeterminism": "LNS is wall-clock bounded, so post lengths are not reproducible run to run (smoke: run1 vs run2 differ); completions are deterministic"
+ },
+ "isolation": {
+  "core": 0,
+  "command_prefix": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONHASHSEED=0 taskset -c 0 chrt --idle 0 prlimit --as=2147483648",
+  "address_space_cap_bytes": 2147483648,
+  "threads": "OMP/MKL/OPENBLAS/NUMBA = 1, PYTHONHASHSEED=0",
+  "self_check": "driver and child abort unless affinity == {0}, SCHED_IDLE, RLIMIT_AS <= 2 GiB and the env above",
+  "processes": "driver + one child per parent, sequential; never two V children at once"
+ },
+ "memory_and_interference": {
+  "mem": "before each parent, each state completion and each LNS run: MemAvailable >= 4 GiB else pause in 60 s steps (abort if paused past 15:40 UTC)",
+  "overlap_log": "per job window (root pass, completions, each LNS run): ps -eo pid,psr,pcpu,etime,args for python processes on cores 1-3 and per-pid CPU-s per wall-s from /proc utime+stime",
+  "interference_stop": "after each parent: if any benchmark process on cores 1-3 busy at window start (ps %CPU >= 50) ran < 0.90 CPU-s per wall-s over a window >= 10 s, stop (no further parents)"
+ },
+ "deadline_rules": {
+  "admit_by_utc": "2026-12-18T15:40:00Z: no new parent admitted unless now + max(1200, 1.3 x max observed parent CPU) s <= 15:40; no LNS run admitted unless now + 150 s <= 15:40",
+  "hard_deadline_utc": "2026-12-18T16:00:00Z: child wall timeout = 15:55; completion loop aborts at 15:50; replay and reporting included",
+  "no_reruns": "a parent with a parent_start event is never restarted; partial coverage reported explicitly"
+ },
+ "budget": "no fixed CPU cap; expected ~184 x ~10 CPU-s completions + 3 x 2 x 3 x 30 LNS (~2,400 CPU-s) on core 0 at idle priority",
+ "ledger": "docs/plans/dec18/V_ledger.jsonl (first line = open time and deadlines; smoke tests charged)",
+ "commands": {
+  "eval": "cd /home/user/wt3/dV && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONHASHSEED=0 taskset -c 0 chrt --idle 0 prlimit --as=2147483648 setsid nohup python3 scripts/dec18_v_discarded.py drive --mode eval > docs/plans/dec18/V_eval.log 2>&1 &",
+  "smoke_tests": [
+   "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONHASHSEED=0 taskset -c 0 chrt --idle 0 prlimit --as=2147483648 python3 scripts/dec18_v_discarded.py drive --mode test --parents practice_0038 --out docs/plans/dec18/V_test/run1 --lns 3",
+   "... --out docs/plans/dec18/V_test/run2 --lns 3"
+  ]
+ },
+ "smoke_tests": "practice_0038 only (debug parent; no eval parent touched before this freeze): reproduction ok, 64/64 completions verified, run1 == run2 completion rows, LNS 3 s x seeds 2,3,4 ran under the 2 GiB cap, peak RSS 438 MB (run1, includes numba JIT), ~25-34 CPU-s per run",
+ "outputs": {
+  "rows": "docs/plans/dec18/V_rows.jsonl",
+  "programs": "docs/plans/dec18/V_programs.jsonl",
+  "child_rows": "docs/plans/dec18/V_eval/child_rows.jsonl",
+  "events": "docs/plans/dec18/V_eval/events.jsonl",
+  "ledger": "docs/plans/dec18/V_ledger.jsonl",
+  "results": "docs/plans/dec18/V_results.md"
+ },
+ "source_hashes": {
+  "data/practice_puzzles.csv": "a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9",
+  "docs/plans/dec18/owner-comment-7829934764.md": "682ed80cabad62de83d2329cd54e65823c676a2d0bf679042f23be429dc34d93",
+  "docs/plans/night/F_eval/records/practice_0075.jsonl": "0de31daef2fce018f1fa9c434c222c4a21832089ecf9f0331286cb5e9610ab13",
+  "docs/plans/night/F_eval/records/practice_0111.jsonl": "08e3fb3dbef4df5d52334ce9222b2bcf5a039af49cb288517db43478e1fbbc8e",
+  "docs/plans/night/F_eval/records/practice_0158.jsonl": "fcabd6cad7f02fb61801bd84e9d71aa1b52589cc4406e4faf492f0416a2418f0",
+  "docs/plans/night/F_manifest.json": "2587b4632ecddbd9d53aeb135522449fcacc3c32433e34c4b5467b294b1e3b5f",
+  "docs/plans/night/F_test/run2/records/practice_0038.jsonl": "878cf42aa1c5a98c970d7ce2dc158e5f96e00e1ba7ea666503f5a7dd40d3cf1f",
+  "docs/plans/night/J_manifest.json": "2fa8b4e0ff9aecd43c6213f42aeac3e27ecc741a9163bdce90c35ea1738ab5bd",
+  "scripts/dec18_v_discarded.py": "3bea9968c76a55294dafc523c00064f8812ddc1c6d0e2cdea6a1ee4fae31156d",
+  "scripts/night_f_frontier.py": "07add436d62ec949009ad5c78626f835144a7c8e1eebf8d71df86a8d5b94a548",
+  "scripts/night_j_two_stage.py": "2325280a4713c20e31c86b523df8272fb2ecb75ab5718949de0831f72979f833",
+  "scripts/w5_g3_root.py": "0676581b74f55925f1dda3e10681401b1c5466a55f57faecaaf77479aa01462e",
+  "src/santa/__init__.py": "8deb43f51712ab85c1efc649579127185514676b6ea93548d806b00c696d6344",
+  "src/santa/io.py": "5bbffc9f3a9d7b994af9bbc31ef077ab1dc948a95d3b5f44d4c54830d6c42192",
+  "src/santa/path_relinking.py": "4f815c58f2612274e1dbdcc1c7396494e2381a2aede233f7c2db14ffb3d4f772",
+  "src/santa/pulse_sbalt.py": "c3fcf3058ddc2ea94a5efb0af5b0a2b987180a32d0911839e55139d7172546cb",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/pulse_union.py": "d724f353095eb055e6435a8a7a0ec33f26253392b93cdb92b829c27ba94cf987",
+  "src/santa/rank_manifest.py": "e05574f8e83b6b4ba120e25a63d45a9f717ce31025a316fd525324b5bd75e5d9",
+  "src/santa/rank_physical.py": "c2c2095d823a591c14fb7d3ab83e8a4f8b250367ca370fe10d1f50323bea61e5",
+  "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+  "src/santa/split_beam.py": "a8c35eed90f41ecda503b3fe0cca188bdb39b11225fce58f7e1fb1766cfa8ff1",
+  "src/santa/split_beam_la.py": "323dd8aa6c822149e27993234d96050f84ffd687199d07b1dff02c43eba6adee",
+  "src/santa/value_lns.py": "a13870ca1a1f346cb162a81f2005779df1878c46d376cc169aea7ed124972ca1",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+  "src/santa/w4_contract.py": "fb51d9ed801a62f48cef0b3f9dea928415c89a61048cfd767847b75f9b896a9a",
+  "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+  "src/santa/w5_generate.py": "d124f37ccf04c3eb5f0abd54c7a32899e30c5b255ed8313dfba22833a6117061"
+ },
+ "frozen_utc": "2026-12-18T04:20:59.815805+00:00"
+}
