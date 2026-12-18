@@ -1,0 +1,18 @@
+parent 0 practice_0075 start 2026-12-18T03:13:14.996087+00:00
+{"parent": "practice_0075", "save_pre": 1, "save_post_mean": -2.0, "valid": true, "parent_cpu": 394.431}
+parent 1 practice_0158 start 2026-12-18T03:19:50.275536+00:00
+{"parent": "practice_0158", "save_pre": 4, "save_post_mean": 5.0, "valid": true, "parent_cpu": 539.685}
+parent 2 practice_0111 start 2026-12-18T03:28:51.070895+00:00
+{"parent": "practice_0111", "save_pre": -3, "save_post_mean": 2.5, "valid": true, "parent_cpu": 387.146}
+parent 3 practice_0094 start 2026-12-18T03:35:18.989574+00:00
+{"parent": "practice_0094", "save_pre": 0, "save_post_mean": 0.0, "valid": true, "parent_cpu": 248.639}
+parent 4 practice_0046 start 2026-12-18T03:39:28.291299+00:00
+{"parent": "practice_0046", "save_pre": 0, "save_post_mean": 0.0, "valid": true, "parent_cpu": 111.777}
+parent 5 practice_0059 start 2026-12-18T03:41:20.320822+00:00
+{"parent": "practice_0059", "save_pre": 0, "save_post_mean": -7.0, "valid": true, "parent_cpu": 316.411}
+parent 6 practice_0007 start 2026-12-18T03:46:37.532184+00:00
+{"parent": "practice_0007", "save_pre": 0, "save_post_mean": -2.0, "valid": true, "parent_cpu": 174.98}
+parent 7 practice_0060 start 2026-12-18T03:49:32.916118+00:00
+{"parent": "practice_0060", "save_pre": 0, "save_post_mean": 0.0, "valid": true, "parent_cpu": 427.842}
+parent 8 practice_0012 start 2026-12-18T03:56:41.556784+00:00
+{"parent": "practice_0012", "save_pre": 2, "save_post_mean": 4.0, "valid": true, "parent_cpu": 488.233}

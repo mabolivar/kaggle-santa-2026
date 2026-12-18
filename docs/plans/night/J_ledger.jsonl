@@ -17,3 +17,75 @@
 {"label": "test pid12554: practice_0038: A value_lns.improve 1.0s seed 1", "cpu_s": 1.0, "utc": "2026-12-18T03:12:36.267172+00:00"}
 {"label": "test pid12554: practice_0038: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T03:12:36.268321+00:00", "save_post_mean": 0.0, "valid": true}
 {"label": "test pid12554: process tail (residual CPU to exit)", "cpu_s": 0.03, "utc": "2026-12-18T03:12:36.298203+00:00"}
+{"label": "eval pid12606: setup: imports + warm-up on practice_0038 (G3.r0, restart, value_lns 2 s)", "cpu_s": 2.949, "utc": "2026-12-18T03:13:14.966892+00:00"}
+{"label": "eval pid12606: freeze hash verification", "cpu_s": 0.029, "utc": "2026-12-18T03:13:14.995705+00:00"}
+{"label": "eval pid12606: practice_0075: B construction (root pass = R0, then stage 2)", "cpu_s": 162.145, "utc": "2026-12-18T03:15:57.505155+00:00", "b_actual": 162.144, "r0_cpu": 53.682}
+{"label": "eval pid12606: practice_0075: A restarts to matched T=162.14 (after R0 53.68)", "cpu_s": 112.459, "utc": "2026-12-18T03:17:50.263504+00:00", "n_restarts": 15}
+{"label": "eval pid12606: practice_0075: replay chosen programs", "cpu_s": 0.001, "utc": "2026-12-18T03:17:50.264303+00:00"}
+{"label": "eval pid12606: practice_0075: A value_lns.improve 30.0s seed 0", "cpu_s": 29.957, "utc": "2026-12-18T03:18:20.265619+00:00"}
+{"label": "eval pid12606: practice_0075: B value_lns.improve 30.0s seed 0", "cpu_s": 29.963, "utc": "2026-12-18T03:18:50.268766+00:00"}
+{"label": "eval pid12606: practice_0075: A value_lns.improve 30.0s seed 1", "cpu_s": 29.983, "utc": "2026-12-18T03:19:20.270674+00:00"}
+{"label": "eval pid12606: practice_0075: B value_lns.improve 30.0s seed 1", "cpu_s": 29.921, "utc": "2026-12-18T03:19:50.272439+00:00"}
+{"label": "eval pid12606: practice_0075: bookkeeping", "cpu_s": 0.003, "utc": "2026-12-18T03:19:50.275313+00:00", "save_post_mean": -2.0, "valid": true}
+{"label": "eval pid12606: practice_0158: B construction (root pass = R0, then stage 2)", "cpu_s": 252.791, "utc": "2026-12-18T03:24:03.602600+00:00", "b_actual": 252.79, "r0_cpu": 93.759}
+{"label": "eval pid12606: practice_0158: A restarts to matched T=252.79 (after R0 93.76)", "cpu_s": 167.091, "utc": "2026-12-18T03:26:51.058543+00:00", "n_restarts": 16}
+{"label": "eval pid12606: practice_0158: replay chosen programs", "cpu_s": 0.001, "utc": "2026-12-18T03:26:51.059189+00:00"}
+{"label": "eval pid12606: practice_0158: B value_lns.improve 30.0s seed 0", "cpu_s": 29.962, "utc": "2026-12-18T03:27:21.060554+00:00"}
+{"label": "eval pid12606: practice_0158: A value_lns.improve 30.0s seed 0", "cpu_s": 29.969, "utc": "2026-12-18T03:27:51.062079+00:00"}
+{"label": "eval pid12606: practice_0158: B value_lns.improve 30.0s seed 1", "cpu_s": 29.902, "utc": "2026-12-18T03:28:21.063950+00:00"}
+{"label": "eval pid12606: practice_0158: A value_lns.improve 30.0s seed 1", "cpu_s": 29.967, "utc": "2026-12-18T03:28:51.067159+00:00"}
+{"label": "eval pid12606: practice_0158: bookkeeping", "cpu_s": 0.004, "utc": "2026-12-18T03:28:51.070667+00:00", "save_post_mean": 5.0, "valid": true}
+{"label": "eval pid12606: practice_0111: B construction (root pass = R0, then stage 2)", "cpu_s": 162.878, "utc": "2026-12-18T03:31:34.297532+00:00", "b_actual": 162.877, "r0_cpu": 58.43}
+{"label": "eval pid12606: practice_0111: A restarts to matched T=162.88 (after R0 58.43)", "cpu_s": 104.526, "utc": "2026-12-18T03:33:18.977288+00:00", "n_restarts": 15}
+{"label": "eval pid12606: practice_0111: replay chosen programs", "cpu_s": 0.001, "utc": "2026-12-18T03:33:18.977913+00:00"}
+{"label": "eval pid12606: practice_0111: A value_lns.improve 30.0s seed 0", "cpu_s": 29.917, "utc": "2026-12-18T03:33:48.979731+00:00"}
+{"label": "eval pid12606: practice_0111: B value_lns.improve 30.0s seed 0", "cpu_s": 29.908, "utc": "2026-12-18T03:34:18.982602+00:00"}
+{"label": "eval pid12606: practice_0111: A value_lns.improve 30.0s seed 1", "cpu_s": 29.945, "utc": "2026-12-18T03:34:48.985077+00:00"}
+{"label": "eval pid12606: practice_0111: B value_lns.improve 30.0s seed 1", "cpu_s": 29.97, "utc": "2026-12-18T03:35:18.986352+00:00"}
+{"label": "eval pid12606: practice_0111: bookkeeping", "cpu_s": 0.003, "utc": "2026-12-18T03:35:18.989333+00:00", "save_post_mean": 2.5, "valid": true}
+{"label": "eval pid12606: practice_0094: B construction (root pass = R0, then stage 2)", "cpu_s": 112.762, "utc": "2026-12-18T03:37:12.058463+00:00", "b_actual": 112.762, "r0_cpu": 40.502}
+{"label": "eval pid12606: practice_0094: A restarts to matched T=112.76 (after R0 40.50)", "cpu_s": 75.966, "utc": "2026-12-18T03:38:28.284230+00:00", "n_restarts": 15}
+{"label": "eval pid12606: practice_0094: replay chosen programs", "cpu_s": 0.001, "utc": "2026-12-18T03:38:28.284844+00:00"}
+{"label": "eval pid12606: practice_0094: B value_lns.improve 30.0s seed 0", "cpu_s": 29.97, "utc": "2026-12-18T03:38:58.287094+00:00"}
+{"label": "eval pid12606: practice_0094: B value_lns.improve 30.0s seed 1", "cpu_s": 29.939, "utc": "2026-12-18T03:39:28.288409+00:00"}
+{"label": "eval pid12606: practice_0094: bookkeeping", "cpu_s": 0.003, "utc": "2026-12-18T03:39:28.291025+00:00", "save_post_mean": 0.0, "valid": true}
+{"label": "eval pid12606: practice_0046: B construction (root pass = R0, then stage 2)", "cpu_s": 28.289, "utc": "2026-12-18T03:39:56.613766+00:00", "b_actual": 28.288, "r0_cpu": 24.562}
+{"label": "eval pid12606: practice_0046: A restarts to matched T=28.29 (after R0 24.56)", "cpu_s": 23.678, "utc": "2026-12-18T03:40:20.314169+00:00", "n_restarts": 1}
+{"label": "eval pid12606: practice_0046: replay chosen programs", "cpu_s": 0.001, "utc": "2026-12-18T03:40:20.314919+00:00"}
+{"label": "eval pid12606: practice_0046: A value_lns.improve 30.0s seed 0", "cpu_s": 29.914, "utc": "2026-12-18T03:40:50.317091+00:00"}
+{"label": "eval pid12606: practice_0046: A value_lns.improve 30.0s seed 1", "cpu_s": 29.894, "utc": "2026-12-18T03:41:20.319410+00:00"}
+{"label": "eval pid12606: practice_0046: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T03:41:20.320602+00:00", "save_post_mean": 0.0, "valid": true}
+{"label": "eval pid12606: practice_0059: B construction (root pass = R0, then stage 2)", "cpu_s": 117.376, "utc": "2026-12-18T03:43:17.958295+00:00", "b_actual": 117.376, "r0_cpu": 41.45}
+{"label": "eval pid12606: practice_0059: A restarts to matched T=117.38 (after R0 41.45)", "cpu_s": 79.366, "utc": "2026-12-18T03:44:37.521873+00:00", "n_restarts": 15}
+{"label": "eval pid12606: practice_0059: replay chosen programs", "cpu_s": 0.0, "utc": "2026-12-18T03:44:37.522332+00:00"}
+{"label": "eval pid12606: practice_0059: B value_lns.improve 30.0s seed 0", "cpu_s": 29.982, "utc": "2026-12-18T03:45:07.523396+00:00"}
+{"label": "eval pid12606: practice_0059: A value_lns.improve 30.0s seed 0", "cpu_s": 29.874, "utc": "2026-12-18T03:45:37.525582+00:00"}
+{"label": "eval pid12606: practice_0059: B value_lns.improve 30.0s seed 1", "cpu_s": 29.916, "utc": "2026-12-18T03:46:07.527623+00:00"}
+{"label": "eval pid12606: practice_0059: A value_lns.improve 30.0s seed 1", "cpu_s": 29.895, "utc": "2026-12-18T03:46:37.529326+00:00"}
+{"label": "eval pid12606: practice_0059: bookkeeping", "cpu_s": 0.003, "utc": "2026-12-18T03:46:37.531885+00:00", "save_post_mean": -7.0, "valid": true}
+{"label": "eval pid12606: practice_0007: B construction (root pass = R0, then stage 2)", "cpu_s": 33.899, "utc": "2026-12-18T03:47:11.613392+00:00", "b_actual": 33.898, "r0_cpu": 13.035}
+{"label": "eval pid12606: practice_0007: A restarts to matched T=33.90 (after R0 13.03)", "cpu_s": 21.214, "utc": "2026-12-18T03:47:32.903596+00:00", "n_restarts": 12}
+{"label": "eval pid12606: practice_0007: replay chosen programs", "cpu_s": 0.001, "utc": "2026-12-18T03:47:32.904180+00:00"}
+{"label": "eval pid12606: practice_0007: A value_lns.improve 30.0s seed 0", "cpu_s": 29.966, "utc": "2026-12-18T03:48:02.905128+00:00"}
+{"label": "eval pid12606: practice_0007: B value_lns.improve 30.0s seed 0", "cpu_s": 29.968, "utc": "2026-12-18T03:48:32.910625+00:00"}
+{"label": "eval pid12606: practice_0007: A value_lns.improve 30.0s seed 1", "cpu_s": 29.947, "utc": "2026-12-18T03:49:02.911489+00:00"}
+{"label": "eval pid12606: practice_0007: B value_lns.improve 30.0s seed 1", "cpu_s": 29.984, "utc": "2026-12-18T03:49:32.913356+00:00"}
+{"label": "eval pid12606: practice_0007: bookkeeping", "cpu_s": 0.002, "utc": "2026-12-18T03:49:32.915815+00:00", "save_post_mean": -2.0, "valid": true}
+{"label": "eval pid12606: practice_0060: B construction (root pass = R0, then stage 2)", "cpu_s": 219.718, "utc": "2026-12-18T03:53:13.093183+00:00", "b_actual": 219.717, "r0_cpu": 79.637}
+{"label": "eval pid12606: practice_0060: A restarts to matched T=219.72 (after R0 79.64)", "cpu_s": 148.206, "utc": "2026-12-18T03:55:41.540331+00:00", "n_restarts": 15}
+{"label": "eval pid12606: practice_0060: replay chosen programs", "cpu_s": 0.001, "utc": "2026-12-18T03:55:41.540896+00:00"}
+{"label": "eval pid12606: practice_0060: B value_lns.improve 30.0s seed 0", "cpu_s": 29.967, "utc": "2026-12-18T03:56:11.549572+00:00"}
+{"label": "eval pid12606: practice_0060: B value_lns.improve 30.0s seed 1", "cpu_s": 29.947, "utc": "2026-12-18T03:56:41.552722+00:00"}
+{"label": "eval pid12606: practice_0060: bookkeeping", "cpu_s": 0.004, "utc": "2026-12-18T03:56:41.556493+00:00", "save_post_mean": 0.0, "valid": true}
+{"label": "eval pid12606: practice_0012: B construction (root pass = R0, then stage 2)", "cpu_s": 220.749, "utc": "2026-12-18T04:00:22.752356+00:00", "b_actual": 220.749, "r0_cpu": 79.804}
+{"label": "eval pid12606: practice_0012: A restarts to matched T=220.75 (after R0 79.80)", "cpu_s": 147.67, "utc": "2026-12-18T04:02:50.683617+00:00", "n_restarts": 16}
+{"label": "eval pid12606: practice_0012: replay chosen programs", "cpu_s": 0.001, "utc": "2026-12-18T04:02:50.684359+00:00"}
+{"label": "eval pid12606: practice_0012: A value_lns.improve 30.0s seed 0", "cpu_s": 29.939, "utc": "2026-12-18T04:03:20.686147+00:00"}
+{"label": "eval pid12606: practice_0012: B value_lns.improve 30.0s seed 0", "cpu_s": 29.91, "utc": "2026-12-18T04:03:50.689735+00:00"}
+{"label": "eval pid12606: practice_0012: A value_lns.improve 30.0s seed 1", "cpu_s": 29.972, "utc": "2026-12-18T04:04:20.692244+00:00"}
+{"label": "eval pid12606: practice_0012: B value_lns.improve 30.0s seed 1", "cpu_s": 29.988, "utc": "2026-12-18T04:04:50.695291+00:00"}
+{"label": "eval pid12606: practice_0012: bookkeeping", "cpu_s": 0.004, "utc": "2026-12-18T04:04:50.698935+00:00", "save_post_mean": 4.0, "valid": true}
+{"label": "eval pid12606: process tail (residual CPU to exit)", "cpu_s": 0.002, "utc": "2026-12-18T04:04:50.700472+00:00"}
+{"label": "report pid14899: report: replay of every saved program", "cpu_s": 0.22, "utc": "2026-12-18T04:06:57.818982+00:00", "n_programs": 57, "mismatches": 0}
+{"label": "report pid14899: report: tables", "cpu_s": 0.0, "utc": "2026-12-18T04:06:57.819227+00:00"}
+{"label": "report pid14899: process tail (residual CPU to exit)", "cpu_s": 0.001, "utc": "2026-12-18T04:06:57.819771+00:00"}

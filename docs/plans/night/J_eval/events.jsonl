@@ -1,0 +1,10 @@
+{"event": "parent_start", "parent": "practice_0075", "ledger": 29.5, "proj": 924.0, "mem_kb": 15270008, "utc": "2026-12-18T03:13:14.996017+00:00"}
+{"event": "parent_start", "parent": "practice_0158", "ledger": 423.9, "proj": 924.0, "mem_kb": 14534472, "utc": "2026-12-18T03:19:50.275515+00:00"}
+{"event": "parent_start", "parent": "practice_0111", "ledger": 963.6, "proj": 924.0, "mem_kb": 14944684, "utc": "2026-12-18T03:28:51.070875+00:00"}
+{"event": "parent_start", "parent": "practice_0094", "ledger": 1350.7, "proj": 924.0, "mem_kb": 14819332, "utc": "2026-12-18T03:35:18.989554+00:00"}
+{"event": "parent_start", "parent": "practice_0046", "ledger": 1599.4, "proj": 924.0, "mem_kb": 15159264, "utc": "2026-12-18T03:39:28.291278+00:00"}
+{"event": "parent_start", "parent": "practice_0059", "ledger": 1711.1, "proj": 924.0, "mem_kb": 15100500, "utc": "2026-12-18T03:41:20.320803+00:00"}
+{"event": "parent_start", "parent": "practice_0007", "ledger": 2027.5, "proj": 924.0, "mem_kb": 15077648, "utc": "2026-12-18T03:46:37.532160+00:00"}
+{"event": "parent_start", "parent": "practice_0060", "ledger": 2202.5, "proj": 924.0, "mem_kb": 14364076, "utc": "2026-12-18T03:49:32.916092+00:00"}
+{"event": "parent_start", "parent": "practice_0012", "ledger": 2630.4, "proj": 924.0, "mem_kb": 14965320, "utc": "2026-12-18T03:56:41.556764+00:00"}
+{"event": "complete", "utc": "2026-12-18T04:04:50.698969+00:00"}
