@@ -8,3 +8,8 @@
 {"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0058 seed 3 gen group", "cpu_s": 61.605, "wall_s": 61.84, "status": "ok", "note": "", "ts": "2026-12-18T00:36:44Z"}
 {"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0106 seed 3 gen group", "cpu_s": 29.124, "wall_s": 29.24, "status": "ok", "note": "", "ts": "2026-12-18T00:37:13Z"}
 {"run":"pytest","cmd":"pytest tests/test_w5_learn.py tests/test_w5_contract.py","cpu_s":4.0,"wall_s":1.0,"status":"ok","note":"estimate, two runs","ts":"2026-12-18T00:50:00Z"}
+{"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0075 seed 3 gen group", "cpu_s": 19.35, "wall_s": 19.44, "status": "ok", "note": "", "ts": "2026-12-18T00:48:55Z"}
+{"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0158 seed 3 gen group", "cpu_s": 50.782, "wall_s": 50.85, "status": "ok", "note": "", "ts": "2026-12-18T00:49:46Z"}
+{"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0111 seed 3 gen group", "cpu_s": 22.689, "wall_s": 22.7, "status": "ok", "note": "", "ts": "2026-12-18T00:50:08Z"}
+{"run": "label_L_states", "cmd": "w5_learn_label.py practice_0075 practice_0158 practice_0111", "cpu_s": 4.806, "wall_s": 4.82, "status": "error:AssertionError", "note": "", "ts": "2026-12-18T00:52:41Z"}
+{"run": "label_L_states", "cmd": "w5_learn_label.py practice_0075 practice_0158 practice_0111", "cpu_s": 159.664, "wall_s": 160.12, "status": "ok", "note": "", "ts": "2026-12-18T00:57:05Z"}

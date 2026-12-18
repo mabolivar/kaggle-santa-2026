@@ -6,7 +6,7 @@ from santa import w5_contract as W, w5_loop as LP, w5_stubs as S, w5_learn as L,
 from santa.io import load_puzzles
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--parents", nargs="+", default=["practice_0038", "practice_0058", "practice_0106"])
+ap.add_argument("--parents", nargs="+", default=["practice_0075", "practice_0158", "practice_0111"])
 ap.add_argument("--seed", type=int, default=3)
 ap.add_argument("--gen", default="group")
 ap.add_argument("--out", default="docs/plans/w5_learn-data/probe_traces.jsonl")
