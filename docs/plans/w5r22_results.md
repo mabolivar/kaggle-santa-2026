@@ -43,9 +43,9 @@ Printed in report_tables.md. All 12 are small. In D2: length -0.088, direct +0.0
 |---|---|---|---|---|
 | D2 | 2/0/2 | -2 | 5 | 2 |
 | S2 | 2/0/2 | -2 | 5 | 2 |
-| D-root | 2/1/1 | +3 | 5 | 1 (signed sum without largest win: -0) |
-| U mean | 1/0/3 | -2.3 | 2.3 | 0 |
-D2 and S2 made identical decisions on all four checks (same chosen actions), so D2 vs S2 is a four-way tie. D-root vs D2: D-root is better by 3 on 0052, 2 on 0048, 3 on 0028... see the table: D-root is shorter than D2 on 0052 (191 vs 197), 0048 (113 vs 115) and longer on 0028 (213 vs 210). Online CPU per arm was far below 40 s. Note D2/D-root CPU figures are low partly because the in-process builder cache was shared with earlier arms.
+| D-root | 2/1/1 | +3 | 5 | 1 (signed sum without largest win: -1) |
+| U mean | 1/0/3 | -8.0 | 2.3 | 0 |
+D2 and S2 made identical decisions on all four checks (same chosen actions), so D2 vs S2 is a four-way tie. D-root vs D2: D-root is shorter on 0052 (191 vs 197) and 0048 (113 vs 115), longer on 0028 (213 vs 210), equal on 0120 (146). Online CPU per arm was far below 40 s. Note D2/D-root CPU figures are low partly because the in-process builder cache was shared with earlier arms.
 
 ## Verdict (spec section 7)
 - Validity: all four comparisons replay without errors: pass.
