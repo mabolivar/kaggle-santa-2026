@@ -54,3 +54,29 @@ Scope of every label below: nearly all EXACT rows are conditional on the baselin
 
 ### Protocol amendment (made after seeing label counts, before any training or outcome)
 Counts: menus that are fully certified AND strictly separating: 0038: 5, 0158: 1, 0111: 1, 0058: 0, 0106: 0 (0058 and 0106 have strictly separating pairs only in menus where other plans are UNKNOWN). Training data (D0 and on-policy) therefore stays "fully certified menus" for every arm (matched, unchanged). The held-out agreement metric is amended to pair level: every certified strict pair (hi_i < lo_j among EXACT/BOUNDED rows) from any labelled held-out menu counts, since a pair claim needs no statement about the rest of the menu. Held-out top-1-in-optimal is not defined for partially certified menus and is not reported.
+
+## Diagnostic results (data: docs/plans/w5_learn-data/diag.json; scope of all labels: relaxed_group, conditional on one target, not whole-puzzle proofs)
+Counts. D0 (fully certified menus on train parents, init-student traces): 9 menus, 7 strictly separating (0038: 5, 0158: 1, 0111: 1); certified pair magnitudes {1: 18, 2: 12, 3: 13, 5: 1}, so cost weights vary and the pairwise arm is admissible. Held-out (0058, 0075): 38 certified strict pairs in 6 menus, all on 0058 (0075: none). 19 start states for on-policy roll-ins. Per arm and seed, 12 labelled queries; new certified examples added per run 2-6 (of which strictly separating 2-6, e.g. static seeds 0-2: 2/4/4 new examples). Uncertified menus per parent among labelled: 0038 4/9, 0058 28/28 (fully certified none), 0075 6/9, 0106 20/20, 0111 9/11, 0158 12/14.
+Failures by stage over the diagnostic: generation 0, transition 0, proof: cap exhaustion and uncertified menus (counted per run in diag.json "fail_visited"), transfer: see below.
+
+Held-out agreement with certified strict pairs (0058, 38 pairs in 6 menus, 3 seeds; pair-correct / 38):
+
+| Arm | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| init (no training) | 35 | 8 | 29 |
+| offline control (D0 only) | 38 | 38 | 38 |
+| static (beta 1) | 38 | 38 | 38 |
+| DAgger beta 0.5 | 38 | 38 | 38 |
+| DAgger beta 0 | 38 | 38 | 38 |
+| pairwise cost-weighted (beta 0.5) | 36 | 37 | 37 |
+
+Weighted by certified magnitude (97 total): 97 for all plain-listed arms; pairwise 91/94/94. Reading: static, DAgger and the offline control are indistinguishable (the on-policy states add only 2-6 informative examples to 7 in D0), and the pairwise arm is not better (slightly worse). 22 of the 38 pairs have the baseline as the better plan, so a baseline-leaning scorer already scores well; the metric does not discriminate between arms.
+
+Gain over the builder (replayed full programs through finish/check_program, seed 0 student, 0058, incumbent 247): init 247 (0 nonbaseline decisions = the builder), offline 258, static 258, DAgger 0.5 258, DAgger 0 258 (4 nonbaseline decisions each), pairwise 255 (7 nonbaseline). Every trained student is 8-11 writes WORSE than the builder on a held-out parent, while agreeing with 38/38 (or 36-37/38) certified preferences. 0075 episodes were skipped by the 330 CPU-s episode cap (0058 consumed it); no 0075 length claim. n = 1 held-out parent x 1 seed: no W/T/L claim.
+
+Recovery: not measured. It needs certified labels after a forced deviation, and practice has no certified labels at the post-deviation states (counts above); the fixtures (previous section) show no recovery signal. Recovery is NOT conflated with gain; gain over the builder is negative here.
+
+Negative evidence: (1) certified-pair agreement does not transfer to program length: relaxed_group-conditional preferences (single target) at <=3-remaining states are not a proxy for whole-program writes; (2) DAgger vs static is untestable at this label volume (2-6 new certified states per run); (3) hard states (0058, 0106) have no fully certified menu at all.
+CPU: diagnostic 666.7 CPU-s (arms 313.4 + episodes 353.3), under the 700 cap; L ledger total about 1,100 of 1,800 (usable 1,530).
+
+Recommendation: stop this learner formulation on practice. Not a DAgger refutation (labels too scarce, conditional scope); redesign would need labels that bound whole-program length (not single-target group regret) at mid-episode states.

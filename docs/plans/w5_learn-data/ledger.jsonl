@@ -13,3 +13,5 @@
 {"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0111 seed 3 gen group", "cpu_s": 22.689, "wall_s": 22.7, "status": "ok", "note": "", "ts": "2026-12-18T00:50:08Z"}
 {"run": "label_L_states", "cmd": "w5_learn_label.py practice_0075 practice_0158 practice_0111", "cpu_s": 4.806, "wall_s": 4.82, "status": "error:AssertionError", "note": "", "ts": "2026-12-18T00:52:41Z"}
 {"run": "label_L_states", "cmd": "w5_learn_label.py practice_0075 practice_0158 practice_0111", "cpu_s": 159.664, "wall_s": 160.12, "status": "ok", "note": "", "ts": "2026-12-18T00:57:05Z"}
+{"run": "diag_arms", "cmd": "w5_learn_diag.py arms", "cpu_s": 313.384, "wall_s": 314.18, "status": "ok", "note": "", "ts": "2026-12-18T01:12:50Z"}
+{"run": "diag_episodes", "cmd": "w5_learn_diag.py episodes", "cpu_s": 353.344, "wall_s": 354.29, "status": "ok", "note": "", "ts": "2026-12-18T01:18:45Z"}
