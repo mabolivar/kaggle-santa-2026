@@ -3,3 +3,8 @@
 {"label": "test driver pid15987", "cpu_s": 0.03, "utc": "2026-12-18T04:19:52.063569+00:00"}
 {"label": "test child practice_0038 (imports, F reproduction, completions, LNS, overlap sampling)", "cpu_s": 24.754, "utc": "2026-12-18T04:20:26.045130+00:00", "rc": 0, "wall_s": 25.2, "child_maxrss_kb": 167916}
 {"label": "test driver pid16097", "cpu_s": 0.02, "utc": "2026-12-18T04:20:26.046347+00:00"}
+{"label": "eval child practice_0075 (imports, F reproduction, completions, LNS, overlap sampling)", "cpu_s": 565.395, "utc": "2026-12-18T04:36:43.721095+00:00", "rc": 0, "wall_s": 931.9, "child_maxrss_kb": 599220}
+{"label": "eval child practice_0158 (imports, F reproduction, completions, LNS, overlap sampling)", "cpu_s": 911.777, "utc": "2026-12-18T04:52:13.853104+00:00", "rc": 0, "wall_s": 930.1, "child_maxrss_kb": 724412}
+{"label": "eval child practice_0111 (imports, F reproduction, completions, LNS, overlap sampling)", "cpu_s": 669.324, "utc": "2026-12-18T05:03:25.831308+00:00", "rc": 0, "wall_s": 672.0, "child_maxrss_kb": 724412}
+{"label": "eval driver pid16263", "cpu_s": 2.03, "utc": "2026-12-18T05:03:25.832851+00:00"}
+{"label": "analysis + independent replay of 24 V_programs (24/24 ok) + reporting (estimate)", "cpu_s": 3.0, "utc": "2026-12-18T05:06:03.590669+00:00"}
