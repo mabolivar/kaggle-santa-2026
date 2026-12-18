@@ -1,0 +1,123 @@
+{
+ "lane": "H",
+ "branch": "parallel/w5-sharing",
+ "base": "46f1a477c271db27ea21fa43ffcd9932d56b6846",
+ "code_sha": "ff3b3eab1873f2cf10edec875653ae664e829a5a",
+ "status": "FROZEN before any development or internal-check outcome (debug parents 0038 and 0106 only were run for plumbing)",
+ "objective": "151,941 -> <= 136,746 (fixed); exploratory fit-only diagnostic, cannot establish a portfolio score",
+ "parents": {
+  "debug": [
+   "practice_0058",
+   "practice_0106",
+   "practice_0038"
+  ],
+  "dev": [
+   "practice_0075",
+   "practice_0158",
+   "practice_0111",
+   "practice_0094",
+   "practice_0046",
+   "practice_0059",
+   "practice_0007",
+   "practice_0060",
+   "practice_0012"
+  ],
+  "check": [
+   "practice_0120",
+   "practice_0052",
+   "practice_0048",
+   "practice_0028"
+  ],
+  "family": {
+   "practice_0007": "multiplicative",
+   "practice_0012": "mixed",
+   "practice_0028": "mixed",
+   "practice_0038": "independent",
+   "practice_0046": "independent",
+   "practice_0048": "multiplicative",
+   "practice_0052": "independent",
+   "practice_0058": "independent",
+   "practice_0059": "multiplicative",
+   "practice_0060": "mixed",
+   "practice_0075": "mixed",
+   "practice_0094": "multiplicative",
+   "practice_0106": "shared",
+   "practice_0111": "shared",
+   "practice_0120": "shared",
+   "practice_0158": "shared"
+  },
+  "rule": "fit = w5_manifest parents.dev_split.fit (16). Remove debug 0058,0106,0038; per family the LAST remaining parent in manifest order is the internal check; the rest develop. Disjointness asserted in make_splits."
+ },
+ "seeds": {
+  "procedures": 0,
+  "note": "all procedures deterministic (seed 0); seeds 1 and 2 unused, no stochastic fit"
+ },
+ "caps": {
+  "cap_unique_writes": 24,
+  "S_prefix_writes": 6,
+  "recipes_per_value": 3,
+  "ceiling_cpu_s_per_arm_per_parent": 40.0,
+  "ceiling_charges": "generation (shared, charged in full to S, I and J) + builder completion + allocation + replay; B is charged its own completion; timeouts fall back to B",
+  "total_budget_cpu_s": 1200,
+  "dev_cap_cpu_s": 960,
+  "reserve_cpu_s": 240,
+  "builder_K": 128
+ },
+ "grouping_rule": {
+  "root": "development root state; all pairs of outstanding targets (a<b)",
+  "relations": {
+   "factor": "g=gcd(a,b), a!=g!=b, score=bits(g)",
+   "quotient": "a|b, q=b/a>=2, score=bits(b)-bits(q)",
+   "residual": "d=b-a, score=bits(b)-bits(d)"
+  },
+  "relation_per_pair": "highest score; ties factor>quotient>residual",
+  "min_score_bits": 8,
+  "pair_choice": "eligible = score >= 0.75*best score; among eligible prefer span >= 8 in baseline coverage order (position = order of first coverage in the unchanged builder's completed prefix, then ascending value), then highest score, then smallest (a,b)",
+  "baseline_order_note": "the B completion is run first, only its coverage order (not length) enters the rule",
+  "no_group": "no pair with score >= 8: S, I and J fall back to B; counted in the denominator"
+ },
+ "shared_recipe_graph": {
+  "recipes": "natural split_beam plan (width 2 then width 8 if cheaper) plus alternative first splits from expand(), shortest first, up to 3 per value",
+  "J_variants": "factor: helper g, demands t=g*(t/g); quotient: anchor a with b=a*q, or anchor b with a=b/q; residual: anchor a with b=a+d, or anchor b with a=b-d; each over the helper's recipes; use recipes planned from the state after the helper",
+  "I_variants": "all combinations of the two targets' own recipes from the root, merged with reuse",
+  "rejections": "illegal arithmetic, out of range, start redefinition, cycle, incompatible redefinition (strict in tests, kept-first and counted in runs), contract check_plan failure",
+  "truncation": "dependency-closed prefix of the first 24 unique writes; truncated flag and uncovered demand count recorded; never called infeasible"
+ },
+ "selectors": {
+  "S_I_J": "min (demands uncovered within the cap, total unique writes before truncation, plan_id); same key for I and J; frozen before any completion; reads no completion length",
+  "S": "first 6 writes of the selected J plan (same linearisation: helper recipe first); S==J recorded when J has <= 6 writes (completion reused, not double-counted)",
+  "write_order": "helper recipe, then the use block with the shorter recipe, then the other; I: shorter recipe first"
+ },
+ "menu_order": "single decision at the root; one pair; arms B, S, I, J; no menu",
+ "control": "builder returns control immediately after the single commitment (W.apply, then unchanged builder_step loop, W.finish allocator + check_program). W._BSTEP memo cleared before each arm so every arm pays for its own steps. No LNS, no learning.",
+ "measures": [
+  "B,S,I,J lengths",
+  "physical saved writes vs B",
+  "both targets consume helper (dependency closure of each demand in the final defs; chain relations count the anchor)",
+  "downstream reuse = other targets whose closure touches a commitment value",
+  "rebuilds = replayed writes of an already produced value",
+  "helper deleted = in the commitment, not in the closure from the targets",
+  "generation/rejection counts, truncation, uncovered demands",
+  "fallback by stage: no_group, no_joint_plan, no_indep_plan, apply, timeout, completion, finish"
+ ],
+ "failure_handling": "every failed apply/completion/finish/timeout becomes a counted fallback to B (raw = B length, flagged); no retry, no replacement of parents, no extra seeds",
+ "advancement_rule": "beats its relevant control on >= 2 internal-check parents (J vs S for finishing, J vs I for selection, J vs B overall), positive aggregate raw savings after dropping the largest win, no validity errors",
+ "checks_protocol": "internal-check split runs once after development; no cap sweep",
+ "never_loaded": [
+  "dev_eval",
+  "practice_val_once",
+  "data/puzzles.csv",
+  "scored puzzles",
+  "v19b",
+  "reserved",
+  "fresh",
+  "40 exposed ids"
+ ],
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+  "run": "taskset -c 2; OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python scripts/w5h_run.py dev | check; tests: python -m unittest tests.test_w5h_share"
+ },
+ "debug_runs_before_freeze": "practice_0038 (no group; B reproduces len 36 and the incumbent sha) and practice_0106 (plumbing only; lengths not used for any rule)"
+}
