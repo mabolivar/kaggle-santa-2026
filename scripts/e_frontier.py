@@ -490,13 +490,22 @@ def cmd_one(a):
             suf = [tuple(i) for i in v["program"]]
             w["suffix_actual"] = [list(i) for i in (to_actual(suf, s2a) if s2a else suf)]
         witnesses.append(w)
-    write_path_record(a.id, p, prefix, full_inc[len(prefix):], final, witnesses, captured.get("recipes"),
-                      source="live")
     with open(a.out, "x") as f:
         for r in sorted(rows, key=lambda r: r["checkpoint_s"]) + [final]:
             f.write(json.dumps(r) + "\n")
         f.flush()
         os.fsync(f.fileno())
+    try:
+        write_path_record(a.id, p, prefix, full_inc[len(prefix):], final, witnesses, captured.get("recipes"),
+                          source="live")
+    except Exception as e:  # noqa: BLE001 - the result file is already durable; record and continue
+        try:
+            dump = dict(instance=a.id, error=repr(e)[:300], witnesses=witnesses, recipes=captured.get("recipes"),
+                        prefix=[list(i) for i in prefix], incumbent_suffix=[list(i) for i in full_inc[len(prefix):]])
+            with open(FR / "E_runs" / f"{a.id}.paths_fallback.json", "w") as f:
+                json.dump(dump, f, separators=(",", ":"))
+        except Exception:  # noqa: BLE001
+            pass
 
 
 def certify(inst_id, final, meta):

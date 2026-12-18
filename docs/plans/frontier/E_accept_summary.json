@@ -1,29 +1,61 @@
 {
- "files": 57,
- "transitions": 149,
+ "split_by_scope": {
+  "eval|residual_suffix": {
+   "transitions": 21,
+   "parents": 7,
+   "instances": 7
+  },
+  "eval|whole": {
+   "transitions": 16,
+   "parents": 4,
+   "instances": 4
+  },
+  "train|residual_suffix": {
+   "transitions": 100,
+   "parents": 30,
+   "instances": 30
+  },
+  "train|whole": {
+   "transitions": 28,
+   "parents": 10,
+   "instances": 10
+  }
+ },
+ "certified_stream": 60,
+ "files": 67,
+ "transitions": 165,
  "quarantined": 0,
  "by_scope": {
+  "residual_unproved": {
+   "saved": 7,
+   "replayed_ok": 7,
+   "certified": 0,
+   "transitions": 0,
+   "dup_transitions": 0,
+   "quarantined": 0,
+   "feasible_improvements_ok": 0
+  },
   "residual_suffix": {
-   "saved": 44,
-   "replayed_ok": 44,
-   "certified": 44,
-   "transitions": 110,
+   "saved": 46,
+   "replayed_ok": 46,
+   "certified": 46,
+   "transitions": 121,
    "dup_transitions": 20,
    "quarantined": 0,
    "feasible_improvements_ok": 0
   },
   "whole": {
-   "saved": 13,
-   "replayed_ok": 13,
-   "certified": 13,
-   "transitions": 39,
+   "saved": 14,
+   "replayed_ok": 14,
+   "certified": 14,
+   "transitions": 44,
    "dup_transitions": 0,
    "quarantined": 0,
-   "feasible_improvements_ok": 1
+   "feasible_improvements_ok": 3
   }
  },
  "transitions_by_split": {
-  "train": 117,
-  "eval": 32
+  "train": 128,
+  "eval": 37
  }
 }

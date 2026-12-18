@@ -8,6 +8,7 @@ one state/action row per certified write to E_transitions.jsonl (unproved prefix
 deduplicated; parent split kept). Failures go to E_transitions_quarantine.jsonl. Idempotent: rewrites both files.
 """
 import csv
+import resource
 import glob
 import hashlib
 import json
@@ -64,6 +65,10 @@ def main():
     csv_sha = sha(csv_path)
     rows = {r["id"]: r for r in csv.DictReader(open(csv_path))}
     trans, quarantine, seen = [], [], {}
+    certified_ids = set()
+    if (FR / "E_certified.jsonl").exists():
+        certified_ids = {json.loads(x)["id"] for x in open(FR / "E_certified.jsonl")}
+    path_ids = set()
     counts = {}
 
     def bump(scope, key):
@@ -73,6 +78,7 @@ def main():
 
     for f in sorted(glob.glob(str(FR / "E_paths" / "*.json"))):
         rec = json.load(open(f))
+        path_ids.add(rec["instance"])
         scope = rec["proof_scope"] if rec["proved"] else ("whole_unproved" if rec["cohort"] == "W"
                                                            else "residual_unproved")
         bump(scope, "saved")
@@ -106,6 +112,8 @@ def main():
                     _, _, ach = replay(start, targets, limit, nreg, rec["prefix"] + w["suffix_actual"])
                     if ach == set(targets) and len(w["suffix_actual"]) == w["len"]:
                         bump(scope, "feasible_improvements_ok")
+            if rec["proved"] != (rec["instance"] in certified_ids):
+                raise ValueError("proved flag does not match E_certified.jsonl stream")
             if not rec["proved"]:
                 continue
             if not (rec["L"] == rec["U"] == len(suffix)):
@@ -145,11 +153,32 @@ def main():
             for t in data:
                 fh.write(json.dumps(t, separators=(",", ":")) + "\n")
         os.replace(tmp, FR / name)
-    summary = dict(files=len(glob.glob(str(FR / "E_paths" / "*.json"))), transitions=len(trans),
+    for iid in sorted(certified_ids - path_ids):
+        quarantine.append(dict(file=None, instance=iid, error="certified row without a persisted path record"))
+    for name, data in (("E_transitions_quarantine.jsonl", quarantine),):
+        tmp = FR / (name + ".tmp")
+        with open(tmp, "w") as fh:
+            for t in data:
+                fh.write(json.dumps(t, separators=(",", ":")) + "\n")
+        os.replace(tmp, FR / name)
+    xt = {}
+    for t in trans:
+        k = f"{t['split']}|{t['proof_scope']}"
+        xt.setdefault(k, dict(transitions=0, parents=set(), instances=set()))
+        xt[k]["transitions"] += 1
+        xt[k]["parents"].add(t["parent"])
+        xt[k]["instances"].add(t["instance"])
+    xt = {k: dict(transitions=v["transitions"], parents=len(v["parents"]), instances=len(v["instances"]))
+          for k, v in sorted(xt.items())}
+    summary = dict(split_by_scope=xt, certified_stream=len(certified_ids), files=len(glob.glob(str(FR / "E_paths" / "*.json"))), transitions=len(trans),
                    quarantined=len(quarantine), by_scope=counts,
                    transitions_by_split={s: sum(1 for t in trans if t["split"] == s) for s in ("train", "eval")})
     json.dump(summary, open(FR / "E_accept_summary.json", "w"), indent=1)
     print(json.dumps(summary))
+    ru = resource.getrusage(resource.RUSAGE_SELF)
+    with open(FR / "E_ledger.jsonl", "a") as fh:
+        fh.write(json.dumps(dict(label="accept", cpu_s=round(ru.ru_utime + ru.ru_stime, 3), phase="accept"),
+                            separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

@@ -122,3 +122,21 @@
 {"label":"certify:practice_0090@145","cpu_s":0.0,"utc":"2026-12-18T11:34:15+00:00","phase":"replay_certify","worker":"core0"}
 {"label":"search:practice_0040@177","cpu_s":120.065,"utc":"2026-12-18T11:34:21+00:00","phase":"search","rc":0,"cap":120.0,"note":null,"wall_s":127.5,"maxrss_mb":24.2,"worker":"core3"}
 {"label":"certify:practice_0040@177","cpu_s":0.0,"utc":"2026-12-18T11:34:21+00:00","phase":"replay_certify","worker":"core3"}
+{"label":"search:practice_0187@188","cpu_s":120.068,"utc":"2026-12-18T11:35:39+00:00","phase":"search","rc":0,"cap":120.0,"note":null,"wall_s":121.4,"maxrss_mb":24.9,"worker":"core1"}
+{"label":"certify:practice_0187@188","cpu_s":0.0,"utc":"2026-12-18T11:35:39+00:00","phase":"replay_certify","worker":"core1"}
+{"label":"search:practice_0030@127","cpu_s":120.063,"utc":"2026-12-18T11:35:44+00:00","phase":"search","rc":0,"cap":120.0,"note":null,"wall_s":122.7,"maxrss_mb":24.7,"worker":"core2"}
+{"label":"certify:practice_0030@127","cpu_s":0.0,"utc":"2026-12-18T11:35:44+00:00","phase":"replay_certify","worker":"core2"}
+{"label":"search:practice_0031@196","cpu_s":120.078,"utc":"2026-12-18T11:36:22+00:00","phase":"search","rc":0,"cap":120.0,"note":null,"wall_s":121.2,"maxrss_mb":24.6,"worker":"core3"}
+{"label":"certify:practice_0031@196","cpu_s":0.0,"utc":"2026-12-18T11:36:22+00:00","phase":"replay_certify","worker":"core3"}
+{"label":"search:practice_0032@121","cpu_s":120.069,"utc":"2026-12-18T11:36:31+00:00","phase":"search","rc":0,"cap":120.0,"note":null,"wall_s":136.3,"maxrss_mb":25.5,"worker":"core0"}
+{"label":"certify:practice_0032@121","cpu_s":0.0,"utc":"2026-12-18T11:36:31+00:00","phase":"replay_certify","worker":"core0"}
+{"label":"search:practice_0200@122","cpu_s":76.93,"utc":"2026-12-18T11:36:57+00:00","phase":"search","rc":0,"cap":120.0,"note":null,"wall_s":77.6,"maxrss_mb":25.2,"worker":"core1"}
+{"label":"certify:practice_0200@122","cpu_s":0.003,"utc":"2026-12-18T11:36:57+00:00","phase":"replay_certify","worker":"core1"}
+{"label":"search:practice_0002@230","cpu_s":120.064,"utc":"2026-12-18T11:37:47+00:00","phase":"search","rc":0,"cap":120.0,"note":null,"wall_s":122.5,"maxrss_mb":24.8,"worker":"core2"}
+{"label":"certify:practice_0002@230","cpu_s":0.0,"utc":"2026-12-18T11:37:47+00:00","phase":"replay_certify","worker":"core2"}
+{"label":"search:practice_0103","cpu_s":0.11,"utc":"2026-12-18T11:37:47+00:00","phase":"search","rc":0,"cap":600.0,"note":null,"wall_s":0.1,"maxrss_mb":35.3,"worker":"core2"}
+{"label":"certify:practice_0103","cpu_s":0.003,"utc":"2026-12-18T11:37:47+00:00","phase":"replay_certify","worker":"core2"}
+{"label":"search:practice_0118@33","cpu_s":1.335,"utc":"2026-12-18T11:37:48+00:00","phase":"search","rc":0,"cap":120.0,"note":null,"wall_s":1.4,"maxrss_mb":22.5,"worker":"core2"}
+{"label":"certify:practice_0118@33","cpu_s":0.002,"utc":"2026-12-18T11:37:48+00:00","phase":"replay_certify","worker":"core2"}
+{"label":"accept","cpu_s":0.053,"phase":"accept"}
+{"label":"untracked_estimate","cpu_s":60.0,"utc":"2026-12-18T11:38:05+00:00","phase":"prep_tests","note":"estimate for post-freeze pytest, debug smokes of patched runner (0038 only), backfill x3, accept x2, report x1 before they self-ledgered"}

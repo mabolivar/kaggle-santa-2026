@@ -39,7 +39,8 @@ def main():
                 pr = [r for r in d if r["proved"]]
 
                 def at(c):
-                    return sum(1 for r in pr if (r["cpu_s"] or 0) <= c + 1.0 or r["stop"] == "trivial")
+                    return sum(1 for r in pr if r["stop"] == "trivial"
+                               or r["checkpoints"].get(f"{float(c)}") == r["U"])
                 kinds = collections.Counter(r["kind"] for r in pr)
                 nomatch = sum(1 for r in d if r["stop"] == "relaxed_optimum_no_matching_physical")
                 to = sum(1 for r in d if r["stop"] == "cpu_timeout")
@@ -90,6 +91,11 @@ def main():
         led[r.get("phase", "other")] += r["cpu_s"]
     P(f"CPU by phase (s): { {k: round(v, 1) for k, v in led.items()} } total {round(sum(led.values()), 1)}")
     print("\n".join(out))
+    import resource
+    ru = resource.getrusage(resource.RUSAGE_SELF)
+    with open(FR / "E_ledger.jsonl", "a") as fh:
+        fh.write(json.dumps(dict(label="report", cpu_s=round(ru.ru_utime + ru.ru_stime, 3), phase="report"),
+                            separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
