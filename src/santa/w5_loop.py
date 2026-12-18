@@ -96,8 +96,9 @@ def correct(puzzle, gen, student, teacher, pre: W.State, chosen: W.Plan, caps: d
         states, recs = run_episode(gen, student, s, caps, episode=episode, trajectory=name, chooser=continuation)
         out["decisions"] += recs
         ends[name] = states[-1]
-        _, prec = program_record(puzzle, states[-1], name, baseline_len)
+        prog, prec = program_record(puzzle, states[-1], name, baseline_len)
         out["programs"].append(prec)
+        out.setdefault("program_lists", {})[name] = [list(i) for i in prog]
     out.update(expert=expert.plan_id, student_choice=chosen.plan_id, menu_pre=[p.record() for p in menu_pre],
                rewound_to=pre.state_key)
     return out

@@ -2,3 +2,4 @@
 {"item":"pre-freeze stepwise baseline reproduction checks (0038, 0120, 0091), three runs incl. direct construct","cpu_s":60,"basis":"estimate from printed CPU"}
 {"item":"pre-freeze stub loops and forced corrections (0038, 0120 x2)","cpu_s":65,"basis":"printed process CPU"}
 {"item":"w5 contract tests (3 runs)","cpu_s":3,"basis":"pytest wall"}
+{"item":"G merge tests + milestone script dry run (0038, stub student, rollout teacher)","cpu_s":4,"basis":"printed process CPU"}
