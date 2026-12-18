@@ -11,3 +11,6 @@
 {"label": "mock_dryrun4", "start": "2026-12-18T11:37:22+00:00", "end": "2026-12-18T11:37:23+00:00", "cpu_s": 0.585, "rc": 0, "cmd": "python3 scripts/frontier_d.py all --until 23:59"}
 {"label": "mock_dryrun5", "start": "2026-12-18T11:37:54+00:00", "end": "2026-12-18T11:37:55+00:00", "cpu_s": 0.521, "rc": 0, "cmd": "python3 scripts/frontier_d.py all --until 23:59 --eval-until 23:59"}
 {"label": "mock_dryrun6", "start": "2026-12-18T11:38:40+00:00", "end": "2026-12-18T11:38:40+00:00", "cpu_s": 0.161, "rc": 1, "cmd": "python3 scripts/frontier_d.py all --until 23:59 --eval-until 23:59"}
+{"label": "mock_report", "start": "2026-12-18T11:42:49+00:00", "end": "2026-12-18T11:42:50+00:00", "cpu_s": 0.127, "rc": 0, "cmd": "python3 scripts/d_report.py"}
+{"label": "mock_dryrun7", "start": "2026-12-18T11:42:58+00:00", "end": "2026-12-18T11:43:00+00:00", "cpu_s": 0.543, "rc": 0, "cmd": "python3 scripts/frontier_d.py all --until 23:59 --eval-until 23:59"}
+{"label": "mock_report2", "start": "2026-12-18T11:43:00+00:00", "end": "2026-12-18T11:43:00+00:00", "cpu_s": 0.11, "rc": 0, "cmd": "python3 scripts/d_report.py"}
