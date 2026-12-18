@@ -62,3 +62,11 @@ E + X used about 28.5k of 47,520 CPU-s; about 19k remain unspent.
 - Exact proof works for small gaps but hits a hard depth wall at band 5+.
 - The current exact search methods do not break that wall at real value limits.
 - Whether the learner can recover from its own mistakes is being measured now. That is the main open question for turning proof work into portfolio savings.
+
+## Planning recorded (not dispatched)
+- `proposal-four-write-feasibility.md` (owner 7842530417): an exact four-write test for 0183@250 and 0040@177.
+- `owner-comment-7844216570.md`: the **Anytime Pulse for shorter programs** plan.
+  - Deep forward DFS with incumbent tail reuse and cheap completion, compared against beam and LNS at matched CPU.
+  - Proposed ceiling: a 7,200 CPU-s screen on 12 practice training starts.
+  - Owners: A (DFS), B (incumbent reuse), C (exact finish), D (controls).
+  - Planning only. It needs a separate freeze with pinned IDs and commands before any run.
