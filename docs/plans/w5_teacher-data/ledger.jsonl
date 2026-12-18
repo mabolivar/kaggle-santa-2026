@@ -3,3 +3,13 @@
 {"run": "probe_practice_0058", "steps": [0, 3, 8, 20], "cpu_s": 75.5, "label_cpu": 66.2}
 {"run":"calib_decide_budgets_0038_0058","cpu_s":20.2,"note":"helper_pulse.decide budgets 0-2 on 0038/0058 states, taskset+flock"}
 {"run":"probe_0058_first_attempt_crashed","cpu_s":15,"estimated":true,"note":"make_record kind kwarg bug; crashed after step 0 label"}
+{"run": "survey_practice_0038", "steps": [2, 6, 10, 14], "cpu_s": 16.8}
+{"run": "coverage_practice_0038", "states": [0, 1, 2, 3, 4, 5, 6, 7], "cpu_s": 35.6}
+{"run": "coverage_practice_0058", "states": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 28, 29], "cpu_s": 85.7}
+{"run": "coverage_practice_0106", "states": [0, 4, 8, 12, 16, 20, 24, 26, 27, 28], "cpu_s": 68.2}
+{"run": "ceiling", "cpu_s": 39.6}
+{"run": "coverage_practice_0038", "states": [0, 1, 2, 3, 4, 5, 6, 7], "cpu_s": 45.8}
+{"run": "survey_practice_0058", "steps": [8, 24], "cpu_s": 91.7}
+{"run": "survey_practice_0106", "steps": [8, 22], "cpu_s": 74.0}
+{"run": "survey_practice_0038", "steps": [1, 3, 5], "cpu_s": 41.2}
+{"run": "lstates_label", "states_labelled": 75, "failures": {}, "cpu_s": 416.5}
