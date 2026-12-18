@@ -6,3 +6,4 @@
 {"counts": {"cache_disk": 68, "cache_mem": 0, "error": 0, "fresh": 32, "timeout": 0}, "cpu_s": 247.851, "label": "collect_round12", "phase": "offline", "ts": "2026-12-18T02:43:52Z"}
 {"cpu_s": 169.345, "label": "check", "phase": "checks", "status": {"partial": false}, "ts": "2026-12-18T02:48:27Z"}
 {"cpu_s": 0.081, "label": "report_tables", "phase": "tests", "ts": "2026-12-18T02:49:20Z"}
+{"cpu_s": 171.457, "label": "replay_audit", "phase": "tests", "reproduced": 28, "total": 28, "ts": "2026-12-18T02:53:49Z"}

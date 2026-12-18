@@ -1,0 +1,287 @@
+{
+ "reproduced": 28,
+ "total": 28,
+ "cpu_s": 171.46,
+ "rows": [
+  {
+   "parent": "practice_0120",
+   "arm": "B",
+   "recorded_len": 144,
+   "replay_len": 144,
+   "recorded_sha": "53ee1205bc3b874a",
+   "replay_sha": "53ee1205bc3b874a",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0120",
+   "arm": "U0",
+   "recorded_len": 147,
+   "replay_len": 147,
+   "recorded_sha": "2b73265f1b89780d",
+   "replay_sha": "2b73265f1b89780d",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0120",
+   "arm": "U1",
+   "recorded_len": 149,
+   "replay_len": 149,
+   "recorded_sha": "e399110e945ebd96",
+   "replay_sha": "e399110e945ebd96",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0120",
+   "arm": "U2",
+   "recorded_len": 155,
+   "replay_len": 155,
+   "recorded_sha": "d53b326a43c0d56f",
+   "replay_sha": "d53b326a43c0d56f",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0120",
+   "arm": "S2",
+   "recorded_len": 146,
+   "replay_len": 146,
+   "recorded_sha": "8d838d2bfc676846",
+   "replay_sha": "8d838d2bfc676846",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0120",
+   "arm": "D2",
+   "recorded_len": 146,
+   "replay_len": 146,
+   "recorded_sha": "8d838d2bfc676846",
+   "replay_sha": "8d838d2bfc676846",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0120",
+   "arm": "D-root",
+   "recorded_len": 146,
+   "replay_len": 146,
+   "recorded_sha": "8d838d2bfc676846",
+   "replay_sha": "8d838d2bfc676846",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0052",
+   "arm": "B",
+   "recorded_len": 192,
+   "replay_len": 192,
+   "recorded_sha": "2a790a5d22428067",
+   "replay_sha": "2a790a5d22428067",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0052",
+   "arm": "U0",
+   "recorded_len": 196,
+   "replay_len": 196,
+   "recorded_sha": "4038343b010d403f",
+   "replay_sha": "4038343b010d403f",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0052",
+   "arm": "U1",
+   "recorded_len": 194,
+   "replay_len": 194,
+   "recorded_sha": "7289f078621994d4",
+   "replay_sha": "7289f078621994d4",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0052",
+   "arm": "U2",
+   "recorded_len": 188,
+   "replay_len": 188,
+   "recorded_sha": "25625805a3d891a2",
+   "replay_sha": "25625805a3d891a2",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0052",
+   "arm": "S2",
+   "recorded_len": 197,
+   "replay_len": 197,
+   "recorded_sha": "02ebe0da02472559",
+   "replay_sha": "02ebe0da02472559",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0052",
+   "arm": "D2",
+   "recorded_len": 197,
+   "replay_len": 197,
+   "recorded_sha": "02ebe0da02472559",
+   "replay_sha": "02ebe0da02472559",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0052",
+   "arm": "D-root",
+   "recorded_len": 191,
+   "replay_len": 191,
+   "recorded_sha": "96614789a29baebc",
+   "replay_sha": "96614789a29baebc",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0048",
+   "arm": "B",
+   "recorded_len": 117,
+   "replay_len": 117,
+   "recorded_sha": "a7ca878e3e7436a3",
+   "replay_sha": "a7ca878e3e7436a3",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0048",
+   "arm": "U0",
+   "recorded_len": 113,
+   "replay_len": 113,
+   "recorded_sha": "4eb55194194173f2",
+   "replay_sha": "4eb55194194173f2",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0048",
+   "arm": "U1",
+   "recorded_len": 114,
+   "replay_len": 114,
+   "recorded_sha": "c2d22f900d3e12f0",
+   "replay_sha": "c2d22f900d3e12f0",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0048",
+   "arm": "U2",
+   "recorded_len": 117,
+   "replay_len": 117,
+   "recorded_sha": "a7ca878e3e7436a3",
+   "replay_sha": "a7ca878e3e7436a3",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0048",
+   "arm": "S2",
+   "recorded_len": 115,
+   "replay_len": 115,
+   "recorded_sha": "eb225b529c85d485",
+   "replay_sha": "eb225b529c85d485",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0048",
+   "arm": "D2",
+   "recorded_len": 115,
+   "replay_len": 115,
+   "recorded_sha": "eb225b529c85d485",
+   "replay_sha": "eb225b529c85d485",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0048",
+   "arm": "D-root",
+   "recorded_len": 113,
+   "replay_len": 113,
+   "recorded_sha": "440f694ec147b87d",
+   "replay_sha": "440f694ec147b87d",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0028",
+   "arm": "B",
+   "recorded_len": 213,
+   "replay_len": 213,
+   "recorded_sha": "56a66dd1c57b68f0",
+   "replay_sha": "56a66dd1c57b68f0",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0028",
+   "arm": "U0",
+   "recorded_len": 216,
+   "replay_len": 216,
+   "recorded_sha": "3f4ce4b1331aea6a",
+   "replay_sha": "3f4ce4b1331aea6a",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0028",
+   "arm": "U1",
+   "recorded_len": 217,
+   "replay_len": 217,
+   "recorded_sha": "f0291fd5de63ee58",
+   "replay_sha": "f0291fd5de63ee58",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0028",
+   "arm": "U2",
+   "recorded_len": 216,
+   "replay_len": 216,
+   "recorded_sha": "7f1f6e0ea099e2d4",
+   "replay_sha": "7f1f6e0ea099e2d4",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0028",
+   "arm": "S2",
+   "recorded_len": 210,
+   "replay_len": 210,
+   "recorded_sha": "34e865fdaa21109f",
+   "replay_sha": "34e865fdaa21109f",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0028",
+   "arm": "D2",
+   "recorded_len": 210,
+   "replay_len": 210,
+   "recorded_sha": "34e865fdaa21109f",
+   "replay_sha": "34e865fdaa21109f",
+   "match": true,
+   "error": null
+  },
+  {
+   "parent": "practice_0028",
+   "arm": "D-root",
+   "recorded_len": 213,
+   "replay_len": 213,
+   "recorded_sha": "56a66dd1c57b68f0",
+   "replay_sha": "56a66dd1c57b68f0",
+   "match": true,
+   "error": null
+  }
+ ]
+}
