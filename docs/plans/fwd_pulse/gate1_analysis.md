@@ -34,3 +34,18 @@ Sources: `gate1/results.jsonl` and `gate1_rerun/*/results.jsonl`, using the gate
 - **Move ordering (plan 2026-12-18-1748) has headroom.** The table above shows that most of the slow proofs are a search for the one child whose `decide` call succeeds among hundreds of children. If that child were tried first, practice_0178@81 would need about 1 call instead of 181. This is an upper bound: it assumes the right child's call succeeds just as quickly when it comes first.
 - **The ordering that matters is the order in which children get their `decide` call** inside a dive, not only the heap order. Plan U1 should hook both.
 - **Gate 1 is a correctness gate.** It reproduces known certificates and shows no gain on the 151,941 portfolio.
+
+## Implications for the DAgger + Pulse cycle (plan 2026-12-18-1749)
+- **Label horizon.** Exact labels are cheap with 1–3 writes left (under 0.2 s). They become uncertain with 4–5 writes left (minutes, or none within 300 s). The largest affordable helper count h still has to be measured.
+- **Label form.** Use one optimal move plus any moves proven bad. Do not label every child: that costs one `decide` call per child, 150–2,750 calls on the hard states, most of them interrupted.
+- **Two uses of the policy, both feeding Pulse.**
+  - It orders the children before their `decide` calls.
+  - It supplies the first incumbent, in place of the greedy completion (13–21 writes against a certified 5), so the bound can prune.
+- **Cycle.** Pulse labels small residuals, the policy speeds Pulse up, and Pulse then labels larger residuals, as in retrospective imitation. Gate 1 supports the first step.
+- **Main risk.** Learner rollouts on large puzzles get labels only near the end, so the early choice of which helpers to build may never be labelled. Mitigations: grow the instance size in a curriculum, use anytime (unproved) labels flagged as weaker, or accept a policy that helps only in the final phase.
+- **Labels are trustworthy.** Gate 1 had no wrong answers. When Pulse cannot settle a state it abstains, so the risk is coverage rather than noise.
+- **Suggested order.**
+  1. Measure the oracle-ordering headroom on the 15 slow gate 1 cases (move-order U1).
+  2. Use the ranker both as Pulse's ordering and as its first incumbent.
+  3. Run DAgger with the label horizon set where Pulse proves within about 1 s.
+  4. Run gate 2 to check scaling.
