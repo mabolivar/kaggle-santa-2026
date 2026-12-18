@@ -171,3 +171,65 @@ class U7Harness(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestU8IsolatedWorkers(unittest.TestCase):
+    """U8: a worker that dies, runs out of memory or raises yields an incomplete row and the
+    other jobs still run."""
+
+    def setUp(self):
+        self.orig = gate._dispatch
+
+    def tearDown(self):
+        gate._dispatch = self.orig
+
+    def _fake(self, job):
+        import os
+        import signal
+        i = job[1]
+        if i == "tiny:kill":
+            os.kill(os.getpid(), signal.SIGKILL)
+        if i == "tiny:oom":
+            blob = []
+            while True:                       # grows until the address-space limit
+                blob.append(bytearray(64 << 20))
+        if i == "tiny:raise":
+            raise RuntimeError("boom")
+        return dict(id=i, arm="P", ok=True, cpu_s=0.0)
+
+    def test_dead_workers_become_incomplete_rows(self):
+        gate._dispatch = self._fake
+        ids = ["tiny:a", "tiny:kill", "tiny:b", "tiny:oom", "tiny:raise", "tiny:c"]
+        jobs = [("tiny", i, 1.0) for i in ids]
+        for workers in (1, 3):
+            rows = {r["id"]: r for r in gate.run_jobs(jobs, workers, mem_bytes=1 << 30)}
+            self.assertEqual(set(rows), set(ids))
+            for i in ("tiny:a", "tiny:b", "tiny:c"):
+                self.assertTrue(rows[i]["ok"])
+                self.assertNotIn("incomplete", rows[i])
+            self.assertEqual(rows["tiny:kill"]["incomplete"], "killed by signal 9")
+            self.assertEqual(rows["tiny:oom"]["incomplete"], "memory")
+            self.assertTrue(rows["tiny:raise"]["incomplete"].startswith("error RuntimeError"))
+            for i in ("tiny:kill", "tiny:oom", "tiny:raise"):
+                self.assertIsNone(rows[i]["ok"])
+                self.assertEqual(rows[i]["kind"], "tiny")
+                self.assertGreaterEqual(rows[i]["cpu_s"], 0.0)
+
+    def test_job_key(self):
+        self.assertEqual(gate.job_key(("tiny", "tiny:x", 1.0)), ("tiny:x", "P", "tiny"))
+        self.assertEqual(gate.job_key(("cert", {"id": "p@1"}, 1.0)), ("p@1", "P", "cert"))
+        self.assertEqual(gate.job_key(("arm", "p", "B", 1.0, None, 0.5)), ("p", "B", "arm"))
+
+    def test_limit_above_outer_ulimit_is_clamped(self):
+        """Under an outer `ulimit -v`, a larger per-worker limit is clamped instead of failing."""
+        import subprocess
+        code = (
+            "import resource, sys; sys.path[:0] = [%r, %r]\n"
+            "resource.setrlimit(resource.RLIMIT_AS, (8 << 30, 8 << 30))\n"
+            "import fwd_pulse_gate as g\n"
+            "g._dispatch = lambda job: dict(id=job[1], arm='P', ok=True, cpu_s=0.0)\n"
+            "rows = list(g.run_jobs([('tiny', 'tiny:a', 1.0)], 1, mem_bytes=1 << 50))\n"
+            "assert rows[0]['ok'] is True, rows\n"
+        ) % (str(ROOT / "src"), str(ROOT / "scripts"))
+        r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)

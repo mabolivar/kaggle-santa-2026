@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from pulse_reference import relaxed_writes  # noqa: E402
-from santa.fwd_pulse import (DominanceStore, LBTable, Result, _Cap, _Engine,  # noqa: E402
+from santa.fwd_pulse import (DominanceStore, LBTable, Result, _Cap, _Engine, _unroll,  # noqa: E402
                              _Node, ids_min_writes, search)
 from santa.helper_pulse import decide  # noqa: E402
 from santa.pulse_types import Limits, Query, replay_recipes  # noqa: E402
@@ -397,3 +397,73 @@ def test_u4_cap_at_every_check_tiny():
 def test_u4_cap_at_every_check_medium():
     for S, T, lim, want in medium_cases()[:3]:
         _stop_sweep(S, T, lim, want, 1.5)
+
+
+# ------------------------------------------------------------------------------------- U8
+# Every sweep above runs with forced target writes on (the default). These check the switch,
+# that the rule fires, the queue cap and the compact queue.
+def test_u8_forced_off_parity():
+    for S, T, want in tiny_cases():
+        check_result(search(S, T, LIMIT, forced=False, lb=False, completion=False), S, T, LIMIT, want)
+    for S, T, lim, want in medium_cases():
+        check_result(search(S, T, lim, forced=False, lb=False, completion=False), S, T, lim, want)
+
+
+def test_u8_forced_fires_and_never_hurts():
+    fired = 0
+    for S, T, lim, want in medium_cases():
+        on = search(S, T, lim, lb=False, completion=False)
+        off = search(S, T, lim, lb=False, completion=False, forced=False)
+        assert on.U == off.U == want
+        assert on.stats["forced"] > 0 or off.stats["expansions"] == on.stats["expansions"]
+        fired += on.stats["forced"] > 0
+    assert fired > 0
+
+
+def test_u8_forced_ignored_with_canonical():
+    for S, T, lim, want in medium_cases()[:10]:
+        r = search(S, T, lim, canonical=True, dominance=False, lb=False, completion=False)
+        assert r.U == want and r.stats["forced"] == 0
+
+
+@pytest.mark.parametrize("mq", [1, 2, 5, 50, 500])
+def test_u8_max_queue_bounds(mq):
+    capped = 0
+    for S, T, lim, want in medium_cases():
+        for kw in (dict(lb=False, completion=False), dict(decide_limits={"max_nodes": 30})):
+            r = search(S, T, lim, max_queue=mq, **kw)
+            assert r.L <= want, (sorted(T), mq, kw, r.L)
+            assert r.stats["max_heap"] <= mq
+            if r.U is not None:
+                assert want <= r.U == len(r.program)
+                assert T <= replay_recipes(S, r.program, lim)
+            if r.stats.get("capped"):
+                capped += 1
+                assert r.stats["cap_reason"] == "memory"
+            else:
+                assert r.U == r.L == want
+            Ls = [t[2] for t in r.trace]
+            assert all(a <= b for a, b in zip(Ls, Ls[1:])), r.trace
+    if mq <= 5:
+        assert capped > 0
+
+
+def test_u8_max_queue_validation():
+    with pytest.raises(ValueError):
+        search(frozenset({1}), frozenset({5}), LIMIT, max_queue=0)
+
+
+def test_u8_queued_states_are_compact():
+    S, T, lim, want = max(medium_cases(), key=lambda c: c[3])
+    eng = _Engine(S, T, lim, cap_s=None, dominance=True, canonical=False, R=64, lb=False,
+                  completion=False, completion_share=0.2, dive=2, decide_limits=None,
+                  on_incumbent=None, initial_U=None, max_queue=40)
+    r = eng.run()
+    assert r.stats.get("cap_reason") == "memory" and eng.heap
+    for _, _, _, node in eng.heap:
+        assert node.S is None and node.vals is None and node.smask is None
+        eng._fill(node)                     # the rebuilt state matches its write chain
+        prog = _unroll(node.prefix)
+        assert node.S == frozenset(replay_recipes(S, prog, lim))
+        assert node.vals == sorted(node.S) and len(prog) == node.g
+        assert node.n == len(T - node.S)

@@ -38,6 +38,15 @@ inside a dive, a decide call or a completion. A state pruned by dominance is cov
 dominator (which is open, expanded, or pruned by bound); a state pruned by bound has
 g + LB >= U.
 
+Memory and forced writes (U8). Queued states are compact: a parent link plus the new write;
+S, its sorted values and its masks are rebuilt from the write chain when the state is popped.
+A forced target write is applied when a missing target is one write away: that write is the
+state's only child. This is exact: an optimal completion must write the target at some point,
+and since its operands are already held, moving that write to the front keeps every other write
+legal and the length unchanged. It depends only on S, so it is compatible with dominance; it is
+disabled together with canonical order. `max_queue` stops the search when the heap holds that
+many states, with the current U and a valid L (nothing is dropped), tagged cap_reason=memory.
+
 Completion (KTD7). At pauses the popped state is completed greedily with target_pulse's
 Constructor (starts = S, targets = T - S, generous register file); the physical program is
 replayed into relaxed writes. Completions are gated so that their CPU stays within
@@ -60,6 +69,7 @@ Write = tuple  # (op, x, y, r)
 _DEFAULT_DECIDE_NODES = 2000
 _LB_BUDGET_NO_U = 1          # decide allowance while no incumbent exists
 _CAP_CHECK_EVERY = 64
+_DEFAULT_MAX_QUEUE = 3_000_000  # heap entries; about 0.3 KB each when compact
 
 
 # ---------------------------------------------------------------------------------- moves
@@ -221,10 +231,14 @@ class Result:
 
 
 class _Cap(Exception):
-    pass
+    def __init__(self, reason="cpu"):
+        super().__init__(reason)
+        self.reason = reason
 
 
 class _Node:
+    """A search state. S, vals, smask and amask are filled only while the state is in use
+    (popped or inside a dive); a queued state keeps them as None (U8)."""
     __slots__ = ("S", "vals", "smask", "amask", "g", "n", "psi", "prefix", "last", "lid",
                  "evaluated")
 
@@ -232,6 +246,9 @@ class _Node:
         self.S, self.vals, self.smask, self.amask = S, vals, smask, amask
         self.g, self.n, self.psi, self.prefix, self.last, self.lid = g, n, psi, prefix, last, lid
         self.evaluated = False
+
+    def compact(self):
+        self.S = self.vals = self.smask = self.amask = None
 
 
 def _unroll(prefix) -> list:
@@ -245,11 +262,14 @@ def _unroll(prefix) -> list:
 
 class _Engine:
     def __init__(self, starts, targets, limit, *, cap_s, dominance, canonical, R, lb, completion,
-                 completion_share, dive, decide_limits, on_incumbent, initial_U):
+                 completion_share, dive, decide_limits, on_incumbent, initial_U,
+                 forced=True, max_queue=_DEFAULT_MAX_QUEUE):
         if canonical and dominance:
             raise ValueError("canonical order and dominance must not be enabled together (KTD3)")
         if dive < 1:
             raise ValueError("dive must be >= 1")
+        if max_queue is not None and max_queue < 1:
+            raise ValueError("max_queue must be >= 1 or None")
         self.t0 = time.process_time()
         self.S0 = frozenset(starts)
         self.T = frozenset(targets)
@@ -261,6 +281,8 @@ class _Engine:
         self.completion = completion
         self.share = completion_share
         self.dive = dive
+        self.forced = forced and not canonical
+        self.max_queue = max_queue
         self.decide_limits = decide_limits
         self.on_incumbent = on_incumbent
         self.U = float("inf") if initial_U is None else initial_U
@@ -288,7 +310,8 @@ class _Engine:
                        lb_calls=0, lb_table_hits=0, lb_infeasible=0, lb_feasible=0,
                        lb_unknown=0, lb_skipped=0, completion_calls=0, completion_cpu=0.0,
                        completion_fail=0, completion_first_cpu=0.0, incumbents=0,
-                       incumbents_goal=0, incumbents_lb=0, incumbents_completion=0, cpu_s=0.0)
+                       incumbents_goal=0, incumbents_lb=0, incumbents_completion=0, cpu_s=0.0,
+                       forced=0, max_heap=0)
 
     # ------------------------------------------------------------------ utilities
     def _b(self, v) -> int:
@@ -296,6 +319,32 @@ class _Engine:
         if b is None:
             b = self.bit[v] = 1 << len(self.bit)
         return b
+
+    def _fill(self, node):
+        """Rebuild S, vals and the masks of a compact state from its write chain."""
+        if node.S is not None:
+            return
+        S = set(self.S0)
+        prefix = node.prefix
+        while prefix is not None:
+            prefix, w = prefix
+            S.add(w[3])
+        smask = 0
+        for v in S:
+            smask |= self._b(v)
+        node.S = frozenset(S)
+        node.vals = sorted(S)
+        node.smask = smask
+        node.amask = smask & self.tbit
+
+    def _push(self, node, key_psi):
+        node.compact()
+        heapq.heappush(self.heap, (key_psi, -node.g, node.lid, node))
+        self.st["pushes"] += 1
+        if len(self.heap) > self.st["max_heap"]:
+            self.st["max_heap"] = len(self.heap)
+        if self.max_queue is not None and len(self.heap) >= self.max_queue:
+            raise _Cap("memory")
 
     def cpu(self) -> float:
         return time.process_time() - self.t0
@@ -471,13 +520,20 @@ class _Engine:
         self._incumbent(_unroll(node.prefix) + tail, "completion")
 
     # ------------------------------------------------------------------ expansion
-    def _children(self, node) -> list:
-        """Children surviving goal / canonical / bound / dominance, with cheap pathmax psi."""
+    def _children(self, node, full) -> list:
+        """Children surviving goal / canonical / bound / dominance, with cheap pathmax psi.
+        Children are compact unless `full` (they are about to be used in a dive)."""
         self.st["expansions"] += 1
         T = self.T
         mv = _moves(node.vals, node.S, self.limit, node.last if self.canonical else None)
         kids = []
-        for r in sorted(mv):
+        order = sorted(mv)
+        if self.forced:
+            hits = [r for r in order if r in T]
+            if hits:
+                order = hits[:1]
+                self.st["forced"] += 1
+        for r in order:
             self._check()
             write, indep = mv[r]
             self.st["generated"] += 1
@@ -511,21 +567,25 @@ class _Engine:
             else:
                 lid = self.next_id
                 self.next_id += 1
-            S2 = node.S | {r}
-            vals2 = sorted(S2)
-            kids.append((hit, r, _Node(S2, vals2, smask, amask, g2, n2, psi, (node.prefix, write),
-                                       r, lid)))
+            if full:
+                S2 = node.S | {r}
+                vals2 = list(node.vals)
+                bisect.insort(vals2, r)
+                kid = _Node(S2, vals2, smask, amask, g2, n2, psi, (node.prefix, write), r, lid)
+            else:
+                kid = _Node(None, None, None, None, g2, n2, psi, (node.prefix, write), r, lid)
+            kids.append((hit, r, kid))
         return kids
 
     def _expand(self, node, depth):
-        kids = self._children(node)
-        if depth + 1 >= self.dive:
+        leaf = depth + 1 >= self.dive
+        kids = self._children(node, full=not leaf)
+        if leaf:
             for _, _, k in kids:
                 if k.psi >= self.U:
                     self.st["prune_bound"] += 1
                     continue
-                heapq.heappush(self.heap, (k.psi, -k.g, k.lid, k))
-                self.st["pushes"] += 1
+                self._push(k, k.psi)
             return
         # inner dive level: full LB now (these states are expanded next), then order
         scored = []
@@ -570,14 +630,16 @@ class _Engine:
         self.next_id += 1
         if self.dom is not None:
             self.dom.insert(smask, amask, len(S0), 0, root.lid)
-        heapq.heappush(self.heap, (root.psi, 0, root.lid, root))
-        self.st["pushes"] += 1
+        self.active = root.psi                        # L stays valid if a cap fires here
         self._note()
         try:
             self._maybe_complete(root)                # first incumbent before any LB call
+            self.active = None
+            self._push(root, root.psi)
             while self.heap:
                 self._check(force=True)
                 psi, _, _, node = heapq.heappop(self.heap)
+                self._fill(node)
                 self.active = psi
                 self.st["pops"] += 1
                 if psi >= self.U:
@@ -603,8 +665,9 @@ class _Engine:
                         self._note()
                         continue
                     if node.psi > psi:
-                        heapq.heappush(self.heap, (node.psi, -node.g, node.lid, node))
                         self.st["repushes"] += 1
+                        self.st["pushes"] -= 1        # a re-push is counted as repush only
+                        self._push(node, node.psi)
                         self.active = None
                         self._note()
                         continue
@@ -616,8 +679,9 @@ class _Engine:
                     self._expand(node, 0)
                 self.active = None
                 self._note()
-        except _Cap:
+        except _Cap as e:
             self.st["capped"] = True
+            self.st["cap_reason"] = e.reason
         return self._result()
 
     def _result(self) -> Result:
@@ -640,7 +704,8 @@ class _Engine:
 def search(starts, targets, limit, *, cap_s: float | None = None, dominance: bool = True,
            canonical: bool = False, R: int | None = 64, lb: bool = True, completion: bool = True,
            completion_share: float = 0.2, dive: int = 2, decide_limits=None,
-           on_incumbent: Optional[Callable] = None, initial_U: int | None = None) -> Result:
+           on_incumbent: Optional[Callable] = None, initial_U: int | None = None,
+           forced: bool = True, max_queue: int | None = _DEFAULT_MAX_QUEUE) -> Result:
     """Anytime forward Pulse on the relaxed model (see module docstring).
 
     cap_s           hard cap on process CPU seconds; the best program so far and a valid L
@@ -656,9 +721,12 @@ def search(starts, targets, limit, *, cap_s: float | None = None, dominance: boo
     on_incumbent    callback(program, U) on every strictly better relaxed program
     initial_U       length of a relaxed program known to exist (not returned); only programs
                     strictly shorter are searched for, and L may reach initial_U
+    forced          forced target writes (U8); ignored when canonical is on
+    max_queue       stop (capped, cap_reason=memory) when the heap holds this many states;
+                    None = no limit
     """
     eng = _Engine(starts, targets, limit, cap_s=cap_s, dominance=dominance, canonical=canonical,
                   R=R, lb=lb, completion=completion, completion_share=completion_share,
                   dive=dive, decide_limits=decide_limits, on_incumbent=on_incumbent,
-                  initial_U=initial_U)
+                  initial_U=initial_U, forced=forced, max_queue=max_queue)
     return eng.run()

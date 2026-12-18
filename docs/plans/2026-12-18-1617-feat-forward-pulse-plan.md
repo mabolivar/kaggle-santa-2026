@@ -374,6 +374,12 @@ U1 → U2 → U3 → U4 → U5 → U6, with U7 in parallel after U1. Gate 1 need
   - A forced memory cap returns L ≤ optimum.
   - A worker killed mid-task yields an incomplete row and the remaining tasks still run.
 - **Verification:** a re-run of gate 1's 66 certificates finishes with no out-of-memory kill. This needs owner approval.
+- **Status (implemented, not yet verified on certificates):**
+  - Queued states are compact. Each holds a parent link and its last write, and S is rebuilt when the state is popped. On a synthetic case with 30 starting values, memory per queued state fell from about 2.0 KB to 0.38 KB.
+  - Forced target writes are on by default (`forced=True`) and are ignored when canonical order is on.
+  - `max_queue` defaults to 3,000,000 heap entries. At the cap the search stops with `cap_reason=memory`; no state is dropped, so L stays valid.
+  - The harness runs every job in its own forked worker, under an address-space limit clamped to any outer `ulimit`. A worker that dies, runs out of memory or raises becomes an `incomplete` row, and the summary counts these separately.
+  - Tests: 57 pass in `tests/test_fwd_pulse.py` and `tests/test_fwd_pulse_harness.py`.
 
 ## Verification Contract
 

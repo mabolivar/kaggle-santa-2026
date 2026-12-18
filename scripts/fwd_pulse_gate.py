@@ -16,6 +16,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import resource
 import sys
 import time
 from itertools import combinations
@@ -268,14 +270,113 @@ def _dispatch(job):
 
 
 # ------------------------------------------------------------------------------------------------ main
-def run_jobs(jobs, workers):
-    if workers <= 1:
-        for j in jobs:
-            yield _dispatch(j)
-        return
-    from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(max_workers=workers, max_tasks_per_child=1) as ex:
-        yield from ex.map(_dispatch, jobs)
+def job_key(job):
+    """(id, arm, kind) of a job tuple, for incomplete rows."""
+    if job[0] == "tiny":
+        return job[1], "P", "tiny"
+    if job[0] == "cert":
+        return job[1]["id"], "P", "cert"
+    return job[1], job[2], "arm"
+
+
+def incomplete_row(job, reason, cpu_s):
+    """Row for a job whose worker died or ran out of memory (U8): no result, not a failure of
+    the search's correctness, and reported separately in the summary."""
+    i, arm, kind = job_key(job)
+    cap = job[3] if kind == "arm" else job[2]
+    return dict(id=i, arm=arm, kind=kind, ok=None, incomplete=reason, U=None, L=None,
+                cpu_s=round(cpu_s, 3), cap_s=cap, cap_violation=cpu_s > cap * 1.05 + 2.0)
+
+
+def _child(job, wfd, mem_bytes):
+    """Worker body after fork: run one job under an address-space limit, write JSON, exit."""
+    code = 0
+    try:
+        try:
+            if mem_bytes:
+                hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+                if hard != resource.RLIM_INFINITY:
+                    mem_bytes = min(mem_bytes, hard)      # never above an outer ulimit
+                resource.setrlimit(resource.RLIMIT_AS, (mem_bytes, hard))
+            rec = _dispatch(job)
+        except MemoryError:
+            rec = None
+            data = json.dumps({"__incomplete__": "memory"}).encode()
+        except Exception as e:      # noqa: BLE001
+            rec = None
+            data = json.dumps({"__incomplete__": "error " + repr(e)[:200]}).encode()
+        else:
+            data = json.dumps(rec).encode()
+        with os.fdopen(wfd, "wb") as f:
+            f.write(data)
+    except BaseException:           # noqa: BLE001  any other death becomes an incomplete row
+        code = 3
+    finally:
+        os._exit(code)
+
+
+def run_jobs(jobs, workers, mem_bytes=None):
+    """Run each job in its own forked process (at most `workers` at once) under an
+    address-space limit. A worker that dies, is killed or runs out of memory yields an
+    incomplete row and the remaining jobs still run (U8). Rows come in completion order."""
+    import selectors
+    pending = list(jobs)
+    pending.reverse()
+    sel = selectors.DefaultSelector()
+    running = {}                    # read fd -> [pid, job, chunks]
+
+    def start(job):
+        rfd, wfd = os.pipe()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        pid = os.fork()
+        if pid == 0:
+            os.close(rfd)
+            sel.close()
+            for fd in running:
+                os.close(fd)
+            _child(job, wfd, mem_bytes)
+        os.close(wfd)
+        running[rfd] = [pid, job, []]
+        sel.register(rfd, selectors.EVENT_READ)
+
+    while pending or running:
+        while pending and len(running) < max(1, workers):
+            start(pending.pop())
+        for key, _ in sel.select():
+            fd = key.fd
+            chunk = os.read(fd, 1 << 16)
+            if chunk:
+                running[fd][2].append(chunk)
+                continue
+            sel.unregister(fd)
+            os.close(fd)
+            pid, job, chunks = running.pop(fd)
+            _, status, ru = os.wait4(pid, 0)
+            cpu = ru.ru_utime + ru.ru_stime
+            rec = None
+            if os.WIFEXITED(status) and os.WEXITSTATUS(status) == 0 and chunks:
+                try:
+                    rec = json.loads(b"".join(chunks))
+                except ValueError:
+                    rec = None
+            if rec is None:
+                reason = (f"killed by signal {os.WTERMSIG(status)}" if os.WIFSIGNALED(status)
+                          else f"worker exit {os.WEXITSTATUS(status)}")
+                rec = incomplete_row(job, reason, cpu)
+            elif "__incomplete__" in rec:
+                rec = incomplete_row(job, rec["__incomplete__"], cpu)
+            yield rec
+    sel.close()
+
+
+def default_mem_bytes(workers):
+    """Address-space limit per worker: 80% of physical memory shared by the workers."""
+    try:
+        total = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+    except (ValueError, OSError):
+        return None
+    return int(total * 0.8 / max(1, workers))
 
 
 def main(argv=None, manifest_path=MANIFEST):
@@ -284,6 +385,7 @@ def main(argv=None, manifest_path=MANIFEST):
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--mem-gb", type=float, help="address-space limit per worker (default: 80%% of RAM / workers)")
     ap.add_argument("--ids", help="comma-separated subset of manifest IDs (each is checked against the manifest)")
     ap.add_argument("--build-manifest", action="store_true")
     a = ap.parse_args(argv)
@@ -328,10 +430,11 @@ def main(argv=None, manifest_path=MANIFEST):
             for arm in man["gate2"]["arms"]:
                 jobs.append(("arm", i, arm, cap, pz, beam_s))
     a.out.mkdir(parents=True, exist_ok=True)
-    n = bad = 0
+    n = bad = incomplete = 0
     total_cpu = 0.0
+    mem = int(a.mem_gb * 2**30) if a.mem_gb else default_mem_bytes(a.workers)
     with open(a.out / "results.jsonl", "w") as fr, open(a.out / "ledger.jsonl", "w") as fl:
-        for rec in run_jobs(jobs, a.workers):
+        for rec in run_jobs(jobs, a.workers, mem):
             fr.write(json.dumps(rec) + "\n")
             fl.write(json.dumps(dict(id=rec["id"], arm=rec.get("arm"), gate=a.gate, cpu_s=rec["cpu_s"], cap_s=cap,
                                      cap_violation=bool(rec.get("cap_violation")))) + "\n")
@@ -339,13 +442,16 @@ def main(argv=None, manifest_path=MANIFEST):
             fl.flush()
             n += 1
             total_cpu += rec["cpu_s"]
-            if rec.get("ok") is False or rec.get("cap_violation"):
+            if rec.get("incomplete"):
+                incomplete += 1
+            elif rec.get("ok") is False or rec.get("cap_violation"):
                 bad += 1
-    summary = dict(gate=a.gate, dry_run=a.dry_run, n=n, failures=bad, total_cpu_s=round(total_cpu, 3), cap_s=cap,
+    summary = dict(gate=a.gate, dry_run=a.dry_run, n=n, failures=bad, incomplete=incomplete,
+                   mem_limit_bytes=mem, total_cpu_s=round(total_cpu, 3), cap_s=cap,
                    manifest_sha256=sha_file(manifest_path), e_certified_sha256=sha_file(CERTS))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary))
-    return 0 if bad == 0 else 1
+    return 0 if bad == 0 and incomplete == 0 else 1
 
 
 if __name__ == "__main__":
