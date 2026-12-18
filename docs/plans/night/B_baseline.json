@@ -1,0 +1,319 @@
+{
+ "v19b": {
+  "path": "/home/user/wt3/frozen/v19b.csv",
+  "sha256": "1165276f3160731829769158d71f95e01d86aed79e789d1f66a76f044b418a41"
+ },
+ "puzzles_csv_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+ "banked_artifact_sha256": "b32b569a1595b5d61a6c1196580ff374fd8193879f881c65019994cd7444106f",
+ "rows": [
+  {
+   "id": "scored_0357",
+   "v19b_len": 253,
+   "v19b_sha": "34918092ad12480bf2270a378778cfa79934a51fb5987134d52181b6fd98359f",
+   "n_targets": 32,
+   "n_starts": 5,
+   "value_limit": 1570502465275181,
+   "registers": 48,
+   "banked": {
+    "len": 248,
+    "sha": "a7db7f6647d27a77345ba8b77d486276d21a6b9f7530ed8ca1e1e6ab277d9ecf",
+    "stored_len": 248,
+    "stored_sha": "a7db7f6647d27a77345ba8b77d486276d21a6b9f7530ed8ca1e1e6ab277d9ecf",
+    "stored_v19b_len": 253,
+    "source": "pilot2/s-alloc2x2 (S LNS rows, local, gitignored)",
+    "source_row": {
+     "entering_sha": "34918092ad12480bf2270a378778cfa79934a51fb5987134d52181b6fd98359f",
+     "final_sha": "a7db7f6647d27a77345ba8b77d486276d21a6b9f7530ed8ca1e1e6ab277d9ecf",
+     "key": "34918092ad12|10.0|0",
+     "secs": 10.0,
+     "seed": 0,
+     "users": [
+      [
+       "C",
+       "ident"
+      ],
+      [
+       "D",
+       "ident"
+      ]
+     ]
+    },
+    "artifact": "artifacts/w4_banked/c14_strict_wins_v1.jsonl",
+    "replay_ok": true
+   },
+   "best_preexisting_len": 248
+  },
+  {
+   "id": "scored_0494",
+   "v19b_len": 244,
+   "v19b_sha": "f06ebdf909b06aa230648ad86b081c05f53337ea0980ebcae53125ceb92cfa8e",
+   "n_targets": 32,
+   "n_starts": 4,
+   "value_limit": 964655696259569407,
+   "registers": 48,
+   "banked": {
+    "len": 238,
+    "sha": "57fa2c947b97763c8c0e585db3abb759fcaacc5cc05f9d05038c99af6b812f29",
+    "stored_len": 238,
+    "stored_sha": "57fa2c947b97763c8c0e585db3abb759fcaacc5cc05f9d05038c99af6b812f29",
+    "stored_v19b_len": 244,
+    "source": "pilot2/s-alloc2x2 (S LNS rows, local, gitignored)",
+    "source_row": {
+     "entering_sha": "f06ebdf909b06aa230648ad86b081c05f53337ea0980ebcae53125ceb92cfa8e",
+     "final_sha": "57fa2c947b97763c8c0e585db3abb759fcaacc5cc05f9d05038c99af6b812f29",
+     "key": "f06ebdf909b0|12.5|0",
+     "secs": 12.5,
+     "seed": 0,
+     "users": [
+      [
+       "C",
+       "equal"
+      ],
+      [
+       "D",
+       "equal"
+      ]
+     ]
+    },
+    "artifact": "artifacts/w4_banked/c14_strict_wins_v1.jsonl",
+    "replay_ok": true
+   },
+   "best_preexisting_len": 238
+  },
+  {
+   "id": "scored_0751",
+   "v19b_len": 236,
+   "v19b_sha": "3750fcf578f44719f60ce7a53a2df6fbb19ca5ed38d2b8ba3738b9aa6da37d5c",
+   "n_targets": 29,
+   "n_starts": 5,
+   "value_limit": 965586147911794518,
+   "registers": 48,
+   "banked": {
+    "len": 232,
+    "sha": "1b19a2076f9d311910cefa6f9624edd0d528196c057743a2fd837c9142f2a3ea",
+    "stored_len": 232,
+    "stored_sha": "1b19a2076f9d311910cefa6f9624edd0d528196c057743a2fd837c9142f2a3ea",
+    "stored_v19b_len": 236,
+    "source": "pilot2/s-alloc2x2 (S LNS rows, local, gitignored)",
+    "source_row": {
+     "entering_sha": "1eb0e807b648f2528bfc2c11bf891a858de1b81008a283d41810a752466bf554",
+     "final_sha": "1b19a2076f9d311910cefa6f9624edd0d528196c057743a2fd837c9142f2a3ea",
+     "key": "1eb0e807b648|17.0|0",
+     "secs": 17.0,
+     "seed": 0,
+     "users": [
+      [
+       "D",
+       "equal"
+      ]
+     ]
+    },
+    "artifact": "artifacts/w4_banked/c14_strict_wins_v1.jsonl",
+    "replay_ok": true
+   },
+   "best_preexisting_len": 232
+  },
+  {
+   "id": "scored_0968",
+   "v19b_len": 179,
+   "v19b_sha": "46d37b25602e6028af0048e7c22e8fd3e9d506c5caa482bf72aae6c47088ec12",
+   "n_targets": 28,
+   "n_starts": 5,
+   "value_limit": 3609941926151,
+   "registers": 48,
+   "banked": {
+    "len": 178,
+    "sha": "2926921b5261e84d919bbf3bc19c000e73fcc3c2baf94b9b78bfd618ed37f3b4",
+    "stored_len": 178,
+    "stored_sha": "2926921b5261e84d919bbf3bc19c000e73fcc3c2baf94b9b78bfd618ed37f3b4",
+    "stored_v19b_len": 179,
+    "source": "pilot2/s-alloc2x2 (S LNS rows, local, gitignored)",
+    "source_row": {
+     "entering_sha": "75045f396447692d9373aba5ed79f48a37d40c2945946375a09f31eff830f9c3",
+     "final_sha": "2926921b5261e84d919bbf3bc19c000e73fcc3c2baf94b9b78bfd618ed37f3b4",
+     "key": "75045f396447|13.5|0",
+     "secs": 13.5,
+     "seed": 0,
+     "users": [
+      [
+       "A",
+       "equal"
+      ]
+     ]
+    },
+    "artifact": "artifacts/w4_banked/c14_strict_wins_v1.jsonl",
+    "replay_ok": true
+   },
+   "best_preexisting_len": 178
+  },
+  {
+   "id": "scored_0447",
+   "v19b_len": 250,
+   "v19b_sha": "0256b4e03de77fc68d178308327a8e682942d65fb5ade6a5f33a56fe6613b1b3",
+   "n_targets": 31,
+   "n_starts": 4,
+   "value_limit": 1424110218425654,
+   "registers": 48,
+   "banked": {
+    "len": 247,
+    "sha": "c4e1d62d59abe71ebe5e66ad7fffa0b0dda7dfb64eab8c1b75f33ce8ad12f434",
+    "stored_len": 247,
+    "stored_sha": "c4e1d62d59abe71ebe5e66ad7fffa0b0dda7dfb64eab8c1b75f33ce8ad12f434",
+    "stored_v19b_len": 250,
+    "source": "pilot2/s-alloc2x2 (S LNS rows, local, gitignored)",
+    "source_row": {
+     "entering_sha": "f7e76ba2a07f513ac1506b532c47ca3b6d648467629eb3e2f37e52fad8a237f3",
+     "final_sha": "c4e1d62d59abe71ebe5e66ad7fffa0b0dda7dfb64eab8c1b75f33ce8ad12f434",
+     "key": "f7e76ba2a07f|10.0|0",
+     "secs": 10.0,
+     "seed": 0,
+     "users": [
+      [
+       "D",
+       "ident"
+      ]
+     ]
+    },
+    "artifact": "artifacts/w4_banked/c14_strict_wins_v1.jsonl",
+    "replay_ok": true
+   },
+   "best_preexisting_len": 247
+  },
+  {
+   "id": "scored_0759",
+   "v19b_len": 212,
+   "v19b_sha": "fed971447ce8363923b4b965fb26e3f42d1f96ddb3036adca9202eab357fadb4",
+   "n_targets": 31,
+   "n_starts": 3,
+   "value_limit": 493728798199521528,
+   "registers": 48,
+   "best_preexisting_len": 212
+  },
+  {
+   "id": "scored_0938",
+   "v19b_len": 131,
+   "v19b_sha": "84b2f5c95d25d51bbe9b4734445cc611cda7e69b1655699f309e0f312329cd4a",
+   "n_targets": 32,
+   "n_starts": 5,
+   "value_limit": 6146803565471426,
+   "registers": 48,
+   "banked": {
+    "len": 130,
+    "sha": "657756b5df9f4891a029a2842da4c517c3de6cc24adddc74a08decd6b1179a0f",
+    "stored_len": 130,
+    "stored_sha": "657756b5df9f4891a029a2842da4c517c3de6cc24adddc74a08decd6b1179a0f",
+    "stored_v19b_len": 131,
+    "source": "pilot2/s-alloc2x2 (S LNS rows, local, gitignored)",
+    "source_row": {
+     "entering_sha": "86ec37decd8b406809e0670b634a48f1b2b9055027dd5038a532822343f1ada1",
+     "final_sha": "657756b5df9f4891a029a2842da4c517c3de6cc24adddc74a08decd6b1179a0f",
+     "key": "86ec37decd8b|10.0|1",
+     "secs": 10.0,
+     "seed": 1,
+     "users": [
+      [
+       "A",
+       "ident"
+      ],
+      [
+       "A",
+       "equal"
+      ],
+      [
+       "B",
+       "ident"
+      ],
+      [
+       "B",
+       "equal"
+      ]
+     ]
+    },
+    "artifact": "artifacts/w4_banked/c14_strict_wins_v1.jsonl",
+    "replay_ok": true
+   },
+   "best_preexisting_len": 130
+  },
+  {
+   "id": "scored_0021",
+   "v19b_len": 39,
+   "v19b_sha": "91145749ab4085365b65ef7f0c57f2fcc01818b96ac5959dcfd5b9e7484c8aba",
+   "n_targets": 11,
+   "n_starts": 2,
+   "value_limit": 7190435,
+   "registers": 48,
+   "best_preexisting_len": 39
+  },
+  {
+   "id": "scored_0864",
+   "v19b_len": 195,
+   "v19b_sha": "faa03c63e23e07159e53106c25d4ec72ceebe3fd1f24ebc0430ac9aa7e2b6b79",
+   "n_targets": 28,
+   "n_starts": 5,
+   "value_limit": 954032084037250668,
+   "registers": 48,
+   "best_preexisting_len": 195
+  },
+  {
+   "id": "scored_0996",
+   "v19b_len": 136,
+   "v19b_sha": "cde6a4400e54028da2cab339973689d070934a49ee5803d32f02bb9a63b41cd5",
+   "n_targets": 30,
+   "n_starts": 4,
+   "value_limit": 150787136526083,
+   "registers": 48,
+   "best_preexisting_len": 136
+  },
+  {
+   "id": "scored_0275",
+   "v19b_len": 160,
+   "v19b_sha": "bdb828066d22d7ec3525bc818d48586b63263d7cdad62f007c8c65b929beeb8a",
+   "n_targets": 29,
+   "n_starts": 2,
+   "value_limit": 1405935497591,
+   "registers": 48,
+   "best_preexisting_len": 160
+  },
+  {
+   "id": "scored_0492",
+   "v19b_len": 32,
+   "v19b_sha": "e9ef30ab754ce8378ea1761f58767fbd8611b0d1a424657eb2c59db1a596f8d7",
+   "n_targets": 9,
+   "n_starts": 4,
+   "value_limit": 880207813,
+   "registers": 48,
+   "best_preexisting_len": 32
+  },
+  {
+   "id": "scored_0516",
+   "v19b_len": 174,
+   "v19b_sha": "e40fc8d640e5223c8b67927c94bc0a98dc2ccbb7b110f9a8dbe966393afecbeb",
+   "n_targets": 31,
+   "n_starts": 5,
+   "value_limit": 2341297990057778,
+   "registers": 48,
+   "best_preexisting_len": 174
+  },
+  {
+   "id": "scored_0947",
+   "v19b_len": 90,
+   "v19b_sha": "8a316f01de22f389eba904c27f664258825233ce6d644da5518620be7119b141",
+   "n_targets": 30,
+   "n_starts": 2,
+   "value_limit": 85433413194,
+   "registers": 48,
+   "best_preexisting_len": 90
+  }
+ ],
+ "v19b_sum_14": 2331,
+ "best_preexisting_sum_14": 2311,
+ "banked_ids": [
+  "scored_0357",
+  "scored_0494",
+  "scored_0751",
+  "scored_0968",
+  "scored_0447",
+  "scored_0938"
+ ],
+ "all_banked_replay_ok": true
+}

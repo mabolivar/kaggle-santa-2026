@@ -1,0 +1,20 @@
+{"label": "BUDGET night lane B (santa-pr1-night-B-v1): cap 9000 process CPU-s incl. tests, failures, replay; launch limit 8100 (900 reserved for reporting); deadline 2026-12-18T07:00Z; no transfers", "cpu_s": 0, "cap_cpu_s": 9000, "launch_limit_cpu_s": 8100}
+{"label": "baseline pid11342: baseline: v19b sha + filtered read + 14 v19b replays + 6 banked replays", "cpu_s": 0.256}
+{"label": "test pid11348: setup: imports + warm-up on practice_0038 (r0, restarts, value_lns 2 s)", "cpu_s": 12.062}
+{"label": "test pid11348: pair 0 practice_0038 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 0.239, "r0_cpu_actual": 0.238}
+{"label": "test pid11348: pair 0 practice_0038 s0: control restarts to matched T=0.238", "cpu_s": 0.304}
+{"label": "test pid11348: pair 0 practice_0038 s0: R0 value_lns.improve 2.0s", "cpu_s": 1.995, "lns_wall": 2.003}
+{"label": "test pid11348: pair 0 practice_0038 s0: control value_lns.improve 2.0s", "cpu_s": 1.977, "lns_wall": 2.002}
+{"label": "test pid11348: pair 0 practice_0038 s0: bookkeeping", "cpu_s": 0.0, "valid": true, "save_post": 0}
+{"label": "test pid11348: pair 1 practice_0038 s1: control restarts to ceiling 1.0 (timed log)", "cpu_s": 1.066}
+{"label": "test pid11348: pair 1 practice_0038 s1: control value_lns.improve 2.0s", "cpu_s": 1.985, "lns_wall": 2.001}
+{"label": "test pid11348: pair 1 practice_0038 s1: bookkeeping", "cpu_s": 0.0, "valid": false, "save_post": -4}
+{"label": "test pid11348: process tail (residual CPU to exit)", "cpu_s": 0.04}
+{"label": "test pid11357: setup: imports + warm-up on practice_0038 (r0, restarts, value_lns 2 s)", "cpu_s": 3.045}
+{"label": "test pid11357: pair 2 practice_0038 s2: control restarts to matched T=0.238", "cpu_s": 0.275}
+{"label": "test pid11357: pair 2 practice_0038 s2: R0 value_lns.improve 2.0s", "cpu_s": 2.0, "lns_wall": 2.002}
+{"label": "test pid11357: pair 2 practice_0038 s2: control value_lns.improve 2.0s", "cpu_s": 1.999, "lns_wall": 2.0}
+{"label": "test pid11357: pair 2 practice_0038 s2: bookkeeping", "cpu_s": 0.0, "valid": true, "save_post": 0}
+{"label": "test pid11357: process tail (residual CPU to exit)", "cpu_s": 0.03}
+{"label": "report pid11397: process tail (residual CPU to exit)", "cpu_s": 0.214}
+{"label": "report pid11402: report: tables + winner replays", "cpu_s": 0.219}

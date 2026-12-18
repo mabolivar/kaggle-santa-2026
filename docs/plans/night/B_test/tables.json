@@ -1,0 +1,124 @@
+{
+ "aggregates_seed0": {
+  "inc_post": {
+   "sum": 0,
+   "drop1": 0,
+   "dropped1": [],
+   "drop2": 0,
+   "dropped2": []
+  },
+  "inc_pre": {
+   "sum": 0,
+   "drop1": 0,
+   "dropped1": [],
+   "drop2": 0,
+   "dropped2": []
+  },
+  "raw_post": {
+   "sum": 0,
+   "drop1": 0,
+   "dropped1": [],
+   "drop2": 0,
+   "dropped2": []
+  },
+  "raw_pre": {
+   "sum": 0,
+   "drop1": 0,
+   "dropped1": [],
+   "drop2": 0,
+   "dropped2": []
+  },
+  "uinc": {
+   "sum": 0,
+   "drop1": 0,
+   "dropped1": [],
+   "drop2": 0,
+   "dropped2": []
+  },
+  "uR0": {
+   "sum": 5,
+   "drop1": 0,
+   "dropped1": [
+    5
+   ],
+   "drop2": 0,
+   "dropped2": [
+    5
+   ]
+  },
+  "uC": {
+   "sum": 5,
+   "drop1": 0,
+   "dropped1": [
+    5
+   ],
+   "drop2": 0,
+   "dropped2": [
+    5
+   ]
+  }
+ },
+ "complete_seed0": true,
+ "n_valid_seed0": 1,
+ "missing_seed0": [],
+ "failures": [
+  [
+   1,
+   "practice_0038",
+   "R0",
+   "test: practice incumbent (w5_manifest) standing in for v19b",
+   null
+  ]
+ ],
+ "verdict_advance": false,
+ "per": {
+  "0|practice_0038": {
+   "raw_pre": 0,
+   "raw_post": 0,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 5,
+   "uC": 5,
+   "valid": true,
+   "R0_post": 31,
+   "ctl_post": 31,
+   "R0_pre": 36,
+   "ctl_pre": 36,
+   "uinc": 0
+  },
+  "1|practice_0038": {
+   "raw_pre": 0,
+   "raw_post": -4,
+   "inc_pre": 0,
+   "inc_post": -4,
+   "uR0": 0,
+   "uC": 4,
+   "valid": false,
+   "R0_post": 36,
+   "ctl_post": 32,
+   "R0_pre": 36,
+   "ctl_pre": 36,
+   "uinc": -4
+  },
+  "2|practice_0038": {
+   "raw_pre": 0,
+   "raw_post": 0,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 3,
+   "uC": 3,
+   "valid": true,
+   "R0_post": 33,
+   "ctl_post": 33,
+   "R0_pre": 36,
+   "ctl_pre": 36,
+   "uinc": 0
+  }
+ },
+ "best_by_id": {
+  "practice_0038": [
+   31,
+   "R0 s0 post"
+  ]
+ }
+}
