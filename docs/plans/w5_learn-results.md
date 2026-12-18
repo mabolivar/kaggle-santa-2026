@@ -1,0 +1,22 @@
+# w5_learn results (worker L), interim
+
+Branch wave5/learn. Student: `santa.w5_learn.make_student(checkpoint_path=None, seed=0)`; numpy only, no teacher or builder_options calls at inference.
+
+## Conventions (frozen before running)
+Roll-in: one uniform per step, expert acts iff u <= beta (beta=1 expert, 0 student). Static arm = expert roll-in; DAgger(beta=1) is bit-identical to it (tested). Target = every plan not strictly separated from the minimum (ties kept); loss -log sum_O softmax. Certified = EXACT, or BOUNDED, scope relaxed_full/relaxed_group/physical_tiny; a menu is usable only if every plan is certified. Rollout labels (NOT_A_PROOF) are never used for G2, practice fitting or the pairwise arm. Pairwise weight = lo_j - hi_i for strictly separated pairs only. Stress rows (chooser forced_stress) kept apart from student rows. Failure stages: generation, transition, proof, transfer.
+
+## Fixtures (tiny w4 release table teacher, SHA256 verified; mid-size synthetic parents with exact relaxed BFS teacher; train fraction only)
+Fit/eval parents: tiny 42/21, mid 45/21 (own hash split inside the train fraction). 3 iterations x 60 (mid) queries, 30 SGD steps per iteration, seeds 0-2, StubGenerator. Data: docs/plans/w5_learn-data/fixture_arms_{tiny,mid}.json.
+- Pairwise weights: tiny and mid both have two certified magnitudes ({1,2}), so the weighted arm is meaningful there (the k-write regret lies in [0,k]); one-write regret would be binary.
+- Eval (eval parents, 17 informative decisions on mid, 4 on tiny): every arm and beta chooses optimally on 16/17 (mid) and 4/4 (tiny); mid W/T/L vs the builder 0/20/1 for all arms (152 vs 151 writes; the single loss is the same parent). Stress deviations: extra regret after the deviation is 0 for both student and baseline continuations (no recovery signal; the relaxed fixtures cannot lose later).
+- Reading: the fixtures validate plumbing and the matched design only. They have no headroom (the builder is optimal on nearly every informative state), so there is NO evidence either way on static vs DAgger vs pairwise. This is not a DAgger result.
+
+## Practice (G2)
+- Live successor traces on fit parents (untrained init student seed 3, GroupGenerator v1, fresh menus at every actual state, program replayed with finish/check_program): practice_0038 (9 decisions, 9 nonbaseline, committed 43 -> replayed 41), practice_0058 (64, 50, 310 -> 301), practice_0106 (38, 33, 197 -> 193). Generation/transition failures: 0 of 111 decisions. Part 1 of G2 (>= 3 fit parents) holds. Traces: docs/plans/w5_learn-data/probe_traces.jsonl.
+- Certified labels at actual student states: 0 parents. T's label() has not landed on this branch; RolloutTeacher labels are NOT_A_PROOF and excluded. Failure by stage so far: generation 0, transition 0, proof: all 111 student states uncertified (no certifying teacher available), transfer: not measurable. This is an interface blocker, not a negative DAgger result. Practice fitting not started.
+
+## CPU
+Ledger total 174.5 CPU-s of 1530 usable (docs/plans/w5_learn-data/ledger.jsonl).
+
+## Recommendation
+Continue, pending T: swap teacher_for to T's label(), run the G2 label probe on fit parents, then the bounded static vs DAgger diagnostic if >= 2 parents have certified labels at student states.
