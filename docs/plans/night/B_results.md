@@ -18,7 +18,17 @@ Protocol frozen at `96f1873` (docs/plans/night/B_manifest.json) before any c14 p
 | ... eval process | 5,131.5 (R0 construction computed 731.6, control restarts 2,722.7, value_lns 56 × 30 s 1,704.1, setup/hash/tails rest) |
 | governing (seed 0, post-LNS, incremental vs v19b) | +22; **+12 without largest (0494 +10)**; +6 without top two |
 | decision | **ADVANCE as a scoring component (proposal only)** |
-| next bottleneck | magnitude: +20 unique net over 2,311 (~0.9%) on 14 exposed rows, against a 15,195 (10%) objective; R0 cannot carry the goal alone. Second: seed variance (only 3 of 4 seed-0 R0-added IDs repeat in seed 1) |
+| next bottleneck | magnitude (see denominators below: about 1% on this exposed subset, a relative-size statement only, not a portfolio estimate), then seed variance (3 of 4 seed-0 R0-added IDs repeat in seed 1) |
+
+## Denominators (seed 0, post-LNS, kept separate)
+
+| quantity | saving | denominator | share |
+|---|---|---|---|
+| raw control − R0 | +29 | matched-control total 2,329 (R0 total 2,300) | 1.25% |
+| incremental vs v19b | +22 | v19b total 2,331 | 0.94% |
+| unique incremental over best pre-existing | +20 | best pre-existing total 2,311 | 0.87% |
+
+The objective needs 15,195 of 151,941 (10%). These shares describe relative size on 14 exposed IDs only. They are not a portfolio estimate, and no extrapolation is made.
 
 Artifacts: rows `docs/plans/night/B_eval/rows.jsonl`, programs `B_eval/programs.jsonl` (every valid arm, pre/post, length, full sha256), R0 cache `B_eval/r0_cache.jsonl`, baseline replays `B_baseline.json`, winners `B_winners.jsonl`, tables `B_tables.md/json`, supplement `B_supplement.md`, ledger `B_ledger.jsonl`, smoke test `B_test/`.
 
@@ -150,3 +160,10 @@ Exposed-subset arithmetic only (not a method effect, not a portfolio verificatio
 - The exposed-subset best-verified arithmetic (2,311 → 2,275 using any arm/seed) is a best-of selection over 4 runs per ID and is **not** a method effect; it is listed only so wins are persisted with provenance.
 - Old wins never count as new: unique savings use min(v19b, banked row) per ID; the six banked rows are compared separately above (R0 seed 0 beats the banked row on 0494 +7, 0751 +4, 0447 +8; ties 0968; loses 0357 −4, 0938 −1).
 - Arm order follows the unchanged pair-index parity; with 14 IDs each ID kept the same order in both seeds (stated in the manifest).
+
+## Disclosures
+
+- 0938: the "best now" table lists "control s0 post" at 130, which only ties the banked 130. It is not a new win (the report's min() picks the first tie).
+- Freeze ordering: the freeze `96f1873` was committed and pushed before launch. The freeze message to the coordinator went out just after the eval process started, before any pair outcome existed.
+- Unledgered CPU: ad-hoc inline Python (manifest build, hashing, aggregate arithmetic, git) was not charged. The estimate is < 10 CPU-s. The ledger total of 5,159.6 is a lower bound to within that amount (still far under 8,100).
+- `docs/plans/night/owner-comment-7827850170.md` (lane P's directive copy, placed by the coordinator) was swept into this branch's final commit. It is unmodified.
