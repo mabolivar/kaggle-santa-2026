@@ -1,0 +1,6 @@
+{"label": "budget", "cpu_s": 0, "budget_cpu_s": 7200, "reserve_cpu_s": 720, "launch_ceiling_cpu_s": 6480, "started_utc": "2026-12-18T03:05Z"}
+{"label": "incumbents:nine", "cpu_s": 78.91, "rc": 0, "wall_s": 79.2}
+{"label": "tests:v1", "cpu_s": 2.671, "rc": 1, "wall_s": 2.7}
+{"label": "tests:v2", "cpu_s": 3.922, "rc": 0, "wall_s": 4.0}
+{"label": "debug:inc0038", "cpu_s": 0.172, "rc": 0, "wall_s": 0.2}
+{"label": "debug:smoke0038", "cpu_s": 20.062, "rc": 0, "wall_s": 20.2}

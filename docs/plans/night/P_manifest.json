@@ -1,0 +1,272 @@
+{
+ "lane": "P",
+ "dispatch_key": "santa-pr1-night-P-v1",
+ "title": "Whole-puzzle exact Pulse scaling",
+ "directive": {
+  "dispatch": "owner comment 7828480577 section P",
+  "plan": "owner comment 7827850170",
+  "copies": {
+   "docs/plans/night/owner-comment-7828480577.md": "693398d4ce0c481e2841ff8b3bb520b7e9035bfa16f48f53b120f698369026bc",
+   "docs/plans/night/owner-comment-7827850170.md": "03fb351fa81822b5edb73a57ad6bad11a5056296f1863d5b36c7644514591722"
+  }
+ },
+ "base_commit": "375e23b",
+ "branch": "night/pulse-whole",
+ "frozen": "2026-12-18, before any search on the nine development parents",
+ "ids": [
+  "practice_0075",
+  "practice_0158",
+  "practice_0111",
+  "practice_0094",
+  "practice_0046",
+  "practice_0059",
+  "practice_0007",
+  "practice_0060",
+  "practice_0012"
+ ],
+ "order": "as listed, sequential, one process per puzzle",
+ "puzzles_source": "data/practice_puzzles.csv (rows filtered to the nine ids); data/puzzles.csv never opened",
+ "incumbents": {
+  "path": "docs/plans/night/P_incumbents.json",
+  "rule": "split_beam.construct(K=128) -> rank_schedule.schedule_squeeze -> verify.check_program; sha = w5_contract.program_sha, must equal docs/plans/w5_manifest.json parents.incumbent.per_parent",
+  "rows": [
+   {
+    "id": "practice_0075",
+    "U": 184,
+    "n": 32,
+    "gap": 152,
+    "kmax": 151,
+    "ceiling12_counterfactual": 45,
+    "program_sha": "ce9f3cbdb46482382254ec105297462b04d783fdb47b7ea9a0f127426ced3bc1",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 3427183481543,
+    "family": "mixed"
+   },
+   {
+    "id": "practice_0158",
+    "U": 221,
+    "n": 32,
+    "gap": 189,
+    "kmax": 188,
+    "ceiling12_counterfactual": 45,
+    "program_sha": "caa38eca7a9b419c0940eb0636eb4d0f72880476eb75aa00bddea1867e362113",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 974889105070805985,
+    "family": "shared"
+   },
+   {
+    "id": "practice_0111",
+    "U": 167,
+    "n": 29,
+    "gap": 138,
+    "kmax": 137,
+    "ceiling12_counterfactual": 42,
+    "program_sha": "33fb16a9c19f78eee453f9782f9dcf426c73b83d2857968fa809021d3c31d4ee",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 835057730993905,
+    "family": "shared"
+   },
+   {
+    "id": "practice_0094",
+    "U": 129,
+    "n": 28,
+    "gap": 101,
+    "kmax": 100,
+    "ceiling12_counterfactual": 41,
+    "program_sha": "91192511222b6014e6c19c711e2174d4fc6bcaa77d0790d391c79356f9acfc3e",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 2465069618344791,
+    "family": "multiplicative"
+   },
+   {
+    "id": "practice_0046",
+    "U": 254,
+    "n": 30,
+    "gap": 224,
+    "kmax": 223,
+    "ceiling12_counterfactual": 43,
+    "program_sha": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 3342934951459237,
+    "family": "independent"
+   },
+   {
+    "id": "practice_0059",
+    "U": 135,
+    "n": 32,
+    "gap": 103,
+    "kmax": 102,
+    "ceiling12_counterfactual": 45,
+    "program_sha": "dbc2d3001d5d29e25be50c7604dca516a0cbaf58122f694cfd1d88766ae5a818",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 6872135804059,
+    "family": "multiplicative"
+   },
+   {
+    "id": "practice_0007",
+    "U": 93,
+    "n": 29,
+    "gap": 64,
+    "kmax": 63,
+    "ceiling12_counterfactual": 42,
+    "program_sha": "d96bcf084044757e7b1d95e591968bdf4a9fee5e31571bc243ea372640b965b0",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 1321271724,
+    "family": "multiplicative"
+   },
+   {
+    "id": "practice_0060",
+    "U": 238,
+    "n": 29,
+    "gap": 209,
+    "kmax": 208,
+    "ceiling12_counterfactual": 42,
+    "program_sha": "2bb13328e15b232d81bea958825e5ab7f56c5bcbddfdf4019af771eb84b8aa84",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 886646183538265688,
+    "family": "mixed"
+   },
+   {
+    "id": "practice_0012",
+    "U": 234,
+    "n": 29,
+    "gap": 205,
+    "kmax": 204,
+    "ceiling12_counterfactual": 42,
+    "program_sha": "2becff5946256ecfbe2a982e407ced6ab1a1478fbd7f660324c179fbc753ef0e",
+    "sha_matches_w5_manifest": true,
+    "value_limit": 903008245712303805,
+    "family": "mixed"
+   }
+  ],
+  "total_U": 1655,
+  "total_n": 270
+ },
+ "query": "Query(starts, free=goals=distinct targets, value_limit); n = |targets - starts|; relaxed unlimited-register helper model (santa.helper_pulse)",
+ "engine": "scripts/pulse_scale.py search(): helper_pulse._Search, close(), budgets b = 0..kmax in order with a persistent failure cache, union_inverse=True, no bound function, no learned pruning; identical to helper_pulse.decide's unrestricted loop (tested: status, exhausted, node count and witness equal on tiny fixtures)",
+ "kmax_rule": "kmax = U - n - 1 for nontrivial rows (U - n >= 1); trivial rows (U == n) are proved at the mandatory writes without search",
+ "checkpoints_process_cpu_s": [
+  5,
+  30,
+  120,
+  600
+ ],
+ "per_checkpoint_fields": [
+  "cpu_s",
+  "wall_s",
+  "ticks (Limits expansions)",
+  "nodes (_Search.stats)",
+  "closures",
+  "exhausted (deepest fully excluded helper budget)",
+  "L",
+  "U (replayed)",
+  "gap",
+  "rss_mb"
+ ],
+ "per_depth_fields": [
+  "budget",
+  "cpu_s",
+  "wall_s",
+  "ticks",
+  "nodes",
+  "rss_mb"
+ ],
+ "limits": {
+  "cpu_cap_s": 600,
+  "cpu_clock": "time.process_time of the search process, measured from search start (after incumbent re-verification)",
+  "node_limit": null,
+  "node_limit_note": "Limits.max_nodes left at 10**12 (effectively none)",
+  "rss_guard_bytes": 5368709120,
+  "rss_poll": "every 8th poll (poll every 64 ticks) via /proc/self/statm -> stop 'memory'",
+  "address_space_backstop_bytes": 7516192768,
+  "address_space_note": "RLIMIT_AS; MemoryError -> stop 'memory'",
+  "mem_available_gate": "before each puzzle start MemAvailable >= 4 GiB, else pause new starts and tell the coordinator"
+ },
+ "witness_rule": "on a relaxed witness (first feasible budget h, all budgets < h excluded => L = n + h): schedule with virtual_registers.squeeze (pulse_prove's allocator) and rank_schedule.schedule_squeeze; replay each with verify.check_program; only a replayed program shorter than U counts; saved to docs/plans/night/P_witnesses/<id>__<alloc>.json with len and full sha",
+ "stop_causes": {
+  "exhausted_search": "all budgets 0..kmax excluded: L = U, incumbent optimal (relaxed bound meets verified U)",
+  "relaxed_optimum_physical_match": "relaxed optimum h found and a replayed physical program of length n+h: proved and improved",
+  "relaxed_optimum_no_matching_physical": "relaxed optimum found, L = n+h, best replayed physical > n+h (may still be < U)",
+  "cpu_timeout": "600 s process CPU reached: only L = n + exhausted + 1 kept; never infeasibility",
+  "memory": "RSS guard or MemoryError: only L = n + exhausted + 1 kept",
+  "process_failure": "child exited without rows: recorded as failure, never replaced or rerun"
+ },
+ "soundness": [
+  "L = n + exhausted + 1 only from fully excluded budgets; interrupted runs never count as proofs and are never resumed or rerun",
+  "a CertificateError (L > replayed U) aborts the row"
+ ],
+ "decision_rules": {
+  "scaling_120_to_600": "Terminate this scaling direction on this sample if, on every puzzle, nothing new appears after the 120 s checkpoint: no newly fully excluded budget (exhausted at final/600 s > exhausted at the 120 s snapshot), no proof (exhausted_search or relaxed optimum), and no replayed witness shorter than U. Rows that stop before 120 s contribute nothing after 120 s.",
+  "proof_only": "If only L improves after 120 s (deeper excluded budget) with no proof and no replayed U reduction, keep as proof research only; no score claim.",
+  "score": "Only replayed reductions in U count toward score; lower-bound gains reported separately.",
+  "grouping": "report by initial gap U - n; 12-helper ceiling n+13 shown as a counterfactual where U - n > 13 (computed, not run)"
+ },
+ "budget": {
+  "total_cpu_s": 7200,
+  "reserve_cpu_s": 720,
+  "launch_ceiling_cpu_s": 6480,
+  "per_job_reserve_cpu_s": 630,
+  "per_job_wall_reserve_s": 900,
+  "rule": "launch a puzzle only if ledger_total + 630 <= 6480 and now + 900 s <= deadline; all attempts counted; no transfers, reruns or replacement of failed cases"
+ },
+ "deadline_utc": "2026-12-18T07:00:00+00:00",
+ "ledger": "docs/plans/night/P_ledger.jsonl",
+ "rows": "docs/plans/night/P_rows.jsonl",
+ "runs_dir": "docs/plans/night/P_runs",
+ "tests": {
+  "command": "taskset -c 2 python3 -m pytest -q tests/test_pulse_scale.py",
+  "result": "8 passed",
+  "covers": [
+   "replicated loop == helper_pulse.decide on 30 tiny queries x k 0..4",
+   "40 tiny fixtures (3 registers): L <= brute-force physical optimum <= replayed U, every excluded budget < brute-force relaxed optimum, witnesses replay",
+   "proved/improved/trivial fixtures",
+   "zero-CPU interrupt keeps only a valid lower bound",
+   "RSS guard stop recorded as memory",
+   "checkpoint snapshots monotone, interrupted rows never proved"
+  ],
+  "debug_smoke": "practice_0038 (debug parent), 20 s cap: exhausted 4, L 13, U 36, stop cpu_timeout; output kept out of the repo"
+ },
+ "commands": {
+  "incumbents": "taskset -c 2 python3 scripts/pulse_scale.py incumbents --ids <nine> --out docs/plans/night/P_incumbents.json",
+  "run": "cd /home/user/wt3/nP && setsid nohup env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=src taskset -c 2 python3 scripts/pulse_scale.py run > docs/plans/night/P_run.log 2>&1 &",
+  "one": "python3 scripts/pulse_scale.py one --id <id> --incumbents docs/plans/night/P_incumbents.json --out docs/plans/night/P_runs/<id>.jsonl (launched by run)"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "nproc": 4,
+  "core": "taskset -c 2 (cores 0,1,3 belong to other lanes/coordinator)",
+  "threads": "OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=NUMBA_NUM_THREADS=1",
+  "PYTHONHASHSEED": "0"
+ },
+ "source_sha256": {
+  "docs/plans/w5_manifest.json": "04223a8ddf73dad82d4e189f14c9fc5022a13f2a4488b211309cf6888306fc34",
+  "scripts/pulse_scale.py": "c2632197d4c7ec5d56287f65770c6b241af016b060692b179caaa11468b5ad38",
+  "src/santa/__init__.py": "8deb43f51712ab85c1efc649579127185514676b6ea93548d806b00c696d6344",
+  "src/santa/arithmetic.py": "7bd3e27dee4d01d4cab1bf64eddd3a2ae0ca31e3547c7018f3e1c0b98c4dc721",
+  "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191",
+  "src/santa/io.py": "5bbffc9f3a9d7b994af9bbc31ef077ab1dc948a95d3b5f44d4c54830d6c42192",
+  "src/santa/path_relinking.py": "4f815c58f2612274e1dbdcc1c7396494e2381a2aede233f7c2db14ffb3d4f772",
+  "src/santa/pulse_sbalt.py": "c3fcf3058ddc2ea94a5efb0af5b0a2b987180a32d0911839e55139d7172546cb",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/pulse_union.py": "d724f353095eb055e6435a8a7a0ec33f26253392b93cdb92b829c27ba94cf987",
+  "src/santa/rank_manifest.py": "e05574f8e83b6b4ba120e25a63d45a9f717ce31025a316fd525324b5bd75e5d9",
+  "src/santa/rank_physical.py": "c2c2095d823a591c14fb7d3ab83e8a4f8b250367ca370fe10d1f50323bea61e5",
+  "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+  "src/santa/split_beam.py": "a8c35eed90f41ecda503b3fe0cca188bdb39b11225fce58f7e1fb1766cfa8ff1",
+  "src/santa/split_beam_ctg.json": "65b7bce199f813821835911a6ef7585e620b9ce62e68ace5134fff2aba430e6e",
+  "src/santa/split_beam_la.py": "323dd8aa6c822149e27993234d96050f84ffd687199d07b1dff02c43eba6adee",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+  "src/santa/w4_contract.py": "fb51d9ed801a62f48cef0b3f9dea928415c89a61048cfd767847b75f9b896a9a",
+  "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+  "tests/pulse_reference.py": "683374da3b27976299d519e71726ef3caf79ed58bcf1dbc0e8f48093790314de",
+  "tests/test_pulse_scale.py": "75d80f3258bd332e6b84dd6c1dc8fe0cbac13d02daa3c2ee34fc26b1ed35be1a"
+ },
+ "seals": [
+  "only the nine ids, tiny fixtures and debug parent 0038",
+  "never data/puzzles.csv, v19b, reserved/fresh/exposed ids",
+  "no existing artifact or src/santa/dagger_weights.json modified; no solver default changed; no src/ change"
+ ]
+}
