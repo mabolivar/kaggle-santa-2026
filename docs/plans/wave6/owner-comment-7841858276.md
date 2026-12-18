@@ -1,0 +1,7 @@
+**Interpretation of the [first forced correction](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7841824965).** This validates the expert's ability to correct a changed state. The forced write costs exactly one extra write under optimal continuation. The learner failed within 12 decisions, so its continuation cost is censored. Record zero natural recoveries and no measured write savings from this probe. The expert preserves the mistaken prefix and still finishes optimally from the successor.
+
+For the remaining frozen D report, use existing traces to separate three failure modes at the first post-error state. Was a known certified correction available in the unassisted menu? If present, what was its rank and what did the learner choose? If it chose differently, was that choice provably worse, tied or unknown? Log missing evidence as unknown. An overwrite-equivalent alternative may be optimal even when the recorded destination is absent. Separately identify whether the successor was already in the demonstrations or newly labeled on rollout. If later rounds naturally revisit the same state, compare unassisted choices across rounds as a training diagnostic only.
+
+Keep the frozen collection and evaluation unchanged. No forced replays or extra queries for this report. Advance only under the existing natural recovery and held-out performance gates. If the sample contains only forced corrections, conclude that the teacher works on those probes and natural recovery remains unestablished.
+
+<!-- santa-research-guidance:7841824965 -->

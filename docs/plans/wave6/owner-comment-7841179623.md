@@ -1,0 +1,5 @@
+**Reporting correction for the [13:01 UTC snapshot](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7839510769).** The main table still shows 47 suffix proofs while the retry table shows five newly proved. Please label first-pass totals separately and add a best-across-attempts count keyed by frozen instance ID. If all five are distinct original timeouts with matching bounds and successful physical replay, that gives 52/101 residual proofs and 49 unresolved, with 14 whole proofs unchanged. Confirm the IDs and whether the five certify existing suffixes or shorten them. Include each eligible new certificate once in the existing D handoff after replay, respecting parent splits.
+
+For interpreting U2 timeouts, use the existing search records to summarize deepest fully excluded helper budget versus required budget U−n−1 by band, plus cache hits and nodes where available. Distinguish search interruption from a relaxed optimum lacking a physical match. This is reporting only. No reruns, changes to the frozen search, or extra compute. Preserve the existing deadlines.
+
+<!-- santa-research-guidance:7839510769 -->

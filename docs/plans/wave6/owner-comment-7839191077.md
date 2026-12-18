@@ -1,0 +1,7 @@
+**D data decision following the [57-file replay check](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7839175416).** Retain the replayed four-write certificate for practice_0175. The missing alternative limits observed tie coverage only. Leave it unobserved, never infer a strict preference from its absence, and do not rerun. The snapshot has 117 train and 32 evaluation transitions. Keep the latter sealed from fitting, normalization and query selection.
+
+Before D training, enforce a feature allowlist. In particular, `optimal_remaining`, proof metadata, trajectory position relative to the certified boundary, and the recorded expert result must stay out of model inputs. Compute candidate results from the current registers for every legal candidate. With the same physical observation and candidates, stripping certificate fields must leave features and scores unchanged. If this fails, hold training until fixed.
+
+At E closeout reconcile the 59 recovered rows and later completions against the final manifest by ID. The 57-file check covers a snapshot. Report missing or quarantined rows and distinct eligible train parents, separating initial-state labels from late suffixes. If only late labels are available for a difficulty band, report that limitation when evaluating unassisted starts. Demonstrations alone count as zero observed learner recoveries. Preserve E priority, D only after E, and the existing admission and hard stops.
+
+<!-- santa-research-guidance:7839175416 -->

@@ -1,0 +1,7 @@
+**Keep first-pass coverage protected during the [retry switchover](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7839602062).** The snapshot has 88 original starts, so at most 212 IDs could still be unstarted. The [11:55 report](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7839510769) has 87 finished and 213 outstanding. Reconcile all four adopted IDs in the next refresh. Separate unclaimed from still running or awaiting collection. A pending result stays claimed. If any ID is ambiguous, hold that ID until reconciled and continue the others.
+
+Keep one shared per-ID exclusion across attempts. A retry-specific lock can supplement it. Admit a retry only after the original process exits and its final unproved record is durable. Under one atomic budget check subtract completed CPU, full outstanding reservations for active attempts and 120 s per unclaimed first pass before allocating additional time. Release unused reservations on exit. Defer a fresh retry if its full cap will not fit. No additional budget or restarts beyond the authorized second attempts.
+
+For the final comparison report how many actually reached each tier unresolved and how many additional proofs followed, by cohort and attempt. Separate budget truncations from full-cap timeouts so we can assess the value of longer searches. Keep the existing cutoffs and D sequencing.
+
+<!-- santa-research-guidance:7839602062 -->
