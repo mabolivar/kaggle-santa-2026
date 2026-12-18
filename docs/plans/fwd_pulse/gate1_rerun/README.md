@@ -18,3 +18,5 @@ The first gate 1 pass (`../gate1/`) lost 10 certificates when one worker was kil
 - **Not run.** practice_0030@127 and practice_0002@230 never searched. The U8 harness change landed in the working tree while this rerun was in progress. Its per-worker memory limit (80% of RAM) was above the outer `ulimit -v`, so `setrlimit` failed and each row was recorded as `worker exit 3` after 0.001 s. The harness now clamps its limit to any outer limit, and a test covers this.
 - **Verdict on correctness.** Every completed row is correct: no wrong optimum, every L ≤ certified ≤ U, every program replays.
 - **Verdict on robustness.** Gate 1 fails on robustness: 3 certificates ran out of memory and 2 did not run. U8 addresses both. Re-running the 5 unfinished certificates with the U8 engine needs approval.
+
+**Superseded (2026-12-18).** The 5 unfinished certificates were re-run on the U8 engine (`../gate1_u8/`): all 5 finished with valid bounds and no memory failure. The final gate 1 verdict (66 of 66 valid, 58 proved) is in `../gate1_analysis.md`.
