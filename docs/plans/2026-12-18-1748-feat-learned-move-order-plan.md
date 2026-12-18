@@ -47,7 +47,7 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
   - **Unverified.** A larger `decide` node limit at the root might find the same program without any learned order. Forward U9 measures that baseline before the oracle test, and this plan's U5 waits on that verdict.
 - **Proof cost by helpers needed** (h = certified − missing targets):
   - h ≤ 2: under 0.3 s, 44 of 44 proved;
-  - h = 3: 12 of 12 proved; 3 under 0.1 s, the other 9 in 14–238 s (median 54 s);
+  - h = 3: 12 of 12 proved; 3 under 0.1 s, the other 9 in 14–238 s (median 63 s);
   - h = 4: 2 of 10 proved within 300 s (1.6 s and 113 s).
 - **What the literature says** (`docs/plans/fwd_pulse/dagger_research.md`, section f).
   - He et al. 2014 gained mostly from learned pruning, and their learned node selection added little.

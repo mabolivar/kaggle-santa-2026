@@ -62,7 +62,7 @@ States are value sets with no register slots. Programs are fitted to 48 register
   - **A write that produces a missing target is always optimal.** BFS confirmed this on 16,694 checks. The learner only has to choose helper values.
 - **Label cost (gate 1, measured; `docs/plans/fwd_pulse/gate1_analysis.md`).** By h, the number of helper values the optimal program still needs:
   - h ≤ 2: 44 of 44 proved, all under 0.3 s;
-  - h = 3: 12 of 12 proved; 3 under 0.1 s, the other 9 in 14–238 s (median 54 s);
+  - h = 3: 12 of 12 proved; 3 under 0.1 s, the other 9 in 14–238 s (median 63 s);
   - h = 4: 2 of 10 proved within 300 s (1.6 s and 113 s).
   - **Caveat:** these are suffix states with 1–5 missing targets. Whole-puzzle states are unmeasured.
 - **What the cost means for the design.**
@@ -101,7 +101,7 @@ States are value sets with no register slots. Programs are fitted to 48 register
 - **R8. One approved run.** It has fixed iterations, a fixed label budget per iteration, a total CPU cap, and a log of every iteration.
 - **R9. Measures and stop rules.**
   - After each iteration, measure:
-    - ε̂, the learner's error rate on fresh labels, measured before training on them;
+    - ε̂, the learner's error rate on fresh labels, measured before training on them. Measure it only on states with full positive sets (all-optima mode); on single-positive states a tied-optimal choice would count as an error;
     - held-out excess over the best known length;
     - completion rate;
     - timeout rate;

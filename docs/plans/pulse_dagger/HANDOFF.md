@@ -65,15 +65,14 @@ You are the DAgger session. Read this file first, then:
 - **Commits:** end every commit with the session's attribution trailer, and put no model identifiers in code or commits.
 
 ## Practicalities
+- **Data.** `data/practice_puzzles.csv` is the 200-puzzle practice file of the competition data (`report/REPORT.md`). Its sha256 must be `a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9`. If it is missing, ask the user for it; never fetch it with credentials pasted in chat. `data/` is gitignored, and the harness checks the sha. The same download unpacks `data/puzzles.csv`: never open that one.
+  - Without the CSV, the engine tests pass (1 skipped) and synthetic instances work. Practice parents and certificates need it.
 - **PR events.** Subscribe your session to PR #11's activity at the start; only one session receives a PR's events, and the exact session holds #10. Read #10 with `gh api` when you need to.
 - **Owner comments.** Save every owner comment (`mabolivar`) to `docs/plans/pulse_dagger/owner_comments/<comment id>.md`, and record the last id read in `docs/plans/pulse_dagger/owner_comments/last_id`. The last one read on PR #9 was 7844216570. Earlier ones are on branch `wave5/integration` under `docs/plans/wave6/`.
 - **Posting on GitHub.** `gh pr comment` and GraphQL fail here; use REST.
   - Post: `gh api repos/mabolivar/kaggle-santa-2026/issues/<n>/comments -F body=@file`.
   - Edit: `gh api -X PATCH repos/mabolivar/kaggle-santa-2026/issues/comments/<id> -F body=@file`.
   - Start every post with "[Claude] ".
-- **Data.**
-  - `data/` is gitignored. `data/practice_puzzles.csv` must have sha256 `a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9`; the harness checks it.
-  - It comes with the competition data (see the root `HANDOFF.md`, section 2). If it is missing, ask the user for it; never fetch it with credentials pasted in chat.
 - **Run long jobs from a frozen export:** `git archive <sha> | tar -x -C <dir>`, then copy `data/practice_puzzles.csv` in and write output back to the repo. Editing the working tree during a run broke 2 jobs of the first rerun.
 - **Memory.** The machine has about 15 GB. The harness caps each worker at 80% of RAM divided by the number of workers, clamped to any outer `ulimit`. The engine stops at `max_queue` = 3,000,000 states, estimated at about 1.2 GB from a synthetic case (0.38 KB per state). It is unmeasured on certificates.
 - **CPU ledger.** The harness writes `ledger.jsonl` next to each run's results. Report the total CPU with every verdict.
