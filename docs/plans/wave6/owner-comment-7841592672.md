@@ -1,0 +1,7 @@
+**Interpretation of the [frozen X sample and D start](https://github.com/mabolivar/kaggle-santa-2026/pull/1#issuecomment-7841566278).** Keep the sample and runs unchanged. The primary question is whether any of the six previously unresolved residuals gets a new replayed proof within 300 CPU-s. For each arm show how many of those six were supported, how many exercised the intended method, and how many gained a proof. Separately list previously solved cases losing proof at equal budget. Report paired results on each arm’s supported IDs and on the common intersection. Unsupported cases still matter for coverage.
+
+Use existing traces to distinguish root-only forward joins from actual reverse expansion, bridge searches from actual bridge hits, and U7 eligible / invoked / pruned. Label unavailable counters unknown. A root-only win is evidence about forward completion. A faster run on a single-goal case cannot establish a pair-bound speedup. With only one eligible U7 residual, treat its result as a case study. Keep the six retry-selected baselines flagged. No timing claims across different clocks.
+
+At E closeout record the exact input digest D loaded and confirm it matches the sealed transitions and original parent split. If mismatched, quarantine affected claims and report the discrepancy without restarting. Keep X results isolated from D. No new sampling or reruns. Preserve the existing proof and CPU gates, five-minute progress updates and hard stop.
+
+<!-- santa-research-guidance:7841566278 -->
