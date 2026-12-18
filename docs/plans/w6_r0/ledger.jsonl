@@ -1,0 +1,37 @@
+{"label": "budget open: remaining 5400.0 process CPU-s (cap 5400, reserve 600 for validation/reporting, launch limit 4800); no job started", "cpu_s": 0.0}
+{"label": "test pid6769: setup: imports + warm-up on practice_0038 (r0, restarts, value_lns 2 s)", "cpu_s": 11.955}
+{"label": "test pid6769: pair 0 practice_0038 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 0.186, "r0_cpu_actual": 0.186}
+{"label": "test pid6769: pair 0 practice_0038 s0: control restarts to matched T=0.186", "cpu_s": 0.209}
+{"label": "test pid6769: pair 0 practice_0038 s0: R0 value_lns.improve 2.0s", "cpu_s": 2.0, "lns_wall": 2.0}
+{"label": "test pid6769: pair 0 practice_0038 s0: control value_lns.improve 2.0s", "cpu_s": 2.001, "lns_wall": 2.0}
+{"label": "test pid6769: pair 0 practice_0038 s0: bookkeeping", "cpu_s": 0.0, "valid": true, "save_post": 0}
+{"label": "test pid6769: pair 1 practice_0038 s1: control restarts to ceiling 1.0 (timed log)", "cpu_s": 1.066}
+{"label": "test pid6769: pair 1 practice_0038 s1: control value_lns.improve 2.0s", "cpu_s": 1.999, "lns_wall": 2.0}
+{"label": "test pid6769: pair 1 practice_0038 s1: bookkeeping", "cpu_s": 0.0, "valid": false, "save_post": -5}
+{"label": "test pid6769: pair 2 practice_0038 s2: control restarts to matched T=0.186", "cpu_s": 0.22}
+{"label": "test pid6769: pair 2 practice_0038 s2: R0 value_lns.improve 2.0s", "cpu_s": 2.0, "lns_wall": 2.0}
+{"label": "test pid6769: pair 2 practice_0038 s2: control value_lns.improve 2.0s", "cpu_s": 2.0, "lns_wall": 2.002}
+{"label": "test pid6769: pair 2 practice_0038 s2: bookkeeping", "cpu_s": 0.0, "valid": true, "save_post": -2}
+{"label": "test pid6769: process tail (residual CPU to exit)", "cpu_s": 0.031}
+{"label": "test pid6811: setup: imports + warm-up on practice_0038 (r0, restarts, value_lns 2 s)", "cpu_s": 3.046}
+{"label": "test pid6811: pair 0 practice_0038 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 0.187, "r0_cpu_actual": 0.187}
+{"label": "test pid6811: pair 0 practice_0038 s0: control restarts to matched T=0.1", "cpu_s": 0.143}
+{"label": "test pid6811: pair 0 practice_0038 s0: control value_lns.improve 1.0s", "cpu_s": 0.999, "lns_wall": 1.001}
+{"label": "test pid6811: pair 0 practice_0038 s0: bookkeeping", "cpu_s": 0.0, "valid": false, "save_post": -3}
+{"label": "test pid6811: pair 1 practice_0038 s1: control restarts to ceiling 0.1 (timed log)", "cpu_s": 0.138}
+{"label": "test pid6811: pair 1 practice_0038 s1: control value_lns.improve 1.0s", "cpu_s": 1.0, "lns_wall": 1.001}
+{"label": "test pid6811: pair 1 practice_0038 s1: bookkeeping", "cpu_s": 0.0, "valid": false, "save_post": -4}
+{"label": "test pid6811: process tail (residual CPU to exit)", "cpu_s": 0.03}
+{"label": "test pid6822: setup: imports + warm-up on practice_0038 (r0, restarts, value_lns 2 s)", "cpu_s": 3.173}
+{"label": "test pid6822: pair 2 practice_0038 s2: control restarts to matched T=0.1", "cpu_s": 0.143}
+{"label": "test pid6822: pair 2 practice_0038 s2: control value_lns.improve 1.0s", "cpu_s": 0.989, "lns_wall": 1.0}
+{"label": "test pid6822: pair 2 practice_0038 s2: bookkeeping", "cpu_s": 0.0, "valid": false, "save_post": -3}
+{"label": "test pid6822: process tail (residual CPU to exit)", "cpu_s": 0.031}
+{"label": "test pid6832: setup: imports + warm-up on practice_0038 (r0, restarts, value_lns 2 s)", "cpu_s": 3.19}
+{"label": "test pid6832: pair 0 practice_0046 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 26.177, "r0_cpu_actual": 26.176}
+{"label": "test pid6832: pair 0 practice_0046 s0: control restarts to matched T=26.176", "cpu_s": 49.203}
+{"label": "test pid6832: pair 0 practice_0046 s0: R0 value_lns.improve 30.0s", "cpu_s": 29.87, "lns_wall": 30.002}
+{"label": "test pid6832: pair 0 practice_0046 s0: control value_lns.improve 30.0s", "cpu_s": 29.915, "lns_wall": 30.002}
+{"label": "test pid6832: pair 0 practice_0046 s0: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": -1}
+{"label": "test pid6832: process tail (residual CPU to exit)", "cpu_s": 0.03}
+{"label": "pre-freeze: import-only freeze-hash check + report smoke test on test rows", "cpu_s": 0.722}

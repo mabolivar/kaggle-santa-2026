@@ -1,0 +1,197 @@
+{
+ "experiment": "Wave 6 R0 confirmation (dispatch santa-pr1-r0-confirm-v1)",
+ "directive": {
+  "comment": 7827192872,
+  "copy": "docs/plans/wave6/owner-comment-7827192872.md",
+  "sha256": "f5d5ec1271b709a3ddc8b32bca35ce5edf48db5129db456aa60c7bce20291fa1"
+ },
+ "frozen": "2026-12-18, before any evaluation-parent outcome; no evaluation parent opened before this commit",
+ "base_commit": "375e23b0be9f13106d1ee3770c76c7484cdfcd1a",
+ "branch": "wave6/r0-confirm",
+ "objective": "portfolio 151,941 -> <= 136,746 (save >= 15,195); this experiment makes no projection and no submission",
+ "parents": {
+  "order": [
+   "practice_0188",
+   "practice_0155",
+   "practice_0135",
+   "practice_0023",
+   "practice_0127"
+  ],
+  "source": "w5_manifest dev_split.dev_eval minus the exploratory 0143/0180/0091 (not combined with this decision)",
+  "debug_and_profiling_only": [
+   "practice_0038 (warm-up in every process, tests)",
+   "practice_0046 (one full-scale profile pair)"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "loop_order": "seeds outermost, parents in the order above; pair index = 5*seed_position + parent_position",
+ "pairs": [
+  {
+   "pair": 0,
+   "seed": 0,
+   "parent": "practice_0188",
+   "first": "R0"
+  },
+  {
+   "pair": 1,
+   "seed": 0,
+   "parent": "practice_0155",
+   "first": "control"
+  },
+  {
+   "pair": 2,
+   "seed": 0,
+   "parent": "practice_0135",
+   "first": "R0"
+  },
+  {
+   "pair": 3,
+   "seed": 0,
+   "parent": "practice_0023",
+   "first": "control"
+  },
+  {
+   "pair": 4,
+   "seed": 0,
+   "parent": "practice_0127",
+   "first": "R0"
+  },
+  {
+   "pair": 5,
+   "seed": 1,
+   "parent": "practice_0188",
+   "first": "control"
+  },
+  {
+   "pair": 6,
+   "seed": 1,
+   "parent": "practice_0155",
+   "first": "R0"
+  },
+  {
+   "pair": 7,
+   "seed": 1,
+   "parent": "practice_0135",
+   "first": "control"
+  },
+  {
+   "pair": 8,
+   "seed": 1,
+   "parent": "practice_0023",
+   "first": "R0"
+  },
+  {
+   "pair": 9,
+   "seed": 1,
+   "parent": "practice_0127",
+   "first": "control"
+  },
+  {
+   "pair": 10,
+   "seed": 2,
+   "parent": "practice_0188",
+   "first": "R0"
+  },
+  {
+   "pair": 11,
+   "seed": 2,
+   "parent": "practice_0155",
+   "first": "control"
+  },
+  {
+   "pair": 12,
+   "seed": 2,
+   "parent": "practice_0135",
+   "first": "R0"
+  },
+  {
+   "pair": 13,
+   "seed": 2,
+   "parent": "practice_0023",
+   "first": "control"
+  },
+  {
+   "pair": 14,
+   "seed": 2,
+   "parent": "practice_0127",
+   "first": "R0"
+  }
+ ],
+ "arm_order_rule": "pair index even -> R0 construction first, odd -> control first; LNS phases follow the same arm order after both constructions",
+ "arms": {
+  "R0": "scripts/w5_g3_root.py r0() imported unchanged: Wave 5 GroupGenerator root menu (menu_max 8), every plan completed with the unchanged builder (split_beam K=128 via w5_contract.Completion), finish = rank_schedule.schedule_squeeze + check_program; evaluated once per parent (deterministic) and cached to docs/plans/w6_r0/r0_cache.jsonl; every pair is charged R0's measured CPU. Ceiling: per-plan completion times are recorded by wrapping w5_contract.finish (no edit to r0); only plans completed within 120 CPU-s of r0's start are eligible; best eligible by G3's key (len, kind != 'baseline'); charged construction time = min(r0 actual CPU, 120). No eligible plan -> invalid.",
+  "control": "scripts/w5_g3_root.py restart() imported unchanged (split_beam.construct K=128 + schedule_squeeze + check_program). Seed stream for pair seed s: j=0 deterministic construct (seed None), j>=1 construct(seed=1000*s+j) (s=0 reproduces G3's stream). Matched budget T = R0 charged time (or 120 if R0 invalid). R0-first pairs: restarts run until cumulative CPU >= T. Control-first pairs: restarts run until cumulative CPU >= 120 (timed log), then T is read from R0. Either order: only candidates whose cumulative completion CPU <= T are eligible (strict prefix; the overshooting run and every later run are charged but never selected; G3's overshoot-inclusive rule and equal-count control are dropped). Best eligible by (len, j). No eligible candidate -> invalid.",
+  "local_search": "each valid arm: santa.value_lns.improve(puzzle, [best construction], time_limit=30.0, seed=<pair seed>, default params), result replayed with check_program. No construction time is transferred to LNS."
+ },
+ "ceilings": {
+  "construction_cpu_s": 120.0,
+  "lns_time_limit_s": 30.0,
+  "lns_timing_note": "improve() limits by wall clock; process CPU and wall are recorded per call; flag if |cpu-30|>3 or |cpu-wall|>10% of wall"
+ },
+ "fallback": "a missing or invalid arm outcome (no eligible candidate, replay failure, exception) takes the frozen practice incumbent length from docs/plans/w5_manifest.json parents.incumbent.per_parent, counts as a failure and makes the pair invalid (blocks advancement). Failed or missing pairs are never replaced.",
+ "witnesses": "docs/plans/w6_r0/programs.jsonl: for each valid arm of each pair, pre-LNS and post-LNS program, check_program length, full sha256 of json.dumps([list(i) for i in prog], separators=(',',':')); rows: docs/plans/w6_r0/rows.jsonl (paired raw lengths, restart logs, CPU per phase); R0 cache: docs/plans/w6_r0/r0_cache.jsonl",
+ "decision": {
+  "saving": "control length - R0 length (positive = R0 shorter), invalid arms at fallback",
+  "parent_win": "R0 post-LNS seed mean strictly below control post-LNS seed mean",
+  "governing": "ADVANCE to a larger proposal iff all 15 pairs valid AND R0 wins >= 3 of 5 parents post-LNS AND the parent-level summed post-LNS saving (sum over parents of seed-mean differences) stays > 0 after dropping the parent with the largest saving. Otherwise STOP scaling R0.",
+  "also_reported_not_governing": "pre-LNS equivalents; pair-level sums with and without the largest single-pair saving; per-pair W/T/L",
+  "report_script": "scripts/w6_r0_report.py",
+  "always": "state whether the magnitude could plausibly contribute to the 15,195-instruction objective; no portfolio projection or extrapolation"
+ },
+ "budget": {
+  "cap_process_cpu_s": 5400,
+  "reserve_validation_reporting_s": 600,
+  "launch_limit_s": 4800,
+  "ledger": "docs/plans/w6_r0/ledger.jsonl (every process: interpreter start, imports, warm-up, each phase, tail; tests and profiling included)",
+  "stopping_rule": "before each pair: if ledger total + projected pair cost > 4800, stop launching; projected = 120 + 2*30 + 20 + (240 if the parent's R0 is not cached yet else 0)",
+  "rule": "hard cap, process CPU, all attempts counted, no transfers or extensions; incomplete coverage reported as incomplete"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numba": "0.68.1",
+  "numpy": "2.5.3",
+  "pinning": "taskset -c 2 (other lanes use cores 1 and 3)",
+  "threads": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1"
+ },
+ "commands": {
+  "eval": "cd /home/user/wt3/w6r0 && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 2 python scripts/w6_r0_confirm.py --mode eval",
+  "resume": "same as eval; completed (seed, parent) rows are skipped, R0 is read from r0_cache.jsonl",
+  "report": "taskset -c 2 python scripts/w6_r0_report.py docs/plans/w6_r0/rows.jsonl",
+  "tests_run_before_freeze": [
+   "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 2 python scripts/w6_r0_confirm.py --mode test --parents practice_0038 --seeds 0 1 2 --ceiling 1.0 --lns 2 --fault 1 --out docs/plans/w6_r0/test",
+   "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 2 python scripts/w6_r0_confirm.py --mode test --parents practice_0038 --seeds 0 1 --ceiling 0.1 --lns 1 --out docs/plans/w6_r0/test2  (then rerun with --seeds 0 1 2: resume)",
+   "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 taskset -c 2 python scripts/w6_r0_confirm.py --mode test --parents practice_0046 --seeds 0 --ceiling 120 --lns 30 --out docs/plans/w6_r0/profile"
+  ]
+ },
+ "eval_guard": "eval mode re-hashes every loaded repo source file plus the files below after warm-up and refuses to touch an evaluation parent on any mismatch",
+ "config_hashes": {
+  "data/practice_puzzles.csv": "a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9",
+  "docs/plans/w5_manifest.json": "04223a8ddf73dad82d4e189f14c9fc5022a13f2a4488b211309cf6888306fc34",
+  "docs/plans/wave6/owner-comment-7827192872.md": "f5d5ec1271b709a3ddc8b32bca35ce5edf48db5129db456aa60c7bce20291fa1",
+  "scripts/w5_g3_root.py": "0676581b74f55925f1dda3e10681401b1c5466a55f57faecaaf77479aa01462e",
+  "scripts/w6_r0_confirm.py": "df667b5cfdebbe828666bc816d7fb56dd4c8d6ffdf012ec777c2e18373ab49bd",
+  "scripts/w6_r0_report.py": "fb52033a79a4981512503439f3d9c116fb248fab84e87db0135c45524866cd3e",
+  "src/santa/__init__.py": "8deb43f51712ab85c1efc649579127185514676b6ea93548d806b00c696d6344",
+  "src/santa/io.py": "5bbffc9f3a9d7b994af9bbc31ef077ab1dc948a95d3b5f44d4c54830d6c42192",
+  "src/santa/path_relinking.py": "4f815c58f2612274e1dbdcc1c7396494e2381a2aede233f7c2db14ffb3d4f772",
+  "src/santa/pulse_sbalt.py": "c3fcf3058ddc2ea94a5efb0af5b0a2b987180a32d0911839e55139d7172546cb",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/pulse_union.py": "d724f353095eb055e6435a8a7a0ec33f26253392b93cdb92b829c27ba94cf987",
+  "src/santa/rank_manifest.py": "e05574f8e83b6b4ba120e25a63d45a9f717ce31025a316fd525324b5bd75e5d9",
+  "src/santa/rank_physical.py": "c2c2095d823a591c14fb7d3ab83e8a4f8b250367ca370fe10d1f50323bea61e5",
+  "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+  "src/santa/split_beam.py": "a8c35eed90f41ecda503b3fe0cca188bdb39b11225fce58f7e1fb1766cfa8ff1",
+  "src/santa/split_beam_la.py": "323dd8aa6c822149e27993234d96050f84ffd687199d07b1dff02c43eba6adee",
+  "src/santa/value_lns.py": "a13870ca1a1f346cb162a81f2005779df1878c46d376cc169aea7ed124972ca1",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+  "src/santa/w4_contract.py": "fb51d9ed801a62f48cef0b3f9dea928415c89a61048cfd767847b75f9b896a9a",
+  "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+  "src/santa/w5_generate.py": "d124f37ccf04c3eb5f0abd54c7a32899e30c5b255ed8313dfba22833a6117061"
+ },
+ "data_seals": "only the five parents above for evaluation, fit parents for debugging; data/puzzles.csv, practice_val_once, reserved/fresh/exposed IDs, v19b artifacts and downloaded notebooks are never opened; practice_puzzles.csv is read and filtered to the needed IDs immediately (as in G3)"
+}
