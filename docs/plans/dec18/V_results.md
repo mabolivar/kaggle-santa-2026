@@ -27,12 +27,12 @@ Gap = best outside minus best inside. Negative means the discarded openings held
 
 | parent | pool in / out | verified | best in | best out | **pre gap** | post in (s2, s3, s4) | post out (s2, s3, s4) | **post gap (mean)** | per-seed gap | median in / out |
 |---|---|---|---|---|---|---|---|---|---|---|
-| practice_0075 | 16 / 40 | 56/56 | 179 | 180 | **+1** | 176, 176, 176 | 177, 175, 175 | **−0.33** ⚠ | +1, −1, −1 | 184 / 185 |
+| practice_0075 | 16 / 40 | 56/56 | 179 | 180 | **+1** | 176, 176, 176 | 177, 175, 175 | **−0.33** [a] | +1, −1, −1 | 184 / 185 |
 | practice_0158 | 16 / 48 | 64/64 | 208 | 204 | **−4** | 203, 202, 201 | 201, 202, 202 | **−0.33** | −2, 0, +1 | 217.5 / 217 |
 | practice_0111 | 16 / 48 | 64/64 | 161 | 161 | **0** | 154, 153, 152 | 155, 157, 154 | **+2.33** | +1, +4, +2 | 166 / 166 |
 | **total** | 48 / 136 | 184/184 | | | **−3** | | | **+1.67** | | |
 
-⚠ The 0075 post-LNS row is not matched on CPU (see the caveats). Treat it as descriptive only.
+[a] The 0075 post-LNS row is **not a complete comparison**: the LNS runs were not matched on CPU (see the caveats). The runner's `status: complete` for 0075 refers to coverage only. Of the three seeds, only seed 2 was CPU-matched (14.91 vs 14.88 CPU-s), and it gave +1 (inside shorter). On seeds 3 and 4, where outside comes out ahead, outside had about 44% and 24% more CPU.
 
 **How to read this:**
 - **Before LNS:**
@@ -42,8 +42,11 @@ Gap = best outside minus best inside. Negative means the discarded openings held
 - **After 30 s of LNS:**
   - The 4-write lead on 0158 shrinks to a 0.33 mean, with mixed signs across seeds.
   - The tie on 0111 becomes +2.33 in favour of **inside**, positive on all three seeds.
-  - 0075 shows −0.33, but its runs had unequal CPU.
-- **Distributions:** the medians are the same or within one write (184/185, 217.5/217, 166/166). The outside pool's lower tail is longer simply because it has 2.5–3 times as many candidates.
+  - 0075 shows −0.33, but it is CPU-unmatched; footnote [a] has the details.
+- **Post-LNS count, both ways:**
+  - All three parents: outside is ahead by seed mean on 2 (0075 and 0158, each by 0.33), and the sum of the gaps is +1.67.
+  - CPU-matched parents only (0158 and 0111): outside is ahead on 1, and the sum is +2.0.
+- **Distributions:** the medians are the same or within one write (184/185, 217.5/217, 166/166). The outside pool's longer lower tail is consistent with it having 2.5–3 times as many candidates; that was not tested.
 
 ## Length distributions (verified, replayed)
 
@@ -102,10 +105,12 @@ Breakdown by stage:
     - inside: 14.9, 14.9, 20.7
     - outside: 14.9, 21.4, 25.6
   - The 0075 completions also took 686 s of wall time for 391 CPU-s.
-  - The co-runner on core 0 was not identified: the overlap log covers cores 1–3 only. It was probably coordination or verification work, which idle priority correctly yielded to.
+  - What was measured: V's CPU per wall-s on 0075 was about 0.96 in the root pass, about 0.57 in the completions and 0.50–0.85 in the LNS runs, over roughly 04:22–04:36 UTC.
+  - The cause is unknown, because the overlap log covers cores 1–3 only. Three consecutive runs at 14.9 of 30 s is close to an exact half share, which looks more like an equal-weight co-runner on core 0 than like idle priority yielding to normal-priority work. This is unverified.
   - So the 0075 post-LNS comparison gave the outside side more CPU. It is descriptive only.
   - On 0158 and 0111 every run got 29.2–29.96 CPU-s, with no flags.
 - **Benchmarks on cores 1–3:** they ran at 0.99 or more CPU-s per wall-s in every window, so no interference was detected.
+- **Helper processes:** several helper `python3` calls ran without `taskset`/`chrt`: the script patch and compile check, manifest hashing, result summaries and the ledger append. Each took under a second, and the benchmarks stayed at 0.99 CPU-s per wall-s or more. All measurement processes (smoke, eval and replay) were isolated.
 - **Order dependence:**
   - Per-state completion CPU depends on the frozen order, because of J's shared cache. Lengths do not.
   - LNS order alternated: inside first on 0075 and 0111, outside first on 0158.
@@ -115,4 +120,8 @@ Breakdown by stage:
 
 - **Valuing outside states:** the outside pools cost 283–480 CPU-s per parent to complete, about 3 times the inside cost. Most of the before-LNS advantage they produce (−4 on one parent) did not survive 30 s of LNS here.
 - **LNS noise:** per-seed swings of up to 4 writes are as large as the pre-LNS differences. Separating opening value from that noise would need more seeds or CPU-matched LNS budgets, and in particular a re-measured 0075 under CPU-based timing.
-- Against the owner's widening gate ("outside wins on ≥2 complete V parents with positive aggregate excluding the best"), these numbers look short of it. That decision belongs to the coordinator and director; no follow-on was started.
+- On the owner's widening gate ("outside wins on ≥2 complete V parents with positive aggregate excluding the best"), there are two ways to count:
+  - Counting all three parents, outside wins post-LNS on 2.
+  - Counting only CPU-matched, complete comparisons, it wins on 1.
+
+  Whether 0075 counts, and how to read the gate, is for the coordinator and director to decide. No follow-on was started. Re-measuring 0075 under CPU-matched LNS is offered as a suggestion only; it was not run, because there are no reruns.
