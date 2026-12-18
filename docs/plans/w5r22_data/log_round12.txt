@@ -1,0 +1,7 @@
+round 1: parents 9 {'retained': 32, 'excluded': 4}
+S w1 e08d0f52b5ec [-0.132, 0.011, 0.154, -0.154, -0.075, 0.008, -0.024, 0.0, 0.0, 0.0, -0.132, 0.0] pairs 34
+D w1 ce254dc70975 [-0.104, -0.015, 0.087, -0.087, -0.133, 0.013, -0.07, 0.0, 0.0, 0.0, -0.103, 0.0] pairs 34
+round 2: parents 9 {'retained': 32, 'excluded': 4}
+S w2 f5ab701c3b87 [-0.104, -0.018, 0.084, -0.084, -0.087, 0.005, -0.081, 0.0, 0.0, 0.0, -0.104, 0.0] pairs 48
+D w2 04c7955f91f3 [-0.088, 0.006, 0.116, -0.116, -0.096, 0.018, -0.05, 0.0, 0.0, 0.0, -0.088, 0.0] pairs 47
+status {"stage": "round12", "partial": false, "blocked": null, "scale_equals_r21": true, "round1_parents": ["practice_0075", "practice_0158", "practice_0111", "practice_0094", "practice_0046", "practice_0059", "practice_0007", "practice_0060", "practice_0012"], "round1_retention": {"retained": 32, "excluded": 4}, "round2_parents": ["practice_0075", "practice_0158", "practice_0111", "practice_0094", "practice_0046", "practice_0059", "practice_0007", "practice_0060", "practice_0012"], "round2_retention": {"retained": 32, "excluded": 4}, "store_counts": {"fresh": 32, "cache_mem": 0, "cache_disk": 68, "timeout": 0, "error": 0}, "cpu": 247.85, "menu_dropped": 0, "gen_stats": {"calls": 81, "hits": 55, "nonbaseline_states": 24}}

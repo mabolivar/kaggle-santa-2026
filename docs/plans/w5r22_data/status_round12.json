@@ -1,0 +1,50 @@
+{
+ "stage": "round12",
+ "partial": false,
+ "blocked": null,
+ "scale_equals_r21": true,
+ "round1_parents": [
+  "practice_0075",
+  "practice_0158",
+  "practice_0111",
+  "practice_0094",
+  "practice_0046",
+  "practice_0059",
+  "practice_0007",
+  "practice_0060",
+  "practice_0012"
+ ],
+ "round1_retention": {
+  "retained": 32,
+  "excluded": 4
+ },
+ "round2_parents": [
+  "practice_0075",
+  "practice_0158",
+  "practice_0111",
+  "practice_0094",
+  "practice_0046",
+  "practice_0059",
+  "practice_0007",
+  "practice_0060",
+  "practice_0012"
+ ],
+ "round2_retention": {
+  "retained": 32,
+  "excluded": 4
+ },
+ "store_counts": {
+  "fresh": 32,
+  "cache_mem": 0,
+  "cache_disk": 68,
+  "timeout": 0,
+  "error": 0
+ },
+ "cpu": 247.85,
+ "menu_dropped": 0,
+ "gen_stats": {
+  "calls": 81,
+  "hits": 55,
+  "nonbaseline_states": 24
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "verified": 24,
+ "rejected": [
+  {
+   "parent": "practice_0046",
+   "action_id": "eac5daa15381bb837fc72e75ac9fc061cc7587babda75dba55c138b21c40757d",
+   "status": "timeout",
+   "reject": "invalidated: status timeout (cpu cap 15.0s)"
+  }
+ ],
+ "spot_recompute": {
+  "parent": "practice_0007",
+  "action_id": "df754aaf8842",
+  "cached_len": 93,
+  "recomputed_len": 93,
+  "sha_match": true,
+  "cpu": 1.67
+ },
+ "historical_r21_cpu_s": 254.77,
+ "verified_cached_cpu_s": 176.32,
+ "cpu_this_process": 10.22
+}

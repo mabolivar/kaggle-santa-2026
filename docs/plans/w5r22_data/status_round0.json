@@ -1,0 +1,21 @@
+{
+ "stage": "round0",
+ "partial": false,
+ "blocked": null,
+ "scale_equals_r21": true,
+ "gate": true,
+ "store_counts": {
+  "fresh": 1,
+  "cache_mem": 0,
+  "cache_disk": 24,
+  "timeout": 0,
+  "error": 0
+ },
+ "cpu": 30.66,
+ "menu_dropped": 0,
+ "gen_stats": {
+  "calls": 18,
+  "hits": 9,
+  "nonbaseline_states": 8
+ }
+}

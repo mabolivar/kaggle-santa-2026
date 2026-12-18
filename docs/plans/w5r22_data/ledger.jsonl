@@ -1,3 +1,8 @@
 {"caps": {"checks": 1200, "offline": 2100, "tests": 300}, "cpu_s": 0, "dispatch_key": "santa-pr1-r22-rollout-v1", "historical_r21_cpu_s": 254.77, "label": "budget_declared_before_any_job", "note": "R2.1 historical CPU is reported separately and not charged here", "phase": "budget", "total": 3600, "ts": "2026-12-18T02:36:07Z"}
 {"cpu_s": 0.48, "label": "pytest_w5r_w5r22", "phase": "tests", "rc": 0, "ts": "2026-12-18T02:37:23Z"}
 {"cpu_s": 0.081, "label": "freeze", "phase": "tests", "ts": "2026-12-18T02:37:28Z"}
+{"cpu_s": 10.219, "label": "verify_cache", "phase": "offline", "rejected": 1, "ts": "2026-12-18T02:37:49Z", "verified": 24}
+{"counts": {"cache_disk": 24, "cache_mem": 0, "error": 0, "fresh": 1, "timeout": 0}, "cpu_s": 30.656, "label": "collect_round0", "phase": "offline", "ts": "2026-12-18T02:38:23Z"}
+{"counts": {"cache_disk": 68, "cache_mem": 0, "error": 0, "fresh": 32, "timeout": 0}, "cpu_s": 247.851, "label": "collect_round12", "phase": "offline", "ts": "2026-12-18T02:43:52Z"}
+{"cpu_s": 169.345, "label": "check", "phase": "checks", "status": {"partial": false}, "ts": "2026-12-18T02:48:27Z"}
+{"cpu_s": 0.081, "label": "report_tables", "phase": "tests", "ts": "2026-12-18T02:49:20Z"}
