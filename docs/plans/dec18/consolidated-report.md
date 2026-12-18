@@ -70,3 +70,7 @@ Pool construction for S (2,190.3 CPU-s, from J's records) is not recharged. Smal
   - Validation first, on planted compressible cuts and tiny optima.
   - Then a comparison against LNS at equal total CPU.
   - Gates: replayed wins, ≥10% aggregate savings, and a positive advantage without the largest winner.
+- The DAgger handoff (7838745938) is recorded in `docs/plans/wave6/owner-comment-7838745938.md` and is not dispatched.
+  - The R2.2 two-decision formulation is closed. Learner recovery remains untested.
+  - Proposed next test: measure whether a capable teacher can recover from the learner's own committed mistakes on practice development parents, before any further training.
+  - Gate before fitting: reproducible natural recoveries on ≥3 puzzles, and positive held-back-seed savings without the largest winner.
