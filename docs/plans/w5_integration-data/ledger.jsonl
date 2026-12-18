@@ -8,3 +8,7 @@
 {"item":"G1 run seed 1 (0058): full chain, proof + rollout labels","cpu_s":369.8,"basis":"runner process CPU"}
 {"item":"merge test runs (G, L, T merges: 4 runs of w5 tests)","cpu_s":15,"basis":"pytest wall"}
 {"item":"verification: L label recount, G program replays (8), T exchange recount, step-0 238 regeneration","cpu_s":20,"basis":"regen printed 15.3; rest estimate"}
+{"item": "G3 practice_0143: R0 + matched and equal-count restarts", "cpu_s": 96.83, "basis": "process CPU"}
+{"item": "G3 practice_0180: R0 + matched and equal-count restarts", "cpu_s": 90.68, "basis": "process CPU"}
+{"item": "G3 practice_0091: R0 + matched and equal-count restarts", "cpu_s": 176.15, "basis": "process CPU"}
+{"item":"G3 program replays (6)","cpu_s":1,"basis":"estimate"}
