@@ -1,0 +1,4 @@
+practice_0010@124 exit=0
+practice_0200@122 exit=0
+practice_0103 exit=0
+practice_0118@33 exit=0
