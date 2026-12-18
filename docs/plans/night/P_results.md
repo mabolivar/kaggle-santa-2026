@@ -52,7 +52,7 @@ LEDGER TOTAL CPU-s: 5506.6
 | Puzzles run / planned | 9 / 9 (full coverage) |
 | Stop causes | cpu_timeout 9; exhausted 0; memory 0; relaxed optimum 0; process failures 0 |
 | Proofs (L = U) | 0 |
-| Relaxed witnesses / replayed physical witnesses | 0 / 0 (nothing to replay; P_witnesses/ is empty) |
+| Relaxed witnesses / replayed physical witnesses | 0 / 0 (no witness arose, so no P_witnesses/ directory was created) |
 | Score gain (replayed U reduction) | **0** (U stays 1,655) |
 | Sum of certified L over n | 5 s: 317, 120 s: 326, 600 s: 330 (n = 270) |
 | Lower-bound gain, 120→600 s | +4: one extra depth (b6) on 0075, 0158, 0059 and 0012 |
@@ -74,9 +74,10 @@ LEDGER TOTAL CPU-s: 5506.6
 Between 120 s and 600 s, four puzzles completed one more helper depth: 0075, 0158, 0059 and 0012. No puzzle produced a proof or an improved witness. The termination condition ("nothing new on any puzzle") is therefore **not met**. Under the "only L improves" clause the result is classified as **proof research only, with no score value**.
 
 - **Score track: negative.** Zero replayed reductions on nine puzzles at 600 s each, so this engine gives no progress toward 136,746 at this scale.
-- **Proof track: kept, but the scaling is poor.** Each extra helper depth costs about 25–35× more nodes and CPU:
-  - b4 takes about 0.5 s, b5 about 12–115 s, b6 about 380–460 s;
-  - b7 would need roughly 3–4 CPU-hours per puzzle on the shallow rows;
+- **Proof track: kept, but the scaling is poor.** Measured per-depth CPU ratios (b4→b5, b5→b6) range from about 23× to 42×:
+  - on eight puzzles, b4 takes 0.4–2.8 s, b5 11–116 s, and b6 382–462 s on the four that finished it;
+  - 0046, which has a single start value, is the outlier: b6 in 2.1 s and b7 in 47 s, with ratios 10–23×;
+  - at those ratios, b7 would need several CPU-hours per puzzle on the other eight;
   - the remaining gaps are 58–216 helpers.
 
   More CPU cannot close these gaps, which matches the plan's fallback: "revisit bounds".
@@ -87,19 +88,22 @@ Iterative deepening on the helper count has exponential cost per depth: each dep
 
 ## CPU and artifacts
 
-- **Ledger:** docs/plans/night/P_ledger.jsonl, total about 5,507 CPU-s of the 7,200 budget.
+- **Ledger:** docs/plans/night/P_ledger.jsonl, total about 5,522 CPU-s of the 7,200 budget. This includes a 15 s conservative estimate for helper commands that ran outside the pinned wrapper (n/gap computation, manifest generator, interim report renders). Those commands were not pinned to core 2.
   - 9 × 600.1 s searches;
   - 78.9 s incumbent reproduction;
   - 6.6 s tests;
   - 20.2 s debug smoke on 0038;
   - reporting.
 - **No reruns and no replacements.**
+- **Ledger correction.** Line 1 says started_utc 03:05Z, which is wrong: work began at 02:52 UTC and the runner launched at 03:00:33 UTC. A correction line was appended rather than rewriting line 1.
+- **Source hashes.** After the run, all 22 manifest source_sha256 entries were re-verified and all match.
+- **Report script.** scripts/pulse_scale_report.py was written after the first outcome (0075) and is not in the frozen hash list. It only tabulates rows.
 - **Files:**
   - docs/plans/night/P_manifest.json (frozen protocol)
   - docs/plans/night/P_incumbents.json
   - docs/plans/night/P_rows.jsonl (4 checkpoint rows plus 1 final row per puzzle, with per-depth CPU/nodes/RSS)
   - docs/plans/night/P_runs/ (per-puzzle outputs and start markers)
-  - docs/plans/night/P_run.log
+  - docs/plans/night/P_run.log (force-added; *.log is gitignored)
   - scripts/pulse_scale.py
   - scripts/pulse_scale_report.py
   - tests/test_pulse_scale.py

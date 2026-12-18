@@ -15,3 +15,6 @@
 {"label": "search:practice_0012", "cpu_s": 600.088, "rc": 0, "wall_s": 602.7, "maxrss_mb": 146.4}
 {"label": "orchestrator", "cpu_s": 0.051}
 {"label": "report:tables", "cpu_s": 0.025, "rc": 0, "wall_s": 0.0}
+{"label": "verify:source_sha", "cpu_s": 0.021, "rc": 0, "wall_s": 0.0}
+{"label": "correction:start_time", "cpu_s": 0, "note": "line 1 started_utc 03:05Z is wrong: lane work began 02:52 UTC; runner launched 03:00:33 UTC"}
+{"label": "estimate:unledgered_helpers", "cpu_s": 15, "note": "conservative estimate for helper commands run outside the pinned wrapper (n/gap computation, manifest generator incl. builder imports and hashing, interim report renders, sum one-liners); not pinned to core 2"}
