@@ -123,3 +123,48 @@ def test_timeout_never_exact_loss():
         assert r["proof_status"] in ("BOUNDED", "UNKNOWN")
         if r["proof_status"] == "UNKNOWN":
             assert r["regret_lo"] is None and r["regret_hi"] is None
+
+
+def test_group_scope_rows_match_group_bruteforce_including_fallback():
+    rng = random.Random(1)
+    puzs = []
+    for L in (7, 8, 9):
+        for g in itertools.combinations(range(2, L + 1), 3):
+            if set(g) <= T4.value_closure({1}, L):
+                puzs.append(Puzzle(id=f"g{L}_{g}", starting_values=(1,), targets=g, value_limit=L))
+    rng.shuffle(puzs)
+    teacher = ProofTeacher({**CAPS, "full_max": 0, "group_max": 2})
+    n = fb = 0
+    for puz in puzs[:60]:
+        s = _walk(puz, rng, 1)
+        if s.done:
+            continue
+        plans = _plans(s, rng, n=5)
+        for p, r in zip(plans, teacher.label(s, plans)):
+            if r["proof_status"] != "EXACT":
+                continue
+            succ = W.apply(s, p)
+            G = set(s.remaining) if r["scope"] == "relaxed_full" else set(r["group"])
+            bf = len(p.writes) + V(succ.values, G, s.limit) - V(s.values, G, s.limit)
+            assert r["regret_lo"] == r["regret_hi"] == bf and 0 <= bf <= len(p.writes)
+            assert r["scope"] in ("relaxed_group", "relaxed_full")
+            n += 1
+            fb += bool(r.get("group_fallback"))
+    assert n > 50
+
+
+def test_physical_tiny_separate_scope_and_destructive_regret():
+    from santa.w5_teacher import physical_tiny_labels
+    rows = []
+    for L, g in ((4, (3,)), (5, (4, 5)), (6, (5, 3)), (7, (7,))):
+        rows += physical_tiny_labels((1,), g, L, 2)
+    assert rows and all(r["scope"] == "physical_tiny" for r in rows)
+    ex = [r for r in rows if r["proof_status"] == "EXACT"]
+    assert ex and all(r["regret_lo"] >= 0 for r in ex)                    # Bellman: 1 + V(next) - V(s) >= 0
+    by_state = {}
+    for r in ex:
+        by_state.setdefault(r["state_key"], []).append(r["regret_lo"])
+    assert all(min(v) == 0 for v in by_state.values())                    # a minimiser at every solvable state
+    nonbinary = [r for r in ex if r["regret_lo"] >= 2]
+    print("physical rows", len(rows), "exact", len(ex), "dead-end", len(rows) - len(ex), "regret>=2", len(nonbinary))
+    assert nonbinary or any(r["proof_status"] == "INFEASIBLE_PROVEN" for r in rows)   # differs from relaxed binary

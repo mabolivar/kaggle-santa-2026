@@ -1,0 +1,46 @@
+[
+ {
+  "parent": "practice_0058",
+  "vals": 243,
+  "rem": 1,
+  "builder_cost": 9,
+  "cap": 5.0,
+  "H_lo": 2,
+  "H_hi": null,
+  "cpu": 5.0,
+  "why": "interrupted (interrupted (deadline) after exhausting budget 1); budgets 0..1 excluded (H >= 2); no witness"
+ },
+ {
+  "parent": "practice_0058",
+  "vals": 243,
+  "rem": 1,
+  "builder_cost": 9,
+  "cap": 20.0,
+  "H_lo": 3,
+  "H_hi": null,
+  "cpu": 20.0,
+  "why": "interrupted (interrupted (deadline) after exhausting budget 2); budgets 0..2 excluded (H >= 3); no witness"
+ },
+ {
+  "parent": "practice_0038",
+  "vals": 32,
+  "rem": 2,
+  "builder_cost": 5,
+  "cap": 5.0,
+  "H_lo": 3,
+  "H_hi": 3,
+  "cpu": 0.8,
+  "why": "witness with 3 helpers; budgets < 3 excluded"
+ },
+ {
+  "parent": "practice_0038",
+  "vals": 32,
+  "rem": 2,
+  "builder_cost": 5,
+  "cap": 20.0,
+  "H_lo": 3,
+  "H_hi": 3,
+  "cpu": 0.8,
+  "why": "witness with 3 helpers; budgets < 3 excluded"
+ }
+]
