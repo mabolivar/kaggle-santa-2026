@@ -21,12 +21,12 @@ origin: docs/plans/fwd_pulse/dagger_research.md (section f), docs/plans/fwd_puls
 
 - **Objective.** On practice puzzles that forward Pulse cannot prove within its cap, Pulse returns shorter verified programs at the same CPU. Proofs stay exactly as trustworthy as before.
 - **Means.** A learned score orders Pulse's moves and its pause queue. Pruning stays bound-only (KTD1), and labels come from the on-optimal-path oracle of He et al. 2014 (KTD3).
-- **Authority.** Owner comments (`mabolivar`) on the DAgger PR, or on PR #9, approve or deny every compute run. The user's instructions in chat come first.
+- **Authority.** Owner comments (`mabolivar`) on the DAgger PR (#11), or on PR #9, approve or deny every compute run. The user's instructions in chat come first.
 - **Stop conditions.**
   - Drop U5 if forward U9 shows no ordering headroom over the decide-budget baseline (R3). U2–U4 still serve the DAgger plan.
   - Stop at any gate that fails.
   - Never touch sealed splits, `data/puzzles.csv`, solver defaults or `src/santa/dagger_weights.json`.
-- **Execution profile.** Branch `feat/pulse-dagger` (the DAgger PR). Each compute gate is a separate owner approval.
+- **Execution profile.** Branch `feat/pulse-dagger` (the DAgger PR (#11)). Each compute gate is a separate owner approval.
 - **Shared components.** The labeller, feature map and scorer created here (U2–U4) are also used by `docs/plans/2026-12-18-1749-feat-pulse-dagger-policy-plan.md`. They are created only here.
 
 ---
@@ -95,7 +95,7 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
 ### Outstanding Questions
 
 - **Blocking before U5:** CPU budget for the learned-order comparison. It needs gate 2's per-arm CPU profile.
-- **Blocking before U5:** whether the E-split eval parents may be reused for evaluation. Lane D already evaluated on them once. Asked on PR #9 (comment 7848951201), unanswered; re-ask on the DAgger PR.
+- **Blocking before U5:** whether the E-split eval parents may be reused for evaluation. Lane D already evaluated on them once. Asked on PR #9 (comment 7848951201), unanswered; re-ask on the DAgger PR (#11).
 
 ### Sources
 
@@ -227,7 +227,7 @@ U2–U4 build the shared components, with no dependency on the exact session. U5
 - **Files:** `src/santa/move_rank.py`, `scripts/move_order_gate.py`, `tests/test_move_rank.py`.
 - **Test scenarios:**
   - Proof parity holds on all 5,430 tiny cases with learned scores on.
-- **Verification:** gate results are committed and the verdict is posted on the DAgger PR.
+- **Verification:** gate results are committed and the verdict is posted on the DAgger PR (#11).
 
 ---
 

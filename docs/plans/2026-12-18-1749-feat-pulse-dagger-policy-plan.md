@@ -15,17 +15,17 @@ origin: docs/plans/fwd_pulse/dagger_research.md (sections a-e), docs/plans/fwd_p
 
 - **Objective.** On held-out practice puzzles that are too large for exact Pulse, a learned constructor produces shorter verified programs than beam search at the same CPU.
 - **Means.** DAgger as published (Ross et al. 2011, Alg. 3.1) on value sets with unlimited registers. Forward Pulse is the expert from any state the learner reaches (KTD1–KTD4).
-- **Authority.** Owner comments (`mabolivar`) on the DAgger PR, or on PR #9, approve or deny every compute run. The user's instructions in chat come first.
+- **Authority.** Owner comments (`mabolivar`) on the DAgger PR (#11), or on PR #9, approve or deny every compute run. The user's instructions in chat come first.
 - **Stop conditions.**
   - Do not start U3 before forward Pulse gate 2. Gate 2 shows whether Pulse's anytime labels are worth imitating at depth. It does not decide whether exact-label transfer works; U3 does.
   - Stop if the size-transfer test (U3) fails.
   - Stop under the stop rules of R9.
   - Never touch sealed splits, `data/puzzles.csv`, solver defaults or `src/santa/dagger_weights.json`.
 - **Execution profile.**
-  - Branch `feat/pulse-dagger`, stacked on `feat/fwd-pulse`, with its own PR (the "DAgger" PR, based on `feat/fwd-pulse`).
+  - Branch `feat/pulse-dagger`, stacked on `feat/fwd-pulse`, with its own PR (#11, based on `feat/fwd-pulse`).
   - The whole DAgger loop is approved once, as a single run with a fixed iteration count and CPU cap (R8). Iterations are not separate waves.
 - **Shared components.** The labeller (`src/santa/move_labels.py`), the feature map (`src/santa/move_features.py`) and the ranker (`src/santa/move_rank.py`) are built by the move-order plan's U2–U4. This session owns that plan too, so build them once, there.
-- **Engine.** Forward Pulse belongs to the exact session (`feat/fwd-pulse`). Use it only through the forward plan's "Interface for the DAgger session". Request engine changes on the exact Pulse PR, and do not edit `src/santa/fwd_pulse*.py` or `scripts/fwd_pulse_gate.py`.
+- **Engine.** Forward Pulse belongs to the exact session (`feat/fwd-pulse`). Use it only through the forward plan's "Interface for the DAgger session". Request engine changes on the exact Pulse PR (#10), and do not edit `src/santa/fwd_pulse*.py` or `scripts/fwd_pulse_gate.py`.
 
 ## Status and handoff (2026-12-18)
 
@@ -132,8 +132,8 @@ States are value sets with no register slots. Programs are fitted to 48 register
 - **Blocking before U3:** forward Pulse gate 2 must be run and reported (exact session, exact Pulse PR).
 - **Answered (gate 1):** the exact-label regime ends at about h = 3 (9 of 12 took 14–238 s); h = 4 is mostly anytime. U3 therefore trains on h ≤ 3 (h = 3 at a cap of about 60 s: exact on 7 of 12 in gate 1, anytime otherwise) and tests transfer to h = 4–5 at matched CPU.
 - **Blocking before U3:** the label cost on whole-puzzle (non-suffix) states. Measure it on a few training instances, with approval, before fixing the U3 budget.
-- **Blocking before U4:** the total CPU cap, iteration count and label budget. These are set from gate 2's CPU profile and U3's label costs, then approved on the DAgger PR as one run.
-- **Blocking before U5:** whether the E-split eval parents may be reused for evaluation. Lane D already evaluated on them once. Asked on PR #9 (comment 7848951201); unanswered. Re-ask on the DAgger PR.
+- **Blocking before U4:** the total CPU cap, iteration count and label budget. These are set from gate 2's CPU profile and U3's label costs, then approved on the DAgger PR (#11) as one run.
+- **Blocking before U5:** whether the E-split eval parents may be reused for evaluation. Lane D already evaluated on them once. Asked on PR #9 (comment 7848951201); unanswered. Re-ask on the DAgger PR (#11).
 
 ### Sources
 
@@ -217,7 +217,7 @@ U1 and U2 can be built before gate 2: they are code only, with no compute beyond
 - **Test scenarios:**
   - A dry run on 2 tiny instances writes complete records.
   - Refused IDs (sealed or gate-2) are rejected.
-- **Verification:** the transfer table and verdict are posted on the DAgger PR. If the learner loses, the path stops here.
+- **Verification:** the transfer table and verdict are posted on the DAgger PR (#11). If the learner loses, the path stops here.
 
 ### U4. DAgger loop
 
@@ -238,14 +238,14 @@ U1 and U2 can be built before gate 2: they are code only, with no compute beyond
 - **Files:** `scripts/dagger_pulse_eval.py`.
 - **Test scenarios:**
   - A failed construction is scored as a failure, not as a fallback length.
-- **Verification:** the comparison table is committed and the verdict posted on the DAgger PR.
+- **Verification:** the comparison table is committed and the verdict posted on the DAgger PR (#11).
 
 ---
 
 ## Verification Contract
 
 - **Unit tests:** `tests/test_relaxed_env.py` and `tests/test_dagger_pulse.py`, plus the shared-component tests from the move-order plan. Existing Pulse suites stay green.
-- **Compute runs:** U3, the U4 loop and U5 each need owner approval on the DAgger PR. The U4 loop is approved once, with its cap.
+- **Compute runs:** U3, the U4 loop and U5 each need owner approval on the DAgger PR (#11). The U4 loop is approved once, with its cap.
 - **Pass:** the learned constructor's total replayed writes are below beam's at matched CPU on the evaluation set, with 0 invalid programs. Wins, ties and losses are reported per puzzle.
 
 ## Review Record

@@ -29,14 +29,14 @@ You are the DAgger session. Read this file first, then:
   - `order=` (U9), for policy scores;
   - `initial_program=` and `resume=` (U10), for your constructor's program as a first incumbent.
   - Until U10 lands, treat "no program and L == initial_U" as proved (the `initial_U` trap).
-- Ask for engine changes on the exact Pulse PR. Put your own outputs under `docs/plans/pulse_dagger/`.
+- Ask for engine changes on PR #10. Put your own outputs under `docs/plans/pulse_dagger/`.
 - To pick up engine updates, merge `feat/fwd-pulse` into this branch. Never edit its files here.
 
 ## Data and splits for training
 - **Training:**
   - synthetic instances (`w4_contract.synthetic_split`);
   - E-split train parents (`docs/plans/frontier/E_split.json`: 106 train, 28 eval), minus the 12 gate-2 parents in `docs/plans/fwd_pulse/manifest.json`.
-- **Evaluation:** not decided. Reusing the 28 E-split eval parents is an open question to the owner (PR #9 comment 7848951201); re-ask on the DAgger PR.
+- **Evaluation:** not decided. Reusing the 28 E-split eval parents is an open question to the owner (PR #9 comment 7848951201); re-ask on the DAgger PR (#11).
 
 ## Rules (standing; they come from the owner and the user)
 - **Authority.**
@@ -65,6 +65,8 @@ You are the DAgger session. Read this file first, then:
 - **Commits:** end every commit with the session's attribution trailer, and put no model identifiers in code or commits.
 
 ## Practicalities
+- **PR events.** Subscribe your session to PR #11's activity at the start; only one session receives a PR's events, and the exact session holds #10. Read #10 with `gh api` when you need to.
+- **Owner comments.** Save every owner comment (`mabolivar`) to `docs/plans/pulse_dagger/owner_comments/<comment id>.md`, and record the last id read in `docs/plans/pulse_dagger/owner_comments/last_id`. The last one read on PR #9 was 7844216570. Earlier ones are on branch `wave5/integration` under `docs/plans/wave6/`.
 - **Posting on GitHub.** `gh pr comment` and GraphQL fail here; use REST.
   - Post: `gh api repos/mabolivar/kaggle-santa-2026/issues/<n>/comments -F body=@file`.
   - Edit: `gh api -X PATCH repos/mabolivar/kaggle-santa-2026/issues/comments/<id> -F body=@file`.
