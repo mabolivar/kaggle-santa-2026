@@ -30,7 +30,16 @@ OPC = ("+", "-", "*", "/")
 
 
 class Pool:
-    def __init__(self, puzzle: Puzzle, K: int):
+    def __init__(self, puzzle: Puzzle, K: int, sq: bool = False, ladder: bool = False, sparse: int = 0):
+        """Oracle fixes (report/oracle_fixes.md), all off by default:
+        sq      squares of E1 values join E2 (cost 2), square children r ~ a*a in expand, and a factor shared by
+                A and B (A == B, or A is the E1 operand of B's recipe) is charged once;
+        ladder  squaring ladders of the starts (s^2, s^4, s^8 ... <= limit, cost = squarings needed) join M and
+                the product factors A, materialised only when used;
+        sparse  while |M| <= sparse: product factors A range over all of M (not only V u E1), the recursive
+                split is tried at every residual, and its factors are ranked by near-divisibility of r."""
+        self.sq, self.ladder, self.sparse = sq, ladder, sparse
+        self.extra: dict[int, tuple] = {}
         self.L = puzzle.value_limit
         self.K = K
         self.starts = set(puzzle.starting_values)
@@ -75,6 +84,9 @@ class Pool:
                 vals.append(y[m] // xi); ops.append(np.full(m.sum(), 3, np.int8)); xs.append(np.full(m.sum(), x, np.int64)); ys.append(y[m])
                 m = (y < xi) & ((xi % y) == 0)
                 vals.append(xi // y[m]); ops.append(np.full(m.sum(), 4, np.int8)); xs.append(np.full(m.sum(), x, np.int64)); ys.append(y[m])
+            if self.sq:                # E1 o E1 squares y*y (cost 2), recipe ("*", y, y)
+                m = y <= math.isqrt(L)
+                vals.append(y[m] * y[m]); ops.append(np.full(m.sum(), 2, np.int8)); xs.append(y[m]); ys.append(y[m])
             E2v = np.concatenate(vals)
             E2o = np.concatenate(ops)
             E2x = np.concatenate(xs)
@@ -86,14 +98,31 @@ class Pool:
             E2o = np.zeros(0, np.int8)
             E2x = E2y = E2v
         self.E2 = (E2v, E2o, E2x, E2y)
-        allv = np.concatenate([Va, E1a, E2v])
+        # squaring ladders of the starts: value -> (cost, recipe); only values not cheaper elsewhere
+        self.extra = {}
+        if self.ladder:
+            for s0 in sorted(self.starts):
+                v, c = s0, 0
+                while s0 > 1 and v <= L // v:
+                    v, prev = v * v, v
+                    c = 0 if v in Vs else c + 1
+                    if c >= 2:
+                        self.extra[v] = (c, ("*", prev, prev))
+        Xv = np.array(sorted(self.extra), dtype=np.int64)
+        Xc = np.array([self.extra[v][0] for v in Xv.tolist()], dtype=np.int8)
+        # parent: for an E2 value, its E1 operand (a factor shared with A when A == parent)
+        allv = np.concatenate([Va, E1a, E2v, Xv])
         allc = np.concatenate([np.zeros(len(Va), np.int8), np.ones(len(E1a), np.int8),
-                               np.full(len(E2v), 2, np.int8)])
+                               np.full(len(E2v), 2, np.int8), Xc])
+        allp = np.concatenate([np.full(len(Va) + len(E1a), -1, np.int64), E2y,
+                               np.array([self.extra[v][1][1] for v in Xv.tolist()], dtype=np.int64)])
         Mv, k = np.unique(allv, return_index=True)
-        self.Mv, self.Mc = Mv, allc[k]
+        self.Mv, self.Mc, self.Mp = Mv, allc[k], allp[k]
         self.Mf = Mv.astype(np.float64)
-        A = np.concatenate([Va, E1a])
-        Ac = np.concatenate([np.zeros(len(Va), np.int8), np.ones(len(E1a), np.int8)])
+        A = np.concatenate([Va, E1a, Xv])
+        Ac = np.concatenate([np.zeros(len(Va), np.int8), np.ones(len(E1a), np.int8), Xc])
+        if self.sparse and len(Mv) <= self.sparse:
+            A, Ac = Mv, self.Mc
         self.Av, self.Ac, self.Af = A, Ac, A.astype(np.float64)
         self.dirty = False
         self.memo = {}
@@ -106,10 +135,26 @@ class Pool:
             return int(self.Mc[i])
         return 99
 
+    def pair_cost(self, a: int, b: int) -> int:
+        """Cost of making both factors a and b (with sq: a shared factor is charged once)."""
+        ca, cb = self.cost(a), self.cost(b)
+        if self.sq and ca and (a == b or self.parent(b) == a):
+            return max(ca, cb)
+        return ca + cb
+
+    def parent(self, v: int) -> int:
+        i = int(np.searchsorted(self.Mv, v))
+        return int(self.Mp[i]) if i < len(self.Mv) and int(self.Mv[i]) == v else -1
+
+    def is_sparse(self) -> bool:
+        return bool(self.sparse) and len(self.Mv) <= self.sparse
+
     # --------------------------------------------------------- materialise
     def recipe(self, v: int):
         if v in self.e1:
             return self.e1[v]
+        if v in self.extra:
+            return self.extra[v][1]
         E2v, E2o, E2x, E2y = self.E2
         i = int(np.searchsorted(E2v, v))
         assert i < len(E2v) and int(E2v[i]) == v, v
@@ -178,12 +223,15 @@ def expand(pool: Pool, r: int, nsum: int = 2, nprod: int = 6, beta: float = 7.0)
         res = np.abs(rf - P)
         ok = (P <= L) & (Af > 1.5) & (B > 1.5)
         c = Ac + Mc[j] + 2
+        if pool.sq:                    # shared factor charged once: B == A, or A is B's E1 operand
+            Bv = Mv[j]
+            c = np.where((Bv == Av) | (pool.Mp[j] == Av), np.maximum(Ac, Mc[j]) + 2, c)
         sc = c + np.log2(res + 1.0) / beta
         sc[~ok] = 1e9
         k = np.argpartition(sc, min(nprod, len(sc) - 1))[:nprod] if len(sc) > nprod else np.arange(len(sc))
         for kk in k:
             if sc[kk] < 1e8:
-                best.append((sc[kk], int(Av[kk]), int(Mv[j[kk]]), int(Ac[kk]) + int(Mc[j[kk]])))
+                best.append((sc[kk], int(Av[kk]), int(Mv[j[kk]]), int(c[kk]) - 2))
     best.sort()
     seen = set()
     for _, a, b, c in best[: 2 * nprod]:
@@ -193,6 +241,15 @@ def expand(pool: Pool, r: int, nsum: int = 2, nprod: int = 6, beta: float = 7.0)
         seen.add((a, b))
         rr = abs(r - p)
         out.append((c + (2 if rr else 1), rr, ("p", a, b)))
+    if pool.sq and r > 3:              # square children r ~ a*a, a in M near isqrt(r)
+        x = math.isqrt(r)
+        i = int(np.searchsorted(Mv, x))
+        for j in range(max(0, i - nsum), min(n, i + nsum)):
+            a = int(Mv[j])
+            if a < 2 or a * a > pool.L or (a, a) in seen:
+                continue
+            rr = abs(r - a * a)
+            out.append((int(Mc[j]) + (2 if rr else 1), rr, ("p", a, a)))
     return out
 
 
@@ -206,7 +263,13 @@ def split_options(pool: Pool, r: int, lvl: int, nq: int = 2, beta: float = 7.0):
     idx = np.arange(max(0, min(lo, hi - 8)), hi)
     if len(idx) == 0:
         return out
-    order = sorted(idx, key=lambda k: int(Mc[k]) + (hb - int(Mv[k]).bit_length()) / beta)[:nq]
+    if pool.is_sparse():               # rank factors by near-divisibility of r
+        def key(k):
+            a = int(Mv[k])
+            return int(Mc[k]) + min(r % a, a - r % a).bit_length() / beta
+        order = sorted(idx, key=key)[:2 * nq]
+    else:
+        order = sorted(idx, key=lambda k: int(Mc[k]) + (hb - int(Mv[k]).bit_length()) / beta)[:nq]
     if hi - 1 not in order:
         order.append(hi - 1)
     for k in order:
@@ -241,7 +304,7 @@ def plan_target(pool: Pool, t: int, width: int = 8, depth: int = 10, beta: float
             ch = expand(pool, r, nsum, nprod, beta)
             if lvl < maxlvl and r > 1 << 12:
                 gain = max((r.bit_length() - rr.bit_length()) / max(dc, 1) for dc, rr, _ in ch)
-                if r == t and gain < 3 or gain < mingain:
+                if r == t and gain < 3 or gain < mingain or pool.is_sparse():
                     ch += split_options(pool, r, lvl, beta=beta)
             for dc, rr, st in ch:
                 cc = c + dc
@@ -299,11 +362,13 @@ def materialise(pool: Pool, steps) -> list:
 
 def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, depth: int = 10,
               beta: float = 7.0, stats: dict | None = None, ctg: str = "bits", samples: list | None = None,
-              seed: int | None = None):
-    pool = Pool(puzzle, K)
+              seed: int | None = None, sq: bool = False, ladder: bool = False, sparse: int = 0):
+    pool = Pool(puzzle, K, sq=sq, ladder=ladder, sparse=sparse)
     rng = None if seed is None else __import__("random").Random(seed)
     if ctg == "learned":
         pool.ctg = CostToGo.load()
+    elif ctg in ("h", "minh"):
+        pool.ctg = RadixCtg(puzzle, ctg, beta)
     rem = set(puzzle.targets) - pool.starts
     while rem:
         if pool.dirty:
@@ -359,11 +424,13 @@ def construct(puzzle: Puzzle, K: int = 128, width: int = 8, pwidth: int = 2, dep
 
 
 def solve(puzzle: Puzzle, K=(128, 96), width: int = 8, pwidth: int = 2, depth: int = 10,
-          beta: float = 7.0, stats: dict | None = None, ctg: str = "bits", seed: int | None = None) -> Program:
+          beta: float = 7.0, stats: dict | None = None, ctg: str = "bits", seed: int | None = None,
+          sq: bool = False, ladder: bool = False, sparse: int = 0) -> Program:
     Ks = (K,) if isinstance(K, int) else K
     best = None
     for k in Ks:
-        pool = construct(puzzle, k, width, pwidth, depth, beta, ctg=ctg, seed=seed)
+        pool = construct(puzzle, k, width, pwidth, depth, beta, ctg=ctg, seed=seed, sq=sq, ladder=ladder,
+                         sparse=sparse)
         info: dict = {}
         prog = squeeze(puzzle, pool.defs, pool.pos, info)
         if stats is not None:
@@ -394,7 +461,7 @@ def step_cost(pool: Pool, st, rr) -> int:
     if st[0] == "s":
         return pool.cost(st[1]) + (1 if rr else 0)
     if st[0] == "p":
-        return pool.cost(st[1]) + pool.cost(st[2]) + (2 if rr else 1)
+        return pool.pair_cost(st[1], st[2]) + (2 if rr else 1)
     _, a, y, ys = st
     cy = sum(step_cost(pool, s2, r2) for _, r2, s2 in ys) if ys else 0
     return pool.cost(a) + cy + (2 if rr else 1)
@@ -463,6 +530,24 @@ class CostToGo:
         X = (features(pool, rs) - self.mu) / self.sd
         X[:, 0] = 1.0
         return np.maximum(0.0, X @ self.w)
+
+
+class RadixCtg:
+    """Leftover estimate from the radix oracle (distance_oracle.DistanceOracle, table from the starts, pool V as
+    available values): mode "h" = h(r), "minh" = min(h(r), bits(r)/beta)."""
+
+    def __init__(self, puzzle: Puzzle, mode: str, beta: float):
+        from .distance_oracle import DistanceOracle
+        self.do = DistanceOracle(puzzle.starting_values, puzzle.value_limit)
+        self.mode, self.beta = mode, beta
+
+    def predict(self, pool: Pool, rs) -> np.ndarray:
+        if getattr(pool, "_h_av", (None,))[0] is not pool.Mv:
+            pool._h_av = (pool.Mv, np.array(sorted(pool.V), dtype=np.int64))
+        h, _ = self.do.many(np.array(rs, dtype=np.int64), av_arr=pool._h_av[1])
+        b = np.log2(np.array(rs, dtype=np.float64) + 1.0) / self.beta
+        h = np.where(h >= 1000, b, h.astype(np.float64))
+        return np.minimum(h, b) if self.mode == "minh" else h
 
 
 def detlns(puzzle: Puzzle, lns_time: float = 30.0, seed: int = 0, **kw) -> Program:

@@ -804,6 +804,109 @@ calls at equal wall time, so both live arms lose overall: meet +10, bridge +34 i
   milestone.
 - **Still on hold:** the full rerun, submission, queue tuning and parallelism.
 
+## Milestone 12 — U4 shared-helper screen (2026-12-17)
+
+Code: 93a4bc5.
+
+- `src/santa/shared_helpers.py:construct_shared` is an opt-in copy of the `split_beam_la.construct_la` loop with
+  one added step. `split_beam*.py` and the default solver are unchanged.
+- `tests/test_shared_helpers.py`:
+  - with the step disabled, the result is identical to `construct_la`;
+  - the program passes `check_program`;
+  - the shortlist and rollout caps are respected, and bundles cover 2–4 targets with cost(h) ≥ 2;
+  - helpers in shortlisted plans are excluded.
+- Screen script: `scripts/u4_screen.py`.
+
+**The U4 step.**
+
+- **Proposal.** On at most 8 shortlist rounds per puzzle, for the up to 8 most expensive remaining targets,
+  propose balanced splits t = x·h ± r, where x is cheap (pool cost ≤ 1, about half the bits of t) and r is small.
+  h becomes a bundle when it also serves other expensive targets as u = y·h ± r_u, with y cheap and r_u small.
+  Each bundle covers 2–4 targets.
+- **Filter.** h must cost ≥ 2 and must be absent from every shortlisted single-target plan of that round.
+- **Costing.** The full construction cost of h is charged (`plan_target`). The top 2 bundles are re-priced over
+  every remaining target with h available (overlay; shared definitions counted once, residuals included).
+- **Scheduling.** A bundle is built only when its estimated remaining cost beats the look-ahead's own choice,
+  re-priced the same way, by at least 1. The rest of the puzzle is then finished.
+
+**Screen.** dev80, 85 IDs, identical starting pools, 4 worker processes, 12:27–12:54 UTC (before the shared
+development load began). Command:
+`PYTHONPATH=src python3 scripts/u4_screen.py --set subsets/dev80.csv --lns 10 --workers 4 --out submissions/pulse/m12/dev80.jsonl`.
+All 85 rows are complete, with no errors and no missing rows. Every program was verified by `check_program`.
+Construction is deterministic; only the LNS stage depends on wall time.
+
+| quantity (85 IDs) | LA K=128 (control) | U4 K=128 | U4 vs LA W/T/L | LA K=96 |
+|---|---:|---:|---|---:|
+| virtual DAG size (defs) | 15,606 | 15,631 | 1/78/6 | 16,081 |
+| allocated length | 15,717 | 15,740 | 1/78/6 | 16,081 |
+| after identical LNS (10 s, seed 1) | 15,131 | 15,150 | 2/78/5 | 15,432 |
+| construction CPU s | 1,744.6 | 1,726.0 (U4 step 23.1) | | 1,148.9 |
+
+U4 counters:
+
+| counter | value |
+|---|---|
+| helpers seen | 8,333 |
+| rejected because already in a shortlisted plan | 9 |
+| bundles (2 targets / 3 targets / 4 targets) | 227 / 40 / 0 |
+| puzzles with any bundle | 15 |
+| shortlist rounds / rollouts | 42 / 66 |
+| bundles scheduled | 12, on 7 puzzles |
+| puzzles with a DAG identical to LA | 78 |
+
+The 7 puzzles where a bundle was built (LA → U4):
+
+| ID | DAG | allocated | after LNS |
+|---|---|---|---|
+| scored_0021 | 51 → 53 | 51 → 53 | 40 → 41 |
+| scored_0930 | 100 → 106 | 100 → 106 | 85 → 82 |
+| scored_0548 | 42 → 43 | 42 → 43 | 35 → 37 |
+| scored_0947 | 101 → 109 | 101 → 107 | 90 → 98 |
+| scored_0127 | 140 → **134** | 140 → **134** | 126 → **122** |
+| scored_0082 | 138 → 150 | 138 → 150 | 130 → 142 |
+| scored_0424 | 248 → 250 | 248 → 250 | 243 → 246 |
+
+**Portfolios.** min(LA128, U4) totals 15,711 allocated and 15,124 after LNS. min(LA128, LA96) totals 15,649 and
+15,064. U4 portfolio vs LA portfolio is 1/80/4 allocated and 1/68/16 after LNS. Part of the post-LNS gap is
+diversity: on the 78 identical puzzles the U4 portfolio has one LNS lineage where the LA portfolio has two.
+
+**Reading (U4).** Joint helpers that no shortlisted plan builds are rare on real puzzles: 15 of 85 puzzles have
+any bundle. Those the overlay estimate favours mostly lose once the whole puzzle is built. One puzzle improves
+(scored_0127, −6 allocated and −4 after LNS); five get worse. The estimate is optimistic because a scheduled h
+moves the cheapest-first order and the LRU pool. The kill criteria are met, so there is no fresh-ID
+confirmation. **Decision: defer U4** (opt-in code kept). Revisit only on puzzle classes with real target
+relations, i.e. the "shared" class in Milestone 4, with a whole-puzzle rollout instead of the overlay estimate.
+
+### Incidental finding from the control arm: split_beam_la + LNS vs v18 (verified, not yet confirmed on fresh IDs)
+
+The LA K=128 control followed by 10 s LNS is shorter than v18 on **30 of 85** dev80 IDs. It saves 119
+instructions on those IDs (weighted 987). Before LNS, only 8 allocated programs beat v18.
+
+| portfolio vs v18 (retained) | wins | saved | weighted |
+|---|---:|---:|---:|
+| LA128 + LNS | 30 | 119 | 987 |
+| min(LA128 + LNS, LA96 + LNS) | 34 | 135 | 1,191 |
+| for comparison, M8: v18 + LNS 12 s, 2 seeds | 17 | 24 | 281 |
+
+**Re-run with saved programs.** All 30 IDs were rerun at 13:05–13:20 UTC under the shared lock
+(`flock /home/user/wt/bench.lock`), with 2 processes while other development load was on the machine. Results:
+24 of 30 are again shorter than v18, saving 118 in total. Examples:
+
+| ID | v18 | LA128 + LNS |
+|---|---:|---:|
+| scored_0771 | 309 | 287 |
+| scored_0170 | 257 | 243 |
+| scored_0844 | 299 | 286 |
+| scored_0944 | 243 | 233 |
+| scored_0034 | 190 | 181 |
+
+The six that no longer win are within ±1 of v18; the LNS stage is time-limited, so results vary. Every program
+passed `check_program` and is saved in `submissions/pulse/m12/programs/` (gitignored, not submitted).
+
+This is the strongest score signal on this branch so far. It belongs to the control, not to U4. Next step:
+confirm it on fresh IDs against the two-seed v18 + LNS portfolio at matched CPU. Not run here, to avoid
+contention with the parallel research workers.
+
 ## Final summary
 
 **What was implemented.**
@@ -854,5 +957,5 @@ calls at equal wall time, so both live arms lose overall: meet +10, bridge +34 i
    repair of v18; keep Pulse as the certificate and correctness tool for the windows LNS touches.
 3. tf_beam + LNS passed the untouched-ID gate at matched CPU (Milestone 9: 42 vs 28 saved on 160 IDs); confirm
    on a larger untouched sample before a full run. Test subset dominance and a live forward-label arm in the exact search.
-4. The small U4 shared-helper screen (Milestone 4). It is the next score hypothesis: in Milestone 11, live
-   joins gave a proof-efficiency gain on tiny instances and no score gain on dev30.
+4. U4 was screened in Milestone 12 and deferred. Its control, split_beam_la K=128 + 10 s LNS, beat v18 on 30 of
+   85 dev80 IDs (119 instructions; 24 of 30 reproduced). Confirm that on fresh IDs at matched CPU first.
