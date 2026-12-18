@@ -1,0 +1,545 @@
+{
+ "aggregates_seed0": {
+  "inc_post": {
+   "sum": 22,
+   "drop1": 12,
+   "dropped1": [
+    10
+   ],
+   "drop2": 6,
+   "dropped2": [
+    10,
+    6
+   ]
+  },
+  "inc_pre": {
+   "sum": 13,
+   "drop1": 4,
+   "dropped1": [
+    9
+   ],
+   "drop2": -3,
+   "dropped2": [
+    9,
+    7
+   ]
+  },
+  "raw_post": {
+   "sum": 29,
+   "drop1": 19,
+   "dropped1": [
+    10
+   ],
+   "drop2": 10,
+   "dropped2": [
+    10,
+    9
+   ]
+  },
+  "raw_pre": {
+   "sum": 26,
+   "drop1": 17,
+   "dropped1": [
+    9
+   ],
+   "drop2": 10,
+   "dropped2": [
+    9,
+    7
+   ]
+  },
+  "uinc": {
+   "sum": 20,
+   "drop1": 13,
+   "dropped1": [
+    7
+   ],
+   "drop2": 7,
+   "dropped2": [
+    7,
+    6
+   ]
+  },
+  "uR0": {
+   "sum": 27,
+   "drop1": 19,
+   "dropped1": [
+    8
+   ],
+   "drop2": 12,
+   "dropped2": [
+    8,
+    7
+   ]
+  },
+  "uC": {
+   "sum": 7,
+   "drop1": 2,
+   "dropped1": [
+    5
+   ],
+   "drop2": 0,
+   "dropped2": [
+    5,
+    2
+   ]
+  }
+ },
+ "complete_seed0": true,
+ "n_valid_seed0": 14,
+ "missing_seed0": [],
+ "failures": [],
+ "verdict_advance": true,
+ "per": {
+  "0|scored_0357": {
+   "raw_pre": 0,
+   "raw_post": -1,
+   "inc_pre": 0,
+   "inc_post": -1,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 252,
+   "ctl_post": 251,
+   "R0_pre": 253,
+   "ctl_pre": 253,
+   "uinc": 0
+  },
+  "0|scored_0494": {
+   "raw_pre": 7,
+   "raw_post": 10,
+   "inc_pre": 7,
+   "inc_post": 10,
+   "uR0": 7,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 231,
+   "ctl_post": 241,
+   "R0_pre": 236,
+   "ctl_pre": 243,
+   "uinc": 7
+  },
+  "0|scored_0751": {
+   "raw_pre": -3,
+   "raw_post": -1,
+   "inc_pre": -3,
+   "inc_post": -1,
+   "uR0": 4,
+   "uC": 5,
+   "valid": true,
+   "R0_post": 228,
+   "ctl_post": 227,
+   "R0_pre": 232,
+   "ctl_pre": 229,
+   "uinc": -1
+  },
+  "0|scored_0968": {
+   "raw_pre": 1,
+   "raw_post": 1,
+   "inc_pre": 0,
+   "inc_post": 1,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 178,
+   "ctl_post": 179,
+   "R0_pre": 179,
+   "ctl_pre": 180,
+   "uinc": 0
+  },
+  "0|scored_0447": {
+   "raw_pre": 9,
+   "raw_post": 6,
+   "inc_pre": 9,
+   "inc_post": 6,
+   "uR0": 8,
+   "uC": 2,
+   "valid": true,
+   "R0_post": 239,
+   "ctl_post": 245,
+   "R0_pre": 241,
+   "ctl_pre": 250,
+   "uinc": 6
+  },
+  "0|scored_0759": {
+   "raw_pre": 1,
+   "raw_post": 1,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 214,
+   "ctl_post": 215,
+   "R0_pre": 216,
+   "ctl_pre": 217,
+   "uinc": 0
+  },
+  "0|scored_0938": {
+   "raw_pre": 7,
+   "raw_post": -1,
+   "inc_pre": 0,
+   "inc_post": -1,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 131,
+   "ctl_post": 130,
+   "R0_pre": 140,
+   "ctl_pre": 147,
+   "uinc": 0
+  },
+  "0|scored_0021": {
+   "raw_pre": 2,
+   "raw_post": -1,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 41,
+   "ctl_post": 40,
+   "R0_pre": 45,
+   "ctl_pre": 47,
+   "uinc": 0
+  },
+  "0|scored_0864": {
+   "raw_pre": -1,
+   "raw_post": -1,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 199,
+   "ctl_post": 198,
+   "R0_pre": 202,
+   "ctl_pre": 201,
+   "uinc": 0
+  },
+  "0|scored_0996": {
+   "raw_pre": 3,
+   "raw_post": 9,
+   "inc_pre": 0,
+   "inc_post": 4,
+   "uR0": 4,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 132,
+   "ctl_post": 141,
+   "R0_pre": 145,
+   "ctl_pre": 148,
+   "uinc": 4
+  },
+  "0|scored_0275": {
+   "raw_pre": 3,
+   "raw_post": 2,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 160,
+   "ctl_post": 162,
+   "R0_pre": 162,
+   "ctl_pre": 165,
+   "uinc": 0
+  },
+  "0|scored_0492": {
+   "raw_pre": 0,
+   "raw_post": 0,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 33,
+   "ctl_post": 33,
+   "R0_pre": 36,
+   "ctl_pre": 36,
+   "uinc": 0
+  },
+  "0|scored_0516": {
+   "raw_pre": -1,
+   "raw_post": 4,
+   "inc_pre": 0,
+   "inc_post": 4,
+   "uR0": 4,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 170,
+   "ctl_post": 174,
+   "R0_pre": 176,
+   "ctl_pre": 175,
+   "uinc": 4
+  },
+  "0|scored_0947": {
+   "raw_pre": -2,
+   "raw_post": 1,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 92,
+   "ctl_post": 93,
+   "R0_pre": 104,
+   "ctl_pre": 102,
+   "uinc": 0
+  },
+  "1|scored_0357": {
+   "raw_pre": 0,
+   "raw_post": 0,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 251,
+   "ctl_post": 251,
+   "R0_pre": 253,
+   "ctl_pre": 253,
+   "uinc": 0
+  },
+  "1|scored_0494": {
+   "raw_pre": 5,
+   "raw_post": 3,
+   "inc_pre": 5,
+   "inc_post": 3,
+   "uR0": 8,
+   "uC": 5,
+   "valid": true,
+   "R0_post": 230,
+   "ctl_post": 233,
+   "R0_pre": 236,
+   "ctl_pre": 241,
+   "uinc": 3
+  },
+  "1|scored_0751": {
+   "raw_pre": 3,
+   "raw_post": 3,
+   "inc_pre": 3,
+   "inc_post": 3,
+   "uR0": 3,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 229,
+   "ctl_post": 232,
+   "R0_pre": 232,
+   "ctl_pre": 235,
+   "uinc": 3
+  },
+  "1|scored_0968": {
+   "raw_pre": 0,
+   "raw_post": 2,
+   "inc_pre": 0,
+   "inc_post": 2,
+   "uR0": 2,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 176,
+   "ctl_post": 178,
+   "R0_pre": 179,
+   "ctl_pre": 179,
+   "uinc": 2
+  },
+  "1|scored_0447": {
+   "raw_pre": 13,
+   "raw_post": 12,
+   "inc_pre": 9,
+   "inc_post": 12,
+   "uR0": 9,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 238,
+   "ctl_post": 250,
+   "R0_pre": 241,
+   "ctl_pre": 254,
+   "uinc": 9
+  },
+  "1|scored_0759": {
+   "raw_pre": 1,
+   "raw_post": 6,
+   "inc_pre": 0,
+   "inc_post": 2,
+   "uR0": 2,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 210,
+   "ctl_post": 216,
+   "R0_pre": 216,
+   "ctl_pre": 217,
+   "uinc": 2
+  },
+  "1|scored_0938": {
+   "raw_pre": 7,
+   "raw_post": -2,
+   "inc_pre": 0,
+   "inc_post": -1,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 132,
+   "ctl_post": 130,
+   "R0_pre": 140,
+   "ctl_pre": 147,
+   "uinc": 0
+  },
+  "1|scored_0021": {
+   "raw_pre": 3,
+   "raw_post": 0,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 39,
+   "ctl_post": 39,
+   "R0_pre": 45,
+   "ctl_pre": 48,
+   "uinc": 0
+  },
+  "1|scored_0864": {
+   "raw_pre": 0,
+   "raw_post": 0,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 200,
+   "ctl_post": 200,
+   "R0_pre": 202,
+   "ctl_pre": 202,
+   "uinc": 0
+  },
+  "1|scored_0996": {
+   "raw_pre": 5,
+   "raw_post": 14,
+   "inc_pre": 0,
+   "inc_post": 3,
+   "uR0": 3,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 133,
+   "ctl_post": 147,
+   "R0_pre": 145,
+   "ctl_pre": 150,
+   "uinc": 3
+  },
+  "1|scored_0275": {
+   "raw_pre": 0,
+   "raw_post": 1,
+   "inc_pre": 0,
+   "inc_post": 1,
+   "uR0": 1,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 159,
+   "ctl_post": 160,
+   "R0_pre": 162,
+   "ctl_pre": 162,
+   "uinc": 1
+  },
+  "1|scored_0492": {
+   "raw_pre": -1,
+   "raw_post": 0,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 33,
+   "ctl_post": 33,
+   "R0_pre": 36,
+   "ctl_pre": 35,
+   "uinc": 0
+  },
+  "1|scored_0516": {
+   "raw_pre": -3,
+   "raw_post": -1,
+   "inc_pre": -1,
+   "inc_post": -1,
+   "uR0": 4,
+   "uC": 5,
+   "valid": true,
+   "R0_post": 170,
+   "ctl_post": 169,
+   "R0_pre": 176,
+   "ctl_pre": 173,
+   "uinc": -1
+  },
+  "1|scored_0947": {
+   "raw_pre": -1,
+   "raw_post": -5,
+   "inc_pre": 0,
+   "inc_post": 0,
+   "uR0": 0,
+   "uC": 0,
+   "valid": true,
+   "R0_post": 95,
+   "ctl_post": 90,
+   "R0_pre": 104,
+   "ctl_pre": 103,
+   "uinc": 0
+  }
+ },
+ "best_by_id": {
+  "scored_0357": [
+   248,
+   "pre-existing"
+  ],
+  "scored_0494": [
+   230,
+   "R0 s1 post"
+  ],
+  "scored_0751": [
+   227,
+   "control s0 post"
+  ],
+  "scored_0968": [
+   176,
+   "R0 s1 post"
+  ],
+  "scored_0447": [
+   238,
+   "R0 s1 post"
+  ],
+  "scored_0759": [
+   210,
+   "R0 s1 post"
+  ],
+  "scored_0938": [
+   130,
+   "control s0 post"
+  ],
+  "scored_0021": [
+   39,
+   "pre-existing"
+  ],
+  "scored_0864": [
+   195,
+   "pre-existing"
+  ],
+  "scored_0996": [
+   132,
+   "R0 s0 post"
+  ],
+  "scored_0275": [
+   159,
+   "R0 s1 post"
+  ],
+  "scored_0492": [
+   32,
+   "pre-existing"
+  ],
+  "scored_0516": [
+   169,
+   "control s1 post"
+  ],
+  "scored_0947": [
+   90,
+   "pre-existing"
+  ]
+ }
+}

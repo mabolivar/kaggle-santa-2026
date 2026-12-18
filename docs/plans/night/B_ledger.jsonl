@@ -95,3 +95,58 @@
 {"label": "eval pid11481: pair 14 scored_0357 s1: control value_lns.improve 30.0s", "cpu_s": 29.969, "lns_wall": 30.001}
 {"label": "eval pid11481: pair 14 scored_0357 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 0}
 {"label": "eval pid11481: pair 15 scored_0494 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 125.309}
+{"label": "eval pid11481: pair 15 scored_0494 s1: control value_lns.improve 30.0s", "cpu_s": 29.932, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 15 scored_0494 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.975, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 15 scored_0494 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 3}
+{"label": "eval pid11481: pair 16 scored_0751 s1: control restarts to matched T=65.228", "cpu_s": 67.472}
+{"label": "eval pid11481: pair 16 scored_0751 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.901, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 16 scored_0751 s1: control value_lns.improve 30.0s", "cpu_s": 30.0, "lns_wall": 30.006}
+{"label": "eval pid11481: pair 16 scored_0751 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 3}
+{"label": "eval pid11481: pair 17 scored_0968 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 121.307}
+{"label": "eval pid11481: pair 17 scored_0968 s1: control value_lns.improve 30.0s", "cpu_s": 29.917, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 17 scored_0968 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.975, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 17 scored_0968 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 2}
+{"label": "eval pid11481: pair 18 scored_0447 s1: control restarts to matched T=85.317", "cpu_s": 88.316}
+{"label": "eval pid11481: pair 18 scored_0447 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.984, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 18 scored_0447 s1: control value_lns.improve 30.0s", "cpu_s": 29.991, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 18 scored_0447 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 12}
+{"label": "eval pid11481: pair 19 scored_0759 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 126.939}
+{"label": "eval pid11481: pair 19 scored_0759 s1: control value_lns.improve 30.0s", "cpu_s": 29.962, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 19 scored_0759 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.97, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 19 scored_0759 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 6}
+{"label": "eval pid11481: pair 20 scored_0938 s1: control restarts to matched T=48.071", "cpu_s": 52.415}
+{"label": "eval pid11481: pair 20 scored_0938 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.886, "lns_wall": 30.003}
+{"label": "eval pid11481: pair 20 scored_0938 s1: control value_lns.improve 30.0s", "cpu_s": 29.9, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 20 scored_0938 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": -2}
+{"label": "eval pid11481: pair 21 scored_0021 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 120.259}
+{"label": "eval pid11481: pair 21 scored_0021 s1: control value_lns.improve 30.0s", "cpu_s": 29.929, "lns_wall": 30.003}
+{"label": "eval pid11481: pair 21 scored_0021 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.911, "lns_wall": 30.0}
+{"label": "eval pid11481: pair 21 scored_0021 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 0}
+{"label": "eval pid11481: pair 22 scored_0864 s1: control restarts to matched T=57.27", "cpu_s": 64.039}
+{"label": "eval pid11481: pair 22 scored_0864 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.887, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 22 scored_0864 s1: control value_lns.improve 30.0s", "cpu_s": 29.933, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 22 scored_0864 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 0}
+{"label": "eval pid11481: pair 23 scored_0996 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 122.177}
+{"label": "eval pid11481: pair 23 scored_0996 s1: control value_lns.improve 30.0s", "cpu_s": 29.893, "lns_wall": 30.006}
+{"label": "eval pid11481: pair 23 scored_0996 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.933, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 23 scored_0996 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 14}
+{"label": "eval pid11481: pair 24 scored_0275 s1: control restarts to matched T=47.051", "cpu_s": 52.871}
+{"label": "eval pid11481: pair 24 scored_0275 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.838, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 24 scored_0275 s1: control value_lns.improve 30.0s", "cpu_s": 29.862, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 24 scored_0275 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 1}
+{"label": "eval pid11481: pair 25 scored_0492 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 120.167}
+{"label": "eval pid11481: pair 25 scored_0492 s1: control value_lns.improve 30.0s", "cpu_s": 29.892, "lns_wall": 30.004}
+{"label": "eval pid11481: pair 25 scored_0492 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.95, "lns_wall": 30.002}
+{"label": "eval pid11481: pair 25 scored_0492 s1: bookkeeping", "cpu_s": 0.003, "valid": true, "save_post": 0}
+{"label": "eval pid11481: pair 26 scored_0516 s1: control restarts to matched T=65.761", "cpu_s": 66.103}
+{"label": "eval pid11481: pair 26 scored_0516 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.927, "lns_wall": 30.007}
+{"label": "eval pid11481: pair 26 scored_0516 s1: control value_lns.improve 30.0s", "cpu_s": 29.827, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 26 scored_0516 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": -1}
+{"label": "eval pid11481: pair 27 scored_0947 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 121.381}
+{"label": "eval pid11481: pair 27 scored_0947 s1: control value_lns.improve 30.0s", "cpu_s": 29.896, "lns_wall": 30.0}
+{"label": "eval pid11481: pair 27 scored_0947 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.877, "lns_wall": 30.001}
+{"label": "eval pid11481: pair 27 scored_0947 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": -5}
+{"label": "eval pid11481: process tail (residual CPU to exit)", "cpu_s": 0.001}
+{"label": "report pid16816: report: tables + winner replays", "cpu_s": 0.226}
+{"label": "report pid16816: process tail (residual CPU to exit)", "cpu_s": 0.001}
+{"label": "supplement pid16817: supplement tables (no compute beyond arithmetic)", "cpu_s": 0.194}
