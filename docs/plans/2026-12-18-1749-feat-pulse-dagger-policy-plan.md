@@ -17,7 +17,7 @@ origin: docs/plans/fwd_pulse/dagger_research.md (sections a-e), docs/plans/fwd_p
 - **Means.** DAgger as published (Ross et al. 2011, Alg. 3.1) on value sets with unlimited registers. Forward Pulse is the expert from any state the learner reaches (KTD1–KTD4).
 - **Authority.** Owner comments (`mabolivar`) on the DAgger PR (#11), or on PR #9, approve or deny every compute run. The user's instructions in chat come first.
 - **Stop conditions.**
-  - Do not start U3 before forward Pulse gate 2. Gate 2 shows whether Pulse's anytime labels are worth imitating at depth. It does not decide whether exact-label transfer works; U3 does.
+  - Gate 2 has run (failed for Pulse): capped Pulse labels are not worth imitating at depth, so deep labels come from B+L (see Outstanding Questions). U3 decides whether exact-label transfer works.
   - Stop if the size-transfer test (U3) fails.
   - Stop under the stop rules of R9.
   - Never touch sealed splits, `data/puzzles.csv`, solver defaults or `src/santa/dagger_weights.json`.
@@ -129,7 +129,10 @@ States are value sets with no register slots. Programs are fitted to 48 register
 
 ### Outstanding Questions
 
-- **Blocking before U3:** forward Pulse gate 2 must be run and reported (exact session, exact Pulse PR).
+- **Gate 2 is done (2026-12-18), and Pulse failed it** (`docs/plans/fwd_pulse/gate2/VERDICT.md`): P 587, beam 532, B+L 457 total writes; 0 proofs; every `decide` call interrupted.
+  - **Consequence:** capped Pulse is a poor expert far from the end. For states beyond the exact regime (h ≥ 4), the label is the next helper write of the best known program from that state: B+L, or Pulse warm-started from B+L once forward U10 exists. It is flagged with its gap.
+  - Exact Pulse labels stay for h ≤ 3.
+  - The U3 baseline is B+L, not B.
 - **Answered (gate 1):** the exact-label regime ends at about h = 3 (9 of 12 took 14–238 s); h = 4 is mostly anytime. U3 therefore trains on h ≤ 3 (h = 3 at a cap of about 60 s: exact on 7 of 12 in gate 1, anytime otherwise) and tests transfer to h = 4–5 at matched CPU.
 - **Blocking before U3:** the label cost on whole-puzzle (non-suffix) states. Measure it on a few training instances, with approval, before fixing the U3 budget.
 - **Blocking before U4:** the total CPU cap, iteration count and label budget. These are set from gate 2's CPU profile and U3's label costs, then approved on the DAgger PR (#11) as one run.
@@ -178,7 +181,7 @@ flowchart TD
 
 ### Sequencing
 
-U1 and U2 can be built before gate 2: they are code only, with no compute beyond unit tests. U3 needs gate 2 and is the kill test. U4–U5 run only after U3 passes and the one-run budget is approved.
+U1 and U2 can be built before gate 2: they are code only, with no compute beyond unit tests. U3 is the kill test (gate 2 has run). U4–U5 run only after U3 passes and the one-run budget is approved.
 
 ---
 
@@ -212,7 +215,7 @@ U1 and U2 can be built before gate 2: they are code only, with no compute beyond
 
 - **Goal:** behaviour cloning on labels for states with h or fewer remaining helpers, evaluated against beam on states with h+2 at matched CPU (R10's policy-ordered Pulse arm).
 - **Requirements:** R6, R10, AE3.
-- **Dependencies:** U2, forward Pulse gate 2 passed, owner approval.
+- **Dependencies:** U2, owner approval. (Gate 2 has run; deep labels come from B+L.)
 - **Files:** `scripts/dagger_pulse_transfer.py`, `docs/plans/dagger_pulse/`.
 - **Test scenarios:**
   - A dry run on 2 tiny instances writes complete records.
