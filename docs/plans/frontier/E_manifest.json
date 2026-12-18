@@ -1,0 +1,6136 @@
+{
+ "lane": "E",
+ "dispatch_key": "santa-pr1-frontier-dagger-v1",
+ "directive": {
+  "base": "owner comment 7838862482 section E",
+  "amendments": [
+   "7838876145",
+   "7838909230 (E300)"
+  ],
+  "copy_sha256": "ae01ff0310ac05d064abea4c92a8aafbab45b85538891aced2c5180a2ce473db"
+ },
+ "base_commit": "131c50b (night/pulse-whole)",
+ "branch": "frontier/e-pulse-tiers",
+ "frozen_utc": "2026-12-18T11:31:49+00:00",
+ "frozen_before_outcomes": true,
+ "runner": "scripts/e_frontier.py worker -> one -> scripts/pulse_scale.run_one (unchanged exact relaxed oracle santa.helper_pulse._Search; kmax = U-n-1; trivial U == n closes immediately)",
+ "tests": "tests/test_e_frontier.py",
+ "eligible": "docs/plans/frontier/E_eligible.json",
+ "split": "docs/plans/frontier/E_split.json",
+ "incumbents": "docs/plans/frontier/E_inc/<id>.json (split_beam.construct K=128 -> schedule_squeeze -> check_program)",
+ "cohorts": {
+  "W": {
+   "rule": "every eligible practice whole puzzle (E_eligible.json)",
+   "size": 134,
+   "parents": 134,
+   "bands": {
+    "0": 4,
+    "1-2": 9,
+    "3-4": 1,
+    "5-6": 0,
+    "7-9": 0,
+    "10-12": 0,
+    "13+": 120
+   },
+   "bands_tiny": {
+    "0": 4,
+    "1-2": 9,
+    "3-4": 1,
+    "5-6": 0,
+    "7-9": 0,
+    "10-12": 0,
+    "13+": 0
+   },
+   "bands_nontiny": {
+    "0": 0,
+    "1-2": 0,
+    "3-4": 0,
+    "5-6": 0,
+    "7-9": 0,
+    "10-12": 0,
+    "13+": 120
+   }
+  },
+  "R": {
+   "rule": "nonterminal residual states (after t >= 1 instructions of the replayed builder incumbent, outstanding goals nonempty) of the W parents; prefix immutable; U = remaining replayed suffix length; n = unseen targets (all absent from live registers); Pulse starts from the live values only; dedup by (register vector, outstanding goals, limit, register count), whole-puzzle start states excluded; seed 20261218; quota: band 0 at most 3, the rest evenly over populated nontrivial bands (spill when a band runs out); bands visited round-robin, each pick takes the parent with the fewest picks so far (ties by seeded parent permutation) and a seeded random t of that parent within the band",
+   "size": 166,
+   "parents": 127,
+   "candidates": 21555,
+   "candidates_by_band": {
+    "0": 137,
+    "1-2": 261,
+    "3-4": 267,
+    "5-6": 297,
+    "7-9": 446,
+    "10-12": 426,
+    "13+": 19721
+   },
+   "bands": {
+    "0": 3,
+    "1-2": 28,
+    "3-4": 27,
+    "5-6": 27,
+    "7-9": 27,
+    "10-12": 27,
+    "13+": 27
+   },
+   "shortfall": 0,
+   "max_per_parent": 2
+  }
+ },
+ "total": 300,
+ "tiers": {
+  "base_cap_cpu_s": 120.0,
+  "checkpoints": [
+   5,
+   30,
+   120
+  ],
+  "extension_cap_cpu_s": 600.0,
+  "extension_checkpoints": [
+   5,
+   30,
+   120,
+   600
+  ],
+  "extension_rule": "24 nontrivial instances: up to 4 per nontrivial band (1-2 .. 13+), alternating cohorts W/R in seeded order (seed 20261218), refilled round-robin from bands that still have instances; they continue to 600 CPU-s in the same process. At claim time an extension is downgraded to 120 (logged ext_skipped) if search CPU used + in-flight caps + 600 + 120 x other unclaimed > 47,520, or if 600 + 120 x other unclaimed exceeds 4 x seconds left before 15:40, or if it would end after 15:48 UTC",
+  "extension_ids": [
+   "practice_0039",
+   "practice_0103",
+   "practice_0067@158",
+   "practice_0176@278",
+   "practice_0091@189",
+   "practice_0116",
+   "practice_0134@187",
+   "practice_0104@201",
+   "practice_0154@298",
+   "practice_0078@239",
+   "practice_0095@217",
+   "practice_0155@13",
+   "practice_0050",
+   "practice_0178@81",
+   "practice_0147@165",
+   "practice_0100@296",
+   "practice_0066@87",
+   "practice_0179",
+   "practice_0190@258",
+   "practice_0076@297",
+   "practice_0112@109",
+   "practice_0019@181",
+   "practice_0071@151",
+   "practice_0099@67"
+  ],
+  "search_cap_total_cpu_s": 47520.0
+ },
+ "schedule": {
+  "admit_until_utc": "2026-12-18T15:40:00+00:00",
+  "hard_stop_utc": "2026-12-18T16:00:00+00:00",
+  "workers": "cores 0-3, one pinned worker each (taskset), single thread, PYTHONHASHSEED=0, prlimit --as 2.5 GiB per search process, RSS guard 2.2 GiB, new starts pause while MemAvailable < 4 GiB",
+  "claims": "dynamic: each worker takes the first queue entry whose lock ids/E_<instance>.lock ('@' written as '_at_') it can create with O_EXCL; queue ascending difficulty (U-n, n, max target bits, W before R, id)"
+ },
+ "certification": "physical optimum = legal replay (check_program on the ORIGINAL puzzle; residuals: immutable prefix + suffix mapped to the actual registers) with U == L, and the admissible relaxed lower bound (exact Pulse, unlimited registers) excluding every shorter length; relaxed witness without matching physical schedule = unresolved; timeout = unknown; a residual proof is never a whole-puzzle proof",
+ "queue": [
+  {
+   "id": "practice_0098",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0123@1",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0140",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0051@4",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0148@158",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0047",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0056",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0123",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0172",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0174",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0128",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0050@1",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0072@3",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0170@26",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0010@127",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0096@191",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0104@203",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0134@187",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0022@125",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0079@123",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0110@240",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0142@248",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0044@200",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0071@161",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0179@309",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0190@258",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0050",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0072@2",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0175@2",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0103@3",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0039@2",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0051",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0072",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0083@140",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0099@123",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0020@104",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0070@243",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0042@168",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0074@192",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0035@234",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0054@315",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0135@310",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0175",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0039",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0178@81",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0104@201",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0004@115",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0086@141",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0184@215",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0074@191",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0018@312",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0087@217",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0114@47",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0006@27",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0108@102",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0192@110",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0090@145",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0010@124",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0040@177",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0187@188",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0030@127",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0032@121",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0031@196",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0200@122",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0002@230",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0076@297",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0167@269",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0183@250",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0103",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0118@33",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0147@166",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0003@251",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0112@109",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0186@101",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0180@141",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0162@247",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0015@189",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0067@158",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0176@283",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0034@282",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0035@231",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0055@308",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0171@250",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0190@254",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0008@230",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0147@165",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0062@281",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0030@125",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0119@231",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0195@238",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0199@261",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0019@185",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0154@298",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0116@55",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0107@109",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0096@185",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0139@184",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0108@98",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0024@24",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0064@222",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0078@239",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0036@118",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0127@172",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0156@88",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0171@247",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0168@106",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0068@173",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0023@164",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0160@157",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0115@166",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0011@104",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0126@135",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0164@222",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0040@171",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0188@192",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0143@137",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0132@153",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0063@109",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0200@116",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0092@157",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0016@201",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0019@181",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0100@296",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0176@278",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0043@114",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0114@39",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0112@103",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0124@186",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0082@196",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0071@151",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0095@217",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0084@143",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0102@261",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0191@277",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0144@96",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0020@94",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0150@172",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0146@24",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0156@84",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0148@146",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0066@87",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0127@167",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0068@169",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0166@27",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0014@116",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0008@222",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0136@33",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0015@181",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0088@177",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0091@189",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0182@181",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0178@69",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0198@21",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0159@11",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0198@16",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0170@3",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0006@8",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0170",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0027@159",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0159",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0006",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0024",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0196@101",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0088@162",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0198",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0151@268",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0146",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0118",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0166",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0136",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0114",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0026@91",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0099@67",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0130@42",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0160@108",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0163@178",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0116",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0004@45",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0178",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0107@34",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0043@42",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0156",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0080@15",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0066",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0130",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0108",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0144",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0020",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0138@224",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0131@105",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0080",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0112",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0192",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0011",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0168",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0107",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0004",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0186",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0063",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0032",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0152@28",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0079",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0036",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0022",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0010",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0099",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0043",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0200",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0014",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0155@13",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0030",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0196",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0134@58",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0083",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0155",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0026",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0084@11",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0126",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0086",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0180",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0143",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0090",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0194@88",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0152",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0084",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0148",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0067",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0071",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0132",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0092",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0160",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0031@35",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0042",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0147",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0023",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0115",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0127",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0040",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0068",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0027",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0150",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0134",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0088",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0019",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0139",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0096",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0074",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0187",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0015",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0182",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0124",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0131",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0188",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0091",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0031",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0104",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0044",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0082",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0122@88",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0016",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0184",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0164@13",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0087",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0194",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0095",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0064",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0164",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0002",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0163",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0035",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0008",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0119",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0110",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0078",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0195",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0070",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0142",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0162",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0171",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0183",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0003",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0190",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0199",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0167",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0102",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0034",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0062",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0176",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0122",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0191",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0151",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0076",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0154",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0100",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0179",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0135",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0055",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0138",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0018",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0054",
+   "cap": 120.0
+  }
+ ],
+ "instances": {
+  "practice_0098": {
+   "id": "practice_0098",
+   "cohort": "W",
+   "parent": "practice_0098",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 1,
+   "n": 1,
+   "gap": 0,
+   "band": "0",
+   "maxbits": 2,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0123@1": {
+   "id": "practice_0123@1",
+   "cohort": "R",
+   "parent": "practice_0123",
+   "t": 1,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 1,
+   "n": 1,
+   "gap": 0,
+   "band": "0",
+   "maxbits": 2,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0140": {
+   "id": "practice_0140",
+   "cohort": "W",
+   "parent": "practice_0140",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 1,
+   "n": 1,
+   "gap": 0,
+   "band": "0",
+   "maxbits": 4,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0051@4": {
+   "id": "practice_0051@4",
+   "cohort": "R",
+   "parent": "practice_0051",
+   "t": 4,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 1,
+   "n": 1,
+   "gap": 0,
+   "band": "0",
+   "maxbits": 4,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0148@158": {
+   "id": "practice_0148@158",
+   "cohort": "R",
+   "parent": "practice_0148",
+   "t": 158,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 1,
+   "n": 1,
+   "gap": 0,
+   "band": "0",
+   "maxbits": 55,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0047": {
+   "id": "practice_0047",
+   "cohort": "W",
+   "parent": "practice_0047",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 2,
+   "n": 2,
+   "gap": 0,
+   "band": "0",
+   "maxbits": 3,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0056": {
+   "id": "practice_0056",
+   "cohort": "W",
+   "parent": "practice_0056",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 4,
+   "n": 4,
+   "gap": 0,
+   "band": "0",
+   "maxbits": 4,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0123": {
+   "id": "practice_0123",
+   "cohort": "W",
+   "parent": "practice_0123",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 2,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0172": {
+   "id": "practice_0172",
+   "cohort": "W",
+   "parent": "practice_0172",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 2,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0174": {
+   "id": "practice_0174",
+   "cohort": "W",
+   "parent": "practice_0174",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 2,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0128": {
+   "id": "practice_0128",
+   "cohort": "W",
+   "parent": "practice_0128",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0050@1": {
+   "id": "practice_0050@1",
+   "cohort": "R",
+   "parent": "practice_0050",
+   "t": 1,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0072@3": {
+   "id": "practice_0072@3",
+   "cohort": "R",
+   "parent": "practice_0072",
+   "t": 3,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0170@26": {
+   "id": "practice_0170@26",
+   "cohort": "R",
+   "parent": "practice_0170",
+   "t": 26,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 15,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0010@127": {
+   "id": "practice_0010@127",
+   "cohort": "R",
+   "parent": "practice_0010",
+   "t": 127,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 39,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0096@191": {
+   "id": "practice_0096@191",
+   "cohort": "R",
+   "parent": "practice_0096",
+   "t": 191,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 39,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0104@203": {
+   "id": "practice_0104@203",
+   "cohort": "R",
+   "parent": "practice_0104",
+   "t": 203,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0134@187": {
+   "id": "practice_0134@187",
+   "cohort": "R",
+   "parent": "practice_0134",
+   "t": 187,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 40,
+   "split": "eval",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0022@125": {
+   "id": "practice_0022@125",
+   "cohort": "R",
+   "parent": "practice_0022",
+   "t": 125,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0079@123": {
+   "id": "practice_0079@123",
+   "cohort": "R",
+   "parent": "practice_0079",
+   "t": 123,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0110@240": {
+   "id": "practice_0110@240",
+   "cohort": "R",
+   "parent": "practice_0110",
+   "t": 240,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0142@248": {
+   "id": "practice_0142@248",
+   "cohort": "R",
+   "parent": "practice_0142",
+   "t": 248,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0044@200": {
+   "id": "practice_0044@200",
+   "cohort": "R",
+   "parent": "practice_0044",
+   "t": 200,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 51,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0071@161": {
+   "id": "practice_0071@161",
+   "cohort": "R",
+   "parent": "practice_0071",
+   "t": 161,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 54,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0179@309": {
+   "id": "practice_0179@309",
+   "cohort": "R",
+   "parent": "practice_0179",
+   "t": 309,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0190@258": {
+   "id": "practice_0190@258",
+   "cohort": "R",
+   "parent": "practice_0190",
+   "t": 258,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 2,
+   "n": 1,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 60,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0050": {
+   "id": "practice_0050",
+   "cohort": "W",
+   "parent": "practice_0050",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 3,
+   "n": 2,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0072@2": {
+   "id": "practice_0072@2",
+   "cohort": "R",
+   "parent": "practice_0072",
+   "t": 2,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 3,
+   "n": 2,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0175@2": {
+   "id": "practice_0175@2",
+   "cohort": "R",
+   "parent": "practice_0175",
+   "t": 2,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 3,
+   "n": 2,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0103@3": {
+   "id": "practice_0103@3",
+   "cohort": "R",
+   "parent": "practice_0103",
+   "t": 3,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 3,
+   "n": 2,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 5,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0039@2": {
+   "id": "practice_0039@2",
+   "cohort": "R",
+   "parent": "practice_0039",
+   "t": 2,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 4,
+   "n": 3,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0051": {
+   "id": "practice_0051",
+   "cohort": "W",
+   "parent": "practice_0051",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 5,
+   "n": 4,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0072": {
+   "id": "practice_0072",
+   "cohort": "W",
+   "parent": "practice_0072",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 5,
+   "n": 4,
+   "gap": 1,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0083@140": {
+   "id": "practice_0083@140",
+   "cohort": "R",
+   "parent": "practice_0083",
+   "t": 140,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 36,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0099@123": {
+   "id": "practice_0099@123",
+   "cohort": "R",
+   "parent": "practice_0099",
+   "t": 123,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 36,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0020@104": {
+   "id": "practice_0020@104",
+   "cohort": "R",
+   "parent": "practice_0020",
+   "t": 104,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0070@243": {
+   "id": "practice_0070@243",
+   "cohort": "R",
+   "parent": "practice_0070",
+   "t": 243,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0042@168": {
+   "id": "practice_0042@168",
+   "cohort": "R",
+   "parent": "practice_0042",
+   "t": 168,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 51,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0074@192": {
+   "id": "practice_0074@192",
+   "cohort": "R",
+   "parent": "practice_0074",
+   "t": 192,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 52,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0035@234": {
+   "id": "practice_0035@234",
+   "cohort": "R",
+   "parent": "practice_0035",
+   "t": 234,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0054@315": {
+   "id": "practice_0054@315",
+   "cohort": "R",
+   "parent": "practice_0054",
+   "t": 315,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0135@310": {
+   "id": "practice_0135@310",
+   "cohort": "R",
+   "parent": "practice_0135",
+   "t": 310,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 3,
+   "n": 1,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0175": {
+   "id": "practice_0175",
+   "cohort": "W",
+   "parent": "practice_0175",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 5,
+   "n": 3,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0039": {
+   "id": "practice_0039",
+   "cohort": "W",
+   "parent": "practice_0039",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 6,
+   "n": 4,
+   "gap": 2,
+   "band": "1-2",
+   "maxbits": 4,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0178@81": {
+   "id": "practice_0178@81",
+   "cohort": "R",
+   "parent": "practice_0178",
+   "t": 81,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 4,
+   "n": 1,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 31,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0104@201": {
+   "id": "practice_0104@201",
+   "cohort": "R",
+   "parent": "practice_0104",
+   "t": 201,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 4,
+   "n": 1,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 40,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0004@115": {
+   "id": "practice_0004@115",
+   "cohort": "R",
+   "parent": "practice_0004",
+   "t": 115,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 4,
+   "n": 1,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0086@141": {
+   "id": "practice_0086@141",
+   "cohort": "R",
+   "parent": "practice_0086",
+   "t": 141,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 4,
+   "n": 1,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 44,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0184@215": {
+   "id": "practice_0184@215",
+   "cohort": "R",
+   "parent": "practice_0184",
+   "t": 215,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 4,
+   "n": 1,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0074@191": {
+   "id": "practice_0074@191",
+   "cohort": "R",
+   "parent": "practice_0074",
+   "t": 191,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 4,
+   "n": 1,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 52,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0018@312": {
+   "id": "practice_0018@312",
+   "cohort": "R",
+   "parent": "practice_0018",
+   "t": 312,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 4,
+   "n": 1,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0087@217": {
+   "id": "practice_0087@217",
+   "cohort": "R",
+   "parent": "practice_0087",
+   "t": 217,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 4,
+   "n": 1,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0114@47": {
+   "id": "practice_0114@47",
+   "cohort": "R",
+   "parent": "practice_0114",
+   "t": 47,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 5,
+   "n": 2,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 20,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0006@27": {
+   "id": "practice_0006@27",
+   "cohort": "R",
+   "parent": "practice_0006",
+   "t": 27,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 5,
+   "n": 2,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 23,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0108@102": {
+   "id": "practice_0108@102",
+   "cohort": "R",
+   "parent": "practice_0108",
+   "t": 102,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 5,
+   "n": 2,
+   "gap": 3,
+   "band": "3-4",
+   "maxbits": 27,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0192@110": {
+   "id": "practice_0192@110",
+   "cohort": "R",
+   "parent": "practice_0192",
+   "t": 110,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 32,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0090@145": {
+   "id": "practice_0090@145",
+   "cohort": "R",
+   "parent": "practice_0090",
+   "t": 145,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 37,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0010@124": {
+   "id": "practice_0010@124",
+   "cohort": "R",
+   "parent": "practice_0010",
+   "t": 124,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 39,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0040@177": {
+   "id": "practice_0040@177",
+   "cohort": "R",
+   "parent": "practice_0040",
+   "t": 177,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0187@188": {
+   "id": "practice_0187@188",
+   "cohort": "R",
+   "parent": "practice_0187",
+   "t": 188,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0030@127": {
+   "id": "practice_0030@127",
+   "cohort": "R",
+   "parent": "practice_0030",
+   "t": 127,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 45,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0032@121": {
+   "id": "practice_0032@121",
+   "cohort": "R",
+   "parent": "practice_0032",
+   "t": 121,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 47,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0031@196": {
+   "id": "practice_0031@196",
+   "cohort": "R",
+   "parent": "practice_0031",
+   "t": 196,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 49,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0200@122": {
+   "id": "practice_0200@122",
+   "cohort": "R",
+   "parent": "practice_0200",
+   "t": 122,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 49,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0002@230": {
+   "id": "practice_0002@230",
+   "cohort": "R",
+   "parent": "practice_0002",
+   "t": 230,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0076@297": {
+   "id": "practice_0076@297",
+   "cohort": "R",
+   "parent": "practice_0076",
+   "t": 297,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 60,
+   "split": "eval",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0167@269": {
+   "id": "practice_0167@269",
+   "cohort": "R",
+   "parent": "practice_0167",
+   "t": 269,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0183@250": {
+   "id": "practice_0183@250",
+   "cohort": "R",
+   "parent": "practice_0183",
+   "t": 250,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 5,
+   "n": 1,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0103": {
+   "id": "practice_0103",
+   "cohort": "W",
+   "parent": "practice_0103",
+   "t": 0,
+   "tier": "tiny",
+   "family": "tiny",
+   "U": 6,
+   "n": 2,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 5,
+   "split": "eval",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0118@33": {
+   "id": "practice_0118@33",
+   "cohort": "R",
+   "parent": "practice_0118",
+   "t": 33,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 6,
+   "n": 2,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 24,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0147@166": {
+   "id": "practice_0147@166",
+   "cohort": "R",
+   "parent": "practice_0147",
+   "t": 166,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 6,
+   "n": 2,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 55,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0003@251": {
+   "id": "practice_0003@251",
+   "cohort": "R",
+   "parent": "practice_0003",
+   "t": 251,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 6,
+   "n": 2,
+   "gap": 4,
+   "band": "3-4",
+   "maxbits": 59,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0112@109": {
+   "id": "practice_0112@109",
+   "cohort": "R",
+   "parent": "practice_0112",
+   "t": 109,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 35,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0186@101": {
+   "id": "practice_0186@101",
+   "cohort": "R",
+   "parent": "practice_0186",
+   "t": 101,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0180@141": {
+   "id": "practice_0180@141",
+   "cohort": "R",
+   "parent": "practice_0180",
+   "t": 141,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 44,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0162@247": {
+   "id": "practice_0162@247",
+   "cohort": "R",
+   "parent": "practice_0162",
+   "t": 247,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0015@189": {
+   "id": "practice_0015@189",
+   "cohort": "R",
+   "parent": "practice_0015",
+   "t": 189,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 55,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0067@158": {
+   "id": "practice_0067@158",
+   "cohort": "R",
+   "parent": "practice_0067",
+   "t": 158,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 57,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0176@283": {
+   "id": "practice_0176@283",
+   "cohort": "R",
+   "parent": "practice_0176",
+   "t": 283,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 59,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0034@282": {
+   "id": "practice_0034@282",
+   "cohort": "R",
+   "parent": "practice_0034",
+   "t": 282,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0035@231": {
+   "id": "practice_0035@231",
+   "cohort": "R",
+   "parent": "practice_0035",
+   "t": 231,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0055@308": {
+   "id": "practice_0055@308",
+   "cohort": "R",
+   "parent": "practice_0055",
+   "t": 308,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0171@250": {
+   "id": "practice_0171@250",
+   "cohort": "R",
+   "parent": "practice_0171",
+   "t": 250,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0190@254": {
+   "id": "practice_0190@254",
+   "cohort": "R",
+   "parent": "practice_0190",
+   "t": 254,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 6,
+   "n": 1,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0008@230": {
+   "id": "practice_0008@230",
+   "cohort": "R",
+   "parent": "practice_0008",
+   "t": 230,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 7,
+   "n": 2,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0147@165": {
+   "id": "practice_0147@165",
+   "cohort": "R",
+   "parent": "practice_0147",
+   "t": 165,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 7,
+   "n": 2,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 55,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0062@281": {
+   "id": "practice_0062@281",
+   "cohort": "R",
+   "parent": "practice_0062",
+   "t": 281,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 7,
+   "n": 2,
+   "gap": 5,
+   "band": "5-6",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0030@125": {
+   "id": "practice_0030@125",
+   "cohort": "R",
+   "parent": "practice_0030",
+   "t": 125,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 7,
+   "n": 1,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 45,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0119@231": {
+   "id": "practice_0119@231",
+   "cohort": "R",
+   "parent": "practice_0119",
+   "t": 231,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 7,
+   "n": 1,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 49,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0195@238": {
+   "id": "practice_0195@238",
+   "cohort": "R",
+   "parent": "practice_0195",
+   "t": 238,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 7,
+   "n": 1,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0199@261": {
+   "id": "practice_0199@261",
+   "cohort": "R",
+   "parent": "practice_0199",
+   "t": 261,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 7,
+   "n": 1,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0019@185": {
+   "id": "practice_0019@185",
+   "cohort": "R",
+   "parent": "practice_0019",
+   "t": 185,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 7,
+   "n": 1,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 60,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0154@298": {
+   "id": "practice_0154@298",
+   "cohort": "R",
+   "parent": "practice_0154",
+   "t": 298,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 7,
+   "n": 1,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 60,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0116@55": {
+   "id": "practice_0116@55",
+   "cohort": "R",
+   "parent": "practice_0116",
+   "t": 55,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 8,
+   "n": 2,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 30,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0107@109": {
+   "id": "practice_0107@109",
+   "cohort": "R",
+   "parent": "practice_0107",
+   "t": 109,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 8,
+   "n": 2,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 38,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0096@185": {
+   "id": "practice_0096@185",
+   "cohort": "R",
+   "parent": "practice_0096",
+   "t": 185,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 8,
+   "n": 2,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 40,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0139@184": {
+   "id": "practice_0139@184",
+   "cohort": "R",
+   "parent": "practice_0139",
+   "t": 184,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 8,
+   "n": 2,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0108@98": {
+   "id": "practice_0108@98",
+   "cohort": "R",
+   "parent": "practice_0108",
+   "t": 98,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 9,
+   "n": 3,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 27,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0024@24": {
+   "id": "practice_0024@24",
+   "cohort": "R",
+   "parent": "practice_0024",
+   "t": 24,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 10,
+   "n": 4,
+   "gap": 6,
+   "band": "5-6",
+   "maxbits": 36,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0064@222": {
+   "id": "practice_0064@222",
+   "cohort": "R",
+   "parent": "practice_0064",
+   "t": 222,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 8,
+   "n": 1,
+   "gap": 7,
+   "band": "7-9",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0078@239": {
+   "id": "practice_0078@239",
+   "cohort": "R",
+   "parent": "practice_0078",
+   "t": 239,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 8,
+   "n": 1,
+   "gap": 7,
+   "band": "7-9",
+   "maxbits": 60,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0036@118": {
+   "id": "practice_0036@118",
+   "cohort": "R",
+   "parent": "practice_0036",
+   "t": 118,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 9,
+   "n": 2,
+   "gap": 7,
+   "band": "7-9",
+   "maxbits": 39,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0127@172": {
+   "id": "practice_0127@172",
+   "cohort": "R",
+   "parent": "practice_0127",
+   "t": 172,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 9,
+   "n": 2,
+   "gap": 7,
+   "band": "7-9",
+   "maxbits": 41,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0156@88": {
+   "id": "practice_0156@88",
+   "cohort": "R",
+   "parent": "practice_0156",
+   "t": 88,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 10,
+   "n": 3,
+   "gap": 7,
+   "band": "7-9",
+   "maxbits": 28,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0171@247": {
+   "id": "practice_0171@247",
+   "cohort": "R",
+   "parent": "practice_0171",
+   "t": 247,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 9,
+   "n": 1,
+   "gap": 8,
+   "band": "7-9",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0168@106": {
+   "id": "practice_0168@106",
+   "cohort": "R",
+   "parent": "practice_0168",
+   "t": 106,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 10,
+   "n": 2,
+   "gap": 8,
+   "band": "7-9",
+   "maxbits": 36,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0068@173": {
+   "id": "practice_0068@173",
+   "cohort": "R",
+   "parent": "practice_0068",
+   "t": 173,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 10,
+   "n": 2,
+   "gap": 8,
+   "band": "7-9",
+   "maxbits": 40,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0023@164": {
+   "id": "practice_0023@164",
+   "cohort": "R",
+   "parent": "practice_0023",
+   "t": 164,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 10,
+   "n": 2,
+   "gap": 8,
+   "band": "7-9",
+   "maxbits": 43,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0160@157": {
+   "id": "practice_0160@157",
+   "cohort": "R",
+   "parent": "practice_0160",
+   "t": 157,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 10,
+   "n": 2,
+   "gap": 8,
+   "band": "7-9",
+   "maxbits": 48,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0115@166": {
+   "id": "practice_0115@166",
+   "cohort": "R",
+   "parent": "practice_0115",
+   "t": 166,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 10,
+   "n": 2,
+   "gap": 8,
+   "band": "7-9",
+   "maxbits": 58,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0011@104": {
+   "id": "practice_0011@104",
+   "cohort": "R",
+   "parent": "practice_0011",
+   "t": 104,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 11,
+   "n": 3,
+   "gap": 8,
+   "band": "7-9",
+   "maxbits": 33,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0126@135": {
+   "id": "practice_0126@135",
+   "cohort": "R",
+   "parent": "practice_0126",
+   "t": 135,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 11,
+   "n": 3,
+   "gap": 8,
+   "band": "7-9",
+   "maxbits": 53,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0164@222": {
+   "id": "practice_0164@222",
+   "cohort": "R",
+   "parent": "practice_0164",
+   "t": 222,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 10,
+   "n": 1,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0040@171": {
+   "id": "practice_0040@171",
+   "cohort": "R",
+   "parent": "practice_0040",
+   "t": 171,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0188@192": {
+   "id": "practice_0188@192",
+   "cohort": "R",
+   "parent": "practice_0188",
+   "t": 192,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0143@137": {
+   "id": "practice_0143@137",
+   "cohort": "R",
+   "parent": "practice_0143",
+   "t": 137,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 41,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0132@153": {
+   "id": "practice_0132@153",
+   "cohort": "R",
+   "parent": "practice_0132",
+   "t": 153,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0063@109": {
+   "id": "practice_0063@109",
+   "cohort": "R",
+   "parent": "practice_0063",
+   "t": 109,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 44,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0200@116": {
+   "id": "practice_0200@116",
+   "cohort": "R",
+   "parent": "practice_0200",
+   "t": 116,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 49,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0092@157": {
+   "id": "practice_0092@157",
+   "cohort": "R",
+   "parent": "practice_0092",
+   "t": 157,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 57,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0016@201": {
+   "id": "practice_0016@201",
+   "cohort": "R",
+   "parent": "practice_0016",
+   "t": 201,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 59,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0019@181": {
+   "id": "practice_0019@181",
+   "cohort": "R",
+   "parent": "practice_0019",
+   "t": 181,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 60,
+   "split": "eval",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0100@296": {
+   "id": "practice_0100@296",
+   "cohort": "R",
+   "parent": "practice_0100",
+   "t": 296,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 60,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0176@278": {
+   "id": "practice_0176@278",
+   "cohort": "R",
+   "parent": "practice_0176",
+   "t": 278,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 11,
+   "n": 2,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 60,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0043@114": {
+   "id": "practice_0043@114",
+   "cohort": "R",
+   "parent": "practice_0043",
+   "t": 114,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 12,
+   "n": 3,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 41,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0114@39": {
+   "id": "practice_0114@39",
+   "cohort": "R",
+   "parent": "practice_0114",
+   "t": 39,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 13,
+   "n": 4,
+   "gap": 9,
+   "band": "7-9",
+   "maxbits": 20,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0112@103": {
+   "id": "practice_0112@103",
+   "cohort": "R",
+   "parent": "practice_0112",
+   "t": 103,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 12,
+   "n": 2,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 35,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0124@186": {
+   "id": "practice_0124@186",
+   "cohort": "R",
+   "parent": "practice_0124",
+   "t": 186,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 12,
+   "n": 2,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 49,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0082@196": {
+   "id": "practice_0082@196",
+   "cohort": "R",
+   "parent": "practice_0082",
+   "t": 196,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 12,
+   "n": 2,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0071@151": {
+   "id": "practice_0071@151",
+   "cohort": "R",
+   "parent": "practice_0071",
+   "t": 151,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 12,
+   "n": 2,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 54,
+   "split": "eval",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0095@217": {
+   "id": "practice_0095@217",
+   "cohort": "R",
+   "parent": "practice_0095",
+   "t": 217,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 12,
+   "n": 2,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 56,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0084@143": {
+   "id": "practice_0084@143",
+   "cohort": "R",
+   "parent": "practice_0084",
+   "t": 143,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 12,
+   "n": 2,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 58,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0102@261": {
+   "id": "practice_0102@261",
+   "cohort": "R",
+   "parent": "practice_0102",
+   "t": 261,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 12,
+   "n": 2,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0191@277": {
+   "id": "practice_0191@277",
+   "cohort": "R",
+   "parent": "practice_0191",
+   "t": 277,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 12,
+   "n": 2,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0144@96": {
+   "id": "practice_0144@96",
+   "cohort": "R",
+   "parent": "practice_0144",
+   "t": 96,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 13,
+   "n": 3,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 32,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0020@94": {
+   "id": "practice_0020@94",
+   "cohort": "R",
+   "parent": "practice_0020",
+   "t": 94,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 13,
+   "n": 3,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0150@172": {
+   "id": "practice_0150@172",
+   "cohort": "R",
+   "parent": "practice_0150",
+   "t": 172,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 13,
+   "n": 3,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0146@24": {
+   "id": "practice_0146@24",
+   "cohort": "R",
+   "parent": "practice_0146",
+   "t": 24,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 14,
+   "n": 4,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 27,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0156@84": {
+   "id": "practice_0156@84",
+   "cohort": "R",
+   "parent": "practice_0156",
+   "t": 84,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 14,
+   "n": 4,
+   "gap": 10,
+   "band": "10-12",
+   "maxbits": 28,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0148@146": {
+   "id": "practice_0148@146",
+   "cohort": "R",
+   "parent": "practice_0148",
+   "t": 146,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 13,
+   "n": 2,
+   "gap": 11,
+   "band": "10-12",
+   "maxbits": 55,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0066@87": {
+   "id": "practice_0066@87",
+   "cohort": "R",
+   "parent": "practice_0066",
+   "t": 87,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 14,
+   "n": 3,
+   "gap": 11,
+   "band": "10-12",
+   "maxbits": 35,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0127@167": {
+   "id": "practice_0127@167",
+   "cohort": "R",
+   "parent": "practice_0127",
+   "t": 167,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 14,
+   "n": 3,
+   "gap": 11,
+   "band": "10-12",
+   "maxbits": 41,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0068@169": {
+   "id": "practice_0068@169",
+   "cohort": "R",
+   "parent": "practice_0068",
+   "t": 169,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 14,
+   "n": 3,
+   "gap": 11,
+   "band": "10-12",
+   "maxbits": 43,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0166@27": {
+   "id": "practice_0166@27",
+   "cohort": "R",
+   "parent": "practice_0166",
+   "t": 27,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 15,
+   "n": 4,
+   "gap": 11,
+   "band": "10-12",
+   "maxbits": 24,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0014@116": {
+   "id": "practice_0014@116",
+   "cohort": "R",
+   "parent": "practice_0014",
+   "t": 116,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 15,
+   "n": 4,
+   "gap": 11,
+   "band": "10-12",
+   "maxbits": 33,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0008@222": {
+   "id": "practice_0008@222",
+   "cohort": "R",
+   "parent": "practice_0008",
+   "t": 222,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 15,
+   "n": 4,
+   "gap": 11,
+   "band": "10-12",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0136@33": {
+   "id": "practice_0136@33",
+   "cohort": "R",
+   "parent": "practice_0136",
+   "t": 33,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 16,
+   "n": 5,
+   "gap": 11,
+   "band": "10-12",
+   "maxbits": 20,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0015@181": {
+   "id": "practice_0015@181",
+   "cohort": "R",
+   "parent": "practice_0015",
+   "t": 181,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 14,
+   "n": 2,
+   "gap": 12,
+   "band": "10-12",
+   "maxbits": 55,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0088@177": {
+   "id": "practice_0088@177",
+   "cohort": "R",
+   "parent": "practice_0088",
+   "t": 177,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 14,
+   "n": 2,
+   "gap": 12,
+   "band": "10-12",
+   "maxbits": 58,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0091@189": {
+   "id": "practice_0091@189",
+   "cohort": "R",
+   "parent": "practice_0091",
+   "t": 189,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 14,
+   "n": 2,
+   "gap": 12,
+   "band": "10-12",
+   "maxbits": 59,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0182@181": {
+   "id": "practice_0182@181",
+   "cohort": "R",
+   "parent": "practice_0182",
+   "t": 181,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 15,
+   "n": 3,
+   "gap": 12,
+   "band": "10-12",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0178@69": {
+   "id": "practice_0178@69",
+   "cohort": "R",
+   "parent": "practice_0178",
+   "t": 69,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 16,
+   "n": 4,
+   "gap": 12,
+   "band": "10-12",
+   "maxbits": 31,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0198@21": {
+   "id": "practice_0198@21",
+   "cohort": "R",
+   "parent": "practice_0198",
+   "t": 21,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 18,
+   "n": 6,
+   "gap": 12,
+   "band": "10-12",
+   "maxbits": 21,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0159@11": {
+   "id": "practice_0159@11",
+   "cohort": "R",
+   "parent": "practice_0159",
+   "t": 11,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 19,
+   "n": 6,
+   "gap": 13,
+   "band": "13+",
+   "maxbits": 25,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0198@16": {
+   "id": "practice_0198@16",
+   "cohort": "R",
+   "parent": "practice_0198",
+   "t": 16,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 23,
+   "n": 8,
+   "gap": 15,
+   "band": "13+",
+   "maxbits": 21,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0170@3": {
+   "id": "practice_0170@3",
+   "cohort": "R",
+   "parent": "practice_0170",
+   "t": 3,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 25,
+   "n": 10,
+   "gap": 15,
+   "band": "13+",
+   "maxbits": 15,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0006@8": {
+   "id": "practice_0006@8",
+   "cohort": "R",
+   "parent": "practice_0006",
+   "t": 8,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 24,
+   "n": 8,
+   "gap": 16,
+   "band": "13+",
+   "maxbits": 25,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0170": {
+   "id": "practice_0170",
+   "cohort": "W",
+   "parent": "practice_0170",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 28,
+   "n": 11,
+   "gap": 17,
+   "band": "13+",
+   "maxbits": 15,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0027@159": {
+   "id": "practice_0027@159",
+   "cohort": "R",
+   "parent": "practice_0027",
+   "t": 159,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 26,
+   "n": 4,
+   "gap": 22,
+   "band": "13+",
+   "maxbits": 59,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0159": {
+   "id": "practice_0159",
+   "cohort": "W",
+   "parent": "practice_0159",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 30,
+   "n": 7,
+   "gap": 23,
+   "band": "13+",
+   "maxbits": 25,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0006": {
+   "id": "practice_0006",
+   "cohort": "W",
+   "parent": "practice_0006",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 32,
+   "n": 9,
+   "gap": 23,
+   "band": "13+",
+   "maxbits": 25,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0024": {
+   "id": "practice_0024",
+   "cohort": "W",
+   "parent": "practice_0024",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 34,
+   "n": 11,
+   "gap": 23,
+   "band": "13+",
+   "maxbits": 36,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0196@101": {
+   "id": "practice_0196@101",
+   "cohort": "R",
+   "parent": "practice_0196",
+   "t": 101,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 30,
+   "n": 6,
+   "gap": 24,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0088@162": {
+   "id": "practice_0088@162",
+   "cohort": "R",
+   "parent": "practice_0088",
+   "t": 162,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 29,
+   "n": 4,
+   "gap": 25,
+   "band": "13+",
+   "maxbits": 58,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0198": {
+   "id": "practice_0198",
+   "cohort": "W",
+   "parent": "practice_0198",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 39,
+   "n": 12,
+   "gap": 27,
+   "band": "13+",
+   "maxbits": 21,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0151@268": {
+   "id": "practice_0151@268",
+   "cohort": "R",
+   "parent": "practice_0151",
+   "t": 268,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 32,
+   "n": 4,
+   "gap": 28,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0146": {
+   "id": "practice_0146",
+   "cohort": "W",
+   "parent": "practice_0146",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 38,
+   "n": 8,
+   "gap": 30,
+   "band": "13+",
+   "maxbits": 27,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0118": {
+   "id": "practice_0118",
+   "cohort": "W",
+   "parent": "practice_0118",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 39,
+   "n": 8,
+   "gap": 31,
+   "band": "13+",
+   "maxbits": 24,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0166": {
+   "id": "practice_0166",
+   "cohort": "W",
+   "parent": "practice_0166",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 42,
+   "n": 11,
+   "gap": 31,
+   "band": "13+",
+   "maxbits": 25,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0136": {
+   "id": "practice_0136",
+   "cohort": "W",
+   "parent": "practice_0136",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 49,
+   "n": 12,
+   "gap": 37,
+   "band": "13+",
+   "maxbits": 22,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0114": {
+   "id": "practice_0114",
+   "cohort": "W",
+   "parent": "practice_0114",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 52,
+   "n": 13,
+   "gap": 39,
+   "band": "13+",
+   "maxbits": 24,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0026@91": {
+   "id": "practice_0026@91",
+   "cohort": "R",
+   "parent": "practice_0026",
+   "t": 91,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 52,
+   "n": 10,
+   "gap": 42,
+   "band": "13+",
+   "maxbits": 41,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0099@67": {
+   "id": "practice_0099@67",
+   "cohort": "R",
+   "parent": "practice_0099",
+   "t": 67,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 59,
+   "n": 14,
+   "gap": 45,
+   "band": "13+",
+   "maxbits": 36,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0130@42": {
+   "id": "practice_0130@42",
+   "cohort": "R",
+   "parent": "practice_0130",
+   "t": 42,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 63,
+   "n": 16,
+   "gap": 47,
+   "band": "13+",
+   "maxbits": 45,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0160@108": {
+   "id": "practice_0160@108",
+   "cohort": "R",
+   "parent": "practice_0160",
+   "t": 108,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 59,
+   "n": 10,
+   "gap": 49,
+   "band": "13+",
+   "maxbits": 48,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0163@178": {
+   "id": "practice_0163@178",
+   "cohort": "R",
+   "parent": "practice_0163",
+   "t": 178,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 58,
+   "n": 8,
+   "gap": 50,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0116": {
+   "id": "practice_0116",
+   "cohort": "W",
+   "parent": "practice_0116",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 63,
+   "n": 10,
+   "gap": 53,
+   "band": "13+",
+   "maxbits": 30,
+   "split": "eval",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0004@45": {
+   "id": "practice_0004@45",
+   "cohort": "R",
+   "parent": "practice_0004",
+   "t": 45,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 74,
+   "n": 18,
+   "gap": 56,
+   "band": "13+",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0178": {
+   "id": "practice_0178",
+   "cohort": "W",
+   "parent": "practice_0178",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 85,
+   "n": 28,
+   "gap": 57,
+   "band": "13+",
+   "maxbits": 31,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0107@34": {
+   "id": "practice_0107@34",
+   "cohort": "R",
+   "parent": "practice_0107",
+   "t": 34,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 83,
+   "n": 21,
+   "gap": 62,
+   "band": "13+",
+   "maxbits": 38,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0043@42": {
+   "id": "practice_0043@42",
+   "cohort": "R",
+   "parent": "practice_0043",
+   "t": 42,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 84,
+   "n": 19,
+   "gap": 65,
+   "band": "13+",
+   "maxbits": 41,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0156": {
+   "id": "practice_0156",
+   "cohort": "W",
+   "parent": "practice_0156",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 98,
+   "n": 28,
+   "gap": 70,
+   "band": "13+",
+   "maxbits": 28,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0080@15": {
+   "id": "practice_0080@15",
+   "cohort": "R",
+   "parent": "practice_0080",
+   "t": 15,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 99,
+   "n": 28,
+   "gap": 71,
+   "band": "13+",
+   "maxbits": 38,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0066": {
+   "id": "practice_0066",
+   "cohort": "W",
+   "parent": "practice_0066",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 101,
+   "n": 30,
+   "gap": 71,
+   "band": "13+",
+   "maxbits": 35,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0130": {
+   "id": "practice_0130",
+   "cohort": "W",
+   "parent": "practice_0130",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 105,
+   "n": 28,
+   "gap": 77,
+   "band": "13+",
+   "maxbits": 45,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0108": {
+   "id": "practice_0108",
+   "cohort": "W",
+   "parent": "practice_0108",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 107,
+   "n": 30,
+   "gap": 77,
+   "band": "13+",
+   "maxbits": 27,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0144": {
+   "id": "practice_0144",
+   "cohort": "W",
+   "parent": "practice_0144",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 109,
+   "n": 31,
+   "gap": 78,
+   "band": "13+",
+   "maxbits": 32,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0020": {
+   "id": "practice_0020",
+   "cohort": "W",
+   "parent": "practice_0020",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 107,
+   "n": 28,
+   "gap": 79,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0138@224": {
+   "id": "practice_0138@224",
+   "cohort": "R",
+   "parent": "practice_0138",
+   "t": 224,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 90,
+   "n": 10,
+   "gap": 80,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0131@105": {
+   "id": "practice_0131@105",
+   "cohort": "R",
+   "parent": "practice_0131",
+   "t": 105,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 94,
+   "n": 13,
+   "gap": 81,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0080": {
+   "id": "practice_0080",
+   "cohort": "W",
+   "parent": "practice_0080",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 114,
+   "n": 32,
+   "gap": 82,
+   "band": "13+",
+   "maxbits": 38,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0112": {
+   "id": "practice_0112",
+   "cohort": "W",
+   "parent": "practice_0112",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 115,
+   "n": 32,
+   "gap": 83,
+   "band": "13+",
+   "maxbits": 36,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0192": {
+   "id": "practice_0192",
+   "cohort": "W",
+   "parent": "practice_0192",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 115,
+   "n": 31,
+   "gap": 84,
+   "band": "13+",
+   "maxbits": 33,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0011": {
+   "id": "practice_0011",
+   "cohort": "W",
+   "parent": "practice_0011",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 115,
+   "n": 30,
+   "gap": 85,
+   "band": "13+",
+   "maxbits": 33,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0168": {
+   "id": "practice_0168",
+   "cohort": "W",
+   "parent": "practice_0168",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 116,
+   "n": 28,
+   "gap": 88,
+   "band": "13+",
+   "maxbits": 38,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0107": {
+   "id": "practice_0107",
+   "cohort": "W",
+   "parent": "practice_0107",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 117,
+   "n": 29,
+   "gap": 88,
+   "band": "13+",
+   "maxbits": 38,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0004": {
+   "id": "practice_0004",
+   "cohort": "W",
+   "parent": "practice_0004",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 119,
+   "n": 29,
+   "gap": 90,
+   "band": "13+",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0186": {
+   "id": "practice_0186",
+   "cohort": "W",
+   "parent": "practice_0186",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 107,
+   "n": 15,
+   "gap": 92,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0063": {
+   "id": "practice_0063",
+   "cohort": "W",
+   "parent": "practice_0063",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 120,
+   "n": 28,
+   "gap": 92,
+   "band": "13+",
+   "maxbits": 44,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0032": {
+   "id": "practice_0032",
+   "cohort": "W",
+   "parent": "practice_0032",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 126,
+   "n": 31,
+   "gap": 95,
+   "band": "13+",
+   "maxbits": 47,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0152@28": {
+   "id": "practice_0152@28",
+   "cohort": "R",
+   "parent": "practice_0152",
+   "t": 28,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 122,
+   "n": 25,
+   "gap": 97,
+   "band": "13+",
+   "maxbits": 49,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0079": {
+   "id": "practice_0079",
+   "cohort": "W",
+   "parent": "practice_0079",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 125,
+   "n": 28,
+   "gap": 97,
+   "band": "13+",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0036": {
+   "id": "practice_0036",
+   "cohort": "W",
+   "parent": "practice_0036",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 127,
+   "n": 30,
+   "gap": 97,
+   "band": "13+",
+   "maxbits": 39,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0022": {
+   "id": "practice_0022",
+   "cohort": "W",
+   "parent": "practice_0022",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 127,
+   "n": 30,
+   "gap": 97,
+   "band": "13+",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0010": {
+   "id": "practice_0010",
+   "cohort": "W",
+   "parent": "practice_0010",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 129,
+   "n": 32,
+   "gap": 97,
+   "band": "13+",
+   "maxbits": 39,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0099": {
+   "id": "practice_0099",
+   "cohort": "W",
+   "parent": "practice_0099",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 126,
+   "n": 28,
+   "gap": 98,
+   "band": "13+",
+   "maxbits": 36,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0043": {
+   "id": "practice_0043",
+   "cohort": "W",
+   "parent": "practice_0043",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 126,
+   "n": 28,
+   "gap": 98,
+   "band": "13+",
+   "maxbits": 41,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0200": {
+   "id": "practice_0200",
+   "cohort": "W",
+   "parent": "practice_0200",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 127,
+   "n": 28,
+   "gap": 99,
+   "band": "13+",
+   "maxbits": 49,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0014": {
+   "id": "practice_0014",
+   "cohort": "W",
+   "parent": "practice_0014",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 131,
+   "n": 32,
+   "gap": 99,
+   "band": "13+",
+   "maxbits": 33,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0155@13": {
+   "id": "practice_0155@13",
+   "cohort": "R",
+   "parent": "practice_0155",
+   "t": 13,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 130,
+   "n": 29,
+   "gap": 101,
+   "band": "13+",
+   "maxbits": 56,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0030": {
+   "id": "practice_0030",
+   "cohort": "W",
+   "parent": "practice_0030",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 132,
+   "n": 31,
+   "gap": 101,
+   "band": "13+",
+   "maxbits": 45,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0196": {
+   "id": "practice_0196",
+   "cohort": "W",
+   "parent": "practice_0196",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 131,
+   "n": 28,
+   "gap": 103,
+   "band": "13+",
+   "maxbits": 41,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0134@58": {
+   "id": "practice_0134@58",
+   "cohort": "R",
+   "parent": "practice_0134",
+   "t": 58,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 131,
+   "n": 22,
+   "gap": 109,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0083": {
+   "id": "practice_0083",
+   "cohort": "W",
+   "parent": "practice_0083",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 143,
+   "n": 31,
+   "gap": 112,
+   "band": "13+",
+   "maxbits": 43,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0155": {
+   "id": "practice_0155",
+   "cohort": "W",
+   "parent": "practice_0155",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 143,
+   "n": 31,
+   "gap": 112,
+   "band": "13+",
+   "maxbits": 56,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0026": {
+   "id": "practice_0026",
+   "cohort": "W",
+   "parent": "practice_0026",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 143,
+   "n": 30,
+   "gap": 113,
+   "band": "13+",
+   "maxbits": 41,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0084@11": {
+   "id": "practice_0084@11",
+   "cohort": "R",
+   "parent": "practice_0084",
+   "t": 11,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 144,
+   "n": 29,
+   "gap": 115,
+   "band": "13+",
+   "maxbits": 58,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0126": {
+   "id": "practice_0126",
+   "cohort": "W",
+   "parent": "practice_0126",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 146,
+   "n": 31,
+   "gap": 115,
+   "band": "13+",
+   "maxbits": 53,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0086": {
+   "id": "practice_0086",
+   "cohort": "W",
+   "parent": "practice_0086",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 145,
+   "n": 29,
+   "gap": 116,
+   "band": "13+",
+   "maxbits": 44,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0180": {
+   "id": "practice_0180",
+   "cohort": "W",
+   "parent": "practice_0180",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "multiplicative",
+   "U": 147,
+   "n": 31,
+   "gap": 116,
+   "band": "13+",
+   "maxbits": 44,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0143": {
+   "id": "practice_0143",
+   "cohort": "W",
+   "parent": "practice_0143",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 148,
+   "n": 32,
+   "gap": 116,
+   "band": "13+",
+   "maxbits": 43,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0090": {
+   "id": "practice_0090",
+   "cohort": "W",
+   "parent": "practice_0090",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 150,
+   "n": 30,
+   "gap": 120,
+   "band": "13+",
+   "maxbits": 47,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0194@88": {
+   "id": "practice_0194@88",
+   "cohort": "R",
+   "parent": "practice_0194",
+   "t": 88,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 138,
+   "n": 16,
+   "gap": 122,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0152": {
+   "id": "practice_0152",
+   "cohort": "W",
+   "parent": "practice_0152",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 150,
+   "n": 28,
+   "gap": 122,
+   "band": "13+",
+   "maxbits": 49,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0084": {
+   "id": "practice_0084",
+   "cohort": "W",
+   "parent": "practice_0084",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 155,
+   "n": 29,
+   "gap": 126,
+   "band": "13+",
+   "maxbits": 58,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0148": {
+   "id": "practice_0148",
+   "cohort": "W",
+   "parent": "practice_0148",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 159,
+   "n": 31,
+   "gap": 128,
+   "band": "13+",
+   "maxbits": 55,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0067": {
+   "id": "practice_0067",
+   "cohort": "W",
+   "parent": "practice_0067",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 164,
+   "n": 32,
+   "gap": 132,
+   "band": "13+",
+   "maxbits": 57,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0071": {
+   "id": "practice_0071",
+   "cohort": "W",
+   "parent": "practice_0071",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 163,
+   "n": 28,
+   "gap": 135,
+   "band": "13+",
+   "maxbits": 54,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0132": {
+   "id": "practice_0132",
+   "cohort": "W",
+   "parent": "practice_0132",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 164,
+   "n": 29,
+   "gap": 135,
+   "band": "13+",
+   "maxbits": 42,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0092": {
+   "id": "practice_0092",
+   "cohort": "W",
+   "parent": "practice_0092",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 168,
+   "n": 30,
+   "gap": 138,
+   "band": "13+",
+   "maxbits": 57,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0160": {
+   "id": "practice_0160",
+   "cohort": "W",
+   "parent": "practice_0160",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 167,
+   "n": 28,
+   "gap": 139,
+   "band": "13+",
+   "maxbits": 48,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0031@35": {
+   "id": "practice_0031@35",
+   "cohort": "R",
+   "parent": "practice_0031",
+   "t": 35,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 166,
+   "n": 24,
+   "gap": 142,
+   "band": "13+",
+   "maxbits": 52,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0042": {
+   "id": "practice_0042",
+   "cohort": "W",
+   "parent": "practice_0042",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 171,
+   "n": 29,
+   "gap": 142,
+   "band": "13+",
+   "maxbits": 52,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0147": {
+   "id": "practice_0147",
+   "cohort": "W",
+   "parent": "practice_0147",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 172,
+   "n": 28,
+   "gap": 144,
+   "band": "13+",
+   "maxbits": 55,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0023": {
+   "id": "practice_0023",
+   "cohort": "W",
+   "parent": "practice_0023",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 174,
+   "n": 29,
+   "gap": 145,
+   "band": "13+",
+   "maxbits": 48,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0115": {
+   "id": "practice_0115",
+   "cohort": "W",
+   "parent": "practice_0115",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 176,
+   "n": 28,
+   "gap": 148,
+   "band": "13+",
+   "maxbits": 58,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0127": {
+   "id": "practice_0127",
+   "cohort": "W",
+   "parent": "practice_0127",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 181,
+   "n": 31,
+   "gap": 150,
+   "band": "13+",
+   "maxbits": 41,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0040": {
+   "id": "practice_0040",
+   "cohort": "W",
+   "parent": "practice_0040",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 182,
+   "n": 32,
+   "gap": 150,
+   "band": "13+",
+   "maxbits": 43,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0068": {
+   "id": "practice_0068",
+   "cohort": "W",
+   "parent": "practice_0068",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 183,
+   "n": 30,
+   "gap": 153,
+   "band": "13+",
+   "maxbits": 43,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0027": {
+   "id": "practice_0027",
+   "cohort": "W",
+   "parent": "practice_0027",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 185,
+   "n": 31,
+   "gap": 154,
+   "band": "13+",
+   "maxbits": 59,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0150": {
+   "id": "practice_0150",
+   "cohort": "W",
+   "parent": "practice_0150",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 185,
+   "n": 28,
+   "gap": 157,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0134": {
+   "id": "practice_0134",
+   "cohort": "W",
+   "parent": "practice_0134",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 189,
+   "n": 30,
+   "gap": 159,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0088": {
+   "id": "practice_0088",
+   "cohort": "W",
+   "parent": "practice_0088",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 191,
+   "n": 32,
+   "gap": 159,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0019": {
+   "id": "practice_0019",
+   "cohort": "W",
+   "parent": "practice_0019",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 192,
+   "n": 32,
+   "gap": 160,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0139": {
+   "id": "practice_0139",
+   "cohort": "W",
+   "parent": "practice_0139",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 192,
+   "n": 29,
+   "gap": 163,
+   "band": "13+",
+   "maxbits": 52,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0096": {
+   "id": "practice_0096",
+   "cohort": "W",
+   "parent": "practice_0096",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 193,
+   "n": 30,
+   "gap": 163,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0074": {
+   "id": "practice_0074",
+   "cohort": "W",
+   "parent": "practice_0074",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 195,
+   "n": 32,
+   "gap": 163,
+   "band": "13+",
+   "maxbits": 59,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0187": {
+   "id": "practice_0187",
+   "cohort": "W",
+   "parent": "practice_0187",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 193,
+   "n": 29,
+   "gap": 164,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0015": {
+   "id": "practice_0015",
+   "cohort": "W",
+   "parent": "practice_0015",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 195,
+   "n": 31,
+   "gap": 164,
+   "band": "13+",
+   "maxbits": 55,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0182": {
+   "id": "practice_0182",
+   "cohort": "W",
+   "parent": "practice_0182",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 196,
+   "n": 28,
+   "gap": 168,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0124": {
+   "id": "practice_0124",
+   "cohort": "W",
+   "parent": "practice_0124",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 198,
+   "n": 30,
+   "gap": 168,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0131": {
+   "id": "practice_0131",
+   "cohort": "W",
+   "parent": "practice_0131",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 199,
+   "n": 28,
+   "gap": 171,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0188": {
+   "id": "practice_0188",
+   "cohort": "W",
+   "parent": "practice_0188",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 203,
+   "n": 32,
+   "gap": 171,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0091": {
+   "id": "practice_0091",
+   "cohort": "W",
+   "parent": "practice_0091",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 203,
+   "n": 32,
+   "gap": 171,
+   "band": "13+",
+   "maxbits": 59,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0031": {
+   "id": "practice_0031",
+   "cohort": "W",
+   "parent": "practice_0031",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 201,
+   "n": 29,
+   "gap": 172,
+   "band": "13+",
+   "maxbits": 52,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0104": {
+   "id": "practice_0104",
+   "cohort": "W",
+   "parent": "practice_0104",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 205,
+   "n": 32,
+   "gap": 173,
+   "band": "13+",
+   "maxbits": 40,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0044": {
+   "id": "practice_0044",
+   "cohort": "W",
+   "parent": "practice_0044",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 202,
+   "n": 28,
+   "gap": 174,
+   "band": "13+",
+   "maxbits": 51,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0082": {
+   "id": "practice_0082",
+   "cohort": "W",
+   "parent": "practice_0082",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 208,
+   "n": 31,
+   "gap": 177,
+   "band": "13+",
+   "maxbits": 51,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0122@88": {
+   "id": "practice_0122@88",
+   "cohort": "R",
+   "parent": "practice_0122",
+   "t": 88,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 201,
+   "n": 23,
+   "gap": 178,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0016": {
+   "id": "practice_0016",
+   "cohort": "W",
+   "parent": "practice_0016",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "shared",
+   "U": 212,
+   "n": 29,
+   "gap": 183,
+   "band": "13+",
+   "maxbits": 59,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0184": {
+   "id": "practice_0184",
+   "cohort": "W",
+   "parent": "practice_0184",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 219,
+   "n": 32,
+   "gap": 187,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0164@13": {
+   "id": "practice_0164@13",
+   "cohort": "R",
+   "parent": "practice_0164",
+   "t": 13,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 219,
+   "n": 29,
+   "gap": 190,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0087": {
+   "id": "practice_0087",
+   "cohort": "W",
+   "parent": "practice_0087",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 221,
+   "n": 29,
+   "gap": 192,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0194": {
+   "id": "practice_0194",
+   "cohort": "W",
+   "parent": "practice_0194",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 226,
+   "n": 28,
+   "gap": 198,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0095": {
+   "id": "practice_0095",
+   "cohort": "W",
+   "parent": "practice_0095",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 229,
+   "n": 31,
+   "gap": 198,
+   "band": "13+",
+   "maxbits": 56,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0064": {
+   "id": "practice_0064",
+   "cohort": "W",
+   "parent": "practice_0064",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 230,
+   "n": 29,
+   "gap": 201,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0164": {
+   "id": "practice_0164",
+   "cohort": "W",
+   "parent": "practice_0164",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 232,
+   "n": 29,
+   "gap": 203,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0002": {
+   "id": "practice_0002",
+   "cohort": "W",
+   "parent": "practice_0002",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 235,
+   "n": 29,
+   "gap": 206,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0163": {
+   "id": "practice_0163",
+   "cohort": "W",
+   "parent": "practice_0163",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 236,
+   "n": 29,
+   "gap": 207,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0035": {
+   "id": "practice_0035",
+   "cohort": "W",
+   "parent": "practice_0035",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 237,
+   "n": 30,
+   "gap": 207,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0008": {
+   "id": "practice_0008",
+   "cohort": "W",
+   "parent": "practice_0008",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 237,
+   "n": 29,
+   "gap": 208,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0119": {
+   "id": "practice_0119",
+   "cohort": "W",
+   "parent": "practice_0119",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 238,
+   "n": 29,
+   "gap": 209,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0110": {
+   "id": "practice_0110",
+   "cohort": "W",
+   "parent": "practice_0110",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 242,
+   "n": 30,
+   "gap": 212,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0078": {
+   "id": "practice_0078",
+   "cohort": "W",
+   "parent": "practice_0078",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 247,
+   "n": 32,
+   "gap": 215,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0195": {
+   "id": "practice_0195",
+   "cohort": "W",
+   "parent": "practice_0195",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 245,
+   "n": 29,
+   "gap": 216,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0070": {
+   "id": "practice_0070",
+   "cohort": "W",
+   "parent": "practice_0070",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 246,
+   "n": 30,
+   "gap": 216,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0142": {
+   "id": "practice_0142",
+   "cohort": "W",
+   "parent": "practice_0142",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 250,
+   "n": 30,
+   "gap": 220,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0162": {
+   "id": "practice_0162",
+   "cohort": "W",
+   "parent": "practice_0162",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 253,
+   "n": 32,
+   "gap": 221,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0171": {
+   "id": "practice_0171",
+   "cohort": "W",
+   "parent": "practice_0171",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 256,
+   "n": 32,
+   "gap": 224,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0183": {
+   "id": "practice_0183",
+   "cohort": "W",
+   "parent": "practice_0183",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 255,
+   "n": 30,
+   "gap": 225,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0003": {
+   "id": "practice_0003",
+   "cohort": "W",
+   "parent": "practice_0003",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 257,
+   "n": 31,
+   "gap": 226,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0190": {
+   "id": "practice_0190",
+   "cohort": "W",
+   "parent": "practice_0190",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 260,
+   "n": 31,
+   "gap": 229,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0199": {
+   "id": "practice_0199",
+   "cohort": "W",
+   "parent": "practice_0199",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 268,
+   "n": 32,
+   "gap": 236,
+   "band": "13+",
+   "maxbits": 50,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0167": {
+   "id": "practice_0167",
+   "cohort": "W",
+   "parent": "practice_0167",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "mixed",
+   "U": 274,
+   "n": 31,
+   "gap": 243,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0102": {
+   "id": "practice_0102",
+   "cohort": "W",
+   "parent": "practice_0102",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 273,
+   "n": 28,
+   "gap": 245,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0034": {
+   "id": "practice_0034",
+   "cohort": "W",
+   "parent": "practice_0034",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 288,
+   "n": 29,
+   "gap": 259,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0062": {
+   "id": "practice_0062",
+   "cohort": "W",
+   "parent": "practice_0062",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 288,
+   "n": 29,
+   "gap": 259,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0176": {
+   "id": "practice_0176",
+   "cohort": "W",
+   "parent": "practice_0176",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 289,
+   "n": 30,
+   "gap": 259,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0122": {
+   "id": "practice_0122",
+   "cohort": "W",
+   "parent": "practice_0122",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 289,
+   "n": 29,
+   "gap": 260,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0191": {
+   "id": "practice_0191",
+   "cohort": "W",
+   "parent": "practice_0191",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 289,
+   "n": 28,
+   "gap": 261,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0151": {
+   "id": "practice_0151",
+   "cohort": "W",
+   "parent": "practice_0151",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 300,
+   "n": 30,
+   "gap": 270,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0076": {
+   "id": "practice_0076",
+   "cohort": "W",
+   "parent": "practice_0076",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 302,
+   "n": 31,
+   "gap": 271,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "eval",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0154": {
+   "id": "practice_0154",
+   "cohort": "W",
+   "parent": "practice_0154",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 305,
+   "n": 31,
+   "gap": 274,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0100": {
+   "id": "practice_0100",
+   "cohort": "W",
+   "parent": "practice_0100",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 307,
+   "n": 31,
+   "gap": 276,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0179": {
+   "id": "practice_0179",
+   "cohort": "W",
+   "parent": "practice_0179",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 311,
+   "n": 32,
+   "gap": 279,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": true,
+   "cap": 600.0
+  },
+  "practice_0135": {
+   "id": "practice_0135",
+   "cohort": "W",
+   "parent": "practice_0135",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 313,
+   "n": 32,
+   "gap": 281,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0055": {
+   "id": "practice_0055",
+   "cohort": "W",
+   "parent": "practice_0055",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 314,
+   "n": 32,
+   "gap": 282,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0138": {
+   "id": "practice_0138",
+   "cohort": "W",
+   "parent": "practice_0138",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 314,
+   "n": 32,
+   "gap": 282,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0018": {
+   "id": "practice_0018",
+   "cohort": "W",
+   "parent": "practice_0018",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 316,
+   "n": 32,
+   "gap": 284,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  },
+  "practice_0054": {
+   "id": "practice_0054",
+   "cohort": "W",
+   "parent": "practice_0054",
+   "t": 0,
+   "tier": "nontiny",
+   "family": "independent",
+   "U": 318,
+   "n": 32,
+   "gap": 286,
+   "band": "13+",
+   "maxbits": 60,
+   "split": "train",
+   "extension": false,
+   "cap": 120.0
+  }
+ }
+}

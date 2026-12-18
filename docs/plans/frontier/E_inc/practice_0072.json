@@ -1,0 +1,1 @@
+{"id":"practice_0072","U":5,"n":4,"gap":1,"maxbits":4,"family":"tiny","replay_sha":"644e8f094d62959c6fd20054c074a1c3cae308cafc73756fdc5fa12bc981088c","puzzle_hash":"47009bf33eda23ef7819b1f77886385dc95917e7dae106f2c1be90a717552f08","cpu_s":0.002,"program":[["+",0,0,2],["+",0,2,2],["*",0,2,2],["/",1,0,0],["+",1,0,0]]}

@@ -1,0 +1,6 @@
+{"label":"incumbents:1/4","cpu_s":205.729,"utc":"2026-12-18T11:29:06+00:00","phase":"prep_incumbents"}
+{"label":"incumbents:3/4","cpu_s":277.902,"utc":"2026-12-18T11:30:25+00:00","phase":"prep_incumbents"}
+{"label":"incumbents:2/4","cpu_s":285.298,"utc":"2026-12-18T11:30:28+00:00","phase":"prep_incumbents"}
+{"label":"incumbents:0/4","cpu_s":320.889,"utc":"2026-12-18T11:31:32+00:00","phase":"prep_incumbents"}
+{"label":"prep_tests_and_smoke","cpu_s":20.0,"utc":"2026-12-18T11:31:49+00:00","phase":"prep_tests","note":"estimate: pytest 8 s + debug smoke 5 s + eligibility, on debug parent 0038 only"}
+{"label":"freeze","cpu_s":0.161,"utc":"2026-12-18T11:31:49+00:00","phase":"prep_freeze"}
