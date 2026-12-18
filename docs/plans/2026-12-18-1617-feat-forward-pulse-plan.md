@@ -43,6 +43,11 @@ execution: code
     - every program replays.
   - **Robustness only after U8.** The pre-U8 engine ran 3 certificates out of memory.
   - **Engines are mixed:** 61 certificates ran on 3eb060e, the last 5 on f67bd99. See `docs/plans/fwd_pulse/gate1_analysis.md`.
+- **Gate 2: run 2026-12-18 on the user's approval. It FAILED its pass rule** (`docs/plans/fwd_pulse/gate2/VERDICT.md`).
+  - Total writes at 300 s over the 12 parents: P (Pulse) 587, B (beam) 532, B+L (beam + value LNS) 457.
+  - P against beam: 0 wins and 12 losses. 0 proofs.
+  - Every `decide` call was interrupted; every incumbent came from greedy completion.
+  - Cold Pulse is not a whole-puzzle solver. Priority moves to U10 (warm start from a B+L program) and to Pulse on short suffixes.
 - **What gate 1 taught:**
   - On every slow or capped certificate, the forward queue contributed nothing. Programs came from the first greedy completion or from one feasible `decide` call among hundreds of interrupted ones.
   - Proof cost rises sharply with h, the number of helper values needed: under 0.3 s for h ≤ 2; 14–238 s for 9 of 12 at h = 3; 2 of 10 proved within 300 s at h = 4.
