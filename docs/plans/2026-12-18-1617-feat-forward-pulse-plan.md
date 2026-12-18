@@ -25,7 +25,28 @@ execution: code
 - Any accepted program that fails replay.
 - Any cap overrun.
 
-**Execution profile.** One PR, from branch `discuss/pulse-acceleration`. It holds the code units U1–U7 and their unit tests only. Gate runs and their outputs follow as separate approved steps. The implementer stops after each gate and reports on PR #9.
+**Execution profile.**
+- Branch `feat/fwd-pulse`, with its own PR (the "exact Pulse" PR). PR #9 (`discuss/pulse-acceleration`) stays the discussion of origin.
+- Gate runs and their outputs are separate approved steps. The implementer stops after each gate and reports on the exact Pulse PR.
+- Since 2026-12-18 this work is split from the DAgger work, which lives on `feat/pulse-dagger` (see "Status and handoff" below).
+
+## Status and handoff (2026-12-18)
+
+- **Start here:** `docs/plans/fwd_pulse/HANDOFF.md`. It lists the rules, data, commands, approvals and open questions for a new session.
+- **Built:**
+  - U1–U5, U7 and U8 are implemented and pass their unit tests. U8 is the memory fix: compact queue, forced target writes, queue cap and isolated gate workers.
+  - U6 (the physical expert) is deferred: the DAgger path uses value-set states and calls `search` directly.
+- **Gate 1:**
+  - **Correctness passes** on every completed row: 5,430 tiny cases, 0 disagreements; L ≤ certified ≤ U on every finished certificate; every program replays.
+  - **Robustness only passed after U8.** The pre-U8 engine ran 3 certificates out of memory.
+  - **Engines are mixed:** 61 certificates ran on 3eb060e, the last 5 on f67bd99. See `docs/plans/fwd_pulse/gate1_analysis.md`.
+- **What gate 1 taught:**
+  - On every slow or capped certificate, the forward queue contributed nothing. Programs came from the first greedy completion or from one feasible `decide` call among hundreds of interrupted ones.
+  - Proof cost rises sharply with h, the number of helper values needed: under 0.3 s for h ≤ 2, median 45 s at h = 3, and mostly unproved within 300 s at h = 4.
+- **Split of work:**
+  - **This plan (exact session):** U8, U9–U11, gate 1 on U8, gate 2, the engine files and the gate harness.
+  - **DAgger plan and the move-order plan's learning units (DAgger session, `feat/pulse-dagger`):** labeller, features, ranker and the DAgger loop.
+  - **Interface:** the DAgger session calls the engine only through the interface in "Interface for the DAgger session" below. It requests engine changes on this PR and never edits `src/santa/fwd_pulse.py`, `src/santa/fwd_pulse_alloc.py` or `scripts/fwd_pulse_gate.py`.
 
 ## Product Contract
 
@@ -279,6 +300,8 @@ root (S0, A0, g=0) ─┐
 
 U1 → U2 → U3 → U4 → U5 → U6, with U7 in parallel after U1. Gate 1 needs U1–U5 and U7. Gate 2 also needs gate 1 to pass. U6 (expert) is not on the gate path.
 
+Added after gate 1: U8 (done) → a full gate 1 rerun on the U8 engine (approval) → U9 (ordering hook, decide-budget baseline and oracle headroom; its measurement needs approval) → U10 (warm start and checkpoint) → gate 2 (approval) → U11 only if U9 or gate 2 shows the bound side is the bottleneck.
+
 ## Implementation Units
 
 ### U1. Relaxed state, complete moves, canonical order
@@ -381,6 +404,75 @@ U1 → U2 → U3 → U4 → U5 → U6, with U7 in parallel after U1. Gate 1 need
   - The harness runs every job in its own forked worker, under an address-space limit clamped to any outer `ulimit`. A worker that dies, runs out of memory or raises becomes an `incomplete` row, and the summary counts these separately.
   - Tests: 57 pass in `tests/test_fwd_pulse.py` and `tests/test_fwd_pulse_harness.py`.
 
+### U9. Ordering hook, decide-budget baseline and oracle-ordering headroom (moved here from the move-order plan's U1)
+
+- **Goal:** let a caller choose the order in which Pulse evaluates children, then measure whether any order can help before anyone trains a model.
+- **Why:**
+  - On the slow gate 1 certificates, the root was expanded once and its children got a `decide` call each, in ascending value order. The program arrived from the one call that succeeded (181 calls on practice_0178@81).
+  - The heap was barely used (pushes = 1 on most slow proofs). The order that matters is therefore the order of the `_lb_full` calls inside `_expand`, not only the heap key.
+- **Approach:**
+  1. **Hook.** Add `order=None` to `search`: `order(S, T, g, candidates) -> list[float]`, where a higher score is tried first. The score is used in two places:
+     - it sorts the children before the `_lb_full` loop in `_expand`;
+     - it breaks ties in the heap key, which becomes (ψ, −score, −g, id).
+     - The hook never prunes, so L and the proofs stay unchanged.
+  2. **Decide-budget baseline, run first.** Before any oracle test, measure what a bigger exact budget does on the same certificates: one root `decide` call with node limits doubling from 2,000 up to the cap, and Pulse with `decide_limits` of 8,000 and 32,000.
+     - If the baseline finds the certified program as fast as an oracle order would, the headroom is in the budget, not in the order. Record that, and that the move-order path loses its main motivation.
+  3. **Oracle headroom.** On the 15 slow gate 1 certificates (h = 3 or 4), run Pulse with:
+     - the default order;
+     - an oracle order (values that appear in the certified program first);
+     - an anti-oracle order (those values last).
+     - Record the CPU to the certified U, the CPU to proof, and the number of `decide` calls.
+     - Also record whether oracle-ordered Pulse beats the stored program on any puzzle outside the certificate set.
+- **Test scenarios:**
+  - With the hook off, results are identical to the current engine.
+  - With any hook, proofs match on all 5,430 tiny cases, and a forced cap keeps L ≤ the optimum.
+  - An oracle hook on a tiny case reaches the optimum in no more `decide` calls than the default.
+- **Verification:**
+  - Unit tests only, without approval.
+  - The baseline and headroom runs need approval. Ceiling: 15 certificates × (2 baseline + 3 order arms) × 300 s = 6.25 CPU-h. Expected far less, since most arms stop at the proof.
+  - Results go to `docs/plans/fwd_pulse/u9/`, and the verdict goes on the exact Pulse PR.
+
+### U10. Warm start, external incumbent and checkpoint
+
+- **Goal:** let Pulse start from a known program and resume a stopped run.
+- **Why:**
+  - In the 3 capped gate 1 cases, and 3 of the U8 reruns, the only program was the first greedy completion (13–21 writes against a certified 5). With U that loose, nothing was pruned.
+  - `initial_U` gives only a length. When that length is already optimal, Pulse returns no program and the tag "best within T" (the `initial_U` trap).
+  - A crashed or capped run loses everything it learned.
+- **Approach:**
+  1. **`initial_program=`:** a relaxed program that becomes the incumbent. It is returned if nothing shorter is found, and it is tagged proved if L reaches its length.
+     - This is also the entry point for a learned constructor from the DAgger session.
+     - `initial_U` is kept for compatibility.
+  2. **Checkpoint:** write the best program, L, and the LB table's complete exclusions to JSON when the cap fires, and accept them back in `resume=`.
+     - The queue is not saved; it is rebuilt from the root.
+     - Complete exclusions are proofs about S, so reusing them is sound.
+- **Test scenarios:**
+  - With `initial_program` set to an optimal program, the result is proved and returns that program.
+  - A resumed run gives the same answer as an uninterrupted one on tiny and medium cases.
+  - A checkpoint from another puzzle is refused (hash of starts, targets and limit).
+- **Verification:** unit tests. Any run on certificates or practice puzzles needs approval.
+
+### U11. Bound-side budget (only if U9 or gate 2 calls for it)
+
+- **Goal:** spend `decide` effort where it closes the bound.
+- **Why:** on practice_0187@188 (U8 rerun), the optimal program was found at 0.014 s, but L stayed 4 against a certified 5. Every one of 1,940 `decide` calls was interrupted at 2,000 nodes. More calls at the same small limit did not help.
+- **Approach:** to be fixed by U9's baseline. Candidates:
+  - an iteratively doubled node limit per state;
+  - a larger budget for the root and the first dive level only;
+  - storing an interrupted call's fully excluded budgets (the open R11 decision on PR #9).
+- **Verification:** unit tests. Any run needs approval.
+
+## Interface for the DAgger session
+
+These calls are stable. Change them only with a note on both PRs.
+- `fwd_pulse.search(starts, targets, limit, *, cap_s, initial_U, forced, max_queue, ...) -> Result(program, U, L, tag, stats, trace)` on relaxed value sets.
+- `fwd_pulse_alloc.run(puzzle, cap_s, search=...)` allocates to 48 registers and replays.
+- Planned:
+  - `order=` (U9): `order(S, T, g, candidates) -> scores`.
+  - `initial_program=` and `resume=` (U10).
+  - Until U10 lands, a caller that seeds `initial_U` must treat "no program and L == initial_U" as proved (the `initial_U` trap).
+- Measured label-cost facts for planning: see `docs/plans/fwd_pulse/gate1_analysis.md`, "Proof cost by helpers needed".
+
 ## Verification Contract
 
 - **Unit tests:** `python3 -m pytest tests/test_fwd_pulse.py`. Existing suites stay green: `python3 -m pytest tests/test_target_pulse.py tests/test_pulse_u2.py`.
@@ -391,6 +483,7 @@ U1 → U2 → U3 → U4 → U5 → U6, with U7 in parallel after U1. Gate 1 need
     - every E certificate reproduced with L = U = its certified length, or ended capped with L ≤ certified ≤ U;
     - every program replays.
   - Ceiling 66 × 300 s = 5.5 CPU-h. Expected well under 1 CPU-h.
+- **Gate 1 rerun on the U8 engine (needs approval; the exact session's first request).** Run all 66 certificates from a frozen export with `--workers 1`, so that one engine covers every certificate. Same pass rule as gate 1.
 - **Gate 2 (needs a separate owner approval after gate 1).**
   - Run: `scripts/fwd_pulse_gate.py --gate 2`, on 12 medium parents × 3 arms (KTD11) × 300 s, which is 3.0 CPU-h, about 45 min wall on 4 cores.
   - Pass: P's total replayed writes ≤ B's at both 30 s and 300 s, with 0 invalid outputs.

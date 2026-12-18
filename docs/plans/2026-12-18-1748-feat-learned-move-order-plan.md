@@ -11,6 +11,12 @@ origin: docs/plans/fwd_pulse/dagger_research.md (section f), docs/plans/fwd_puls
 
 # Santa 2026 | Learned move order inside forward Pulse - Plan
 
+> **Split note (2026-12-18).** This plan is now owned by the DAgger session (branch `feat/pulse-dagger`).
+> - U1 (the ordering hook and the oracle-ordering headroom test) has moved to the forward Pulse plan as U9, owned by the exact session (`feat/fwd-pulse`).
+> - KTD1 below is superseded by that unit. Gate 1 showed that the order that matters is the order of the `decide` calls over a state's children, not the heap key.
+> - U2–U5 (labeller, features, ranker, learned scores) stay here. U5 uses the hook through the interface in the forward plan.
+> - Updates from gate 1 are on `feat/pulse-dagger`.
+
 ## Goal Capsule
 
 - **Objective.** On practice puzzles that forward Pulse cannot prove within its cap, Pulse returns shorter verified programs at the same CPU. Proofs stay exactly as trustworthy as before.

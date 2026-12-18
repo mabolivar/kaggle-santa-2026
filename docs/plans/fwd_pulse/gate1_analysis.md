@@ -1,6 +1,10 @@
-# Gate 1: what the finished cases show (61 certificates and 5,430 tiny cases)
+# Gate 1: what the finished cases show
 
-Sources: `gate1/results.jsonl` and `gate1_rerun/*/results.jsonl`, using the gate 1 engine from before U8. Five certificates are still unfinished; they are being re-run with U8 in `gate1_u8/`.
+- **Sources:**
+  - `gate1/results.jsonl`: 5,430 tiny cases + 56 certificates, from the 3eb060e engine (before U8).
+  - `gate1_rerun/*/results.jsonl`: 5 certificates, same engine.
+  - `gate1_u8/results.jsonl`: the last 5 certificates, from the f67bd99 engine (U8: compact queue, forced target writes, 3M-state queue cap).
+- **Engine scope:** 61 certificates ran on the pre-U8 engine; only 5 ran on U8. A full gate 1 rerun on the U8 engine has not been done; it is the exact session's first approval request.
 
 ## Correctness
 - **Tiny cases:** all 5,430 match brute force and are proved.
@@ -30,8 +34,44 @@ Sources: `gate1/results.jsonl` and `gate1_rerun/*/results.jsonl`, using the gate
 - Every `decide` call was interrupted, so nothing was pruned.
 - The forward queue grew to 2.1–2.5 million states. This growth is what ran 3 other certificates out of memory.
 
+## Proof cost by helpers needed (h = certified − missing targets)
+
+h is the number of non-target values the optimal program must create. The number of missing targets n is the first L in each `search_trace` (the root ψ). It is 1 on every certificate with h = 4.
+
+| h | Certificates | Proved | Median CPU to proof | Max CPU to proof |
+|---|---|---|---|---|
+| 0 | 7 | 7 | 0.006 s | 0.012 s |
+| 1 | 27 | 27 | 0.007 s | 0.065 s |
+| 2 | 10 | 10 | 0.09 s | 0.27 s |
+| 3 | 12 | 12 | 45 s | 238 s |
+| 4 | 13 | 2 | 113 s | 113 s |
+
+- The h = 4 row includes the 5 U8 reruns (all unproved). One of them, practice_0002@230, is still to be added.
+- **Exact labels are cheap up to h = 2 (under 0.3 s), costly at h = 3 (median 45 s), and mostly out of reach at h = 4 within 300 s.**
+- **Caveat:** these are suffix states with 1–5 missing targets. The cost on whole-puzzle states, with many missing targets, is unmeasured.
+
+## U8 rerun of the 5 unfinished certificates (f67bd99 engine)
+
+| Certificate | U | L | Certified | CPU | Stopped by |
+|---|---|---|---|---|---|
+| practice_0090@145 | 14 | 4 | 5 | 226 s | queue cap (3M states) |
+| practice_0187@188 | **5** | 4 | 5 | 232 s | queue cap |
+| practice_0032@121 | 18 | 4 | 5 | 250 s | queue cap |
+| practice_0030@127 | 14 | 3 | 5 | 268 s | queue cap |
+
+- **The memory fix holds:** all 4 that crashed or never ran before now finish with valid bounds. Peak memory was not measured.
+- **The queue cap fired before the 300 s CPU cap** on each of them, at 226–268 s.
+- **Forced target writes never fired** (`forced` = 0). With one missing target, it was never one write away from an expanded state.
+- **Every `decide` call was interrupted** (1,935–2,151 calls per certificate, 0 feasible).
+- **practice_0187@188:** the first greedy completion was already optimal (U = 5 at 0.014 s), but the proof never closed: L stayed 4. Here the bound side is the bottleneck, not the program.
+- **The other 3:** the program found is the first greedy completion, never improved.
+
+## Caveat on the ordering headroom
+
+The "181 calls → about 1" estimate below compares against the default `decide` node limit of 2,000 per child. A single call at the root with a larger or doubling node limit may find the same program as fast as a perfect order. That baseline has not been run. It must be measured before ordering is credited with any headroom, and it is the first check in the exact session's U9.
+
 ## What this means for the open paths
-- **Move ordering (plan 2026-12-18-1748) has headroom.** The table above shows that most of the slow proofs are a search for the one child whose `decide` call succeeds among hundreds of children. If that child were tried first, practice_0178@81 would need about 1 call instead of 181. This is an upper bound: it assumes the right child's call succeeds just as quickly when it comes first.
+- **Move ordering (plan 2026-12-18-1748) may have headroom (unverified, see the caveat above).** The table above shows that most of the slow proofs are a search for the one child whose `decide` call succeeds among hundreds of children. If that child were tried first, practice_0178@81 would need about 1 call instead of 181. This is an upper bound: it assumes the right child's call succeeds just as quickly when it comes first.
 - **The ordering that matters is the order in which children get their `decide` call** inside a dive, not only the heap order. Plan U1 should hook both.
 - **Gate 1 is a correctness gate.** It reproduces known certificates and shows no gain on the 151,941 portfolio.
 
