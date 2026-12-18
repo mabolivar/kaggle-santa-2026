@@ -21,7 +21,7 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
 1. **Gate 1 rerun on the U8 engine.** Ask for approval first on the exact Pulse PR: 66 certificates, ceiling 5.5 CPU-h, expected under 1.5 CPU-h. It puts every certificate on one engine.
 2. **U9.**
    - Implement the ordering hook (code and unit tests, no approval needed).
-   - Then ask for approval for the decide-budget baseline and oracle-headroom runs: ceiling 6.25 CPU-h.
+   - Then ask for approval for the decide-budget baseline and oracle-headroom runs: ceiling 9.5 CPU-h.
    - **Run the baseline first.** The "181 calls → about 1" headroom claim is unverified until it is beaten.
 3. **U10:** warm start (`initial_program=`) and checkpoint/resume. Code and tests.
 4. **Gate 2:** ask for approval separately, after gate 1 on U8 passes.
@@ -69,5 +69,5 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
   - `data/` is gitignored. `data/practice_puzzles.csv` must have sha256 `a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9`; the harness checks it.
   - It comes with the competition data (see the root `HANDOFF.md`, section 2). If it is missing, ask the user for it; never fetch it with credentials pasted in chat.
 - **Run long jobs from a frozen export:** `git archive <sha> | tar -x -C <dir>`, then copy `data/practice_puzzles.csv` in and write output back to the repo. Editing the working tree during a run broke 2 jobs of the first rerun.
-- **Memory.** The machine has about 15 GB. The harness caps each worker at 80% of RAM divided by the number of workers, clamped to any outer `ulimit`. The engine stops at `max_queue` = 3,000,000 states, about 1.2 GB.
+- **Memory.** The machine has about 15 GB. The harness caps each worker at 80% of RAM divided by the number of workers, clamped to any outer `ulimit`. The engine stops at `max_queue` = 3,000,000 states, estimated at about 1.2 GB from a synthetic case (0.38 KB per state). It is unmeasured on certificates.
 - **CPU ledger.** The harness writes `ledger.jsonl` next to each run's results. Report the total CPU with every verdict.
