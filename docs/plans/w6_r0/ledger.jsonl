@@ -35,3 +35,71 @@
 {"label": "test pid6832: pair 0 practice_0046 s0: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": -1}
 {"label": "test pid6832: process tail (residual CPU to exit)", "cpu_s": 0.03}
 {"label": "pre-freeze: import-only freeze-hash check + report smoke test on test rows", "cpu_s": 0.722}
+{"label": "eval pid7443: setup: imports + warm-up on practice_0038 (r0, restarts, value_lns 2 s)", "cpu_s": 3.08}
+{"label": "eval pid7443: freeze hash verification", "cpu_s": 0.03}
+{"label": "eval pid7443: pair 0 practice_0188 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 77.32, "r0_cpu_actual": 77.319}
+{"label": "eval pid7443: pair 0 practice_0188 s0: control restarts to matched T=77.319", "cpu_s": 83.817}
+{"label": "eval pid7443: pair 0 practice_0188 s0: R0 value_lns.improve 30.0s", "cpu_s": 29.99, "lns_wall": 30.002}
+{"label": "eval pid7443: pair 0 practice_0188 s0: control value_lns.improve 30.0s", "cpu_s": 29.999, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 0 practice_0188 s0: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 5}
+{"label": "eval pid7443: pair 1 practice_0155 s0: control restarts to ceiling 120.0 (timed log)", "cpu_s": 125.135}
+{"label": "eval pid7443: pair 1 practice_0155 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 49.731, "r0_cpu_actual": 49.73}
+{"label": "eval pid7443: pair 1 practice_0155 s0: control value_lns.improve 30.0s", "cpu_s": 29.924, "lns_wall": 30.002}
+{"label": "eval pid7443: pair 1 practice_0155 s0: R0 value_lns.improve 30.0s", "cpu_s": 29.906, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 1 practice_0155 s0: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": -2}
+{"label": "eval pid7443: pair 2 practice_0135 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 102.373, "r0_cpu_actual": 102.372}
+{"label": "eval pid7443: pair 2 practice_0135 s0: control restarts to matched T=102.372", "cpu_s": 111.363}
+{"label": "eval pid7443: pair 2 practice_0135 s0: R0 value_lns.improve 30.0s", "cpu_s": 29.855, "lns_wall": 30.005}
+{"label": "eval pid7443: pair 2 practice_0135 s0: control value_lns.improve 30.0s", "cpu_s": 29.944, "lns_wall": 30.002}
+{"label": "eval pid7443: pair 2 practice_0135 s0: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 10}
+{"label": "eval pid7443: pair 3 practice_0023 s0: control restarts to ceiling 120.0 (timed log)", "cpu_s": 125.424}
+{"label": "eval pid7443: pair 3 practice_0023 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 54.776, "r0_cpu_actual": 54.776}
+{"label": "eval pid7443: pair 3 practice_0023 s0: control value_lns.improve 30.0s", "cpu_s": 29.933, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 3 practice_0023 s0: R0 value_lns.improve 30.0s", "cpu_s": 29.984, "lns_wall": 30.004}
+{"label": "eval pid7443: pair 3 practice_0023 s0: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 0}
+{"label": "eval pid7443: pair 4 practice_0127 s0: R0 construction (computed; cached for later seeds)", "cpu_s": 52.272, "r0_cpu_actual": 52.272}
+{"label": "eval pid7443: pair 4 practice_0127 s0: control restarts to matched T=52.272", "cpu_s": 59.53}
+{"label": "eval pid7443: pair 4 practice_0127 s0: R0 value_lns.improve 30.0s", "cpu_s": 29.865, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 4 practice_0127 s0: control value_lns.improve 30.0s", "cpu_s": 29.779, "lns_wall": 30.002}
+{"label": "eval pid7443: pair 4 practice_0127 s0: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 1}
+{"label": "eval pid7443: pair 5 practice_0188 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 122.092}
+{"label": "eval pid7443: pair 5 practice_0188 s1: control value_lns.improve 30.0s", "cpu_s": 29.91, "lns_wall": 30.002}
+{"label": "eval pid7443: pair 5 practice_0188 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.97, "lns_wall": 30.002}
+{"label": "eval pid7443: pair 5 practice_0188 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 8}
+{"label": "eval pid7443: pair 6 practice_0155 s1: control restarts to matched T=49.73", "cpu_s": 50.492}
+{"label": "eval pid7443: pair 6 practice_0155 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.994, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 6 practice_0155 s1: control value_lns.improve 30.0s", "cpu_s": 29.96, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 6 practice_0155 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": -2}
+{"label": "eval pid7443: pair 7 practice_0135 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 132.601}
+{"label": "eval pid7443: pair 7 practice_0135 s1: control value_lns.improve 30.0s", "cpu_s": 29.961, "lns_wall": 30.003}
+{"label": "eval pid7443: pair 7 practice_0135 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.951, "lns_wall": 30.005}
+{"label": "eval pid7443: pair 7 practice_0135 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 7}
+{"label": "eval pid7443: pair 8 practice_0023 s1: control restarts to matched T=54.776", "cpu_s": 60.709}
+{"label": "eval pid7443: pair 8 practice_0023 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.899, "lns_wall": 30.005}
+{"label": "eval pid7443: pair 8 practice_0023 s1: control value_lns.improve 30.0s", "cpu_s": 29.815, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 8 practice_0023 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 1}
+{"label": "eval pid7443: pair 9 practice_0127 s1: control restarts to ceiling 120.0 (timed log)", "cpu_s": 125.421}
+{"label": "eval pid7443: pair 9 practice_0127 s1: control value_lns.improve 30.0s", "cpu_s": 29.911, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 9 practice_0127 s1: R0 value_lns.improve 30.0s", "cpu_s": 29.938, "lns_wall": 30.002}
+{"label": "eval pid7443: pair 9 practice_0127 s1: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 2}
+{"label": "eval pid7443: pair 10 practice_0188 s2: control restarts to matched T=77.319", "cpu_s": 87.281}
+{"label": "eval pid7443: pair 10 practice_0188 s2: R0 value_lns.improve 30.0s", "cpu_s": 29.933, "lns_wall": 30.005}
+{"label": "eval pid7443: pair 10 practice_0188 s2: control value_lns.improve 30.0s", "cpu_s": 29.972, "lns_wall": 30.004}
+{"label": "eval pid7443: pair 10 practice_0188 s2: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 4}
+{"label": "eval pid7443: pair 11 practice_0155 s2: control restarts to ceiling 120.0 (timed log)", "cpu_s": 120.107}
+{"label": "eval pid7443: pair 11 practice_0155 s2: control value_lns.improve 30.0s", "cpu_s": 29.934, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 11 practice_0155 s2: R0 value_lns.improve 30.0s", "cpu_s": 29.958, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 11 practice_0155 s2: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": -5}
+{"label": "eval pid7443: pair 12 practice_0135 s2: control restarts to matched T=102.372", "cpu_s": 112.433}
+{"label": "eval pid7443: pair 12 practice_0135 s2: R0 value_lns.improve 30.0s", "cpu_s": 29.99, "lns_wall": 30.004}
+{"label": "eval pid7443: pair 12 practice_0135 s2: control value_lns.improve 30.0s", "cpu_s": 29.926, "lns_wall": 30.003}
+{"label": "eval pid7443: pair 12 practice_0135 s2: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 9}
+{"label": "eval pid7443: pair 13 practice_0023 s2: control restarts to ceiling 120.0 (timed log)", "cpu_s": 125.15}
+{"label": "eval pid7443: pair 13 practice_0023 s2: control value_lns.improve 30.0s", "cpu_s": 29.997, "lns_wall": 30.002}
+{"label": "eval pid7443: pair 13 practice_0023 s2: R0 value_lns.improve 30.0s", "cpu_s": 29.922, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 13 practice_0023 s2: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 3}
+{"label": "eval pid7443: pair 14 practice_0127 s2: control restarts to matched T=52.272", "cpu_s": 57.446}
+{"label": "eval pid7443: pair 14 practice_0127 s2: R0 value_lns.improve 30.0s", "cpu_s": 29.969, "lns_wall": 30.004}
+{"label": "eval pid7443: pair 14 practice_0127 s2: control value_lns.improve 30.0s", "cpu_s": 29.98, "lns_wall": 30.001}
+{"label": "eval pid7443: pair 14 practice_0127 s2: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 0}
+{"label": "validation: independent check_program replay + sha of all saved programs, row/witness cross-check", "cpu_s": 0.555}
