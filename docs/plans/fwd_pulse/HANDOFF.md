@@ -18,7 +18,7 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
 - **Scripts:** the verification and run scripts used so far are in `docs/plans/fwd_pulse/tools/`, with a README.
 
 ## Your work, in order
-1. **Gate 1 rerun on the U8 engine.** Ask for approval first on the exact Pulse PR (#10): 66 certificates, ceiling 5.5 CPU-h, expected under 1.5 CPU-h. It puts every certificate on one engine.
+1. **Gate 1 rerun on the U8 engine.** Ask for approval first on the exact Pulse PR (#10): the 5,430 tiny cases (about 1 CPU-min) plus the 66 certificates, ceiling 5.5 CPU-h, expected under 1.5 CPU-h. It puts all of gate 1 on one engine.
 2. **U9.**
    - Implement the ordering hook (code and unit tests, no approval needed).
    - Then ask for approval for the decide-budget baseline and oracle-headroom runs: ceiling 9.5 CPU-h.
@@ -68,7 +68,9 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
   - Start every post with "[Claude] ".
 - **Data.**
   - `data/` is gitignored. `data/practice_puzzles.csv` must have sha256 `a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9`; the harness checks it.
-  - It comes with the competition data (see the root `HANDOFF.md`, section 2). If it is missing, ask the user for it; never fetch it with credentials pasted in chat.
+  - It is the 200-puzzle practice file of the competition data (`report/REPORT.md`; download recipe in the root `HANDOFF.md`, section 2). If it is missing, ask the user for it; never fetch it with credentials pasted in chat.
+  - That download also unpacks `data/puzzles.csv`. Never open that file.
+  - **Without the CSV** (checked from a clean `git archive` of this branch): the 57 tests give 56 passed and 1 skipped (`tests/test_fwd_pulse_harness.py`, a practice-data test), and `--gate 1 --dry-run` on tiny cases works. Certificate runs (`scripts/e_frontier.py instance()`) and gate 2 need the CSV.
 - **Run long jobs from a frozen export:** `git archive <sha> | tar -x -C <dir>`, then copy `data/practice_puzzles.csv` in and write output back to the repo. Editing the working tree during a run broke 2 jobs of the first rerun.
 - **Memory.** The machine has about 15 GB. The harness caps each worker at 80% of RAM divided by the number of workers, clamped to any outer `ulimit`. The engine stops at `max_queue` = 3,000,000 states, estimated at about 1.2 GB from a synthetic case (0.38 KB per state). It is unmeasured on certificates.
 - **CPU ledger.** The harness writes `ledger.jsonl` next to each run's results. Report the total CPU with every verdict.
