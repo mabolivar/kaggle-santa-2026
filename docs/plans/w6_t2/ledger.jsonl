@@ -1,0 +1,10 @@
+{"label": "start: remaining budget before any job", "cpu_s": 0.0, "remaining_cpu_s": 10800.0, "cap_cpu_s": 10800.0}
+{"label": "tests: test_w6_t2 (fixtures) run 1", "cpu_s": 0.612, "rc": 0}
+{"label": "tests: fixture coverage check", "cpu_s": 0.172, "rc": 0}
+{"label": "tests: test_w6_t2 run 2", "cpu_s": 0.308, "rc": 0}
+{"label": "profiling: practice_0058 (fit, non-dev) proof 2s/10s + one physical branch", "cpu_s": 50.764, "rc": 0}
+{"cpu_s":20.012,"label":"freeze: build pairs.json (menus, no outcomes)"}
+{"label": "freeze: pairs.json build wrapper", "cpu_s": 20.034, "rc": 0}
+{"label": "x", "cpu_s": 0.002, "rc": 0}
+{"label": "smoke test of freeze/driver/report pipeline on scratch copy (non-dev fit parents 0058, 0106; tiers 0.3/1 s; LNS 0.5 s), +2 s report estimate", "cpu_s": 108.802}
+{"label": "freeze: final test run before freeze", "cpu_s": 0.321, "rc": 0}

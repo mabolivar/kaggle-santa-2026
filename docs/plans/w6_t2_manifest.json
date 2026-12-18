@@ -1,0 +1,145 @@
+{
+ "lane": "T2",
+ "dispatch_key": "santa-pr1-teacher-cost-v1",
+ "stem": "w6_t2",
+ "frozen": "2026-12-18, before any completion or proof outcome on the nine dev IDs",
+ "base_commit": "375e23b0be9f13106d1ee3770c76c7484cdfcd1a",
+ "branch": "wave6/teacher-cost",
+ "directive": {
+  "comment": 7827206824,
+  "copy": "docs/plans/wave6/owner-comment-7827206824.md",
+  "sha256": "7f5c5bee339bb87670a1021aeca8386b30085587fd1e75ca5fc3a5444442c7ef"
+ },
+ "objective_context": "portfolio 151,941 -> <= 136,746; this lane measures label value per CPU; it changes no default and submits nothing",
+ "data": {
+  "dev_ids": [
+   "practice_0075",
+   "practice_0158",
+   "practice_0111",
+   "practice_0094",
+   "practice_0046",
+   "practice_0059",
+   "practice_0007",
+   "practice_0060",
+   "practice_0012"
+  ],
+  "states": "per ID: root_state and apply(root, builder_step(root)) -> 18 states",
+  "nature": "builder snapshots for calibration, NOT student-visited DAgger evidence",
+  "sealed": [
+   "data/puzzles.csv (scored)",
+   "practice_val_once",
+   "dev_eval",
+   "reserved, fresh and exposed IDs",
+   "v19b artifacts",
+   "downloaded notebooks"
+  ],
+  "profiling_only": "tiny synthetic fixtures; fit parents practice_0058 and practice_0106 (not among the nine) for profiling and the pipeline smoke test"
+ },
+ "pairs": {
+  "file": "docs/plans/w6_t2/pairs.json",
+  "sha256": "7b5e4192782cc127621d6382b22c6f425cdbe94faf4153d6dc1ccec5df0a065e",
+  "counts": {
+   "supported": 12,
+   "unsupported": 4,
+   "excluded": 2
+  },
+  "not_supported": {
+   "practice_0158:root": "residual group size 8 (empty or > 4)",
+   "practice_0111:builder_successor": "residual group size 6 (empty or > 4)",
+   "practice_0046:root": "no legal nonbaseline option in the menu",
+   "practice_0046:builder_successor": "no legal nonbaseline option in the menu",
+   "practice_0060:root": "residual group size 8 (empty or > 4)",
+   "practice_0012:builder_successor": "residual group size 8 (empty or > 4)"
+  },
+  "menu": "w5_generate.GroupGenerator (w5_group_generator_v1), caps {menu_max: 8}, fresh generator per state",
+  "baseline": "w5_contract.builder_step(state) (K=128)",
+  "option_rule": "first legal nonbaseline option in ascending menu_key; legal = check_plan and is_alternative_shape per plan; every exclusion recorded with its reason; no replacement",
+  "menu_key": "sha256(json.dumps({'writes': [canon_write(w) for w in plan.writes] (operand order kept), 'covers': sorted(covers)}, sort_keys=True, separators=(',', ':')))"
+ },
+ "residual_group_rule": "G = union over {baseline, alt} of w5_teacher._plan_group(plan, pre-decision state): declared covers and meta group within remaining targets, plus remaining targets the plan writes. Empty or |G| > 4 -> unsupported (no query; stays in all denominators).",
+ "charged_cost": "C(a) = k_a + |G minus values(s'_a)| + H_G(s'_a); H_G = min non-G helper writes, relaxed model: helper_pulse.decide(Query(values(s'), G, G, limit), KMAX, Limits(deadline=monotonic+tier, max_nodes=1e12)). FEASIBLE -> [min(helper_lb, h), h]; INFEASIBLE -> [KMAX+1, inf); interrupted -> [exhausted+1, inf).",
+ "query": {
+  "kmax": 12,
+  "max_nodes": 1000000000000,
+  "node_cap_note": "non-binding by design; Wave 5's 400k node cap would bind near 10 s (profiling: 35-62k nodes/s)",
+  "tiers_cpu_s": [
+   2,
+   10,
+   30,
+   120
+  ],
+  "fresh": "one fresh pinned subprocess per (pair, action, tier); no cache, no warm start",
+  "tier_600s": "not run (separate decision)",
+  "deadline_clock": "time.monotonic on a pinned core; per-call process CPU recorded, mismatch > 10% flagged"
+ },
+ "separation_rule": "strict winner iff both exact and different, or strictly disjoint intervals (hi_a < lo_b); equal exact values = certified tie (no winner); anything else unresolved; the smaller upper bound is never a winner; a job error = unresolved (reported). Policy at a tier: strict winner, else baseline.",
+ "physical_reference": {
+  "completion": "fresh w5_contract.Completion (unchanged builder K=128) from apply(state, plan)",
+  "finish": "w5_contract.finish (rank_schedule.schedule_squeeze + check_program)",
+  "lns": {
+   "fn": "value_lns.improve(puzzle, program, time_limit=10.0, seed=s)",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "cpu_s_per_seed": 10,
+   "params": "module defaults"
+  },
+  "scope": "all supported and unsupported pairs, both actions",
+  "nature": "empirical, never proof"
+ },
+ "decision_rule": "frozen in the scripts/w6_t2_report.py docstring: gate on the extra-time policy (strict winner from any tier > 2 s; tiers must agree) vs the 2-s policy: (1) >= 4 newly separated pairs across >= 3 parents; (2) >= 75% of them agree strictly post-LNS (ties = non-agreement); (3) post-LNS savings over the 2-s policy > 0 after removing the best parent. Else prioritise physical rollouts. Missing planned rows, or a separated pair without physical rows -> INCONCLUSIVE. Per-tier tables reported too. No fitting, no scale-up. Group proofs never enter a full-program training set.",
+ "order": "proof: tiers outermost (2, 10, 30, 120), pairs in pairs.json order, actions base then alt; then physical: pairs in order, base then alt",
+ "budget": {
+  "cap_cpu_s": 10800,
+  "directive_max_proof_cpu_s": 5832,
+  "planned_proof_max_cpu_s": 3888,
+  "reserve_tests_reporting_cpu_s": 1200,
+  "guard": "driver stops before a job if ledger + reservation > 9600",
+  "rules": "process CPU incl. failures, cold starts, fixtures and verification; no transfers, extensions or reruns; resume only missing rows"
+ },
+ "ledger": "docs/plans/w6_t2/ledger.jsonl",
+ "commands": {
+  "tests": "scripts/w6_t2_ledgered.sh '<label>' python -m pytest -q tests/test_w6_t2.py",
+  "freeze": "scripts/w6_t2_ledgered.sh '<label>' python scripts/w6_t2_freeze.py",
+  "proof": "taskset -c 3 env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/w6_t2_driver.py proof",
+  "physical": "taskset -c 3 env PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/w6_t2_driver.py physical",
+  "report": "scripts/w6_t2_ledgered.sh '<label>' python scripts/w6_t2_report.py"
+ },
+ "outputs": {
+  "proof_rows": "docs/plans/w6_t2/proof_rows.jsonl",
+  "physical_rows": "docs/plans/w6_t2/physical_rows.jsonl (programs = witnesses, with check_program length and full sha256)",
+  "summary": "docs/plans/w6_t2/summary.json",
+  "results": "docs/plans/w6_t2_results.md"
+ },
+ "source_sha256": {
+  "src/santa/w6_t2.py": "bf303500a644b6af8273e56763e29a228e36f8c1aae2c1233a577325f7f26ad0",
+  "scripts/w6_t2_freeze.py": "2a0c4be6ae817b5c00af582d6b2da0bf38fe397887c37530fe0ac65763f36914",
+  "scripts/w6_t2_worker.py": "19e4d66e21494c252b746db3a4240e90dc194d87713b4ba22000bafb55825779",
+  "scripts/w6_t2_driver.py": "aa0c167d2cfb35b431f8265fb205c818022396015823880ddb8cd979c0430f33",
+  "scripts/w6_t2_report.py": "593790c3e9d3997a3223b2f37bea9cd4c810c35d12ca2f3a102cd91ded1ebba7",
+  "scripts/w6_t2_ledgered.sh": "7a71d47a9bdc52d1d0adaa3da85a6208a13f0c50452a96827d94a69c54f99d4b",
+  "scripts/w6_t2_manifest.py": "228fe62c975fe121842783b3196be7b4c34cae14b63be8e4306bd16909e2e38b",
+  "tests/test_w6_t2.py": "480d71d4408af31c2624b8f1737b56b28d11a923a9f84b734a75be7e27dd7105",
+  "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+  "src/santa/w5_generate.py": "d124f37ccf04c3eb5f0abd54c7a32899e30c5b255ed8313dfba22833a6117061",
+  "src/santa/w5_teacher.py": "9a5041ac6af3ac9e11ad8eacafc3c61ce4f952c8346a42ed5675ec5a7178d116",
+  "src/santa/helper_pulse.py": "5735325fe4a79dd2f432f89083ccb94e554f6e42781b4e88f82cbea6ae3f2191",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/value_lns.py": "a13870ca1a1f346cb162a81f2005779df1878c46d376cc169aea7ed124972ca1",
+  "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+  "src/santa/split_beam.py": "a8c35eed90f41ecda503b3fe0cca188bdb39b11225fce58f7e1fb1766cfa8ff1",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/io.py": "5bbffc9f3a9d7b994af9bbc31ef077ab1dc948a95d3b5f44d4c54830d6c42192",
+  "src/santa/w4_contract.py": "fb51d9ed801a62f48cef0b3f9dea928415c89a61048cfd767847b75f9b896a9a"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "nproc": 4,
+  "core": "taskset -c 3",
+  "threads": "OMP/MKL/OPENBLAS/NUMBA_NUM_THREADS=1"
+ }
+}
