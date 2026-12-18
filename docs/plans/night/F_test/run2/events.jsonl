@@ -1,0 +1,3 @@
+{"event": "parent_start", "parent": "practice_0038", "ledger": 3.6, "proj": 60.0, "cpu_rlimit_s": 1616, "wall_timeout_s": 10737, "mem_kb": 15105652, "utc": "2026-12-18T03:46:02.407116+00:00"}
+{"event": "parent_end", "parent": "practice_0038", "rc": 0, "cpu": 1.648, "utc": "2026-12-18T03:46:04.099807+00:00"}
+{"event": "complete", "utc": "2026-12-18T03:46:04.100240+00:00"}

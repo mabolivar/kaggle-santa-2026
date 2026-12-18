@@ -1,0 +1,3 @@
+{"event": "parent_start", "parent": "practice_0038", "ledger": 2.0, "proj": 60.0, "cpu_rlimit_s": 1617, "wall_timeout_s": 10755, "mem_kb": 15085656, "utc": "2026-12-18T03:45:44.665800+00:00"}
+{"event": "parent_end", "parent": "practice_0038", "rc": 0, "cpu": 1.609, "utc": "2026-12-18T03:45:46.307840+00:00"}
+{"event": "stop", "after": "practice_0038", "reason": "benchmark throughput below 0.9: [{'pid': 11480, 'psr': 2, 'args': '/bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-nmnuimzkfcuc.sh ', 'cpu_per_wall': 0.0}, {'pid': 11728, 'psr': 2, 'args': 'python3 scripts/pulse_scale.py run', 'cpu_per_wall': 0.0}]", "missing": [], "utc": "2026-12-18T03:45:46.308195+00:00"}

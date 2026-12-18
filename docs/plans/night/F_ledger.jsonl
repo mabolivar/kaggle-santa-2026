@@ -1,0 +1,7 @@
+{"label": "F budget", "cpu_s": 0.0, "cap_cpu_s": 1800.0, "reserve_cpu_s": 180.0, "launch_limit_cpu_s": 1620.0, "deadline_utc": "2026-12-18T07:00:00+00:00", "opened_utc": "2026-12-18T03:44:09.567757+00:00", "basis": "process CPU of every F process"}
+{"label": "pre-ledger orientation: two unpinned python3 -c reads (w5_g3 rows, puzzle sizes, J_test c20) + pinned import test of J runner under 1 GiB AS cap (0.25 s); estimated, ran before isolation for the two reads", "cpu_s": 2.0, "utc": "2026-12-18T03:44:09.567757+00:00", "estimated": true}
+{"label": "test child practice_0038 (incl. imports, J root pass, layers, overlap sampling)", "cpu_s": 1.609, "utc": "2026-12-18T03:45:46.307336+00:00", "rc": 0, "wall_s": 1.6, "child_maxrss_kb": 110016}
+{"label": "test driver pid13914", "cpu_s": 0.003, "utc": "2026-12-18T03:45:46.308380+00:00"}
+{"label": "test child practice_0038 (incl. imports, J root pass, layers, overlap sampling)", "cpu_s": 1.648, "utc": "2026-12-18T03:46:04.099304+00:00", "rc": 0, "wall_s": 1.7, "child_maxrss_kb": 110240}
+{"label": "test driver pid13927", "cpu_s": 0.003, "utc": "2026-12-18T03:46:04.100423+00:00"}
+{"label": "smoke analysis + manifest writing (short pinned python3 scripts, estimated)", "cpu_s": 1.0, "utc": "2026-12-18T03:46:30Z", "estimated": true}

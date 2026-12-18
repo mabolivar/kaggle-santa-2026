@@ -1,0 +1,109 @@
+{
+ "lane": "F",
+ "dispatch_key": "santa-pr1-night-F-v1",
+ "directive": [
+  "PR#1 comment 7829373576 (F amendment, governs)",
+  "7829254552 (breadth proposal, context)",
+  "7828480577 (night rules)"
+ ],
+ "base_commit": "d0568a7 (J freeze commit; J files read-only)",
+ "branch": "night/frontier",
+ "purpose": "feasibility measurement only: how many distinct second-layer states are reachable only through openings outside J's retained pair. No completions of layer-2 states, no matched timing, no fitting, no scored data, no score claims, no follow-on run.",
+ "parents": {
+  "order": [
+   "practice_0075",
+   "practice_0158",
+   "practice_0111"
+  ],
+  "source": "data/practice_puzzles.csv",
+  "debug_parent_tests_only": "practice_0038"
+ },
+ "menu": {
+  "source": "scripts/night_j_two_stage.py imported read-only (J.Search, J.succ_key) -> santa.w5_generate.GroupGenerator, santa.w5_contract",
+  "root_call": "J.Search(p, 360.0).root_pass(): GroupGenerator().propose(root, {'menu_max': 8}); W._BSTEP cleared per parent, fresh generator per parent",
+  "second_call": "S.gen.propose(s1, {'menu_max': 8}) if not s1.done else [] on the actual successor s1 = W.apply(root, plan) (same generator instance as J; exceptions -> empty menu, logged)",
+  "second_layer": "W.check_plan + W.apply for every second-menu plan; no completion, no pruning",
+  "order": "J pair branches first (alt, then base, J's generation order), then remaining first choices in menu order"
+ },
+ "j_pair_selection_rule": "J's frozen procedure: root pass completes every root plan (CovCompletion builder rollout, W.finish, check_program) with J's 360 CPU-s ceiling measured from the root-pass start; pair = baseline plan + min (replayed len, menu index) among eligible nonbaseline root plans whose succ_key differs from the baseline successor (lines copied verbatim from J.Search.stage2; J's stage-2 completions are NOT run). Root completions are computed by F itself under F's cap; J's live outputs are never read. Pair marked uncertain if any root plan finishes within 60 CPU-s of 360 or is not ok. Edge cases: no baseline -> pair empty (all outside); no eligible alt -> pair = baseline only.",
+ "state_identity": {
+  "primary": "succ_key = sha(state_key, covers) (J's exact successor identity; state_key = sha(contract version, parent, ordered prefix writes, commit boundaries))",
+  "secondary": "state_key alone",
+  "diagnostic_only": "content_key (values, remaining, limit): equivalence for continuation NOT proven (builder_pool reads commits/covers) -> reported separately, never used for the answer",
+  "collisions": "same state_key with different covers is flagged (generator/_BSTEP memos are keyed by state_key)"
+ },
+ "answer_definition": "per parent and total: |O - I| under succ_key, where I = layer-2 keys reachable via a pair first index, O = via a non-pair first index; also |I|, |O|, |I & O|. Totals are sums over parents (states of different parents never coincide).",
+ "isolation": {
+  "core": 0,
+  "command_prefix": "taskset -c 0 chrt --idle 0 prlimit --as=1073741824 (driver and each child; child also --cpu=<remaining launch budget>)",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "NUMBA_NUM_THREADS": "1",
+   "PYTHONHASHSEED": "0"
+  },
+  "memory_cap": "1 GiB address space per process; one child at a time (driver ~tens of MB); peak RSS (ru_maxrss) recorded per child",
+  "self_check": "child and driver abort unless affinity == {0}, SCHED_IDLE, RLIMIT_AS <= 1 GiB and thread env set"
+ },
+ "stop_rules": [
+  "before each parent: ledger + projection <= 1620 CPU-s (projection = max(250, 1.3 x max observed parent CPU)); remaining wall to 06:45 UTC >= 1.5 x projection; MemAvailable >= 4 GiB and swap used == 0",
+  "in child: MemAvailable < 4 GiB or any swap -> stop at the next checkpoint (after root pass, after each first choice); SIGXCPU at remaining CPU budget; wall timeout at deadline - 15 min; interrupted parent -> row status partial, counts unknown",
+  "after each parent: stop if child not complete, or any benchmark process on cores 1-3 busy at window start (ps %CPU >= 50) ran at < 0.90 CPU-s per wall-s over a window >= 10 s (from /proc utime+stime)",
+  "no reruns: a parent with a parent_start event is never restarted; no transfers"
+ ],
+ "overlap_log": "per child: start/end UTC, ps -eo psr,pcpu,etime,args for python processes on cores 1-3 with %CPU, /proc utime+stime, per-pid CPU-s per wall-s over the window",
+ "budget": {
+  "cap_cpu_s": 1800.0,
+  "reporting_reserve_cpu_s": 180.0,
+  "launch_limit_cpu_s": 1620.0,
+  "basis": "process CPU of every F process incl. tests, generation, analysis and reporting",
+  "ledger": "docs/plans/night/F_ledger.jsonl (first line = budget + time)",
+  "deadline_utc": "2026-12-18T07:00:00Z"
+ },
+ "commands": {
+  "eval": "cd /home/user/wt3/nF && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONHASHSEED=0 setsid nohup taskset -c 0 chrt --idle 0 prlimit --as=1073741824 python3 scripts/night_f_frontier.py drive --mode eval > docs/plans/night/F_eval.log 2>&1 &",
+  "smoke_tests": [
+   "... drive --mode test --parents practice_0038 --out docs/plans/night/F_test/run1",
+   "... --out docs/plans/night/F_test/run2"
+  ]
+ },
+ "smoke_tests": {
+  "practice_0038": "root pass identical to J_test/c20 (lens, successor keys); pair (base 0, alt 3) matches J c20; alt and base second menus (succ_key + plan ids) match J c20 exactly; run1 == run2 records (excluding CPU timings); 8/8 first choices, 64 raw = 64 distinct layer-2 states (16 inside, 48 only-outside), peak RSS 110 MB, ~1.6 CPU-s per run",
+  "note": "debug parent only; no evaluation parent touched before this freeze"
+ },
+ "outputs": {
+  "rows": "docs/plans/night/F_rows.jsonl",
+  "child_rows": "docs/plans/night/F_eval/child_rows.jsonl",
+  "provenance": "docs/plans/night/F_eval/records/<parent>.jsonl (pair, L1, L2 records: first index/plan -> second index/plan -> keys)",
+  "events": "docs/plans/night/F_eval/events.jsonl",
+  "ledger": "docs/plans/night/F_ledger.jsonl",
+  "results": "docs/plans/night/F_results.md"
+ },
+ "decision_note": "if fully covered menus add no unique successors outside the pair: 'shelve wider expansion for those cases'; otherwise report coverage and cost for a later decision after J",
+ "source_hashes": {
+  "data/practice_puzzles.csv": "a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9",
+  "docs/plans/night/J_manifest.json": "2fa8b4e0ff9aecd43c6213f42aeac3e27ecc741a9163bdce90c35ea1738ab5bd",
+  "scripts/night_f_frontier.py": "07add436d62ec949009ad5c78626f835144a7c8e1eebf8d71df86a8d5b94a548",
+  "scripts/night_j_two_stage.py": "2325280a4713c20e31c86b523df8272fb2ecb75ab5718949de0831f72979f833",
+  "scripts/w5_g3_root.py": "0676581b74f55925f1dda3e10681401b1c5466a55f57faecaaf77479aa01462e",
+  "src/santa/__init__.py": "8deb43f51712ab85c1efc649579127185514676b6ea93548d806b00c696d6344",
+  "src/santa/io.py": "5bbffc9f3a9d7b994af9bbc31ef077ab1dc948a95d3b5f44d4c54830d6c42192",
+  "src/santa/path_relinking.py": "4f815c58f2612274e1dbdcc1c7396494e2381a2aede233f7c2db14ffb3d4f772",
+  "src/santa/pulse_sbalt.py": "c3fcf3058ddc2ea94a5efb0af5b0a2b987180a32d0911839e55139d7172546cb",
+  "src/santa/pulse_types.py": "365f93a02ecacd9547e886d6208c1dbd732a4191ab823fba50b0ea3837226627",
+  "src/santa/pulse_union.py": "d724f353095eb055e6435a8a7a0ec33f26253392b93cdb92b829c27ba94cf987",
+  "src/santa/rank_manifest.py": "e05574f8e83b6b4ba120e25a63d45a9f717ce31025a316fd525324b5bd75e5d9",
+  "src/santa/rank_physical.py": "c2c2095d823a591c14fb7d3ab83e8a4f8b250367ca370fe10d1f50323bea61e5",
+  "src/santa/rank_schedule.py": "18fb915a2d5ff779a8eb618aecbc28d09f687e24e721ea522f632391c7accd2d",
+  "src/santa/split_beam.py": "a8c35eed90f41ecda503b3fe0cca188bdb39b11225fce58f7e1fb1766cfa8ff1",
+  "src/santa/split_beam_la.py": "323dd8aa6c822149e27993234d96050f84ffd687199d07b1dff02c43eba6adee",
+  "src/santa/value_lns.py": "a13870ca1a1f346cb162a81f2005779df1878c46d376cc169aea7ed124972ca1",
+  "src/santa/verify.py": "e12452336174055c67cf73f6bcb2ba8ef79cbe1a71e485485956622ed0dbe6ef",
+  "src/santa/virtual_registers.py": "eaaf7528d2a568adf85aebe06e1438cf75cc252edc5d989b6d5ae667b430b78d",
+  "src/santa/w4_contract.py": "fb51d9ed801a62f48cef0b3f9dea928415c89a61048cfd767847b75f9b896a9a",
+  "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+  "src/santa/w5_generate.py": "d124f37ccf04c3eb5f0abd54c7a32899e30c5b255ed8313dfba22833a6117061"
+ },
+ "frozen_utc": "2026-12-18T03:46:30.361434+00:00"
+}
