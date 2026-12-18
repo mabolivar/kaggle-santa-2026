@@ -1,0 +1,10 @@
+{"run": "fixture_arms", "cmd": "w5_learn.py fixture --iters 3 --q 40", "cpu_s": 3.134, "wall_s": 3.16, "status": "ok", "note": "tiny table teacher", "ts": "2026-12-18T00:32:36Z"}
+{"run": "fixture_arms", "cmd": "w5_learn.py fixture --iters 3 --q 60 --domain mid", "cpu_s": 29.272, "wall_s": 29.36, "status": "ok", "note": "tiny table teacher", "ts": "2026-12-18T00:33:29Z"}
+{"run": "probe_student_episode", "cmd": "w5_learn_probe.py --parent practice_0058 --seed 0", "cpu_s": 23.534, "wall_s": 23.6, "status": "ok", "note": "", "ts": "2026-12-18T00:34:01Z"}
+{"run": "probe_menu_scan", "cmd": "menus first 8 steps 0038,0106,0120", "cpu_s": 2.492, "wall_s": 2.51, "status": "ok", "note": "", "ts": "2026-12-18T00:34:10Z"}
+{"run": "probe_seed_scan", "cmd": "nonbaseline rate by init seed, 8 steps x 3 parents", "cpu_s": 12.239, "wall_s": 12.26, "status": "ok", "note": "", "ts": "2026-12-18T00:34:30Z"}
+{"run": "probe_group_gen_seed_scan", "cmd": "seeds 0-5, 6 steps on 0058", "cpu_s": 8.793, "wall_s": 8.83, "status": "ok", "note": "", "ts": "2026-12-18T00:35:11Z"}
+{"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0038 seed 3 gen group", "cpu_s": 0.278, "wall_s": 0.28, "status": "ok", "note": "", "ts": "2026-12-18T00:35:42Z"}
+{"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0058 seed 3 gen group", "cpu_s": 61.605, "wall_s": 61.84, "status": "ok", "note": "", "ts": "2026-12-18T00:36:44Z"}
+{"run": "probe_live_trace", "cmd": "w5_learn_probe.py practice_0106 seed 3 gen group", "cpu_s": 29.124, "wall_s": 29.24, "status": "ok", "note": "", "ts": "2026-12-18T00:37:13Z"}
+{"run":"pytest","cmd":"pytest tests/test_w5_learn.py tests/test_w5_contract.py","cpu_s":4.0,"wall_s":1.0,"status":"ok","note":"estimate, two runs","ts":"2026-12-18T00:50:00Z"}
