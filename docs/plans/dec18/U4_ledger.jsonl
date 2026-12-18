@@ -17,3 +17,5 @@
 {"t":"2026-12-18T04:26:36+00:00","event":"arm_start","pid":16569,"parent":"practice_0106","arm":"repair","mem_available":15497732096}
 {"t":"2026-12-18T04:27:36+00:00","event":"arm_done","pid":16569,"parent":"practice_0106","arm":"repair","cpu":30.02,"len":204,"error":null,"peak_rss":201056256,"mem_available":15517802496}
 {"t":"2026-12-18T04:27:36+00:00","event":"parent_done","pid":16569,"parent":"practice_0106","core":0,"cpu":44.937,"repair_len":204,"lns_len":179,"peak_rss":201056256}
+{"t":"2026-12-18T04:37:24+00:00","event":"step1_start","pid":17479}
+{"t":"2026-12-18T04:37:32+00:00","event":"step1_done","pid":17479,"cpu":4.325,"ceiling_all":1102,"ceiling_k3_k4":904,"start_total":1528,"gate":"continue"}
