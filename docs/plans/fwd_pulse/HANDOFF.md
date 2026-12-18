@@ -18,7 +18,7 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
 - **Scripts:** the verification and run scripts used so far are in `docs/plans/fwd_pulse/tools/`, with a README.
 
 ## Your work, in order
-1. **Gate 1 rerun on the U8 engine.** Ask for approval first on the exact Pulse PR: 66 certificates, ceiling 5.5 CPU-h, expected under 1.5 CPU-h. It puts every certificate on one engine.
+1. **Gate 1 rerun on the U8 engine.** Ask for approval first on the exact Pulse PR (#10): 66 certificates, ceiling 5.5 CPU-h, expected under 1.5 CPU-h. It puts every certificate on one engine.
 2. **U9.**
    - Implement the ordering hook (code and unit tests, no approval needed).
    - Then ask for approval for the decide-budget baseline and oracle-headroom runs: ceiling 9.5 CPU-h.
@@ -29,7 +29,7 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
 
 ## Boundary with the DAgger session
 - The DAgger session works on `feat/pulse-dagger`, which is stacked on this branch.
-- It may call the engine only through the plan's "Interface for the DAgger session", and it requests engine changes on this branch's PR.
+- It may call the engine only through the plan's "Interface for the DAgger session", and it requests engine changes on this branch's PR (#10).
 - You own every file under `src/santa/fwd_pulse*.py`, `scripts/fwd_pulse_gate.py` and `docs/plans/fwd_pulse/`.
 - Do not edit `docs/plans/2026-12-18-1749-*` or `docs/plans/2026-12-18-1748-*`: the DAgger session owns them.
 - When you change the interface, say so on both PRs.
@@ -61,6 +61,7 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
 - **Commits:** end every commit with the session's attribution trailer, and put no model identifiers in code or commits.
 
 ## Practicalities
+- **PR events.** Subscribe your session to PR #10's activity at the start; only one session receives a PR's events. Save every owner comment (`mabolivar`) to `docs/plans/fwd_pulse/owner_comments/<comment id>.md`, and record the last id you read in `docs/plans/fwd_pulse/owner_comments/last_id`. The last owner comment read on PR #9 was 7844216570. Earlier owner comments are saved on branch `wave5/integration` under `docs/plans/wave6/owner-comment-<id>.md`.
 - **Posting on GitHub.** `gh pr comment` and GraphQL fail here; use REST.
   - Post: `gh api repos/mabolivar/kaggle-santa-2026/issues/<n>/comments -F body=@file`.
   - Edit: `gh api -X PATCH repos/mabolivar/kaggle-santa-2026/issues/comments/<id> -F body=@file`.

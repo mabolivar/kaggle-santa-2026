@@ -6,8 +6,8 @@ Since 2026-12-18 the work is split into two branches, each with its own PR and i
 
 | Workstream | Branch | Owns | Start here |
 |---|---|---|---|
-| **Exact forward Pulse** (engine, gates, ordering hook, warm start) | `feat/fwd-pulse` | `src/santa/fwd_pulse*.py`, `scripts/fwd_pulse_gate.py`, `docs/plans/fwd_pulse/`, forward Pulse plan (U1–U11) | `docs/plans/fwd_pulse/HANDOFF.md` |
-| **DAgger with a Pulse expert** (labeller, features, ranker, DAgger loop) | `feat/pulse-dagger` (stacked on `feat/fwd-pulse`) | DAgger plan, move-order plan (U2–U5), `docs/plans/pulse_dagger/`, new `src/santa/move_*.py`, `src/santa/relaxed_env.py`, `src/santa/dagger_pulse.py` | `docs/plans/pulse_dagger/HANDOFF.md` (on that branch) |
+| **Exact forward Pulse** (engine, gates, ordering hook, warm start) | `feat/fwd-pulse` (PR #10) | `src/santa/fwd_pulse*.py`, `scripts/fwd_pulse_gate.py`, `docs/plans/fwd_pulse/`, forward Pulse plan (U1–U11) | `docs/plans/fwd_pulse/HANDOFF.md` |
+| **DAgger with a Pulse expert** (labeller, features, ranker, DAgger loop) | `feat/pulse-dagger` (PR #11, stacked on `feat/fwd-pulse`) | DAgger plan, move-order plan (U2–U5), `docs/plans/pulse_dagger/`, new `src/santa/move_*.py`, `src/santa/relaxed_env.py`, `src/santa/dagger_pulse.py` | `docs/plans/pulse_dagger/HANDOFF.md` (on that branch) |
 
 - **Interface between them:** the forward plan's section "Interface for the DAgger session".
 - **Shared findings:** `docs/plans/fwd_pulse/gate1_analysis.md`, and `docs/plans/fwd_pulse/dagger_research.md`, which is read-only for both; the DAgger session copies anything it updates into its own folder.

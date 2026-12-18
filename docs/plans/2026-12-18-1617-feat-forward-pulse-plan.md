@@ -18,7 +18,7 @@ execution: code
 
 **Product authority.** The user decides scope; the PR owner account (`mabolivar`) approves or denies any run. This is a requirements-only plan. It changes no solver default. It authorizes no run, Kaggle submission, scored, reserved or evaluation data access, or full-dataset run.
 
-**Open blockers.** None for building the code. Each gate run in the Verification Contract needs owner approval on PR #9 before it starts.
+**Open blockers.** None for building the code. Each gate run in the Verification Contract needs owner approval on PR #10 before it starts.
 
 **Stop conditions.**
 - Any disagreement with brute force or with a known optimum (R13).
@@ -26,8 +26,8 @@ execution: code
 - Any cap overrun.
 
 **Execution profile.**
-- Branch `feat/fwd-pulse`, with its own PR (the "exact Pulse" PR). PR #9 (`discuss/pulse-acceleration`) stays the discussion of origin.
-- Gate runs and their outputs are separate approved steps. The implementer stops after each gate and reports on the exact Pulse PR.
+- Branch `feat/fwd-pulse`, with its own PR (#10, the "exact Pulse" PR). PR #9 (`discuss/pulse-acceleration`) stays the discussion of origin.
+- Gate runs and their outputs are separate approved steps. The implementer stops after each gate and reports on the exact Pulse PR (#10).
 - Since 2026-12-18 this work is split from the DAgger work, which lives on `feat/pulse-dagger` (see "Status and handoff" below).
 
 ## Status and handoff (2026-12-18)
@@ -433,7 +433,7 @@ Added after gate 1: U8 (done) → a full gate 1 rerun on the U8 engine (approval
 - **Verification:**
   - Unit tests only, without approval.
   - The baseline and headroom runs need approval. Ceiling: 19 certificates × (3 baseline arms: root doubling, 8,000 and 32,000 nodes; + 3 order arms) × 300 s = 9.5 CPU-h. Expected far less, since most arms stop at the proof.
-  - Results go to `docs/plans/fwd_pulse/u9/`, and the verdict goes on the exact Pulse PR.
+  - Results go to `docs/plans/fwd_pulse/u9/`, and the verdict goes on the exact Pulse PR (#10).
 
 ### U10. Warm start, external incumbent and checkpoint
 
@@ -462,7 +462,7 @@ Added after gate 1: U8 (done) → a full gate 1 rerun on the U8 engine (approval
 - **Approach:** to be fixed by U9's baseline. Candidates:
   - an iteratively doubled node limit per state;
   - a larger budget for the root and the first dive level only;
-  - storing an interrupted call's fully excluded budgets (the open R11 decision on PR #9).
+  - storing an interrupted call's fully excluded budgets (the open R11 decision, first raised on PR #9; re-ask on PR #10).
 - **Verification:** unit tests. Any run needs approval.
 
 ## Interface for the DAgger session
@@ -479,7 +479,7 @@ These calls are stable. Change them only with a note on both PRs.
 ## Verification Contract
 
 - **Unit tests:** `python3 -m pytest tests/test_fwd_pulse.py`. Existing suites stay green: `python3 -m pytest tests/test_target_pulse.py tests/test_pulse_u2.py`.
-- **Gate 1 (needs owner approval on PR #9).**
+- **Gate 1 (approved and run on PR #9; done).**
   - Run: `scripts/fwd_pulse_gate.py --gate 1`, over the 5,430 tiny cases plus the 66 E certificates, with a 300 s cap each.
   - Pass:
     - 0 disagreements;
@@ -500,4 +500,4 @@ These calls are stable. Change them only with a note on both PRs.
 - U1–U7 merged on the PR branch, their tests green, existing Pulse suites green.
 - No change to solver defaults, `policies.py`, `src/santa/dagger_weights.json`, or any sealed split.
 - Dead-end and experimental code removed from the diff.
-- Gate runs happen only after approval. Each gate's results, ledger and verdict are committed under `docs/plans/fwd_pulse/` and reported on PR #9 with "[Claude] ".
+- Gate runs happen only after approval. Each gate's results, ledger and verdict are committed under `docs/plans/fwd_pulse/` and reported on PR #10 with "[Claude] ".
