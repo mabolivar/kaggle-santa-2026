@@ -163,8 +163,9 @@ def test_physical_tiny_separate_scope_and_destructive_regret():
     assert ex and all(r["regret_lo"] >= 0 for r in ex)                    # Bellman: 1 + V(next) - V(s) >= 0
     by_state = {}
     for r in ex:
-        by_state.setdefault(r["state_key"], []).append(r["regret_lo"])
-    assert all(min(v) == 0 for v in by_state.values())                    # a minimiser at every solvable state
+        if r["v_parent"] > 0:
+            by_state.setdefault(r["state_key"], []).append(r["regret_lo"])
+    assert by_state and all(min(v) == 0 for v in by_state.values())                    # a minimiser at every solvable state
     nonbinary = [r for r in ex if r["regret_lo"] >= 2]
     print("physical rows", len(rows), "exact", len(ex), "dead-end", len(rows) - len(ex), "regret>=2", len(nonbinary))
     assert nonbinary or any(r["proof_status"] == "INFEASIBLE_PROVEN" for r in rows)   # differs from relaxed binary

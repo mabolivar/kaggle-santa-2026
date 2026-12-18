@@ -206,7 +206,7 @@ def physical_tiny_labels(starts, goals, limit, R, max_states=20_000):
     for s, outs in succ.items():
         if V.get(s) is None:
             continue
-        sk = W.sha({"regs": list(s[0]), "seen": sorted(s[1]), "limit": limit, "scope": "physical_tiny"})[:16]
+        sk = W.sha({"regs": list(s[0]), "seen": sorted(s[1]), "goals": sorted(goals), "limit": limit, "scope": "physical_tiny"})[:16]
         for t, mv in outs.items():
             vn = V.get(t)
             if vn is None:
