@@ -11,6 +11,8 @@ origin: docs/plans/fwd_pulse/dagger_research.md (sections a-e), docs/plans/fwd_p
 
 # Santa 2026 | DAgger policy with a Pulse expert on the relaxed graph - Plan
 
+> **Stale copy.** The live copy of this plan is on branch `feat/pulse-dagger`, owned by the DAgger session.
+
 ## Goal Capsule
 
 - **Objective.** On held-out practice puzzles that are too large for exact Pulse, a learned constructor produces shorter verified programs than beam search at the same CPU.

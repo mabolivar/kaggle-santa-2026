@@ -37,12 +37,15 @@ execution: code
   - U1–U5, U7 and U8 are implemented and pass their unit tests. U8 is the memory fix: compact queue, forced target writes, queue cap and isolated gate workers.
   - U6 (the physical expert) is deferred: the DAgger path uses value-set states and calls `search` directly.
 - **Gate 1:**
-  - **Correctness passes** on every completed row: 5,430 tiny cases, 0 disagreements; L ≤ certified ≤ U on every finished certificate; every program replays.
-  - **Robustness only passed after U8.** The pre-U8 engine ran 3 certificates out of memory.
+  - **Gate 1 passes its pass rule:**
+    - 5,430 tiny cases with 0 disagreements;
+    - 66 of 66 certificates with L ≤ certified ≤ U (58 proved, 8 capped, all with h = 4);
+    - every program replays.
+  - **Robustness only after U8.** The pre-U8 engine ran 3 certificates out of memory.
   - **Engines are mixed:** 61 certificates ran on 3eb060e, the last 5 on f67bd99. See `docs/plans/fwd_pulse/gate1_analysis.md`.
 - **What gate 1 taught:**
   - On every slow or capped certificate, the forward queue contributed nothing. Programs came from the first greedy completion or from one feasible `decide` call among hundreds of interrupted ones.
-  - Proof cost rises sharply with h, the number of helper values needed: under 0.3 s for h ≤ 2, median 45 s at h = 3, and mostly unproved within 300 s at h = 4.
+  - Proof cost rises sharply with h, the number of helper values needed: under 0.3 s for h ≤ 2; 14–238 s for 9 of 12 at h = 3; 2 of 10 proved within 300 s at h = 4.
 - **Split of work:**
   - **This plan (exact session):** U8, U9–U11, gate 1 on U8, gate 2, the engine files and the gate harness.
   - **DAgger plan and the move-order plan's learning units (DAgger session, `feat/pulse-dagger`):** labeller, features, ranker and the DAgger loop.
@@ -417,7 +420,7 @@ Added after gate 1: U8 (done) → a full gate 1 rerun on the U8 engine (approval
      - The hook never prunes, so L and the proofs stay unchanged.
   2. **Decide-budget baseline, run first.** Before any oracle test, measure what a bigger exact budget does on the same certificates: one root `decide` call with node limits doubling from 2,000 up to the cap, and Pulse with `decide_limits` of 8,000 and 32,000.
      - If the baseline finds the certified program as fast as an oracle order would, the headroom is in the budget, not in the order. Record that, and that the move-order path loses its main motivation.
-  3. **Oracle headroom.** On the 15 slow gate 1 certificates (h = 3 or 4), run Pulse with:
+  3. **Oracle headroom.** On the 19 slow gate 1 certificates (CPU > 1 s or capped; listed in `gate1_analysis.md`), run Pulse with:
      - the default order;
      - an oracle order (values that appear in the certified program first);
      - an anti-oracle order (those values last).
@@ -429,7 +432,7 @@ Added after gate 1: U8 (done) → a full gate 1 rerun on the U8 engine (approval
   - An oracle hook on a tiny case reaches the optimum in no more `decide` calls than the default.
 - **Verification:**
   - Unit tests only, without approval.
-  - The baseline and headroom runs need approval. Ceiling: 15 certificates × (2 baseline + 3 order arms) × 300 s = 6.25 CPU-h. Expected far less, since most arms stop at the proof.
+  - The baseline and headroom runs need approval. Ceiling: 19 certificates × (3 baseline arms: root doubling, 8,000 and 32,000 nodes; + 3 order arms) × 300 s = 9.5 CPU-h. Expected far less, since most arms stop at the proof.
   - Results go to `docs/plans/fwd_pulse/u9/`, and the verdict goes on the exact Pulse PR.
 
 ### U10. Warm start, external incumbent and checkpoint

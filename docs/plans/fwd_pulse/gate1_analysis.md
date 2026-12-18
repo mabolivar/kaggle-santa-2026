@@ -6,9 +6,19 @@
   - `gate1_u8/results.jsonl`: the last 5 certificates, from the f67bd99 engine (U8: compact queue, forced target writes, 3M-state queue cap).
 - **Engine scope:** 61 certificates ran on the pre-U8 engine; only 5 ran on U8. A full gate 1 rerun on the U8 engine has not been done; it is the exact session's first approval request.
 
+## Verdict
+
+- **Gate 1 passes its pass rule** (plan, Verification Contract):
+  - 0 disagreements on 5,430 tiny cases;
+  - 66 of 66 certificates with L ≤ certified ≤ U;
+  - 58 of them proved at the certified length;
+  - every program replays.
+- **The 8 unproved certificates** all have h = 4.
+- **Engines are mixed:** a single-engine rerun on U8 is the exact session's first approval request.
+
 ## Correctness
 - **Tiny cases:** all 5,430 match brute force and are proved.
-- **Certificates:** all 61 finished certificates satisfy L ≤ certified ≤ U, and every program replays. 58 are proved at the certified length. 3 stopped at the 300 s cap.
+- **Certificates:** all 66 satisfy L ≤ certified ≤ U, and every program replays. 58 are proved at the certified length. The 8 unproved are 3 CPU-capped runs on the pre-U8 engine and 5 U8 reruns.
 
 ## Where the time goes
 - **Most proofs are immediate.** 46 of the 58 proofs took under 0.2 s: the first greedy completion, or the root's first `decide` call, settled them.
@@ -38,17 +48,19 @@
 
 h is the number of non-target values the optimal program must create. The number of missing targets n is the first L in each `search_trace` (the root ψ). It is 1 on every certificate with h = 4.
 
-| h | Certificates | Proved | Median CPU to proof | Max CPU to proof |
-|---|---|---|---|---|
-| 0 | 7 | 7 | 0.006 s | 0.012 s |
-| 1 | 27 | 27 | 0.007 s | 0.065 s |
-| 2 | 10 | 10 | 0.09 s | 0.27 s |
-| 3 | 12 | 12 | 45 s | 238 s |
-| 4 | 13 | 2 | 113 s | 113 s |
+| h | Certificates | Proved | CPU to proof |
+|---|---|---|---|
+| 0 | 7 | 7 | all under 0.02 s |
+| 1 | 27 | 27 | all under 0.07 s |
+| 2 | 10 | 10 | all under 0.3 s |
+| 3 | 12 | 12 | 3 under 0.1 s; 9 took 14–238 s (median of the 12: 54 s) |
+| 4 | 10 | 2 | 1.6 s and 113 s; the other 8 were capped |
 
-- The h = 4 row includes the 5 U8 reruns (all unproved). One of them, practice_0002@230, is still to be added.
-- **Exact labels are cheap up to h = 2 (under 0.3 s), costly at h = 3 (median 45 s), and mostly out of reach at h = 4 within 300 s.**
+- **Exact labels are cheap up to h = 2 (under 0.3 s), mostly costly at h = 3 (14–238 s for 9 of 12), and mostly out of reach at h = 4 (2 of 10 proved within 300 s).**
 - **Caveat:** these are suffix states with 1–5 missing targets. The cost on whole-puzzle states, with many missing targets, is unmeasured.
+- **The 19 slow certificates** (CPU > 1 s, or capped), used by forward U9:
+  - h = 3: practice_0004@115, 0018@312, 0074@191, 0086@141, 0087@217, 0104@201, 0108@102, 0178@81, 0184@215;
+  - h = 4: practice_0002@230, 0010@124, 0030@127, 0032@121, 0076@297, 0090@145, 0118@33, 0187@188, 0192@110, 0200@122.
 
 ## U8 rerun of the 5 unfinished certificates (f67bd99 engine)
 
@@ -58,13 +70,15 @@ h is the number of non-target values the optimal program must create. The number
 | practice_0187@188 | **5** | 4 | 5 | 232 s | queue cap |
 | practice_0032@121 | 18 | 4 | 5 | 250 s | queue cap |
 | practice_0030@127 | 14 | 3 | 5 | 268 s | queue cap |
+| practice_0002@230 | 17 | 3 | 5 | 286 s | CPU cap (2.64M states queued) |
 
-- **The memory fix holds:** all 4 that crashed or never ran before now finish with valid bounds. Peak memory was not measured.
-- **The queue cap fired before the 300 s CPU cap** on each of them, at 226–268 s.
+- **The memory fix holds:** all 5 that crashed or never ran before now finish with valid bounds. Peak memory was not measured.
+- **The queue cap fired before the 300 s CPU cap** on 4 of them, at 226–268 s. The fifth hit the CPU cap at 286 s.
+- **Total CPU:** 1,261.5 s; 0 failures, 0 incomplete.
 - **Forced target writes never fired** (`forced` = 0). With one missing target, it was never one write away from an expanded state.
 - **Every `decide` call was interrupted** (1,935–2,151 calls per certificate, 0 feasible).
 - **practice_0187@188:** the first greedy completion was already optimal (U = 5 at 0.014 s), but the proof never closed: L stayed 4. Here the bound side is the bottleneck, not the program.
-- **The other 3:** the program found is the first greedy completion, never improved.
+- **The other 4:** the program found is the first greedy completion, never improved.
 
 ## Caveat on the ordering headroom
 
