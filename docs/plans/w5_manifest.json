@@ -1,0 +1,308 @@
+{
+ "wave": 5,
+ "frozen": "2026-12-18, before any arm outcome",
+ "objective": "portfolio 151,941 -> <= 136,746 (save >= 15,195) on 1,000 replayed programs; fixed",
+ "base": {
+  "branch": "wave4/integration",
+  "commit": "48c64a61dfeb75ea53525f28a5a83d1062575445"
+ },
+ "directive": {
+  "comment": 7825425961,
+  "copy": "docs/plans/wave5/owner-comment-7825425961.md",
+  "sha256": "61a59076c9558701c786d3d846a6d5efed062787e6503e53883a06858c0b6b37",
+  "regret_note": 7825185199,
+  "regret_copy": "docs/plans/wave5/owner-comment-7825185199.md"
+ },
+ "contract": {
+  "version": "w5-contract-v1",
+  "files": {
+   "src/santa/w5_contract.py": "3471dc6245854527269064f6aacf36fb89e8c80cd503a5ed50b851e454bd2707",
+   "src/santa/w5_loop.py": "22643e5819f014152ca970567f8071468be230c9ef0782a36a61b52a6dedf19d",
+   "src/santa/w5_stubs.py": "261e904ae23b3e9113787ad70b1094da8831056a95a821130dedb71fb4d7d712",
+   "tests/test_w5_contract.py": "d51156cb0f5f73e81133366cd592b3315c6bba824ea777dbc9797c8cd8bf7fed"
+  },
+  "rule": "G, T and L import State, Plan, apply, check_plan, builder_step, Completion, finish, content_key and make_record from w5_contract; none reimplements them. Contract changes only by the coordinator, announced with a new version."
+ },
+ "parents": {
+  "set": "practice_train of w4_manifest (24)",
+  "order_rule": "sha256('w5-split-v1|'+id)",
+  "order": [
+   "practice_0058",
+   "practice_0106",
+   "practice_0075",
+   "practice_0158",
+   "practice_0111",
+   "practice_0120",
+   "practice_0094",
+   "practice_0046",
+   "practice_0038",
+   "practice_0059",
+   "practice_0007",
+   "practice_0060",
+   "practice_0052",
+   "practice_0048",
+   "practice_0143",
+   "practice_0180",
+   "practice_0091",
+   "practice_0188",
+   "practice_0155",
+   "practice_0135",
+   "practice_0012",
+   "practice_0028",
+   "practice_0023",
+   "practice_0127"
+  ],
+  "dev_split": {
+   "rule": "per family (4 families x 6), first 4 in order = fit, last 2 = dev_eval",
+   "fit": [
+    "practice_0058",
+    "practice_0106",
+    "practice_0075",
+    "practice_0158",
+    "practice_0111",
+    "practice_0120",
+    "practice_0094",
+    "practice_0046",
+    "practice_0038",
+    "practice_0059",
+    "practice_0007",
+    "practice_0060",
+    "practice_0052",
+    "practice_0048",
+    "practice_0012",
+    "practice_0028"
+   ],
+   "dev_eval": [
+    "practice_0143",
+    "practice_0180",
+    "practice_0091",
+    "practice_0188",
+    "practice_0155",
+    "practice_0135",
+    "practice_0023",
+    "practice_0127"
+   ]
+  },
+  "pilot": {
+   "parents": [
+    "practice_0038",
+    "practice_0058",
+    "practice_0106"
+   ],
+   "milestone_parent": "practice_0058",
+   "note": "0038 = medium, plumbing; 0058 and 0106 = first hard fit parents in order"
+  },
+  "incumbent": {
+   "rule": "stepwise builder_step loop == split_beam.construct(K=128) + common allocator; must reproduce w4 program_sha",
+   "per_parent": {
+    "practice_0188": {
+     "len": 203,
+     "program_sha": "d04727ea4bdabbb1b1729d13395d361c4e8ef3565b383a8bab6bb4ad8874f1f4"
+    },
+    "practice_0052": {
+     "len": 192,
+     "program_sha": "2a790a5d22428067aea418126c8e925444befc2f8bd6d521e07804431ab03625"
+    },
+    "practice_0038": {
+     "len": 36,
+     "program_sha": "05505ea400b004eb59818882eb9aa6b627877a2b5e10c1124360984469ee7790"
+    },
+    "practice_0046": {
+     "len": 254,
+     "program_sha": "31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae"
+    },
+    "practice_0058": {
+     "len": 247,
+     "program_sha": "efa6eaca918ee1c86206be800f780f0fa437695b45261a73d90a0ab3cede54a8"
+    },
+    "practice_0135": {
+     "len": 313,
+     "program_sha": "fe0ad7c5a9bfb117acfd0f11ada84c6b9feedb282ac51ccb6ab7abc670bdd574"
+    },
+    "practice_0023": {
+     "len": 174,
+     "program_sha": "830df8b1b2f777b089e67ef2d317f5b05525a2f0220638e7d8cd8df8937731af"
+    },
+    "practice_0127": {
+     "len": 181,
+     "program_sha": "5e782553f32576f087b576387cbbd5f014ec7fbadb56249d95355c078ad3c214"
+    },
+    "practice_0075": {
+     "len": 184,
+     "program_sha": "ce9f3cbdb46482382254ec105297462b04d783fdb47b7ea9a0f127426ced3bc1"
+    },
+    "practice_0012": {
+     "len": 234,
+     "program_sha": "2becff5946256ecfbe2a982e407ced6ab1a1478fbd7f660324c179fbc753ef0e"
+    },
+    "practice_0060": {
+     "len": 238,
+     "program_sha": "2bb13328e15b232d81bea958825e5ab7f56c5bcbddfdf4019af771eb84b8aa84"
+    },
+    "practice_0028": {
+     "len": 213,
+     "program_sha": "56a66dd1c57b68f002245b6767cf6ec8f525f903a21f31b5fb0abdb6a3da87b8"
+    },
+    "practice_0180": {
+     "len": 147,
+     "program_sha": "9d45ee50966d7517a06463b52812785692f8bf69b05ffd21516264436ded90af"
+    },
+    "practice_0048": {
+     "len": 117,
+     "program_sha": "a7ca878e3e7436a3b5657745c94be0937a66c8732ae3f8e54ec4517c9a39a980"
+    },
+    "practice_0007": {
+     "len": 93,
+     "program_sha": "d96bcf084044757e7b1d95e591968bdf4a9fee5e31571bc243ea372640b965b0"
+    },
+    "practice_0094": {
+     "len": 129,
+     "program_sha": "91192511222b6014e6c19c711e2174d4fc6bcaa77d0790d391c79356f9acfc3e"
+    },
+    "practice_0155": {
+     "len": 143,
+     "program_sha": "fb0b286d8b2ca6028a9d12329e7959ec7ce33be911280216c748b5f5c69082bc"
+    },
+    "practice_0059": {
+     "len": 135,
+     "program_sha": "dbc2d3001d5d29e25be50c7604dca516a0cbaf58122f694cfd1d88766ae5a818"
+    },
+    "practice_0120": {
+     "len": 144,
+     "program_sha": "53ee1205bc3b874adb866038f20ee971e238b1433d437288e18cbda6e83012b8"
+    },
+    "practice_0111": {
+     "len": 167,
+     "program_sha": "33fb16a9c19f78eee453f9782f9dcf426c73b83d2857968fa809021d3c31d4ee"
+    },
+    "practice_0143": {
+     "len": 148,
+     "program_sha": "021bb2cfe682c8b996d03cedf7b12b3f3df8f579f1569e9fa0db3575a6d1b35a"
+    },
+    "practice_0158": {
+     "len": 221,
+     "program_sha": "caa38eca7a9b419c0940eb0636eb4d0f72880476eb75aa00bddea1867e362113"
+    },
+    "practice_0091": {
+     "len": 203,
+     "program_sha": "fac2dff3777f17b8ae1c1de68a0539ccbabd8ce50f6d4f413dd2f4065e22e2ff"
+    },
+    "practice_0106": {
+     "len": 155,
+     "program_sha": "2d4076070880b4b9343f2fe44f538d0f0c948c9f4e4f0c3fb60923c065954d59"
+    }
+   }
+  },
+  "pre_freeze_touch": "coordinator ran the always-baseline reproduction (no arm) on practice_0038, practice_0120 and practice_0091 (dev_eval), and stub plumbing on 0038 and 0120"
+ },
+ "synthetic": {
+  "rule": "w4_contract.synthetic_split (salt w4-split-v1), train fraction only; T tiny parents (w4 release v1) allowed"
+ },
+ "sealed": [
+  "practice_val_once",
+  "c14 and every scored puzzle (do not open data/puzzles.csv)",
+  "v19b and any artifact derived from it",
+  "reserved untouched IDs",
+  "the 40 exposed IDs",
+  "fresh IDs"
+ ],
+ "menu": {
+  "menu_max": 8,
+  "baseline": "builder_step offered whole (one construct iteration, never truncated)",
+  "alternatives_writes": [
+   2,
+   6
+  ],
+  "terminal_writes": [
+   1,
+   6
+  ],
+  "group_targets": [
+   2,
+   4
+  ],
+  "rules": [
+   "menu recomputed from the actual state at every step (w5_loop.checked_menu)",
+   "legal fallback = baseline always present",
+   "no teacher-injected plans"
+  ]
+ },
+ "teacher": {
+  "objective": "committed writes in the retained relaxed model; regret(plan)=k+V(s')-V(s)",
+  "scopes": [
+   "relaxed_full",
+   "relaxed_group",
+   "physical_tiny",
+   "restricted_pool",
+   "rollout"
+  ],
+  "proof": [
+   "EXACT",
+   "BOUNDED",
+   "INFEASIBLE_PROVEN",
+   "UNKNOWN",
+   "NOT_A_PROOF"
+  ],
+  "rules": [
+   "timeouts are UNKNOWN or BOUNDED, never an exact loss",
+   "rollout = builder completion + common allocator, NOT_A_PROOF, kept apart from proofs",
+   "group-conditional costs labelled relaxed_group with the group listed"
+  ],
+  "per_query_cpu_cap_s": 2.0
+ },
+ "learner": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "betas": [
+   1.0,
+   0.5,
+   0.0
+  ],
+  "arms": [
+   "static (fixed roll-in)",
+   "DAgger (aggregated current-student roll-ins)",
+   "cost-weighted pairwise ranking (certified differences of varying magnitude only)"
+  ],
+  "matched": "identical initialisation, queries, candidate rule, update counts and seeds",
+  "split": "by parent: train on fit, report on dev_eval",
+  "inference": "no teacher calls"
+ },
+ "gates": {
+  "G1_milestone": "on practice_0058 (fallback: next hard fit parent in order, disclosed): an ordinary student (L) decision that is nonbaseline, executed; fresh menu at the actual successor; teacher labels at pre-decision state and successor; rewind to the parent object; both branches completed with the same continuation and replayed with check_program; both trajectories, state/plan hashes, menus and proof status saved. Forced choices = plumbing only.",
+  "G2_before_fitting": "live successor traces on >= 3 fit parents and certified labels (EXACT, or BOUNDED with strict separation; scopes relaxed_full, relaxed_group or physical_tiny) at actual student states on >= 2 parents; else publish failure counts by stage: generation, transition, proof, transfer",
+  "G3_evaluation": "dev_eval parents, seeds 0-2: arm program (raw) and retained=min(raw, deterministic builder) vs matched baseline = construct(K=128) randomized restarts (seed s*1000+j, first restart deterministic) with equal online process CPU (generation, allocation, inference, replay; local search 0 s for every arm), check_program on every program; W/T/L per parent on seed means; largest-win sensitivity; overlapping savings counted once; hindsight best-of-menu reported separately",
+  "G4_scaling": "no scaling this wave; report scenario arithmetic (500 wins -> 30.39 each) with stated assumptions; no projection from practice"
+ },
+ "failures": "every failed propose, apply, label, completion or finish is counted by stage; a missing interface is an engineering blocker fixed with the coordinator, never a negative result",
+ "budget": {
+  "G_cpu_s": 1800,
+  "T_cpu_s": 1800,
+  "L_cpu_s": 1800,
+  "coordinator_cpu_s": 1200,
+  "verification_reserve": 0.15,
+  "rule": "hard caps, process CPU, all attempts counted, no transfers or extensions",
+  "lanes": {
+   "coordinator": "taskset -c 0",
+   "G": "taskset -c 1",
+   "T": "taskset -c 2 (flock /home/user/wt3/bench2.lock for timed runs)",
+   "L": "taskset -c 3 (flock /home/user/wt3/bench3.lock for timed runs)"
+  },
+  "threads": "OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; one process per lane",
+  "measured_unit_costs": {
+   "builder full construct K128 hard parent": "3-10 CPU-s",
+   "stepwise baseline loop with menus (0120)": "about 13 CPU-s",
+   "rollout per plan (0120)": "about 4-6 CPU-s",
+   "stub correction (0120, 8 rollouts + 2 branches)": "about 50 CPU-s"
+  },
+  "coordinator_pre_freeze_cpu_s": "about 170 (estimate; probes, reproduction checks, stub loops, tests)"
+ },
+ "exchange": {
+  "dir": "docs/plans/w5_exchange/<stem>/",
+  "format": "w5_contract.dumps JSONL + SHA256SUMS",
+  "flow": "workers merge origin/wave5/integration only; never each other's branches"
+ },
+ "stop": "post frozen protocol, first integrated trace or blocker, one consolidated decision table; stop after this screen"
+}
