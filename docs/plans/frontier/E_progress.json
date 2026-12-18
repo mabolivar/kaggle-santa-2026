@@ -1,0 +1,85 @@
+{
+ "utc": "2026-12-18T11:53:51+00:00",
+ "active_workers": 4,
+ "done": 87,
+ "total": 300,
+ "whole": {
+  "done": 14,
+  "of": 134,
+  "proofs": 14,
+  "newly_shorter": 2,
+  "detail": {
+   "of": 134,
+   "done": 14,
+   "proofs": 14,
+   "newly_shorter": 2,
+   "shorter_feasible_unproved": 0,
+   "timeouts_unresolved": 0,
+   "retry": {
+    "eligible": 0,
+    "pending_in_flight": 0,
+    "restarted": 0,
+    "resumed": 0,
+    "newly_proved": 0,
+    "unresolved": 0,
+    "in_flight": 0,
+    "deferred": 0,
+    "excluded": {
+     "excluded:proved": 14,
+     "excluded:had_full_new_budget": 0,
+     "excluded:invalid": 0
+    },
+    "retry_cpu": 0
+   }
+  }
+ },
+ "residual": {
+  "done": 73,
+  "of": 166,
+  "proofs": 47,
+  "newly_shorter": 0,
+  "detail": {
+   "of": 166,
+   "done": 73,
+   "proofs": 47,
+   "newly_shorter": 0,
+   "shorter_feasible_unproved": 0,
+   "timeouts_unresolved": 26,
+   "retry": {
+    "eligible": 24,
+    "pending_in_flight": 1,
+    "restarted": 3,
+    "resumed": 0,
+    "newly_proved": 0,
+    "unresolved": 0,
+    "in_flight": 3,
+    "deferred": 21,
+    "excluded": {
+     "excluded:proved": 47,
+     "excluded:had_full_new_budget": 2,
+     "excluded:invalid": 0
+    },
+    "retry_cpu": 0
+   }
+  }
+ },
+ "timeouts": 26,
+ "unresolved_no_physical_match": 0,
+ "failures": 0,
+ "proofs_beyond_120": 1,
+ "proofs_beyond_300": 0,
+ "search_cpu_used": 4730.7,
+ "inflight_reserved": 1500.0,
+ "cpu_remaining": 42789.3,
+ "unclaimed_first_pass": 212,
+ "eta_utc": "2026-12-18T14:52:08+00:00",
+ "caps": {
+  "regular": 300.0,
+  "hard": 600.0,
+  "amendments": [
+   "7839494365",
+   "7839507835"
+  ]
+ },
+ "note": "proofs = physical replay (check_program) with matching bounds; each ID counted once across attempts; residual proofs never count as whole-puzzle proofs; retries are fresh searches (resumed=0)"
+}

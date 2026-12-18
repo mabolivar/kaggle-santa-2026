@@ -1,0 +1,22 @@
+{
+ "amendments": {
+  "7839494365": {
+   "copy": "/home/user/wt3/w5i/docs/plans/wave6/owner-comment-7839494365.md",
+   "effective_utc": "2026-12-18T11:53:00+00:00",
+   "rule": "caps 300 CPU-s regular / 600 hard (hard = frozen band 13+ U original 24 extension_ids), counting time already spent; stop early on replayed matching bound; checkpoints 5/30/120 plus 300/600 where reached",
+   "applied_by": "scripts/e_frontier.py worker2 (old workers' parent processes stopped at 11:51:27 UTC between claims; their 4 in-flight searches were left running and adopted on exit, CPU from the child's own process_cpu_s)",
+   "in_flight_at_amendment": "4 searches (0067@158 cap 600, 0147@165 cap 600, 0062@281 cap 120, 0030@125 cap 120): caps fixed at launch, cannot be extended in place (no IPC into the search); finished rows keep their caps",
+   "reservation": "first-pass coverage reserved first: 120 s per unclaimed first-pass instance; cap = max(120, min(target, 47520 - used - in-flight caps - 120 x other unclaimed, 4 x seconds to 15:40 - same - half in-flight, seconds to 15:52 / 1.1)); truncated caps recorded per row (truncated field); unused reservation released when a search ends",
+   "row_fields": "E_results.jsonl rows from worker2 carry amendment, cap_target, cap_actual, cpu_used, truncated, adopted, attempt"
+  },
+  "7839507835": {
+   "copy": "/home/user/wt3/w5i/docs/plans/wave6/owner-comment-7839507835.md",
+   "snapshot": "docs/plans/frontier/E_retry_snapshot.json (11:51:20 UTC: 88 started, 84 finished, 4 in flight, 61 proved, 23 finished unproved)",
+   "rule": "one longer attempt for snapshot IDs finished without a replayed L == U proof whose old cap < new target cap; excluded: proved, already had the full new budget, invalid/quarantined; in-flight IDs qualify after they exit unresolved",
+   "resume": "not possible: the Pulse frontier (iterative-deepening cache) lives only in the search process memory; every retry is a FRESH search with the full 300/600 CPU-s; both attempts charged to the 47,520 ledger",
+   "scheduling": "merged ascending-difficulty queue with first-pass entries; a retry starts only if slack after reserving 120 s per unclaimed first-pass instance covers its full budget, otherwise deferred",
+   "records": "lock ids/E_<id>.retry.lock; run E_runs/<id>.retry.jsonl; path E_paths/<id>.retry.json; summary E_retry_results.jsonl (original rows immutable); certificates in E_certified.jsonl with attempt=2",
+   "first_retry": "practice_0090@145 (fresh, cap 300) started about 11:52:50 UTC on core 0"
+  }
+ }
+}

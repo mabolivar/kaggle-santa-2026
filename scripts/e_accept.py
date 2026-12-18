@@ -67,7 +67,8 @@ def main():
     trans, quarantine, seen = [], [], {}
     certified_ids = set()
     if (FR / "E_certified.jsonl").exists():
-        certified_ids = {json.loads(x)["id"] for x in open(FR / "E_certified.jsonl")}
+        certified_ids = {(json.loads(x)["id"], json.loads(x).get("attempt", 1))
+                         for x in open(FR / "E_certified.jsonl")}
     path_ids = set()
     counts = {}
 
@@ -78,7 +79,7 @@ def main():
 
     for f in sorted(glob.glob(str(FR / "E_paths" / "*.json"))):
         rec = json.load(open(f))
-        path_ids.add(rec["instance"])
+        path_ids.add((rec["instance"], rec.get("attempt", 1)))
         scope = rec["proof_scope"] if rec["proved"] else ("whole_unproved" if rec["cohort"] == "W"
                                                            else "residual_unproved")
         bump(scope, "saved")
@@ -112,7 +113,7 @@ def main():
                     _, _, ach = replay(start, targets, limit, nreg, rec["prefix"] + w["suffix_actual"])
                     if ach == set(targets) and len(w["suffix_actual"]) == w["len"]:
                         bump(scope, "feasible_improvements_ok")
-            if rec["proved"] != (rec["instance"] in certified_ids):
+            if rec["proved"] != ((rec["instance"], rec.get("attempt", 1)) in certified_ids):
                 raise ValueError("proved flag does not match E_certified.jsonl stream")
             if not rec["proved"]:
                 continue
@@ -132,7 +133,7 @@ def main():
                     bump(scope, "dup_transitions")
                     continue
                 t = dict(schema="E_transitions-v1", key=key, parent=rec["parent"], split=rec["split"],
-                         instance=rec["instance"], cohort=rec["cohort"], proof_scope=rec["proof_scope"],
+                         instance=rec["instance"], attempt=rec.get("attempt", 1), cohort=rec["cohort"], proof_scope=rec["proof_scope"],
                          puzzle_id=pz["id"], step=k, boundary=b,
                          registers=[None if x is None else str(x) for x in regs_b],
                          achieved=sorted((str(x) for x in ach_b), key=int),
@@ -154,7 +155,7 @@ def main():
                 fh.write(json.dumps(t, separators=(",", ":")) + "\n")
         os.replace(tmp, FR / name)
     for iid in sorted(certified_ids - path_ids):
-        quarantine.append(dict(file=None, instance=iid, error="certified row without a persisted path record"))
+        quarantine.append(dict(file=None, instance=iid[0], attempt=iid[1], error="certified row without a persisted path record"))
     for name, data in (("E_transitions_quarantine.jsonl", quarantine),):
         tmp = FR / (name + ".tmp")
         with open(tmp, "w") as fh:

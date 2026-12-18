@@ -1,9 +1,9 @@
 {
  "split_by_scope": {
   "eval|residual_suffix": {
-   "transitions": 21,
-   "parents": 7,
-   "instances": 7
+   "transitions": 26,
+   "parents": 8,
+   "instances": 8
   },
   "eval|whole": {
    "transitions": 16,
@@ -21,14 +21,14 @@
    "instances": 10
   }
  },
- "certified_stream": 60,
- "files": 67,
- "transitions": 165,
+ "certified_stream": 61,
+ "files": 87,
+ "transitions": 170,
  "quarantined": 0,
  "by_scope": {
   "residual_unproved": {
-   "saved": 7,
-   "replayed_ok": 7,
+   "saved": 26,
+   "replayed_ok": 26,
    "certified": 0,
    "transitions": 0,
    "dup_transitions": 0,
@@ -36,10 +36,10 @@
    "feasible_improvements_ok": 0
   },
   "residual_suffix": {
-   "saved": 46,
-   "replayed_ok": 46,
-   "certified": 46,
-   "transitions": 121,
+   "saved": 47,
+   "replayed_ok": 47,
+   "certified": 47,
+   "transitions": 126,
    "dup_transitions": 20,
    "quarantined": 0,
    "feasible_improvements_ok": 0
@@ -56,6 +56,6 @@
  },
  "transitions_by_split": {
   "train": 128,
-  "eval": 37
+  "eval": 42
  }
 }

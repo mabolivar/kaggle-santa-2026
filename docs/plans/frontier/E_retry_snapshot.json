@@ -1,0 +1,1169 @@
+{
+ "amendment": "7839507835",
+ "utc": "2026-12-18T11:51:20+00:00",
+ "started": 88,
+ "finished": 84,
+ "in_flight": 4,
+ "proved": 61,
+ "finished_unproved": 23,
+ "ids": [
+  {
+   "id": "practice_0098",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "trivial",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0123@1",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "trivial",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0140",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "trivial",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0051@4",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "trivial",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0148@158",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "trivial",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0047",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "trivial",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0056",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "trivial",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0123",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0172",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0174",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0128",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0050@1",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0072@3",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0170@26",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0010@127",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0096@191",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0104@203",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0134@187",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0022@125",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0079@123",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0110@240",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0142@248",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0044@200",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0071@161",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0179@309",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0190@258",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0050",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0072@2",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0175@2",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0103@3",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0039@2",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0051",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0072",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0083@140",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0099@123",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0020@104",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0070@243",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:12+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0042@168",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0074@192",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0035@234",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0054@315",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0135@310",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0175",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "relaxed_optimum_physical_match",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0039",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0178@81",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0104@201",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0004@115",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0086@141",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0184@215",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0074@191",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0018@312",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0087@217",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0114@47",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0006@27",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0108@102",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0192@110",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0090@145",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0010@124",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0040@177",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:32:13+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0187@188",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:33:38+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0030@127",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:33:41+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0032@121",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:34:15+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0031@196",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:34:21+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0200@122",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:35:39+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0002@230",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:35:44+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0076@297",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:36:22+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0167@269",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:36:31+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0183@250",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:36:57+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0103",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:37:47+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "relaxed_optimum_physical_match",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0118@33",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:37:47+00:00"
+   },
+   "finished": true,
+   "proved": true,
+   "stop": "exhausted_search",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0147@166",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:37:48+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0003@251",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:38:43+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0112@109",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:38:58+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 600.0
+  },
+  {
+   "id": "practice_0186@101",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:39:50+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0180@141",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:40:44+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0162@247",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:41:53+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0015@189",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:42:45+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0067@158",
+   "lock": {
+    "worker": "core3",
+    "pid": 1701,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:43:02+00:00"
+   },
+   "finished": false,
+   "proved": null,
+   "stop": null,
+   "cap": null
+  },
+  {
+   "id": "practice_0176@283",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:43:55+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0034@282",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:44:46+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0035@231",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:45:56+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0055@308",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:46:47+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0171@250",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:47:57+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0190@254",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:48:48+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0008@230",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:49:03+00:00"
+   },
+   "finished": true,
+   "proved": false,
+   "stop": "cpu_timeout",
+   "cap": 120.0
+  },
+  {
+   "id": "practice_0147@165",
+   "lock": {
+    "worker": "core2",
+    "pid": 1700,
+    "cap": 600.0,
+    "utc": "2026-12-18T11:49:59+00:00"
+   },
+   "finished": false,
+   "proved": null,
+   "stop": null,
+   "cap": null
+  },
+  {
+   "id": "practice_0062@281",
+   "lock": {
+    "worker": "core0",
+    "pid": 1698,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:50:49+00:00"
+   },
+   "finished": false,
+   "proved": null,
+   "stop": null,
+   "cap": null
+  },
+  {
+   "id": "practice_0030@125",
+   "lock": {
+    "worker": "core1",
+    "pid": 1699,
+    "cap": 120.0,
+    "utc": "2026-12-18T11:51:04+00:00"
+   },
+   "finished": false,
+   "proved": null,
+   "stop": null,
+   "cap": null
+  }
+ ],
+ "hard_rule": "band 13+ or original 24 extensions",
+ "hard_ids_in_snapshot": [
+  "practice_0039",
+  "practice_0050",
+  "practice_0067@158",
+  "practice_0076@297",
+  "practice_0103",
+  "practice_0104@201",
+  "practice_0112@109",
+  "practice_0134@187",
+  "practice_0147@165",
+  "practice_0178@81",
+  "practice_0190@258"
+ ]
+}

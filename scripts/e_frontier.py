@@ -459,7 +459,7 @@ def cmd_one(a):
     import pulse_scale as ps
     p, q, prog, prefix, s2a = instance(a.id)
     ps.RSS_CAP = int(a.rss_gib * (1 << 30))
-    cps = tuple(c for c in (5.0, 30.0, 120.0, 600.0) if c <= a.cpu_cap)
+    cps = tuple(c for c in (5.0, 30.0, 120.0, 300.0, 600.0) if c <= a.cpu_cap)
     t0 = now_utc().isoformat(timespec="seconds")
     captured = {}
     _orig_sched = ps.schedule_witness
@@ -474,7 +474,7 @@ def cmd_one(a):
     rows, final, wits = ps.run_one(q, prog, replay_sha(prog), cpu_cap=a.cpu_cap, checkpoints=cps,
                                    rss_cap=ps.RSS_CAP)
     full_inc = prefix + (to_actual(prog, s2a) if s2a else prog)
-    final.update(instance=a.id, start_utc=t0, cpu_cap=a.cpu_cap, puzzle_hash=puzzle_hash(p),
+    final.update(attempt=a.attempt, instance=a.id, start_utc=t0, cpu_cap=a.cpu_cap, puzzle_hash=puzzle_hash(p),
                  search_puzzle_hash=puzzle_hash(q), incumbent_replay_sha=replay_sha(full_inc),
                  prefix_len=len(prefix))
     if wits:
@@ -497,12 +497,12 @@ def cmd_one(a):
         os.fsync(f.fileno())
     try:
         write_path_record(a.id, p, prefix, full_inc[len(prefix):], final, witnesses, captured.get("recipes"),
-                          source="live")
+                          source="live", attempt=a.attempt)
     except Exception as e:  # noqa: BLE001 - the result file is already durable; record and continue
         try:
             dump = dict(instance=a.id, error=repr(e)[:300], witnesses=witnesses, recipes=captured.get("recipes"),
                         prefix=[list(i) for i in prefix], incumbent_suffix=[list(i) for i in full_inc[len(prefix):]])
-            with open(FR / "E_runs" / f"{a.id}.paths_fallback.json", "w") as f:
+            with open(FR / "E_runs" / f"{a.id}.a{a.attempt}.paths_fallback.json", "w") as f:
                 json.dump(dump, f, separators=(",", ":"))
         except Exception:  # noqa: BLE001
             pass
@@ -550,7 +550,7 @@ def certify(inst_id, final, meta):
 PATHS = Path(os.environ.get("E_PATHS_DIR", str(FR / "E_paths")))
 
 
-def write_path_record(inst_id, p, prefix, inc_suffix, final, witnesses, recipes, source):
+def write_path_record(inst_id, p, prefix, inc_suffix, final, witnesses, recipes, source, attempt=1):
     """Durable replayable record of one instance (owner 7839104377 'E persistence now'); atomic rename."""
     man = json.load(open(FR / "E_manifest.json"))
     meta = man["instances"].get(inst_id) or dict(cohort="DEBUG", parent=p.id, split="debug", tier=None, band=None,
@@ -558,7 +558,7 @@ def write_path_record(inst_id, p, prefix, inc_suffix, final, witnesses, recipes,
     proved = bool(final.get("proved"))
     scope = ("whole" if meta["cohort"] == "W" else "residual_suffix")
     rec = dict(
-        schema="E_paths-v1", instance=inst_id, cohort=meta["cohort"], parent=meta["parent"], split=meta["split"],
+        schema="E_paths-v1", attempt=attempt, instance=inst_id, cohort=meta["cohort"], parent=meta["parent"], split=meta["split"],
         tier=meta["tier"], band=meta["band"],
         puzzle=dict(ref="data/practice_puzzles.csv", csv_sha256=file_sha(PRACTICE), id=p.id,
                     starting_values=[str(v) for v in p.starting_values], targets=[str(v) for v in p.targets],
@@ -577,7 +577,7 @@ def write_path_record(inst_id, p, prefix, inc_suffix, final, witnesses, recipes,
                                and w["len"] < meta["U"]],
         source=source, utc=now_utc().isoformat(timespec="seconds"))
     PATHS.mkdir(exist_ok=True)
-    out = PATHS / f"{inst_id.replace('@', '_at_')}.json"
+    out = PATHS / f"{inst_id.replace('@', '_at_')}{'' if attempt == 1 else '.retry'}.json"
     tmp = out.with_suffix(f".tmp{os.getpid()}")
     with open(tmp, "w") as f:
         json.dump(rec, f, separators=(",", ":"))
@@ -722,6 +722,356 @@ def cmd_worker(a):
     ledger(f"worker:{a.name}", time.process_time() - c_start, phase="worker_overhead", worker=a.name)
 
 
+# ----------------------------------------------------------------------------------------------- amendments
+# 7839494365: caps 300 regular / 600 hard (13+ band U original 24 extensions), counting time already spent.
+# 7839507835: one longer attempt for snapshot IDs that finished unresolved below the new cap (fresh search:
+#             the Pulse frontier is in-memory only and cannot be resumed), separate attempt records.
+AMEND = "7839494365"
+RETRY_AMEND = "7839507835"
+REG_CAP, HARD_CAP = 300.0, 600.0
+JOB_END_BY = dt.datetime(2026, 12, 18, 15, 52, tzinfo=dt.timezone.utc)
+RETRY_RESULTS = FR / "E_retry_results.jsonl"
+RETRY_SNAPSHOT = FR / "E_retry_snapshot.json"
+
+
+def hard_ids(man):
+    return {i for i, v in man["instances"].items() if v["band"] == "13+"} | set(man["tiers"]["extension_ids"])
+
+
+def results_map():
+    return {json.loads(x)["id"]: json.loads(x) for x in open(RESULTS)} if RESULTS.exists() else {}
+
+
+def retry_map():
+    return {json.loads(x)["id"]: json.loads(x) for x in open(RETRY_RESULTS)} if RETRY_RESULTS.exists() else {}
+
+
+def retry_lock(iid):
+    return LOCKS / f"E_{iid.replace('@', '_at_')}.retry.lock"
+
+
+def run_name(iid, attempt):
+    return iid if attempt == 1 else f"{iid}.retry"
+
+
+def retry_status(man, hard, res=None):
+    """Per snapshot ID: (status, target cap). status: pending | eligible | excluded:<reason>."""
+    snap = json.load(open(RETRY_SNAPSHOT))
+    res = results_map() if res is None else res
+    out = {}
+    for s in snap["ids"]:
+        iid = s["id"]
+        target = HARD_CAP if iid in hard else REG_CAP
+        r = res.get(iid)
+        if r is None:
+            out[iid] = ("pending", target)
+        elif r["proved"]:
+            out[iid] = ("excluded:proved", target)
+        elif r["rc"] or r.get("certify_error"):
+            out[iid] = ("excluded:invalid", target)
+        elif float(r["cap"]) >= target:
+            out[iid] = ("excluded:had_full_new_budget", target)
+        else:
+            out[iid] = ("eligible", target)
+    return out
+
+
+def live_children():
+    """{run name: (pid, cpus)} of running `e_frontier.py one` processes."""
+    out = {}
+    for d in os.listdir("/proc"):
+        if not d.isdigit():
+            continue
+        try:
+            argv = [x.decode(errors="replace") for x in open(f"/proc/{d}/cmdline", "rb").read().split(b"\0") if x]
+        except OSError:
+            continue
+        if len(argv) > 3 and argv[1].endswith("e_frontier.py") and argv[2] == "one":
+            iid = argv[argv.index("--id") + 1]
+            att = int(argv[argv.index("--attempt") + 1]) if "--attempt" in argv else 1
+            try:
+                out[run_name(iid, att)] = (int(d), os.sched_getaffinity(int(d)))
+            except OSError:
+                pass
+    return out
+
+
+def finalize(man, iid, cap, note, rc, cpu, wall, maxrss, worker, adopted=False, cap_target=None, truncated=None,
+             attempt=1):
+    """Ledger, certify, stream and summarise one finished search (exactly once, guarded by an O_EXCL marker)."""
+    rn = run_name(iid, attempt)
+    try:
+        os.close(os.open(FR / "E_runs" / f"{rn}.finalized", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644))
+    except FileExistsError:
+        return None
+    out = FR / "E_runs" / f"{rn}.jsonl"
+    lines = [json.loads(x) for x in out.read_text().splitlines()] if out.exists() else []
+    final = lines[-1] if lines else {}
+    if adopted:
+        cpu = final.get("process_cpu_s", cpu)
+    ledger(f"search:{rn}", cpu, phase="search", attempt=attempt, rc=rc, cap=cap, note=note, wall_s=wall,
+           maxrss_mb=maxrss, worker=worker, adopted=adopted,
+           cpu_source=("child process_cpu_s (adopted orphan)" if adopted else "wait4 rusage"))
+    c0 = time.process_time()
+    cert = None
+    if final:
+        try:
+            cert = certify(iid, final, man["instances"][iid])
+        except Exception as e:  # noqa: BLE001
+            final["certify_error"] = repr(e)[:300]
+        if cert:
+            cert["attempt"] = attempt
+            append_line(CERTS, cert)
+    wit = final.get("witness") or {}
+    meta = man["instances"][iid]
+    summ = dict(id=iid, cohort=meta["cohort"], tier=meta["tier"], band=meta["band"], split=meta["split"],
+                rc=rc, cap=cap, note=note, stop=final.get("stop", f"process rc={rc}"), L=final.get("L"),
+                U=final.get("U"), U_in=meta["U"], n=meta["n"], proved=bool(cert),
+                kind=cert["kind"] if cert else None, proved_raw=final.get("proved"),
+                exhausted=final.get("exhausted"), relaxed_len=wit.get("relaxed_len"),
+                best_physical=wit.get("best_physical"), cpu_s=round(cpu, 2), peak_rss_mb=final.get("peak_rss_mb"),
+                certify_error=final.get("certify_error"),
+                checkpoints={str(r["checkpoint_s"]): r["L"] for r in lines[:-1]},
+                amendment=(AMEND if attempt == 1 else RETRY_AMEND), cap_target=cap_target, cap_actual=cap,
+                cpu_used=round(cpu, 2), truncated=truncated, adopted=adopted, attempt=attempt,
+                resume="fresh search (Pulse frontier is in-memory only, not resumable)" if attempt == 2 else None,
+                worker=worker, utc=now_utc().isoformat(timespec="seconds"))
+    append_line(RESULTS if attempt == 1 else RETRY_RESULTS, summ)
+    ledger(f"certify:{rn}", time.process_time() - c0, phase="replay_certify", worker=worker)
+    print(json.dumps(summ), flush=True)
+    return summ
+
+
+def reserve_state(man):
+    """(search CPU used, in-flight reserved caps, unclaimed first-pass count)."""
+    used = 0.0
+    for line in open(LEDGER):
+        r = json.loads(line)
+        if r.get("phase") == "search":
+            used += r["cpu_s"]
+    done, rdone = set(results_map()), set(retry_map())
+    inflight, unclaimed = 0.0, 0
+    for ent in man["queue"]:
+        iid = ent["id"]
+        lp = lock_path(iid)
+        if not lp.exists():
+            unclaimed += 1
+        elif iid not in done:
+            try:
+                inflight += float(json.loads(lp.read_text()).get("cap", ent["cap"]))
+            except Exception:  # noqa: BLE001
+                inflight += ent["cap"]
+        rl = retry_lock(iid)
+        if rl.exists() and iid not in rdone:
+            try:
+                inflight += float(json.loads(rl.read_text()).get("cap", HARD_CAP))
+            except Exception:  # noqa: BLE001
+                inflight += HARD_CAP
+    return used, inflight, unclaimed
+
+
+def adopt_orphans(man, core):
+    res = results_map()
+    live = live_children()
+    for ent in man["queue"]:
+        iid = ent["id"]
+        if iid in res or not lock_path(iid).exists() or iid in live:
+            continue
+        try:
+            info = json.loads(lock_path(iid).read_text())
+        except Exception:  # noqa: BLE001
+            continue
+        if str(info.get("worker", "")).startswith("w2"):
+            continue                       # owned by a live amended worker
+        out = FR / "E_runs" / f"{iid}.jsonl"
+        if out.exists():
+            finalize(man, iid, info.get("cap", ent["cap"]), "pre_amendment_cap_fixed_at_launch", 0, 0.0, None, None,
+                     f"w2core{core}", adopted=True, cap_target=info.get("cap", ent["cap"]))
+
+
+def next_job(man, hard, now):
+    """Merged ascending-difficulty queue: unclaimed first-pass entries and eligible one-time retries.
+    First-pass coverage (120 s per unclaimed first-pass case) is reserved before any extension or retry."""
+    res = results_map()
+    rs = retry_status(man, hard, res)
+    used, inflight, unclaimed = reserve_state(man)
+    left_wall = 4 * max(0.0, (ADMIT_UNTIL - now).total_seconds())
+    end_cap = (JOB_END_BY - now).total_seconds() / 1.1
+    deferred = []
+    for ent in man["queue"]:
+        iid = ent["id"]
+        target = HARD_CAP if iid in hard else REG_CAP
+        if not lock_path(iid).exists():
+            others = BASE_CAP * (unclaimed - 1)
+            slack = min(SEARCH_CAP_TOTAL - used - inflight - others, left_wall - others - 0.5 * inflight, end_cap)
+            cap = float(int(max(BASE_CAP, min(target, slack))))
+            if used + inflight + cap > SEARCH_CAP_TOTAL:
+                return None, deferred
+            tr = None if cap >= target else dict(target=target, actual=cap, slack=round(slack))
+            return dict(id=iid, attempt=1, cap=cap, target=target, truncated=tr), deferred
+        if rs.get(iid, ("",))[0] == "eligible" and not retry_lock(iid).exists():
+            others = BASE_CAP * unclaimed
+            slack = min(SEARCH_CAP_TOTAL - used - inflight - others, left_wall - others - 0.5 * inflight, end_cap)
+            if slack >= target:
+                return dict(id=iid, attempt=2, cap=target, target=target, truncated=None), deferred
+            deferred.append(iid)           # not enough slack for the full fresh budget now; may run later
+    return None, deferred
+
+
+def cmd_worker2(a):
+    man = json.load(open(FR / "E_manifest.json"))
+    hard = hard_ids(man)
+    core = a.core
+    c_start = time.process_time()
+    idle_since = None
+    while True:
+        while any(pc[1] == {core} for pc in live_children().values()):
+            time.sleep(2)                  # an orphaned pre-amendment search still holds this core
+        adopt_orphans(man, core)
+        now = now_utc()
+        if now >= ADMIT_UNTIL:
+            print("STOP admission closed", flush=True)
+            break
+        while mem_available() < (4 << 30):
+            time.sleep(15)
+        job, deferred = next_job(man, hard, now)
+        if job is None:
+            # nothing admissible now; wait while others may finish (pending snapshot IDs, released reservations)
+            if not deferred and not any(v[0] == "pending" for v in retry_status(man, hard).values()) \
+                    and all(lock_path(e["id"]).exists() for e in man["queue"]):
+                if not live_children():
+                    print("STOP nothing left", flush=True)
+                    break
+            idle_since = idle_since or time.monotonic()
+            time.sleep(10)
+            continue
+        idle_since = None
+        iid, att = job["id"], job["attempt"]
+        lk = lock_path(iid) if att == 1 else retry_lock(iid)
+        if not claim_path(lk, dict(worker=f"w2core{core}", pid=os.getpid(), cap=job["cap"], cap_target=job["target"],
+                                   attempt=att, amendment=AMEND if att == 1 else RETRY_AMEND,
+                                   utc=now.isoformat(timespec="seconds"))):
+            continue
+        rn = run_name(iid, att)
+        out = FR / "E_runs" / f"{rn}.jsonl"
+        cmd = ["prlimit", f"--as={int(2.5 * (1 << 30))}", sys.executable, str(Path(__file__)), "one", "--id", iid,
+               "--out", str(out), "--cpu-cap", str(job["cap"]), "--attempt", str(att)]
+        t0 = time.monotonic()
+        proc = subprocess.Popen(cmd, cwd=ROOT)
+        _, status, ru = os.wait4(proc.pid, 0)
+        finalize(man, iid, job["cap"], "amended_cap" if att == 1 else "retry_fresh_full_budget",
+                 os.waitstatus_to_exitcode(status), ru.ru_utime + ru.ru_stime, round(time.monotonic() - t0, 1),
+                 round(ru.ru_maxrss / 1024, 1), f"w2core{core}", cap_target=job["target"],
+                 truncated=job["truncated"], attempt=att)
+    ledger(f"worker2:core{core}", time.process_time() - c_start, phase="worker_overhead")
+
+
+def claim_path(lp, info) -> bool:
+    try:
+        fd = os.open(lp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+    except FileExistsError:
+        return False
+    os.write(fd, json.dumps(info).encode())
+    os.close(fd)
+    return True
+
+
+def progress_snapshot(man):
+    res = results_map()
+    rres = retry_map()
+    hard = hard_ids(man)
+    used, inflight, unclaimed = reserve_state(man)
+    live = live_children()
+    inst = man["instances"]
+
+    def best(iid):
+        """Count each ID once: proved if either attempt proved."""
+        r1, r2 = res.get(iid), rres.get(iid)
+        return (r1 and r1["proved"]) or (r2 and r2["proved"]), (r2 if r2 and r2["proved"] else r1)
+
+    def beyond(r, c):
+        cp = (r or {}).get("checkpoints") or {}
+        v = cp.get(f"{float(c)}")
+        return bool(r and r["proved"] and r["stop"] != "trivial" and v is not None and v < r["U"])
+    coh = {}
+    rs = retry_status(man, hard, res)
+    for co in ("W", "R"):
+        ids = [i for i, v in inst.items() if v["cohort"] == co]
+        done = [i for i in ids if i in res]
+        proved = [i for i in done if best(i)[0]]
+        rel = [i for i in ids if i in rs]
+        coh[co] = dict(
+            of=len(ids), done=len(done), proofs=len(proved),
+            newly_shorter=sum(1 for i in proved if best(i)[1].get("kind") == "newly_shorter_proven"),
+            shorter_feasible_unproved=sum(1 for i in done if not best(i)[0] and best(i)[1]["U"] is not None
+                                          and best(i)[1]["U"] < inst[i]["U"]),
+            timeouts_unresolved=sum(1 for i in done if not best(i)[0]
+                                    and (rres.get(i) or res[i])["stop"] == "cpu_timeout"),
+            retry=dict(eligible=sum(1 for i in rel if rs[i][0] == "eligible"),
+                       pending_in_flight=sum(1 for i in rel if rs[i][0] == "pending"),
+                       restarted=sum(1 for i in rel if retry_lock(i).exists()),
+                       resumed=0, newly_proved=sum(1 for i in rel if rres.get(i, {}).get("proved")),
+                       unresolved=sum(1 for i in rel if i in rres and not rres[i]["proved"]),
+                       in_flight=sum(1 for i in rel if retry_lock(i).exists() and i not in rres),
+                       deferred=sum(1 for i in rel if rs[i][0] == "eligible" and not retry_lock(i).exists()),
+                       excluded={k: sum(1 for i in rel if rs[i][0] == k) for k in
+                                 ("excluded:proved", "excluded:had_full_new_budget", "excluded:invalid")},
+                       retry_cpu=round(sum(r["cpu_s"] for r in rres.values() if inst[r["id"]]["cohort"] == co), 1)))
+    by_band = {}
+    for r in res.values():
+        by_band.setdefault(r["band"], []).append(r["cpu_s"] / max(r["cap"], 1.0))
+    rem = 0.0
+    for e in man["queue"]:
+        if not lock_path(e["id"]).exists():
+            tgt = HARD_CAP if e["id"] in hard else REG_CAP
+            fr = by_band.get(inst[e["id"]]["band"])
+            rem += tgt * (sum(fr) / len(fr) if fr else 1.0)
+    rem += sum(t for s_, t in rs.values() if s_ == "eligible") * 0.9 + 0.5 * inflight
+    rem = min(rem, max(0.0, SEARCH_CAP_TOTAL - used))
+    eta = now_utc() + dt.timedelta(seconds=rem / 4)
+    allr = list(res.values())
+    return dict(
+        utc=now_utc().isoformat(timespec="seconds"), active_workers=len(live), done=len(res), total=len(inst),
+        whole=dict(done=coh["W"]["done"], of=coh["W"]["of"], proofs=coh["W"]["proofs"],
+                   newly_shorter=coh["W"]["newly_shorter"], detail=coh["W"]),
+        residual=dict(done=coh["R"]["done"], of=coh["R"]["of"], proofs=coh["R"]["proofs"],
+                      newly_shorter=coh["R"]["newly_shorter"], detail=coh["R"]),
+        timeouts=coh["W"]["timeouts_unresolved"] + coh["R"]["timeouts_unresolved"],
+        unresolved_no_physical_match=sum(1 for r in allr + list(rres.values())
+                                         if r["stop"] == "relaxed_optimum_no_matching_physical"),
+        failures=sum(1 for r in allr + list(rres.values()) if r["rc"] or r.get("certify_error")),
+        proofs_beyond_120=sum(1 for i in inst if beyond(best(i)[1], 120)),
+        proofs_beyond_300=sum(1 for i in inst if beyond(best(i)[1], 300)),
+        search_cpu_used=round(used, 1), inflight_reserved=round(inflight, 1),
+        cpu_remaining=round(SEARCH_CAP_TOTAL - used, 1), unclaimed_first_pass=unclaimed,
+        eta_utc=min(eta, HARD_STOP).isoformat(timespec="seconds"),
+        caps=dict(regular=REG_CAP, hard=HARD_CAP, amendments=[AMEND, RETRY_AMEND]),
+        note=("proofs = physical replay (check_program) with matching bounds; each ID counted once across attempts; "
+              "residual proofs never count as whole-puzzle proofs; retries are fresh searches (resumed=0)"))
+
+
+def cmd_progress(a):
+    man = json.load(open(FR / "E_manifest.json"))
+    c0 = time.process_time()
+    last = time.monotonic()
+    while True:
+        try:
+            snap = progress_snapshot(man)
+            tmp = FR / "E_progress.json.tmp"
+            tmp.write_text(json.dumps(snap, indent=1) + "\n")
+            os.replace(tmp, FR / "E_progress.json")
+        except Exception as e:  # noqa: BLE001
+            print("progress error", repr(e), flush=True)
+        if time.monotonic() - last > 600:
+            ledger("progress", time.process_time() - c0, phase="progress")
+            c0, last = time.process_time(), time.monotonic()
+        if a.once or now_utc() > HARD_STOP:
+            break
+        time.sleep(30)
+    ledger("progress", time.process_time() - c0, phase="progress")
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -734,12 +1084,18 @@ def main():
     s.add_argument("--out", required=True)
     s.add_argument("--cpu-cap", type=float, default=BASE_CAP)
     s.add_argument("--rss-gib", type=float, default=2.2)
+    s.add_argument("--attempt", type=int, default=1)
     sub.add_parser("backfill")
+    s = sub.add_parser("worker2")
+    s.add_argument("--core", type=int, required=True)
+    s = sub.add_parser("progress")
+    s.add_argument("--once", action="store_true")
     s = sub.add_parser("worker")
     s.add_argument("--name", required=True)
     a = ap.parse_args()
     dict(eligible=cmd_eligible, incumbents=cmd_incumbents, freeze=cmd_freeze, one=cmd_one,
-         worker=cmd_worker, backfill=cmd_backfill)[a.cmd](a)
+         worker=cmd_worker, backfill=cmd_backfill, worker2=cmd_worker2,
+         progress=cmd_progress)[a.cmd](a)
 
 
 if __name__ == "__main__":
