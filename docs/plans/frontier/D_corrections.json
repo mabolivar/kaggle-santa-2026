@@ -1,0 +1,1588 @@
+{
+ "rows": [
+  {
+   "parent": "practice_0002",
+   "round": 1,
+   "ep": "practice_0002@230",
+   "kind": "forced",
+   "step": 1,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2374,
+   "correction": [
+    "*",
+    9,
+    42,
+    46
+   ],
+   "correction_rank": 671,
+   "learner_choice": [
+    "/",
+    30,
+    9,
+    46
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "first_correction.json + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0004",
+   "round": 1,
+   "ep": "practice_0004@115",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 1272,
+   "correction": [
+    "+",
+    16,
+    29,
+    32
+   ],
+   "correction_rank": 985,
+   "learner_choice": [
+    "/",
+    3,
+    0,
+    32
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0006",
+   "round": 1,
+   "ep": "practice_0006@27",
+   "kind": "natural",
+   "step": 4,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 284,
+   "correction": [
+    "/",
+    15,
+    0,
+    16
+   ],
+   "correction_rank": 2,
+   "learner_choice": [
+    "/",
+    15,
+    13,
+    16
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0010",
+   "round": 1,
+   "ep": "practice_0010@124",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 1597,
+   "correction": [
+    "-",
+    25,
+    28,
+    36
+   ],
+   "correction_rank": 1320,
+   "learner_choice": [
+    "/",
+    0,
+    0,
+    36
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0018",
+   "round": 1,
+   "ep": "practice_0018@312",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 11236,
+   "correction": [
+    "-",
+    40,
+    0,
+    0
+   ],
+   "correction_rank": 5845,
+   "learner_choice": [
+    "*",
+    4,
+    42,
+    22
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0020",
+   "round": 1,
+   "ep": "practice_0020@104",
+   "kind": "natural",
+   "step": 2,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": 1,
+   "continuation": "completed",
+   "recovered": true,
+   "correction_in_menu": "exact write",
+   "menu_size": 1418,
+   "correction": [
+    "+",
+    6,
+    31,
+    33
+   ],
+   "correction_rank": 1,
+   "learner_choice": [
+    "+",
+    6,
+    31,
+    33
+   ],
+   "choice_vs_correction": "chose the correction",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0022",
+   "round": 1,
+   "ep": "practice_0022@125",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2062,
+   "correction": [
+    "-",
+    12,
+    5,
+    40
+   ],
+   "correction_rank": 1225,
+   "learner_choice": [
+    "-",
+    39,
+    5,
+    40
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0030",
+   "round": 1,
+   "ep": "practice_0030@127",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": null,
+   "succ_L": 4,
+   "succ_U": null,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "-",
+    5,
+    40,
+    41
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "logged next decision",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0032",
+   "round": 1,
+   "ep": "practice_0032@121",
+   "kind": "natural",
+   "step": 4,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": 3,
+   "continuation": "completed",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2056,
+   "correction": [
+    "+",
+    18,
+    38,
+    40
+   ],
+   "correction_rank": 359,
+   "learner_choice": [
+    "/",
+    38,
+    1,
+    40
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0035",
+   "round": 1,
+   "ep": "practice_0035@234",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "value present (overwrite-equivalent destination)",
+   "menu_size": 10940,
+   "correction": [
+    "-",
+    15,
+    41,
+    0
+   ],
+   "correction_rank": 3132,
+   "learner_choice": [
+    "*",
+    27,
+    47,
+    5
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0039",
+   "round": 1,
+   "ep": "practice_0039",
+   "kind": "forced",
+   "step": 2,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": 12,
+   "continuation": "completed",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "+",
+    2,
+    0,
+    4
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0042",
+   "round": 1,
+   "ep": "practice_0042@168",
+   "kind": "natural",
+   "step": 2,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2377,
+   "correction": [
+    "+",
+    28,
+    43,
+    45
+   ],
+   "correction_rank": 839,
+   "learner_choice": [
+    "/",
+    43,
+    1,
+    45
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0044",
+   "round": 1,
+   "ep": "practice_0044@200",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 2,
+   "succ_L": 2,
+   "succ_U": 2,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "*",
+    37,
+    18,
+    43
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0047",
+   "round": 1,
+   "ep": "practice_0047",
+   "kind": "forced",
+   "step": 1,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": 2,
+   "continuation": "completed",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "+",
+    0,
+    0,
+    3
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0050",
+   "round": 1,
+   "ep": "practice_0050",
+   "kind": "natural",
+   "step": 2,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": 6,
+   "continuation": "completed",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 5,
+   "correction": [
+    "+",
+    3,
+    1,
+    5
+   ],
+   "correction_rank": 3,
+   "learner_choice": [
+    "+",
+    3,
+    0,
+    5
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0054",
+   "round": 1,
+   "ep": "practice_0054@315",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "*",
+    3,
+    6,
+    0
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0070",
+   "round": 1,
+   "ep": "practice_0070@243",
+   "kind": "natural",
+   "step": 2,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2508,
+   "correction": [
+    "-",
+    44,
+    0,
+    46
+   ],
+   "correction_rank": 1528,
+   "learner_choice": [
+    "-",
+    19,
+    42,
+    46
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0072",
+   "round": 1,
+   "ep": "practice_0072",
+   "kind": "natural",
+   "step": 2,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": 9,
+   "continuation": "completed",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 5,
+   "correction": [
+    "+",
+    0,
+    1,
+    5
+   ],
+   "correction_rank": 5,
+   "learner_choice": [
+    "/",
+    1,
+    0,
+    5
+   ],
+   "choice_vs_correction": "tied (certified)",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0074",
+   "round": 1,
+   "ep": "practice_0074@191",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": null,
+   "succ_L": 4,
+   "succ_U": null,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "/",
+    43,
+    5,
+    47
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "logged next decision",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0079",
+   "round": 1,
+   "ep": "practice_0079@123",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": 2,
+   "continuation": "completed",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2298,
+   "correction": [
+    "+",
+    22,
+    40,
+    42
+   ],
+   "correction_rank": 652,
+   "learner_choice": [
+    "/",
+    1,
+    1,
+    42
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0083",
+   "round": 1,
+   "ep": "practice_0083@140",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 1556,
+   "correction": [
+    "-",
+    21,
+    15,
+    35
+   ],
+   "correction_rank": 905,
+   "learner_choice": [
+    "/",
+    6,
+    4,
+    35
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0086",
+   "round": 1,
+   "ep": "practice_0086@141",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "/",
+    9,
+    3,
+    36
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0087",
+   "round": 1,
+   "ep": "practice_0087@217",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2536,
+   "correction": [
+    "+",
+    13,
+    11,
+    45
+   ],
+   "correction_rank": 1354,
+   "learner_choice": [
+    "/",
+    34,
+    35,
+    45
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0098",
+   "round": 1,
+   "ep": "practice_0098",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": 1,
+   "continuation": "completed",
+   "recovered": true,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "+",
+    3,
+    3,
+    4
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0099",
+   "round": 1,
+   "ep": "practice_0099@123",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "-",
+    34,
+    19,
+    35
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0104",
+   "round": 1,
+   "ep": "practice_0104@201",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "/",
+    11,
+    4,
+    47
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0110",
+   "round": 1,
+   "ep": "practice_0110@240",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "value present (overwrite-equivalent destination)",
+   "menu_size": 10688,
+   "correction": [
+    "-",
+    47,
+    45,
+    0
+   ],
+   "correction_rank": 9108,
+   "learner_choice": [
+    "-",
+    47,
+    24,
+    5
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0114",
+   "round": 1,
+   "ep": "practice_0114@47",
+   "kind": "natural",
+   "step": 2,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 500,
+   "correction": [
+    "*",
+    6,
+    9,
+    21
+   ],
+   "correction_rank": 487,
+   "learner_choice": [
+    "-",
+    20,
+    17,
+    21
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0118",
+   "round": 1,
+   "ep": "practice_0118@33",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 5,
+   "succ_L": 5,
+   "succ_U": 5,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 265,
+   "correction": [
+    "+",
+    13,
+    12,
+    15
+   ],
+   "correction_rank": 1,
+   "learner_choice": [
+    "+",
+    13,
+    12,
+    15
+   ],
+   "choice_vs_correction": "chose the correction",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0123",
+   "round": 1,
+   "ep": "practice_0123",
+   "kind": "forced",
+   "step": 1,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": 3,
+   "continuation": "completed",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "+",
+    0,
+    2,
+    3
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0135",
+   "round": 1,
+   "ep": "practice_0135@310",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2667,
+   "correction": [
+    "-",
+    20,
+    9,
+    47
+   ],
+   "correction_rank": 1882,
+   "learner_choice": [
+    "-",
+    46,
+    1,
+    47
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0148",
+   "round": 1,
+   "ep": "practice_0148@158",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "*",
+    5,
+    2,
+    6
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0170",
+   "round": 1,
+   "ep": "practice_0170@26",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 2,
+   "succ_L": 2,
+   "succ_U": 2,
+   "learner_continuation": 3,
+   "continuation": "completed",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "*",
+    1,
+    6,
+    10
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0175",
+   "round": 1,
+   "ep": "practice_0175",
+   "kind": "natural",
+   "step": 3,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": 6,
+   "continuation": "completed",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 9,
+   "correction": [
+    "+",
+    2,
+    4,
+    6
+   ],
+   "correction_rank": 4,
+   "learner_choice": [
+    "-",
+    4,
+    0,
+    6
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0175",
+   "round": 1,
+   "ep": "practice_0175@2",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": 9,
+   "continuation": "completed",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "-",
+    1,
+    0,
+    5
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0178",
+   "round": 1,
+   "ep": "practice_0178@81",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 1026,
+   "correction": [
+    "+",
+    10,
+    21,
+    29
+   ],
+   "correction_rank": 344,
+   "learner_choice": [
+    "+",
+    28,
+    28,
+    29
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0179",
+   "round": 1,
+   "ep": "practice_0179@309",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 2,
+   "succ_L": 2,
+   "succ_U": 2,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "*",
+    27,
+    33,
+    47
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0184",
+   "round": 1,
+   "ep": "practice_0184@215",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": null,
+   "succ_L": 4,
+   "succ_U": null,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "*",
+    4,
+    47,
+    10
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "logged next decision",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0187",
+   "round": 1,
+   "ep": "practice_0187@188",
+   "kind": "forced",
+   "step": 1,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "/",
+    29,
+    24,
+    42
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_initial.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0190",
+   "round": 1,
+   "ep": "practice_0190@258",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 1,
+   "succ_L": 1,
+   "succ_U": 1,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 2741,
+   "correction": [
+    "+",
+    42,
+    39,
+    47
+   ],
+   "correction_rank": 978,
+   "learner_choice": [
+    "/",
+    39,
+    3,
+    47
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0200",
+   "round": 1,
+   "ep": "practice_0200@122",
+   "kind": "natural",
+   "step": 2,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 1471,
+   "correction": [
+    "-",
+    3,
+    20,
+    33
+   ],
+   "correction_rank": 992,
+   "learner_choice": [
+    "+",
+    32,
+    32,
+    33
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0002",
+   "round": 2,
+   "ep": "practice_0002@230",
+   "kind": "forced",
+   "step": 1,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "-",
+    4,
+    21,
+    46
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_round1.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0004",
+   "round": 2,
+   "ep": "practice_0004@115",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 1273,
+   "correction": [
+    "+",
+    16,
+    29,
+    32
+   ],
+   "correction_rank": 536,
+   "learner_choice": [
+    "+",
+    14,
+    31,
+    32
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0006",
+   "round": 2,
+   "ep": "practice_0006@27",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": 7,
+   "continuation": "completed",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 193,
+   "correction": [
+    "+",
+    0,
+    11,
+    13
+   ],
+   "correction_rank": 3,
+   "learner_choice": [
+    "+",
+    0,
+    2,
+    13
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0010",
+   "round": 2,
+   "ep": "practice_0010@124",
+   "kind": "natural",
+   "step": 1,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 1591,
+   "correction": [
+    "-",
+    25,
+    28,
+    36
+   ],
+   "correction_rank": 334,
+   "learner_choice": [
+    "-",
+    35,
+    30,
+    36
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0018",
+   "round": 2,
+   "ep": "practice_0018@312",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 11236,
+   "correction": [
+    "-",
+    40,
+    0,
+    0
+   ],
+   "correction_rank": 5456,
+   "learner_choice": [
+    "-",
+    47,
+    42,
+    22
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0020",
+   "round": 2,
+   "ep": "practice_0020@104",
+   "kind": "natural",
+   "step": 0,
+   "successor_r": 3,
+   "succ_L": 3,
+   "succ_U": 3,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction_in_menu": "exact write",
+   "menu_size": 1355,
+   "correction": [
+    "-",
+    21,
+    26,
+    32
+   ],
+   "correction_rank": 583,
+   "learner_choice": [
+    "+",
+    13,
+    31,
+    32
+   ],
+   "choice_vs_correction": "provably worse",
+   "evidence": "logged next decision",
+   "successor_origin": "newly labelled on rollout"
+  },
+  {
+   "parent": "practice_0022",
+   "round": 2,
+   "ep": "practice_0022@125",
+   "kind": "forced",
+   "step": 0,
+   "successor_r": 2,
+   "succ_L": 2,
+   "succ_U": 2,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "+",
+    12,
+    29,
+    40
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_round1.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0030",
+   "round": 2,
+   "ep": "practice_0030@127",
+   "kind": "forced",
+   "step": 1,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "-",
+    40,
+    35,
+    41
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_round1.json",
+   "successor_origin": "not labelled"
+  },
+  {
+   "parent": "practice_0002",
+   "round": 3,
+   "ep": "practice_0002@230",
+   "kind": "forced",
+   "step": 1,
+   "successor_r": 4,
+   "succ_L": 4,
+   "succ_U": 4,
+   "learner_continuation": null,
+   "continuation": "censored (no completion within cap)",
+   "recovered": false,
+   "correction": "unknown",
+   "correction_in_menu": "unknown",
+   "correction_rank": "unknown",
+   "learner_choice": [
+    "-",
+    4,
+    21,
+    46
+   ],
+   "choice_vs_correction": "unknown",
+   "evidence": "unknown + learner choice recomputed from D_weights_round2.json",
+   "successor_origin": "not labelled"
+  }
+ ],
+ "n_natural": 31,
+ "n_forced": 19,
+ "natural_recoveries": 1,
+ "revisited_states": 11,
+ "revisited_states_with_changed_choice": 9,
+ "revisit_examples": [
+  {
+   "rounds": {
+    "1": [
+     {
+      "proposal": [
+       "/",
+       4,
+       9,
+       45
+      ],
+      "status": "unknown",
+      "executed": "expert"
+     }
+    ],
+    "2": [
+     {
+      "proposal": [
+       "-",
+       4,
+       5,
+       45
+      ],
+      "status": "unknown",
+      "executed": "learner"
+     }
+    ],
+    "3": [
+     {
+      "proposal": [
+       "-",
+       4,
+       5,
+       45
+      ],
+      "status": "unknown",
+      "executed": "learner"
+     }
+    ]
+   }
+  },
+  {
+   "rounds": {
+    "1": [
+     {
+      "proposal": [
+       "/",
+       0,
+       0,
+       31
+      ],
+      "status": "mistake",
+      "executed": "learner"
+     }
+    ],
+    "2": [
+     {
+      "proposal": [
+       "+",
+       14,
+       2,
+       31
+      ],
+      "status": "mistake",
+      "executed": "learner"
+     }
+    ]
+   }
+  },
+  {
+   "rounds": {
+    "1": [
+     {
+      "proposal": [
+       "/",
+       2,
+       0,
+       11
+      ],
+      "status": "tie",
+      "executed": "learner"
+     }
+    ],
+    "2": [
+     {
+      "proposal": [
+       "/",
+       2,
+       0,
+       11
+      ],
+      "status": "tie",
+      "executed": "learner"
+     }
+    ]
+   }
+  },
+  {
+   "rounds": {
+    "1": [
+     {
+      "proposal": [
+       "-",
+       11,
+       0,
+       12
+      ],
+      "status": "mistake",
+      "executed": "expert"
+     }
+    ],
+    "2": [
+     {
+      "proposal": [
+       "-",
+       11,
+       0,
+       12
+      ],
+      "status": "mistake",
+      "executed": "learner"
+     }
+    ]
+   }
+  },
+  {
+   "rounds": {
+    "1": [
+     {
+      "proposal": [
+       "/",
+       7,
+       0,
+       35
+      ],
+      "status": "unknown",
+      "executed": "expert"
+     }
+    ],
+    "2": [
+     {
+      "proposal": [
+       "+",
+       7,
+       1,
+       35
+      ],
+      "status": "unknown",
+      "executed": "expert"
+     }
+    ]
+   }
+  }
+ ],
+ "conclusion": "natural recoveries observed: see gates in D_report.json"
+}

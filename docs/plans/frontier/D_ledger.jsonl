@@ -15,3 +15,6 @@
 {"label": "mock_dryrun7", "start": "2026-12-18T11:42:58+00:00", "end": "2026-12-18T11:43:00+00:00", "cpu_s": 0.543, "rc": 0, "cmd": "python3 scripts/frontier_d.py all --until 23:59 --eval-until 23:59"}
 {"label": "mock_report2", "start": "2026-12-18T11:43:00+00:00", "end": "2026-12-18T11:43:00+00:00", "cpu_s": 0.11, "rc": 0, "cmd": "python3 scripts/d_report.py"}
 {"label": "mock_corrections", "start": "2026-12-18T13:32:39+00:00", "end": "2026-12-18T13:32:41+00:00", "cpu_s": 0.149, "rc": 0, "cmd": "python3 scripts/d_corrections.py"}
+{"label": "D_main", "start": "2026-12-18T13:19:12+00:00", "end": "2026-12-18T15:23:07+00:00", "cpu_s": 7397.814, "rc": 0, "cmd": "python3 scripts/frontier_d.py all --until 15:40 --eval-until 15:50"}
+{"label": "D_report", "start": "2026-12-18T15:24:08+00:00", "end": "2026-12-18T15:24:08+00:00", "cpu_s": 0.184, "rc": 0, "cmd": "python3 scripts/d_report.py"}
+{"label": "D_corrections", "start": "2026-12-18T15:24:08+00:00", "end": "2026-12-18T15:24:08+00:00", "cpu_s": 0.652, "rc": 0, "cmd": "python3 scripts/d_corrections.py"}
