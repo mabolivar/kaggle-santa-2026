@@ -1,0 +1,20 @@
+{
+ "stage": "round0",
+ "partial": false,
+ "blocked": "round-0 sign gate failed: published sign table, no fit",
+ "gate": false,
+ "store_counts": {
+  "fresh": 24,
+  "cache_mem": 0,
+  "cache_disk": 0,
+  "timeout": 1,
+  "error": 0
+ },
+ "cpu": 199.87,
+ "menu_dropped": 0,
+ "gen_stats": {
+  "calls": 18,
+  "hits": 9,
+  "nonbaseline_states": 8
+ }
+}

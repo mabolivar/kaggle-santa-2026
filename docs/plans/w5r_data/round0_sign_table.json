@@ -1,0 +1,137 @@
+{
+ "rows": [
+  {
+   "parent": "practice_0075",
+   "menu_size": 7,
+   "baseline_len": 184,
+   "alt_lens": [
+    185,
+    184
+   ],
+   "alt_status": [
+    "ok",
+    "ok"
+   ],
+   "improves": false,
+   "worse": true
+  },
+  {
+   "parent": "practice_0158",
+   "menu_size": 7,
+   "baseline_len": 221,
+   "alt_lens": [
+    213,
+    214
+   ],
+   "alt_status": [
+    "ok",
+    "ok"
+   ],
+   "improves": true,
+   "worse": false
+  },
+  {
+   "parent": "practice_0111",
+   "menu_size": 8,
+   "baseline_len": 167,
+   "alt_lens": [
+    163,
+    164
+   ],
+   "alt_status": [
+    "ok",
+    "ok"
+   ],
+   "improves": true,
+   "worse": false
+  },
+  {
+   "parent": "practice_0094",
+   "menu_size": 8,
+   "baseline_len": 129,
+   "alt_lens": [
+    132,
+    130
+   ],
+   "alt_status": [
+    "ok",
+    "ok"
+   ],
+   "improves": false,
+   "worse": true
+  },
+  {
+   "parent": "practice_0046",
+   "menu_size": 1,
+   "baseline_len": null,
+   "alt_lens": [],
+   "alt_status": [],
+   "improves": false,
+   "worse": false
+  },
+  {
+   "parent": "practice_0059",
+   "menu_size": 8,
+   "baseline_len": 135,
+   "alt_lens": [
+    136,
+    136
+   ],
+   "alt_status": [
+    "ok",
+    "ok"
+   ],
+   "improves": false,
+   "worse": true
+  },
+  {
+   "parent": "practice_0007",
+   "menu_size": 8,
+   "baseline_len": 93,
+   "alt_lens": [
+    98,
+    94
+   ],
+   "alt_status": [
+    "ok",
+    "ok"
+   ],
+   "improves": false,
+   "worse": true
+  },
+  {
+   "parent": "practice_0060",
+   "menu_size": 7,
+   "baseline_len": 238,
+   "alt_lens": [
+    237,
+    232
+   ],
+   "alt_status": [
+    "ok",
+    "ok"
+   ],
+   "improves": true,
+   "worse": false
+  },
+  {
+   "parent": "practice_0012",
+   "menu_size": 7,
+   "baseline_len": 234,
+   "alt_lens": [
+    233,
+    228
+   ],
+   "alt_status": [
+    "ok",
+    "ok"
+   ],
+   "improves": true,
+   "worse": false
+  }
+ ],
+ "parents_improving": 4,
+ "parents_worse": 4,
+ "baseline_valid_everywhere": false,
+ "gate_pass": false
+}

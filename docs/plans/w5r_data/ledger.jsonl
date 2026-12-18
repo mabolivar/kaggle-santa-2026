@@ -5,3 +5,5 @@
 {"cpu_s": 1.3, "label": "dry_pipeline_0038_scratch_ledger", "note": "charged conservatively", "phase": "fixtures", "ts": "2026-12-18T01:43:29Z"}
 {"cpu_s": 0.511, "label": "pytest_w5r", "phase": "fixtures", "rc": 0, "ts": "2026-12-18T01:43:35Z"}
 {"cpu_s": 0.08, "label": "freeze", "phase": "fixtures", "ts": "2026-12-18T01:43:40Z"}
+{"counts": {"cache_disk": 0, "cache_mem": 0, "error": 0, "fresh": 24, "timeout": 1}, "cpu_s": 199.872, "label": "collect_round0", "phase": "train", "ts": "2026-12-18T01:47:12Z"}
+{"cpu_s": 0.088, "label": "report_tables", "phase": "report", "ts": "2026-12-18T01:50:04Z"}
