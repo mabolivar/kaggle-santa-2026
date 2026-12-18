@@ -4,3 +4,14 @@
 {"label": "tests:v2", "cpu_s": 3.922, "rc": 0, "wall_s": 4.0}
 {"label": "debug:inc0038", "cpu_s": 0.172, "rc": 0, "wall_s": 0.2}
 {"label": "debug:smoke0038", "cpu_s": 20.062, "rc": 0, "wall_s": 20.2}
+{"label": "search:practice_0075", "cpu_s": 600.085, "rc": 0, "wall_s": 602.2, "maxrss_mb": 133.6}
+{"label": "search:practice_0158", "cpu_s": 600.09, "rc": 0, "wall_s": 601.7, "maxrss_mb": 130.1}
+{"label": "search:practice_0111", "cpu_s": 600.09, "rc": 0, "wall_s": 601.1, "maxrss_mb": 134.1}
+{"label": "search:practice_0094", "cpu_s": 600.091, "rc": 0, "wall_s": 601.3, "maxrss_mb": 160.6}
+{"label": "search:practice_0046", "cpu_s": 600.095, "rc": 0, "wall_s": 601.9, "maxrss_mb": 164.6}
+{"label": "search:practice_0059", "cpu_s": 600.087, "rc": 0, "wall_s": 601.2, "maxrss_mb": 138.9}
+{"label": "search:practice_0007", "cpu_s": 600.089, "rc": 0, "wall_s": 601.5, "maxrss_mb": 146.6}
+{"label": "search:practice_0060", "cpu_s": 600.086, "rc": 0, "wall_s": 602.2, "maxrss_mb": 141.5}
+{"label": "search:practice_0012", "cpu_s": 600.088, "rc": 0, "wall_s": 602.7, "maxrss_mb": 146.4}
+{"label": "orchestrator", "cpu_s": 0.051}
+{"label": "report:tables", "cpu_s": 0.025, "rc": 0, "wall_s": 0.0}
