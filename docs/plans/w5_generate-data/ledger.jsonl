@@ -1,0 +1,9 @@
+{"script": "w5_generate_compare", "parent": "practice_0038", "arm": "unchanged", "cpu": 0.24, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0038", "arm": "independent", "cpu": 0.1, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0038", "arm": "joint", "cpu": 0.79, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0106", "arm": "unchanged", "cpu": 17.34, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0106", "arm": "independent", "cpu": 0.01, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0106", "arm": "joint", "cpu": 83.71, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0058", "arm": "unchanged", "cpu": 27.52, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0058", "arm": "independent", "cpu": 0.01, "stage": "ok"}
+{"script": "w5_generate_compare", "parent": "practice_0058", "arm": "joint", "cpu": 162.87, "stage": "ok"}
