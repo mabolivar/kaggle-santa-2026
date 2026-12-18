@@ -1,0 +1,51 @@
+{
+ "episodes_per_round": {
+  "1": 44,
+  "2": 8,
+  "3": 1
+ },
+ "static_matched": {
+  "budget_s": 6659.03,
+  "extra_spent_s": 0.0,
+  "matched": false,
+  "note": "static deadline passed before any extra query; static == fit0 labels"
+ },
+ "natural_unmeasured": {
+  "n": 31,
+  "measured": 7,
+  "censored_continuation": 24,
+  "uncertified_successor_only": 0
+ },
+ "final_learner_reaches_r_succ": [
+  "practice_0006",
+  "practice_0020",
+  "practice_0032",
+  "practice_0042",
+  "practice_0070",
+  "practice_0079",
+  "practice_0110",
+  "practice_0175",
+  "practice_0190"
+ ],
+ "co_completed_dagger_static": {
+  "n": 8,
+  "dagger": 31,
+  "static": 54,
+  "builder": 25,
+  "ids": [
+   "practice_0051@4",
+   "practice_0071@161",
+   "practice_0096@191",
+   "practice_0128",
+   "practice_0103@3",
+   "practice_0056",
+   "practice_0051",
+   "practice_0103"
+  ]
+ },
+ "dagger_completed_vs_builder": {
+  "n": 9,
+  "dagger": 33,
+  "builder": 27
+ }
+}

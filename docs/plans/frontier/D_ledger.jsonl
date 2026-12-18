@@ -18,3 +18,4 @@
 {"label": "D_main", "start": "2026-12-18T13:19:12+00:00", "end": "2026-12-18T15:23:07+00:00", "cpu_s": 7397.814, "rc": 0, "cmd": "python3 scripts/frontier_d.py all --until 15:40 --eval-until 15:50"}
 {"label": "D_report", "start": "2026-12-18T15:24:08+00:00", "end": "2026-12-18T15:24:08+00:00", "cpu_s": 0.184, "rc": 0, "cmd": "python3 scripts/d_report.py"}
 {"label": "D_corrections", "start": "2026-12-18T15:24:08+00:00", "end": "2026-12-18T15:24:08+00:00", "cpu_s": 0.652, "rc": 0, "cmd": "python3 scripts/d_corrections.py"}
+{"label": "D_addendum", "start": "2026-12-18T15:26:22+00:00", "end": "2026-12-18T15:26:22+00:00", "cpu_s": 0.028, "rc": 0, "cmd": "python3 scripts/d_addendum.py"}
