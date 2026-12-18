@@ -16,7 +16,7 @@ Fit/eval parents: tiny 42/21, mid 45/21 (own hash split inside the train fractio
 - Certified labels at actual student states: 0 parents. T's label() has not landed on this branch; RolloutTeacher labels are NOT_A_PROOF and excluded. Failure by stage so far: generation 0, transition 0, proof: all 111 student states uncertified (no certifying teacher available), transfer: not measurable. This is an interface blocker, not a negative DAgger result. Practice fitting not started.
 
 ## CPU
-Ledger total 174.5 CPU-s of 1530 usable (docs/plans/w5_learn-data/ledger.jsonl).
+Ledger total 431.8 CPU-s of 1530 usable (docs/plans/w5_learn-data/ledger.jsonl).
 
 ## Recommendation
 Continue, pending T: swap teacher_for to T's label(), run the G2 label probe on fit parents, then the bounded static vs DAgger diagnostic if >= 2 parents have certified labels at student states.
@@ -27,3 +27,17 @@ Continue, pending T: swap teacher_for to T's label(), run the G2 label probe on 
 - Stress rows (chooser forced_stress) are collected separately and only if G2 holds; they never count toward G2.
 - ProofTeacher is called by L only on states T has not labelled, ledgered.
 - Budget amendment (written before any label of these parents was seen): stratum >8 takes every 8th state instead of every 4th. Hard stop of 450 CPU-s for this labelling run. States already labelled by T (probe_traces of 0038, 0058, 0106) are reused from T's exchange, not relabelled by L.
+
+## Practice labels at actual student states (L's own ProofTeacher calls, stratified rule above)
+Traces: 6 fit parents, student seed 3, GroupGenerator v1 (0038: 9 states, 0058: 64, 0106: 38 labelled by T's exchange, not L; 0075: 35, 0158: 52, 0111: 33 labelled by L). No generation or transition failure in 231 decisions. L queried 34 menus on the three new parents (T's exchange rows for the first three parents had not landed on this branch):
+
+| Stratum (remaining targets) | Queried | Menu fully certified | Strictly separating (informative) | Uncertified (some UNKNOWN) |
+|---|---|---|---|---|
+| <=3 | 15 | 5 | 2 | 10 |
+| 4-8 | 7 | 0 | 0 | 7 |
+| >8 | 12 | 2 | 0 | 10 |
+
+Per parent (certified menus / strictly separating): 0075 3/0 (all certified menus are ties), 0158 2/1, 0111 2/1. Both informative states are in the <=3 stratum with exact rows: baseline regret 0 versus two 2-write plans at regret 1. Only 8 of 254 label rows are EXACT; most rows are UNKNOWN or BOUNDED [0,k-1].
+Failure counts by stage over the 34 stratified queries (proof stage dominates: 27/34 menus uncertified; generation 0, transition 0; transfer: certified menus occur only when <=3 targets remain or the menu is tiny).
+
+G2 verdict: formally met on 2 parents (0158, 0111) with certified strictly separating labels at actual student states, but with one such state per parent. That is 2 informative training examples out of 120 student states on 3 parents (34 queried), far below what a static vs DAgger comparison can use. The bounded diagnostic (beta 1/0.5/0, seeds 0-2) was therefore NOT RUN: expert roll-in needs certified labels at every roll-in step, which exist only in the last <=3 targets of a 30-60 step episode. Reported as unrun at the proof stage, not as a DAgger result. Nothing was trained on winning states only; no practice fitting was done.
