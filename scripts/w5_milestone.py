@@ -29,10 +29,10 @@ from santa import w5_loop as LP  # noqa: E402
 from santa.io import load_puzzles  # noqa: E402
 
 
-def load_obj(spec, *args):
-    mod, name, *rest = spec.split(":")
+def load_obj(spec, **kw):
+    mod, name = spec.split(":")
     obj = getattr(importlib.import_module(mod), name)
-    return obj(*args, *rest) if callable(obj) else obj
+    return obj(**kw) if callable(obj) else obj
 
 
 class MultiTeacher:
@@ -55,6 +55,7 @@ def main():
     ap.add_argument("parent")
     ap.add_argument("--generator", default="santa.w5_generate:GroupGenerator")
     ap.add_argument("--student", required=True)
+    ap.add_argument("--student-seed", type=int, default=None)
     ap.add_argument("--teacher", required=True, help="MOD:CLASS taking (puzzle) or ()")
     ap.add_argument("--rollout", action="store_true", help="also emit rollout rows (NOT_A_PROOF)")
     ap.add_argument("--expert-from", default="proof", choices=["proof", "rollout"])
@@ -68,7 +69,7 @@ def main():
         raise SystemExit("milestone parents must be fit parents")
     base_len = man["parents"]["incumbent"]["per_parent"][a.parent]["len"]
     gen = load_obj(a.generator)
-    student = load_obj(a.student)
+    student = load_obj(a.student, **({} if a.student_seed is None else {"seed": a.student_seed}))
     mod, cls = a.teacher.split(":")
     T = getattr(importlib.import_module(mod), cls)
     try:
@@ -91,7 +92,7 @@ def main():
     out_dir = Path(a.out) / a.parent
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {"parent": a.parent, "generator": gen.name, "student": getattr(student, "name", a.student),
-               "teacher": teacher.name, "expert_from": a.expert_from, "continuation": a.continuation,
+               "teacher": teacher.name, "student_seed": a.student_seed, "expert_from": a.expert_from, "continuation": a.continuation,
                "baseline_len": base_len, "student_full": {k: full_rec[k] for k in ("committed_writes", "replayed_len",
                                                                                   "program_sha")},
                "student_steps": len(recs),
