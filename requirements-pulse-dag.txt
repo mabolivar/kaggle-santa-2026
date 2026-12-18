@@ -1,0 +1,2 @@
+# Optional dependency of src/santa/arithmetic_dag.py (plan U6); tested with 9.15.6755
+ortools>=9.10
