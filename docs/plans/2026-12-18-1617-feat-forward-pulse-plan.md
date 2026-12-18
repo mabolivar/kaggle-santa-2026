@@ -18,7 +18,14 @@ execution: code
 
 **Product authority.** The user decides scope; the PR owner account (`mabolivar`) approves or denies any run. This is a requirements-only plan. It changes no solver default. It authorizes no run, Kaggle submission, scored, reserved or evaluation data access, or full-dataset run.
 
-**Open blockers.** None for planning. Every execution step needs owner approval on the PR.
+**Open blockers.** None for building the code. Each gate run in the Verification Contract needs owner approval on PR #9 before it starts.
+
+**Stop conditions.**
+- Any disagreement with brute force or with a known optimum (R13).
+- Any accepted program that fails replay.
+- Any cap overrun.
+
+**Execution profile.** One PR, from branch `discuss/pulse-acceleration`. It holds the code units U1–U7 and their unit tests only. Gate runs and their outputs follow as separate approved steps. The implementer stops after each gate and reports on PR #9.
 
 ## Product Contract
 
@@ -156,12 +163,9 @@ The frozen DAgger pilot needed an expert that answers at every state. Its expert
 
 ### Outstanding Questions
 
-**Deferred to Planning**
+**Deferred to Implementation**
 
-- Which practice instances count as "smaller", and how many to use. Owner plan R6 suggests up to 12, stratified by helper allowance 2, 3–4 and 5–6, with tiny whole puzzles as controls.
-- How the move list is ordered for promise, how the bound table is keyed, and how the greedy completion and its CPU share are chosen (R5–R7).
-- Which register allocator to use (R9), and whether a live-value count should act as an ordering tie-break (never as a prune).
-- The exact matched-CPU protocol against beam (R14), reusing the owner plan's R7–R8 accounting where it applies.
+- The exact promise score used to order the move list, beyond the minimum set in KTD5. Ordering never affects exactness (R3).
 
 ### Sources / Research
 
@@ -179,3 +183,194 @@ The frozen DAgger pilot needed an expert that answers at every state. Its expert
   - `src/santa/target_pulse.py`: exact reverse search, beam and M8 modes.
 - Earlier analyses: `report/pulse_strategies.md`, `report/bidirectional_pulse_analysis.md`, `docs/discussions/pulse-acceleration-vs-beam.md`.
 - Owner's Anytime Pulse plan, PR #1 comment 7844216570 (planning only). This plan adopts its bound rules (its R4–R5) and drops tail reuse.
+
+## Planning Contract
+
+### Key Technical Decisions
+
+- **KTD1. A new module, separate from P5 and `target_pulse`.**
+  - It goes in `src/santa/fwd_pulse.py`.
+  - It reuses the arithmetic helpers (`santa.arithmetic.pair_results` and `make_value`), the oracle `santa.helper_pulse.decide`, the allocator and the verifier.
+  - P5 is not extended. Its moves are "build target t" with a top-k planner, and its state is a physical `Machine`. Both conflict with R3 and R4.
+  - Covers R3, R4.
+- **KTD2. State = (S, A, g).**
+  - S is the frozenset of values computed so far, starting values included.
+  - A is the set of targets ever produced. In the relaxed model A = T ∩ S. For expert calls (R12), A also holds targets produced earlier and then overwritten.
+  - A move is a result r = x op y, with x and y in S, r legal and within the limit, and r not already in S. A move that rewrites an existing value cannot change the state, so excluding it keeps the list complete.
+  - Covers R3, R4.
+- **KTD3. Canonical order.**
+  - Write the last two writes as w1 = (r1 from x1, y1) and w2 = (r2 from x2, y2). If r1 is not an operand of w2, swapping them gives the same state at the same cost.
+  - Keep only the order in which r1 < r2.
+  - This is partial-order reduction on value sets. It must pass the BFS check in U1 before proofs rely on it.
+  - **Known risk with dominance.** A state can be pruned as dominated while its dominator's next canonical write is itself rejected by this rule. The canonical path to the optimum would then be lost. U2 therefore tests canonical order and dominance together. If any case disagrees, canonical order is switched off whenever dominance is on.
+  - Covers R8.
+- **KTD4. Dominance store.**
+  - Labels are kept per |S| bucket. A new state (S, A, g) is dropped if a stored (S', A', g') has S' ⊇ S, A' ⊇ A and g' ≤ g.
+  - The number of labels per A-mask is capped at R (default 64). Evicting a label only weakens pruning, never exactness, as in the 2013 paper's limited memory.
+  - Covers R8.
+- **KTD5. Lower bound and the tightest-first table.**
+  - LB(S, A) = max(n, n + k + 1), where n = |T − A| and k is the largest budget fully excluded by `decide` on the query (starts S, goals T − A).
+  - Budgets are tried 0, 1, 2, … and only up to the allowance a = U − 1 − g − n, since excluding 0..a prunes the state.
+  - Results go into a table keyed by S. A state S' ⊆ S with the same goals inherits S's exclusions, because whatever S' can build, S can also build. This is the 2016 bounding matrix in subset form.
+  - Only complete `decide` answers are stored (R11).
+  - Move ordering: ψ of the child, then targets newly produced, then the result value. Deterministic.
+  - Covers R5, R6, R11.
+- **KTD6. Pause queue and global L.**
+  - The depth-first dive spans 2 writes. On pause, the state goes into a heap keyed by (ψ, −g, insertion id).
+  - L = min ψ over the heap and the active dive stack, or U when both are empty.
+  - States pruned by dominance are left out of L because their dominator covers them. States pruned by bound have ψ ≥ U.
+  - Covers R5, R10.
+- **KTD7. Completion at pauses.**
+  - Run `target_pulse.Constructor` greedy rollout with starts = S on the residual targets T − A. The prefix plus the rollout is a relaxed program, scored by its write count.
+  - It runs only when the time since the last completion exceeds a share of elapsed CPU: completions may use at most 20% of the cap. The share is borrowed from the owner plan's R7.
+  - It never prunes.
+  - Covers R7.
+- **KTD8. One frozen allocator.**
+  - Use `rank_schedule.schedule_squeeze`, the wave-4 frozen allocator rule ("one frozen deterministic allocator for all arms", `docs/plans/w4_manifest.json` → `allocator`).
+  - It is applied to every arm's program. U is always the length returned by `santa.verify.check_program`.
+  - Covers R9.
+- **KTD9. Expert mapping.**
+  - The learner's physical registers give S (live values). The targets ever produced give A.
+  - The best program's first relaxed write becomes a physical write. Its destination is the first empty register. If none is empty, it is the register whose value is not read again in the best program and is not an unproduced target. If no such register exists, the call returns tag `best within T` with the next write chosen by allocating the whole best suffix.
+  - Covers R12.
+- **KTD10. Test instances (R15).**
+  - **Brute-force set:** the 5,430 tiny cases of `tests/test_target_pulse.py`: starts of size 1–2 from 1..10, 1–3 targets, limit 10. The reference is `tests/pulse_reference.py::relaxed_writes`.
+  - **Known-optimum set:** the 66 E certificates, every one with U = L.
+    - 22 come from tiny practice parents (14 whole puzzles proved plus suffixes) and 44 from non-tiny residual suffixes.
+    - The file is `docs/plans/frontier/E_certified.jsonl` at commit 333fa5a8 on `frontier/e-pulse-tiers`, sha256 `9274df17…19762`.
+    - It is copied into the gate harness and checked by hash.
+  - **Anytime set:** the 12 medium eligible practice parents from `E_eligible.json` (`nontiny_eligible` ∩ tier `medium`, 7–11 targets): practice_0006, 0024, 0114, 0116, 0118, 0136, 0146, 0159, 0166, 0170, 0186, 0198.
+  - Excluded: all `hard`-tier puzzles (the largest), `val_pool`, `practice_val_once`, and anything scored, reserved or sealed.
+- **KTD11. Matched-CPU arms for gate 2 (R14).** Every arm gets the same 300 s CPU per instance, measured with `time.process_time`, including setup and allocation. Checkpoints are at 1, 30 and 300 s. The arms are:
+  - (P) forward Pulse;
+  - (B) `tf_construct(mode="beam")` for the full 300 s;
+  - (B+L) `tf_construct(mode="beam")` for 30 s, then `value_lns.improve` for the remaining 270 s. This is the LNS control borrowed from the owner plan.
+
+### High-Level Technical Design
+
+```text
+root (S0, A0, g=0) ─┐
+                    ▼
+     ┌──── pop min ψ from heap ◄────────────────────────────┐
+     │          │                                            │
+     │   dive ≤ 2 writes: complete move list (KTD2), ordered │
+     │     each child: canonical? (KTD3) dominated? (KTD4)   │
+     │                 g + LB ≥ U ? (KTD5, U2 table)         │
+     │          │ survivors                                  │
+     │   at depth 2: pause ──► push (ψ, …) ──────────────────┘
+     │          │
+     │   completion if CPU share allows (KTD7) ─► allocate + replay (KTD8) ─► U drops?
+     ▼
+ stop when heap empty (L = U, proved) or cap reached (return U, L, gap)
+```
+
+### Assumptions
+
+- The relaxed write count is never longer than the real optimum, so relaxed L is a valid real L (R10). This is checked indirectly by gate 1: no E certificate may come out with L > U.
+- 300 s is enough for the tiny and E-certificate cases. If not, those cases end with a gap and are reported, not retried.
+
+### Sequencing
+
+U1 → U2 → U3 → U4 → U5 → U6, with U7 in parallel after U1. Gate 1 needs U1–U5 and U7. Gate 2 also needs gate 1 to pass. U6 (expert) is not on the gate path.
+
+## Implementation Units
+
+### U1. Relaxed state, complete moves, canonical order
+
+- **Goal:** enumerate the state and move list of KTD2, with the canonical order of KTD3.
+- **Requirements:** R3, R4, R8.
+- **Files:** `src/santa/fwd_pulse.py` (new), `tests/test_fwd_pulse.py` (new).
+- **Approach:** a plain recursive search with iterative deepening on the write budget. No queue or bounds yet.
+- **Test scenarios:**
+  - On all 5,430 tiny cases, the minimum write count equals `relaxed_writes`, both with and without canonical order.
+  - With canonical order on, expansions are no higher than with it off.
+- **Verification:** `python3 -m pytest tests/test_fwd_pulse.py -k u1`.
+
+### U2. Dominance store
+
+- **Goal:** the superset labels of KTD4.
+- **Requirements:** R8.
+- **Files:** `src/santa/fwd_pulse.py`, `tests/test_fwd_pulse.py`.
+- **Test scenarios:**
+  - BFS parity on the 5,430 cases with R = 1, 4, 64 and unbounded, each with canonical order on and off (KTD3 risk).
+  - A hand case where a cheaper superset arrives second still prunes the costlier first arrival's descendants.
+- **Verification:** `pytest -k u2`.
+
+### U3. Lower bound and table
+
+- **Goal:** LB and the subset-inheriting table of KTD5 on top of `helper_pulse.decide`.
+- **Requirements:** R5, R6, R11.
+- **Files:** `src/santa/fwd_pulse.py`, `tests/test_fwd_pulse.py`.
+- **Test scenarios:**
+  - LB ≤ true remaining writes, by BFS, on the 5,430 cases at every visited state.
+  - An interrupted `decide` (tiny `Limits`) is not stored.
+  - A subset state inherits its superset's exclusions.
+- **Verification:** `pytest -k u3`.
+
+### U4. Pause queue, global L, completion, time cap
+
+- **Goal:** the anytime loop of KTD6 and KTD7, with a hard CPU cap.
+- **Requirements:** R1, R2, R5, R7, R10, R11.
+- **Files:** `src/santa/fwd_pulse.py`, `tests/test_fwd_pulse.py`.
+- **Test scenarios:**
+  - With no cap: L = U = BFS optimum on the 5,430 cases.
+  - With a tiny cap: L ≤ optimum ≤ U, and L never decreases between checkpoints.
+  - Completion CPU stays ≤ 20% of elapsed CPU after the first call.
+- **Verification:** `pytest -k u4`.
+
+### U5. Allocation, replay, result record
+
+- **Goal:** allocate and replay per KTD8. Emit one result record per run: id, scope, U, L, tag, program, replay sha256, CPU, expansions, prunes by rule, checkpoint trace.
+- **Requirements:** R9, R10.
+- **Files:** `src/santa/fwd_pulse.py`, `tests/test_fwd_pulse.py`.
+- **Test scenarios:**
+  - Every returned program passes `check_program`.
+  - A relaxed program needing more than 48 live values yields U > relaxed length and the tag `best within T` (constructed case).
+- **Verification:** `pytest -k u5`.
+
+### U6. Expert interface
+
+- **Goal:** `expert(puzzle, physical_registers, produced, T)` returns (physical write, U, L, tag), per KTD9.
+- **Requirements:** R12.
+- **Files:** `src/santa/fwd_pulse.py`, `tests/test_fwd_pulse.py`.
+- **Test scenarios:**
+  - On tiny practice states, the returned write is legal on the physical state.
+  - Applying it and continuing with the best program replays to U.
+  - At least one state carries each tag.
+- **Verification:** `pytest -k u6`.
+
+### U7. Gate harness
+
+- **Goal:** `scripts/fwd_pulse_gate.py` runs one gate from a frozen manifest. It enforces the 300 s cap per instance and arm, writes JSONL results plus a CPU ledger, and refuses IDs outside KTD10.
+- **Requirements:** R13–R15.
+- **Files:** `scripts/fwd_pulse_gate.py`, `docs/plans/fwd_pulse/manifest.json`, `docs/plans/fwd_pulse/E_certified.jsonl` (hash-checked copy).
+- **Test scenarios:**
+  - A dry run with a 1 s cap on 2 tiny IDs writes complete records.
+  - An excluded ID is refused.
+  - The manifest hash is checked at start.
+- **Verification:** `pytest tests/test_fwd_pulse.py -k u7`.
+
+## Verification Contract
+
+- **Unit tests:** `python3 -m pytest tests/test_fwd_pulse.py`. Existing suites stay green: `python3 -m pytest tests/test_target_pulse.py tests/test_pulse_u2.py`.
+- **Gate 1 (needs owner approval on PR #9).**
+  - Run: `scripts/fwd_pulse_gate.py --gate 1`, over the 5,430 tiny cases plus the 66 E certificates, with a 300 s cap each.
+  - Pass:
+    - 0 disagreements;
+    - every E certificate reproduced with L = U = its certified length, or ended capped with L ≤ certified ≤ U;
+    - every program replays.
+  - Ceiling 66 × 300 s = 5.5 CPU-h. Expected well under 1 CPU-h.
+- **Gate 2 (needs a separate owner approval after gate 1).**
+  - Run: `scripts/fwd_pulse_gate.py --gate 2`, on 12 medium parents × 3 arms (KTD11) × 300 s, which is 3.0 CPU-h, about 45 min wall on 4 cores.
+  - Pass: P's total replayed writes ≤ B's at both 30 s and 300 s, with 0 invalid outputs.
+  - Also reported:
+    - wins, ties and losses per parent;
+    - totals excluding P's largest paired gain;
+    - L and the proof count per arm.
+
+## Definition of Done
+
+- U1–U7 merged on the PR branch, their tests green, existing Pulse suites green.
+- No change to solver defaults, `policies.py`, `src/santa/dagger_weights.json`, or any sealed split.
+- Dead-end and experimental code removed from the diff.
+- Gate runs happen only after approval. Each gate's results, ledger and verdict are committed under `docs/plans/fwd_pulse/` and reported on PR #9 with "[Claude] ".
