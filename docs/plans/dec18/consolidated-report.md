@@ -41,7 +41,8 @@ Pool construction for S (2,190.3 CPU-s, from J's records) is not recharged. Smal
 - **U4** replayed starts total 1,528 on the same nine, leaving a gap of 1,198 to the lower bound; the 127-write difference from 1,655 comes from existing incumbents. P is credited 0.
 - **S:** the combined probe-then-continue procedure beats shortest-first by 7⅓ (0.48%).
 - **V:** the outside openings lose after LNS (+1.67 aggregate).
-- **U4:** the repair arm saved 0, against 9 for LNS.
+- **U4:** the repair arm saved 0, against 9 for LNS. By length, repair minus LNS is **+9** (1,528 − 1,519); the −9 shown in the U4 post is the savings advantage (correction per 7838661191).
+  - Practice upper bound on the nine parents, from the four verified LNS improvements: **1,519**, which leaves **1,189** to P's 330 lower bound. P's frozen numbers (330 ≤ optimum ≤ 1,655; U4 starts 1,528, gap 1,198) are kept separately above.
   - 351 queries: 100 proved (all k≤2), 0 of the 238 k=3/4 queries resolved.
   - Coverage of the 1,102 ceiling: 484 instruction IDs touched by an attempted cut, 179 by a resolved cut.
   - The remaining cuts are not claimed infeasible.
@@ -61,3 +62,11 @@ Pool construction for S (2,190.3 CPU-s, from J's records) is not recharged. Smal
 - **Pulse:** needs a structurally stronger admissible bound, validated on tiny exact optima.
 - **U4:** exact k=3/4 search does not finish within 10 s on 100–250-value boundary pools.
 - **S:** the ablation that would separate selection from the probe structure is defined in 7830632600 but not queued.
+
+## Closeout (7838661191)
+- The queue is closed. No rerun, scored access or compute is dispatched.
+- Both R0 and restart winners are retained in the exposed ledger. The 36 new writes there do not establish a portfolio-wide rate.
+- A future proposal is recorded in `docs/plans/wave6/owner-comment-7838661191.md`. It is not queued: repair-first search for k=3/4 cuts, built on an arithmetic-relation index, a helper ranking and backward/forward shared derivations.
+  - Validation first, on planted compressible cuts and tiny optima.
+  - Then a comparison against LNS at equal total CPU.
+  - Gates: replayed wins, ≥10% aggregate savings, and a positive advantage without the largest winner.
