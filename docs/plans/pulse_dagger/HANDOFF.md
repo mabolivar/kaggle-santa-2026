@@ -16,6 +16,11 @@ You are the DAgger session. Read this file first, then:
   - Most "menu misses" were destination-register mismatches; that is why this plan works on value sets.
   - Label along whole learner rollouts, and never abstain.
 
+## How to run things
+- **Engine, allocation, gate harness, baselines (beam, beam + LNS), instance sizes:** `docs/plans/fwd_pulse/RUNNING.md`.
+- **The expert today:** `fwd_pulse.search(S, T, limit, cap_s=..., initial_U=...)` from any value set S.
+- **This plan's own entry points** (`relaxed_env.py`, `move_labels.py`, `move_rank.py`, `dagger_pulse.py`, `scripts/dagger_pulse_*.py`) do not exist yet. Add their commands to `docs/plans/pulse_dagger/RUNNING.md` as you build them.
+
 ## Your work, in order (code and unit tests need no approval)
 1. DAgger U1: `src/santa/relaxed_env.py`.
 2. Move-order U2–U4: `move_labels.py` (one positive per state; exact negatives only in cheap states), `move_features.py`, `move_rank.py`.
