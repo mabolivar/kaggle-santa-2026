@@ -1,0 +1,5 @@
+{"label": "explore_relations", "cpu_s": 0.029, "wall_s": 0.01, "pid": 5213}
+{"label": "debug_practice_0038", "cpu_s": 0.207}
+{"label": "debug_practice_0106", "cpu_s": 32.19}
+{"label": "tests_v1", "cpu_s": 0.359}
+{"label": "tests_v2", "cpu_s": 0.4}
