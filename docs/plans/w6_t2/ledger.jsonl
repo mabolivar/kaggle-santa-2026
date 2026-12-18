@@ -268,3 +268,5 @@
 {"cpu_s":0.0943,"label":"driver physical own process"}
 {"label": "report: w6_t2_report run 1", "cpu_s": 0.078, "rc": 0}
 {"label": "reporting: results doc, verification checks, commit (estimate)", "cpu_s": 3.0}
+{"label": "tests: post-freeze additive open-interval validation", "cpu_s": 0.344, "rc": 0}
+{"label": "post-freeze: group decomposition check, open-interval count check, doc update (estimate)", "cpu_s": 1.0}

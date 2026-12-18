@@ -18,6 +18,10 @@ Lane T2, dispatch key `santa-pr1-teacher-cost-v1`, branch `wave6/teacher-cost`.
 | unsupported (group > 4) | 4 | 0158:root (8), 0111:succ (6), 0060:root (8), 0012:succ (8). No query; kept in the denominators; physical rows still produced |
 | excluded | 2 | 0046 root and successor: the menu holds only the baseline (no legal nonbaseline option). Kept in the denominators |
 
+Why some union groups exceed 4. The alternatives are mostly prefix or interleave joints with empty `covers`. Their declared outstanding targets are the generator's `meta.group`, which `w5_teacher._plan_group` reads, as the frozen rule says. The four unsupported pairs pick a `recipe_joint` alternative whose declared group lists every target with a price drop (6 or 8 targets). This is broader than the "2–4" group size in the Wave 5 manifest. Without `meta.group`, most alternatives would declare nothing, and the group would collapse to the baseline's own target. Per-source counts for all 16 pairs:
+- 14 of 16 alternatives get their targets only from `meta.group`.
+- 0094:succ and 0007:root also cover or produce a target.
+
 There were no per-option illegality exclusions. Menus, actions and exclusions are in `docs/plans/w6_t2/pairs.json`.
 
 **Charged cost.**
@@ -115,6 +119,17 @@ Proof labels exist only for supported pairs (12 of 18) and only conditionally on
 - **Single draw.** Post-LNS means use three seeds of a stochastic search. A post-LNS d of up to about ±2 is within the observed seed spread.
 - **Not run.** The 600-s tier is left for a separate decision, per the directive.
 
+## Validation
+- **Frozen fixtures** (`tests/test_w6_t2.py`, 34 passed before the freeze):
+  - brute-force BFS oracle on tiny synthetic states;
+  - exact values match;
+  - lo ≤ true ≤ hi under node truncation and a 0-s deadline;
+  - separation sign and symmetry;
+  - an unbounded side never wins.
+  - Caveat: in those fixtures, open intervals arose only with the trivial lo = 0.
+- **Post-freeze additive test** (`tests/test_w6_t2_postfreeze.py`, not in the frozen hashes, 2 passed). It sweeps max_nodes over 2–29, producing 107 open intervals [lo, ∞) with lo = 1–3. All contain the brute-force truth. Four separations involving an open interval all have the correct sign. This covers the interval form behind the two newly separated pairs.
+- **Real rows:** cross-tier intervals of every action intersect, and no winners conflict.
+
 ## Budget (process CPU, `docs/plans/w6_t2/ledger.jsonl`)
 
 | item | CPU-s |
@@ -124,6 +139,6 @@ Proof labels exist only for supported pairs (12 of 18) and only conditionally on
 | proof 2 / 10 / 30 / 120 s | 37.3 / 179.9 / 519.1 / 1,966.3 (total 2,702.6 of a 3,888 maximum) |
 | physical (32 branches: completion + finish + LNS) | 1,213.4 |
 | drivers, reporting | about 1 |
-| **total** | **about 4,120 of 10,800** (see the final ledger line) |
+| **total** | **4,121.7 of 10,800** (ledger sum; summary.json shows 4,117.3 because it predates the last lines) |
 
 There were no transfers, extensions or reruns, and no job errors.
