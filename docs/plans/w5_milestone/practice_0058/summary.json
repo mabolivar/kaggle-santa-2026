@@ -1,0 +1,104 @@
+{
+ "parent": "practice_0058",
+ "generator": "w5_group_generator_v1",
+ "student": "w5_learn.init1:dd2a5bdd409eb752",
+ "teacher": "w5_teacher_v0+rollout_teacher_v1",
+ "student_seed": 1,
+ "expert_from": "proof",
+ "continuation": "student",
+ "baseline_len": 247,
+ "student_full": {
+  "committed_writes": 477,
+  "replayed_len": 388,
+  "program_sha": "0b79595d1bbc6df431d7b45038f219f668ea2441d3f223017ec971190cdce880"
+ },
+ "student_steps": 86,
+ "nonbaseline_student_decisions": 85,
+ "decision_step": 0,
+ "pre_state": "d67d4174dae65fca8a534c06f77e6d74cab6fce55d0cbdb1096c47c3ec664993",
+ "student_plan": "a475ef834a9599e4",
+ "student_plan_kind": "joint",
+ "successor": "e96f1f3e0c64a5644b763310815030b9a5aa293f209ddb2bc5ead04bf5dcfb37",
+ "expert_plan": "ea8482ec43bace01",
+ "rewound_to": "d67d4174dae65fca8a534c06f77e6d74cab6fce55d0cbdb1096c47c3ec664993",
+ "programs": {
+  "student_branch": {
+   "committed_writes": 477,
+   "replayed_len": 388,
+   "program_sha": "0b79595d1bbc6df431d7b45038f219f668ea2441d3f223017ec971190cdce880"
+  },
+  "teacher_branch": {
+   "committed_writes": 486,
+   "replayed_len": 398,
+   "program_sha": "852dde0483d08642f60b4734082c7f9abfbc777483e16233dac26774db96a31c"
+  }
+ },
+ "labels_pre": [
+  {
+   "plan_id": "ea8482ec43bace01",
+   "k": 21,
+   "scope": "relaxed_group",
+   "proof_status": "BOUNDED",
+   "regret_lo": 0,
+   "regret_hi": 20
+  },
+  {
+   "plan_id": "8f02e862173c2785",
+   "k": 3,
+   "scope": "relaxed_group",
+   "proof_status": "UNKNOWN",
+   "regret_lo": null,
+   "regret_hi": null
+  },
+  {
+   "plan_id": "a475ef834a9599e4",
+   "k": 4,
+   "scope": "relaxed_group",
+   "proof_status": "UNKNOWN",
+   "regret_lo": null,
+   "regret_hi": null
+  },
+  {
+   "plan_id": "cad624f5dd9ca5f6",
+   "k": 4,
+   "scope": "relaxed_group",
+   "proof_status": "UNKNOWN",
+   "regret_lo": null,
+   "regret_hi": null
+  },
+  {
+   "plan_id": "01029758c1bc13ec",
+   "k": 5,
+   "scope": "relaxed_group",
+   "proof_status": "UNKNOWN",
+   "regret_lo": null,
+   "regret_hi": null
+  },
+  {
+   "plan_id": "0e0232d313b313b8",
+   "k": 5,
+   "scope": "relaxed_group",
+   "proof_status": "UNKNOWN",
+   "regret_lo": null,
+   "regret_hi": null
+  },
+  {
+   "plan_id": "d3676d06d16b3a51",
+   "k": 6,
+   "scope": "relaxed_group",
+   "proof_status": "UNKNOWN",
+   "regret_lo": null,
+   "regret_hi": null
+  }
+ ],
+ "labels_succ_status": [
+  "BOUNDED",
+  "UNKNOWN",
+  "UNKNOWN",
+  "UNKNOWN",
+  "UNKNOWN",
+  "UNKNOWN",
+  "UNKNOWN"
+ ],
+ "cpu_s": 369.8
+}

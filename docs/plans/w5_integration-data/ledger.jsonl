@@ -3,3 +3,6 @@
 {"item":"pre-freeze stub loops and forced corrections (0038, 0120 x2)","cpu_s":65,"basis":"printed process CPU"}
 {"item":"w5 contract tests (3 runs)","cpu_s":3,"basis":"pytest wall"}
 {"item":"G merge tests + milestone script dry run (0038, stub student, rollout teacher)","cpu_s":4,"basis":"printed process CPU"}
+{"item":"merge tests T+L (w5 tests, 2 runs)","cpu_s":6,"basis":"pytest wall"}
+{"item":"G1 run seed 0 (0058): no nonbaseline student decision; reproduces incumbent sha","cpu_s":27.15,"basis":"runner process CPU"}
+{"item":"G1 run seed 1 (0058): full chain, proof + rollout labels","cpu_s":369.8,"basis":"runner process CPU"}

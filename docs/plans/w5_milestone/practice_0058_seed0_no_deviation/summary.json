@@ -1,0 +1,19 @@
+{
+ "parent": "practice_0058",
+ "generator": "w5_group_generator_v1",
+ "student": "w5_learn.init0:2bcada0582a22ad9",
+ "teacher": "w5_teacher_v0+rollout_teacher_v1",
+ "student_seed": 0,
+ "expert_from": "proof",
+ "continuation": "student",
+ "baseline_len": 247,
+ "student_full": {
+  "committed_writes": 247,
+  "replayed_len": 247,
+  "program_sha": "efa6eaca918ee1c86206be800f780f0fa437695b45261a73d90a0ab3cede54a8"
+ },
+ "student_steps": 30,
+ "nonbaseline_student_decisions": 0,
+ "blocker": "student made no nonbaseline decision on this parent",
+ "cpu_s": 27.15
+}
