@@ -357,6 +357,24 @@ U1 → U2 → U3 → U4 → U5 → U6, with U7 in parallel after U1. Gate 1 need
   - The manifest hash is checked at start.
 - **Verification:** `pytest tests/test_fwd_pulse.py -k u7`.
 
+### U8. Bounded memory, forced target writes and a robust harness (added after gate 1)
+
+- **Goal:** keep a single search within a fixed memory budget, and keep the gate harness running when one worker dies.
+- **Why:**
+  - Gate 1's first pass lost its 10 hardest certificates when one worker reached 8.7 GB and the out-of-memory killer broke the process pool.
+  - On practice_0010@124, Pulse made 1,533 expansions but queued 2,464,970 states. Each queued state keeps full copies of its value set, and almost every `decide` call was interrupted, so few states were pruned.
+- **Approach:**
+  1. Store queued states as a parent link plus one new value, and rebuild S when a state is popped.
+  2. Apply forced target writes: when a missing target is directly computable, that write is the only child. This is sound (16,694 BFS checks) and compatible with dominance, because it depends only on the state.
+  3. Add a queue memory cap. When it is reached, stop with the current U and L, tagged capped.
+  4. Make the harness record a dead worker as an incomplete row and continue.
+  5. Run P arms one at a time per worker, under a memory limit.
+- **Test scenarios:**
+  - Brute-force parity on all 5,430 tiny cases with forced writes on.
+  - A forced memory cap returns L ≤ optimum.
+  - A worker killed mid-task yields an incomplete row and the remaining tasks still run.
+- **Verification:** a re-run of gate 1's 66 certificates finishes with no out-of-memory kill. This needs owner approval.
+
 ## Verification Contract
 
 - **Unit tests:** `python3 -m pytest tests/test_fwd_pulse.py`. Existing suites stay green: `python3 -m pytest tests/test_target_pulse.py tests/test_pulse_u2.py`.

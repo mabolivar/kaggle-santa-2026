@@ -33,8 +33,11 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
 
 ### Problem Frame
 
-- **Where search time goes.** Gate 1 (`docs/plans/fwd_pulse/gate1/`) proved 56 of 56 completed E certificates. Exact proofs are cheap when 3 or fewer writes remain (under 0.3 s), cost a median 38 s at 4 writes, and reach 238 s or run out of memory at 5.
-  - Larger puzzles therefore end with a gap, and the returned program is only as good as the order in which Pulse found it.
+- **Where search time goes.** Gate 1 (`docs/plans/fwd_pulse/gate1/`) proved all 56 E certificates that completed. The 10 that did not complete in the first pass are the hardest ones: a worker ran out of memory.
+  - Label cost will be tabulated by helpers remaining (U − n), not by U, once those 10 reruns finish. Until then, cost figures by length are censored and not used.
+  - On the 10 slowest proved certificates, almost all CPU went to interrupted `decide` lower-bound calls. Most made a single expansion.
+  - On 5 of those 10, the certified program was found within about 6 s of the proof closing, i.e. at the end of the run. On one it was found in the first 0.02 s.
+  - The search found good programs late because bounds were slow, not because it tried moves in a bad order. Ordering headroom must therefore be measured (U1), not assumed.
 - **What the literature says** (`docs/plans/fwd_pulse/dagger_research.md`, section f).
   - He et al. 2014 gained mostly from learned pruning, and their learned node selection added little.
   - Khalil et al. 2016 cut branch-and-bound nodes by 16–36% with an on-the-fly ranking learned from an expensive expert.
@@ -71,8 +74,7 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
 
 ### Deferred to Follow-Up Work
 
-- Forced target writes as an engine rule. When a missing target is directly computable, expand only that child. This is sound by R5 and compatible with dominance, because the rule depends only on the state. It belongs to the forward Pulse plan, not here.
-- Bounded memory in the engine. Gate 1 lost 10 certificates to a worker that grew to 8.7 GB. It also belongs to the forward Pulse plan.
+- Forced target writes as an engine rule, and bounded memory. Both belong to the forward Pulse plan (its U8), which this plan's U1 waits on.
 
 ### Outstanding Questions
 
@@ -98,10 +100,12 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
 - **KTD2. One oracle, three uses.** `label(S, g, OPT)` answers whether a move keeps the optimum.
   - Because Q* − V* ∈ {0, 1} in the relaxed model, a move v is positive iff V*(S ∪ {v}) = V*(S) − 1. This is one bounded Pulse call with `initial_U = V*(S)`.
   - When the seeded plan is already optimal, the engine returns no program with the tag "best within T". The labeller must treat L == `initial_U` as proved.
-- **KTD3. All optimal first moves in one search.** An all-optima mode prunes only when ψ > U, not ψ ≥ U.
-  - After the proof, the root children whose subtree reached length OPT are exactly the positive moves.
+- **KTD3. All optimal first moves in one search.**
+  - Claim: a move v is positive iff v is computable in one write from S and v belongs to the final value set of some optimal program from S.
+  - Why: v's write can be moved to the front of that program without changing its length, by the same argument as R5.
+  - So an all-optima mode that prunes only when ψ > U, with global duplicate removal unchanged, collects the optimal final sets. The positive set is their union, intersected with the one-write moves from S.
   - It is cheaper than one check per child when the menu is large: lane D had about 2,300 candidates per state.
-  - **Dominance must be scoped per root child in this mode.** Otherwise the state {a, b}, reached by a-then-b, would drop b-then-a as a duplicate, and child b would lose credit. U2's BFS parity test is the check.
+  - U2's BFS parity test checks the claim.
 - **KTD4. A linear pairwise ranker on cheap move features.**
   - Features:
     - hits a target;
@@ -133,25 +137,29 @@ flowchart LR
 
 ### Sequencing
 
-U1 is the kill test and runs first. U2–U4 build the shared components. U5 integrates them and carries the gate.
+U1 adds the ordering hook and is the kill test; it waits on the forward Pulse plan's U8. U2–U4 build the shared components. U5 feeds learned scores through the hook and carries the gate.
 
 ---
 
 ## Implementation Units
 
-### U1. Oracle-ordering headroom test
+### U1. Ordering hook and oracle-ordering headroom test
 
-- **Goal:** measure, before any learning, whether a perfect order helps.
-- **Requirements:** R3, AE3.
-- **Dependencies:** forward Pulse gate 1 verdict.
-- **Files:** `scripts/move_order_headroom.py`, `tests/test_move_order.py`.
+- **Goal:** add the KTD1 ordering hook to `fwd_pulse.search` (off by default), then measure, before any learning, whether a perfect order helps.
+- **Requirements:** R1, R2, R3, AE1, AE2, AE3.
+- **Dependencies:** forward Pulse gate 1 verdict and its U8 (bounded memory).
+- **Files:** `src/santa/fwd_pulse.py`, `tests/test_fwd_pulse.py`, `scripts/move_order_headroom.py`, `tests/test_move_order.py`.
 - **Approach:**
-  1. Take development puzzles that have a known-best program: an E incumbent or a beam program.
-  2. Run Pulse three times per puzzle: default order; oracle order (moves whose value appears in the known-best program first); anti-oracle order (those moves last).
-  3. Record the replayed U at 1, 30 and 300 s, the CPU to proof, and the CPU split between expansions, `decide` calls and completion.
+  1. **Free look first.** Read gate 1 and gate 2 P-arm traces: when U reached its final value against when the proof closed, and the CPU split. If U lands in the first second on most puzzles, stop here with "no headroom".
+  2. Take development puzzles that have a known-best program: an E incumbent or a beam program.
+  3. Run Pulse three times per puzzle: default order; oracle order (moves whose value appears in the known-best program first); anti-oracle order (those moves last).
+  4. Record the replayed U at 1, 30 and 300 s, the CPU to proof, and the CPU split between expansions, `decide` calls and completion.
+  5. Also record whether oracle-ordered Pulse ever beats the program the oracle came from. If it never does, the path's ceiling is that program (often beam), and that goes in the verdict.
 - **Test scenarios:**
+  - Covers AE1. With the hook on, proofs match the hook off on all 5,430 tiny cases.
+  - Covers AE2. A forced cap at every check keeps L ≤ the optimum with the hook on.
+  - The hook off leaves results byte-identical to the current engine.
   - On a tiny case with a known optimum, oracle order reaches the optimum in no more expansions than default order.
-  - All three orders return the same proved optimum on 200 tiny cases.
 - **Verification:**
   - The headroom table is committed under `docs/plans/move_order/`.
   - The go/no-go verdict per R3 is posted on PR #9.
@@ -195,16 +203,14 @@ U1 is the kill test and runs first. U2–U4 build the shared components. U5 inte
   - Refitting with the same seed gives the same weights.
 - **Verification:** the ranking error on the development states is recorded.
 
-### U5. Learned order in Pulse, and the gate
+### U5. Learned scores through the hook, and the gate
 
-- **Goal:** the KTD1 tie-break in `fwd_pulse.search` behind an option that is off by default, plus the matched-CPU comparison.
-- **Requirements:** R1, R2, R7, AE1, AE2.
-- **Dependencies:** U4.
-- **Files:** `src/santa/fwd_pulse.py`, `tests/test_fwd_pulse.py`, `scripts/move_order_gate.py`.
+- **Goal:** feed the U4 ranker's scores into the U1 hook, then run the matched-CPU comparison.
+- **Requirements:** R1, R2, R7.
+- **Dependencies:** U1, U4.
+- **Files:** `src/santa/move_rank.py`, `scripts/move_order_gate.py`, `tests/test_move_rank.py`.
 - **Test scenarios:**
-  - Covers AE1. Proof parity holds on all 5,430 tiny cases with the score on.
-  - Covers AE2. A forced cap at every check keeps L ≤ the optimum with the score on.
-  - The option off leaves results byte-identical to the current engine.
+  - Proof parity holds on all 5,430 tiny cases with learned scores on.
 - **Verification:** gate results are committed and the verdict is posted on PR #9.
 
 ---
@@ -216,6 +222,16 @@ U1 is the kill test and runs first. U2–U4 build the shared components. U5 inte
 - **U5 gate:** needs separate owner approval.
   - Pass: learned order's total replayed writes are ≤ default order's at 30 s and at 300 s, with identical proofs.
   - Report wins, ties and losses per puzzle.
+
+## Review Record
+
+- **Advisor review:** two rounds, in the session of 2026-12-18. Its corrections are applied:
+  - the ordering hook moved into U1;
+  - the free look before compute;
+  - the ceiling check against the oracle's source program;
+  - KTD3 restated without per-child dominance;
+  - censored label-cost figures withdrawn.
+- **ce-doc-review:** skipped under the owner's standing "no reviewer agents" rule.
 
 ## Definition of Done
 

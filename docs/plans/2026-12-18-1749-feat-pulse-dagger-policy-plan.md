@@ -17,7 +17,7 @@ origin: docs/plans/fwd_pulse/dagger_research.md (sections a-e), docs/plans/fwd_p
 - **Means.** DAgger as published (Ross et al. 2011, Alg. 3.1) on value sets with unlimited registers. Forward Pulse is the expert from any state the learner reaches (KTD1–KTD4).
 - **Authority.** Owner comments on PR #9 approve or deny every compute run. The user's instructions in chat come first.
 - **Stop conditions.**
-  - Do not start before forward Pulse gate 2: if Pulse does not beat beam, imitating Pulse cannot either.
+  - Do not start U3 before forward Pulse gate 2. Gate 2 shows whether Pulse's anytime labels are worth imitating at depth. It does not decide whether exact-label transfer works; U3 does.
   - Stop if the size-transfer test (U3) fails.
   - Stop under the stop rules of R9.
   - Never touch sealed splits, `data/puzzles.csv`, solver defaults or `src/santa/dagger_weights.json`.
@@ -43,13 +43,14 @@ States are value sets with no register slots. Programs are fitted to 48 register
 
 - **Lane D** (`frontier/d-dagger`, verdict "no advancement") is the precedent. It labelled only a narrow window (8 or fewer targets left, first mistake plus 3 steps) and abstained 179 times. Its rollouts collapsed from 44 to 8 to 1 episode.
   - Its learner chose the wrong value 132 times and the expert's value 46 times.
-  - Its builder matched the certified optimum where exact labels existed (27 vs 27). So a learned constructor has room to help only where Pulse cannot prove.
+  - Where Pulse can prove the optimum, nothing can beat it. A learned constructor has room to help only where Pulse cannot prove.
 - **Two properties of the relaxed model change the design.** Both are recorded in `docs/plans/fwd_pulse/dagger_research.md`, section (e).
   - **A wrong move costs at most one write and never compounds:** Q* − V* ∈ {0, 1}. The expert's earlier plan therefore stays a valid incumbent after a learner mistake.
   - **A write that produces a missing target is always optimal.** BFS confirmed this on 16,694 checks. The learner only has to choose helper values.
-- **Label cost** (from gate 1's 56 proved certificates).
-  - With 3 or fewer writes remaining, a proof takes under 0.3 s. At 4 writes the median is 38 s, and at 5 it reaches 238 s or runs out of memory.
-  - Exact labels are therefore cheap only near the end of a construction. Labels from earlier states must be anytime labels with a recorded gap.
+- **Label cost.** Gate 1's 10 hardest certificates did not complete in the first pass (out of memory), so its cost figures are censored.
+  - The cost of an exact label will be tabulated by helpers remaining (U − n) once those reruns finish.
+  - What is already clear: exact labels are cheap only near the end of a construction. Labels from earlier states must be anytime labels with a recorded gap.
+- **Size is measured in helpers, not targets.** Target writes are forced. What the learner decides, and what makes labels expensive, is the number of helper values still needed.
 
 ### Requirements
 
@@ -65,7 +66,9 @@ States are value sets with no register slots. Programs are fitted to 48 register
   - A capped call yields its best move as a down-weighted positive plus its gap.
   - There are no abstentions.
 - **R5. Expert warm start.** From a learner state, the expert starts with an incumbent taken from the expert's earlier plan for that instance, so labels improve with Pulse time and are never worse than that plan.
-- **R6. Curriculum by size** (retrospective imitation). Training starts with instances small enough for exact labels and grows the remaining-target count across iterations.
+- **R6. Curriculum by helper count** (retrospective imitation).
+  - Training starts with states whose remaining helper count h is small enough for exact labels, and grows h across iterations.
+  - Labels beyond the exact regime come from anytime Pulse (flagged, with gap) or from small-limit synthetic instances, where exact labels stay affordable at larger h.
 - **R7. Data:**
   - synthetic instances (w4 synthetic split contract);
   - E-split train parents, minus the 12 gate-2 parents;
@@ -83,12 +86,13 @@ States are value sets with no register slots. Programs are fitted to 48 register
 - **R10. Final comparison against two baselines** at matched process CPU, on replayed 48-register length:
   - beam (`tf_construct(mode="beam")`);
   - a behaviour-cloning arm trained on the same number of labels.
+  - A greedy rollout takes milliseconds. The learner arm spends the rest of its budget as policy-ordered Pulse: forward Pulse with the learned scores through the move-order plan's ordering hook. Its result is the best program found.
 
 ### Acceptance Examples
 
 - **AE1.** On a training instance where the learner errs at step 3, that state and the states after it receive labels in the next iteration.
 - **AE2.** A learner state whose expert call is capped still yields a labelled positive and a recorded gap, never an abstention.
-- **AE3.** If the policy trained on instances with k or fewer remaining targets loses to beam on instances with k+2 at matched CPU, the run stops after U3.
+- **AE3.** If the policy trained on states with h or fewer remaining helpers loses to beam on states with h+2 at matched CPU, the run stops after U3.
 
 ### Scope Boundaries
 
@@ -101,9 +105,11 @@ States are value sets with no register slots. Programs are fitted to 48 register
 
 ### Outstanding Questions
 
-- **Blocking before U3:** forward Pulse gate 2 must pass and be reported on PR #9.
-- **Blocking before U5:** the total CPU cap, iteration count and label budget. These are set from gate 2's CPU profile and U3's label costs, then approved on PR #9 as one run.
-- **Blocking before U6:** whether the E-split eval parents may be reused for evaluation. Lane D already evaluated on them once. To ask on PR #9.
+- **Blocking before U3:** forward Pulse gate 2 must be run and reported on PR #9.
+- **Blocking before U3:** the largest helper count h whose exact label fits inside the per-label cap. Measured from gate 1's completed reruns, tabulated by U − n.
+  - If exact labels stop at about 2 helpers, `decide` already solves that regime at inference, and U3 must test transfer to larger h using anytime or small-limit labels instead.
+- **Blocking before U4:** the total CPU cap, iteration count and label budget. These are set from gate 2's CPU profile and U3's label costs, then approved on PR #9 as one run.
+- **Blocking before U5:** whether the E-split eval parents may be reused for evaluation. Lane D already evaluated on them once. To ask on PR #9.
 
 ### Sources
 
@@ -148,7 +154,7 @@ flowchart TD
 
 ### Sequencing
 
-U1 and U2 can be built before gate 2: they are code only, with no compute beyond unit tests. U3 needs gate 2 and is the kill test. U4–U6 run only after U3 passes and the one-run budget is approved.
+U1 and U2 can be built before gate 2: they are code only, with no compute beyond unit tests. U3 needs gate 2 and is the kill test. U4–U5 run only after U3 passes and the one-run budget is approved.
 
 ---
 
@@ -180,7 +186,7 @@ U1 and U2 can be built before gate 2: they are code only, with no compute beyond
 
 ### U3. Size-transfer kill test
 
-- **Goal:** behaviour cloning on exact labels for instances with k or fewer remaining targets, evaluated against beam on k+2 at matched CPU.
+- **Goal:** behaviour cloning on labels for states with h or fewer remaining helpers, evaluated against beam on states with h+2 at matched CPU (R10's policy-ordered Pulse arm).
 - **Requirements:** R6, R10, AE3.
 - **Dependencies:** U2, forward Pulse gate 2 passed, owner approval.
 - **Files:** `scripts/dagger_pulse_transfer.py`, `docs/plans/dagger_pulse/`.
@@ -217,6 +223,17 @@ U1 and U2 can be built before gate 2: they are code only, with no compute beyond
 - **Unit tests:** `tests/test_relaxed_env.py` and `tests/test_dagger_pulse.py`, plus the shared-component tests from the move-order plan. Existing Pulse suites stay green.
 - **Compute runs:** U3, the U4 loop and U5 each need owner approval on PR #9. The U4 loop is approved once, with its cap.
 - **Pass:** the learned constructor's total replayed writes are below beam's at matched CPU on the evaluation set, with 0 invalid programs. Wins, ties and losses are reported per puzzle.
+
+## Review Record
+
+- **Advisor review:** two rounds, in the session of 2026-12-18. Its corrections are applied:
+  - size measured by helpers;
+  - the exact-label regime as a blocking question;
+  - the gate-2 stop condition reworded;
+  - matched CPU defined through policy-ordered Pulse;
+  - U-ID references fixed;
+  - the "27 vs 27" argument dropped.
+- **ce-doc-review:** skipped under the owner's standing "no reviewer agents" rule.
 
 ## Definition of Done
 
