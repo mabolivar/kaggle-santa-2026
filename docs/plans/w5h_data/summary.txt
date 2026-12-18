@@ -1,0 +1,41 @@
+== dev 9
+practice_0075 mixe B/S/I/J [184, 180, 187, 182] rel residual score 17 span 1 J(uniq,trunc,unc) 16 False 0 I 18 0 coincide False relatedPairs 3 / 496
+practice_0158 shar B/S/I/J [221, 216, 214, 214] rel residual score 29 span 1 J(uniq,trunc,unc) 22 False 0 I 26 1 coincide False relatedPairs 30 / 496
+practice_0111 shar B/S/I/J [167, 156, 169, 165] rel factor score 15 span 10 J(uniq,trunc,unc) 25 True 1 I 35 1 coincide False relatedPairs 17 / 406
+practice_0094 mult B/S/I/J [129, 130, 137, 132] rel factor score 18 span 2 J(uniq,trunc,unc) 16 False 0 I 26 1 coincide False relatedPairs 14 / 378
+practice_0046 inde B/S/I/J [254, 254, 254, 254] rel residual score 10 span 10 J(uniq,trunc,unc) None None None I None None coincide None relatedPairs 5 / 435
+practice_0059 mult B/S/I/J [135, 136, 143, 137] rel factor score 18 span 8 J(uniq,trunc,unc) 18 False 0 I 27 1 coincide False relatedPairs 41 / 496
+practice_0007 mult B/S/I/J [93, 98, 99, 98] rel quotient score 17 span 1 J(uniq,trunc,unc) 7 False 0 I 12 0 coincide False relatedPairs 11 / 406
+practice_0060 mixe B/S/I/J [238, 235, 235, 242] rel residual score 30 span 1 J(uniq,trunc,unc) 23 False 0 I 25 1 coincide False relatedPairs 6 / 406
+practice_0012 mixe B/S/I/J [234, 235, 231, 231] rel residual score 28 span 1 J(uniq,trunc,unc) 20 False 0 I 26 1 coincide False relatedPairs 3 / 406
+S-B W/T/L 4 1 4 sum(saved) 15 retained 23 drop-largest-win agg 4
+I-B W/T/L 3 1 5 sum(saved) -14 retained 13 drop-largest-win agg -21
+J-B W/T/L 4 1 4 sum(saved) 0 retained 14 drop-largest-win agg -7
+J-S W/T/L 2 2 5 sum(saved) -15 retained None drop-largest-win agg -19
+J-I W/T/L 5 3 1 sum(saved) 14 retained None drop-largest-win agg 8
+S fallbacks {'no_joint_plan': 1} timeouts 0
+I fallbacks {'no_indep_plan': 1} timeouts 0
+J fallbacks {'no_joint_plan': 1} timeouts 0
+S n 8 helper_in_closure 7 both_consume 5 helper_deleted 0 downstream 224 rebuilds 0 produced_demands [0, 0, 0, 0, 0, 1, 0, 0] commit [6, 6, 6, 6, 6, 6, 6, 6] cpu max 11.182
+I n 8 helper_in_closure 0 both_consume 0 helper_deleted 0 downstream 224 rebuilds 0 produced_demands [2, 1, 1, 1, 1, 2, 1, 1] commit [18, 24, 24, 24, 24, 12, 24, 24] cpu max 10.873
+J n 8 helper_in_closure 8 both_consume 8 helper_deleted 0 downstream 224 rebuilds 0 produced_demands [2, 2, 1, 2, 2, 2, 2, 2] commit [16, 22, 24, 16, 18, 7, 23, 20] cpu max 11.613
+rejections [('practice_0075', {}, {}), ('practice_0158', {}, {}), ('practice_0111', {}, {}), ('practice_0094', {}, {}), ('practice_0046', {}, {}), ('practice_0059', {}, {}), ('practice_0007', {}, {}), ('practice_0060', {}, {}), ('practice_0012', {}, {})]
+same_plan_J_I 0 identical J/I sha 1
+== check 4
+practice_0120 shar B/S/I/J [144, 149, 152, 148] rel residual score 19 span 1 J(uniq,trunc,unc) 14 False 0 I 17 0 coincide False relatedPairs 15 / 496
+practice_0052 inde B/S/I/J [192, 191, 198, 198] rel residual score 9 span 9 J(uniq,trunc,unc) 24 False 0 I 30 1 coincide False relatedPairs 8 / 435
+practice_0048 mult B/S/I/J [117, 112, 117, 115] rel factor score 11 span 21 J(uniq,trunc,unc) 16 False 0 I 19 0 coincide False relatedPairs 13 / 496
+practice_0028 mixe B/S/I/J [213, 215, 220, 216] rel residual score 17 span 1 J(uniq,trunc,unc) 19 False 0 I 26 1 coincide False relatedPairs 7 / 465
+S-B W/T/L 2 0 2 sum(saved) -1 retained 6 drop-largest-win agg -6
+I-B W/T/L 0 1 3 sum(saved) -21 retained 0 drop-largest-win agg -21
+J-B W/T/L 1 0 3 sum(saved) -11 retained 2 drop-largest-win agg -13
+J-S W/T/L 1 0 3 sum(saved) -10 retained None drop-largest-win agg -11
+J-I W/T/L 3 1 0 sum(saved) 10 retained None drop-largest-win agg 6
+S fallbacks {} timeouts 0
+I fallbacks {} timeouts 0
+J fallbacks {} timeouts 0
+S n 4 helper_in_closure 4 both_consume 2 helper_deleted 0 downstream 117 rebuilds 0 produced_demands [0, 0, 0, 0] commit [6, 6, 6, 6] cpu max 10.607
+I n 4 helper_in_closure 0 both_consume 0 helper_deleted 0 downstream 117 rebuilds 0 produced_demands [2, 1, 2, 1] commit [17, 24, 19, 24] cpu max 12.308
+J n 4 helper_in_closure 4 both_consume 4 helper_deleted 0 downstream 117 rebuilds 0 produced_demands [2, 2, 2, 2] commit [14, 24, 16, 19] cpu max 11.297
+rejections [('practice_0120', {}, {}), ('practice_0052', {}, {}), ('practice_0048', {}, {}), ('practice_0028', {}, {})]
+same_plan_J_I 0 identical J/I sha 0

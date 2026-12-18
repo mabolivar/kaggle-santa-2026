@@ -1,0 +1,8 @@
+mabolivar 2026-12-18T01:21:29Z
+## R2.1 — repeat each training puzzle and label the actual proposal
+
+[Updated controlling instructions and worked example, §4](https://github.com/mabolivar/kaggle-santa-2026/blob/5ea2a4b7cb588cb6ebea9bd7d0883217d8858f9c/docs/plans/2026-12-17-w5r2-dagger-model-and-training-spec.md). The old sampled alternative could skip the student's own choice. This supersedes the previous R2 sampling rule for an unfrozen R run. Keep any existing freeze intact and implement R2.1 on fixtures only if already frozen. No change to Wave 5 or H, no added budget.
+
+**Orchestrator.** After the round-0 gate, revisit each of the same nine development puzzles with the updated policy in rounds 1 and 2. Per puzzle this gives one shared initial visit and two visits per arm. A decision selects an entire legal block of arithmetic writes. At both decisions query the student's proposed block against the builder. If they coincide, compare with a seeded challenger. For the second decision regenerate the menu from the actual executed first block. Finish the compared branches with the same builder and replay. Train on shorter-over-longer pairs at identical states, accumulate old and new visits and refit between rounds. Do not count identical cache hits as fresh evidence.
+
+Show the §4 fixture producing two rows from three programs (5 vs 6 at the root, 6 vs 7 after the mistake). Then report one real parent across all rounds with proposal, action executed, alternatives, verified lengths, corrections, checkpoint and next-round scores. If no trajectory changes, say so. If no fitting occurred, report the gate. Rollout labels are conditional on the builder, never certificates.

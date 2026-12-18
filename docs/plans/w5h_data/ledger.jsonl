@@ -13,3 +13,8 @@
 {"label": "dev_run", "cpu_s": 6.409, "parent": "practice_0007"}
 {"label": "dev_run", "cpu_s": 40.125, "parent": "practice_0060"}
 {"label": "dev_run", "cpu_s": 38.041, "parent": "practice_0012"}
+{"label": "check_startup", "cpu_s": 0.068}
+{"label": "check_run", "cpu_s": 27.21, "parent": "practice_0120"}
+{"label": "check_run", "cpu_s": 33.106, "parent": "practice_0052"}
+{"label": "check_run", "cpu_s": 12.387, "parent": "practice_0048"}
+{"label": "check_run", "cpu_s": 46.067, "parent": "practice_0028"}
