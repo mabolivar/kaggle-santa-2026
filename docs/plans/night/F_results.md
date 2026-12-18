@@ -37,7 +37,7 @@ Fully covered menus do add unique successors outside the pair: 40, 48 and 48, ou
 
 **Cost** (process CPU, core 0, idle priority):
 - Enumerating both layers, which means generating the 7–8 second menus and applying 56–64 plans, took 1.8–3.6 CPU-s per parent.
-- Peak RSS was 557–694 MiB per process. Most of that is the J root-pass completion caches, which are freed before the layers are enumerated.
+- Peak RSS was 557–694 MiB per process. RSS was not measured by stage.
 - The dominant cost was recomputing J's retained pair: 8 root completions, 54–92 CPU-s per parent, about 7–12 CPU-s per completion.
 
 ## CPU, failures, artifacts
@@ -45,7 +45,7 @@ Fully covered menus do add unique successors outside the pair: 40, 48 and 48, ou
 - **CPU:**
   - Total ledger: about 219 CPU-s of the 1,800 cap. That covers smoke tests 3.3, eval children 210.1, driver 0.2, plus about 3 s of estimated orientation and analysis entries. Reporting is charged in the ledger.
   - No transfers, no reruns.
-- **Failures:** 0. No memory or swap events. MemAvailable never fell below 14.1 GB (13.5 GiB), and swap use was 0.
+- **Failures:** 0. No memory or swap events. MemAvailable was at least 13.5 GiB (about 14.5 GB) in every start and end snapshot, swap use was 0, and no in-run checkpoint tripped the 4 GiB rule.
 - **Overlap:**
   - Windows (UTC): 0075 03:46:44–03:47:42, 0158 03:47:42–03:49:19, 0111 03:49:19–03:50:17.
   - Benchmark processes busy over every window (from `/proc` utime+stime, in CPU-s per wall-s): B pid 11481 on core 1 at 0.994–0.999; P child pid 13523 on core 2 (practice_0046) at 0.989–1.000; J pid 12606 on core 3 at 0.995–0.999.
@@ -59,10 +59,17 @@ Fully covered menus do add unique successors outside the pair: 40, 48 and 48, ou
   - `docs/plans/night/F_ledger.jsonl`: the ledger.
   - `docs/plans/night/F_test/run{1,2}/`: smoke tests.
 
+## Caveats
+
+- **Smoke run1 stop:** `F_test/run1/events.jsonl` contains a "benchmark throughput below 0.9" stop. It was a false positive: idle wrapper processes (a bash shell and P's idle driver) were judged over a 2-second window. Before the freeze I corrected the rule to count only processes busy at window start (%CPU of 50 or more) over windows of at least 10 s. run1 was produced by the pre-fix script, so only run2 matches the frozen hash. The run1 and run2 records are identical.
+- **Hash seed:** both F smoke runs and the eval set `PYTHONHASHSEED=0`, which J's manifest does not set. The match with J's c20 (pair, menus, root lengths) is the only evidence that results do not depend on the hash seed.
+
 ## Next bottleneck
 
 Enumeration and memory are not the constraint at depth 2: a few CPU-s, 64 states. The bottleneck is **valuing** the 40–48 outside-only states per parent:
 - Each needs a verified completion, with root completions here costing about 7–12 CPU-s each.
 - The menu cap of 8 hides any legal actions beyond the generator's shortlist.
+
+Memory headroom is also limited: peak RSS reached 694 MiB against the 1 GiB address-space cap, and peak virtual size was not recorded, so a larger parent could hit the cap.
 
 Any wider-expansion test belongs after J reports, under its own approved budget. No follow-on run was started.

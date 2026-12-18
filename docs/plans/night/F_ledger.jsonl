@@ -10,3 +10,4 @@
 {"label": "eval child practice_0111 (incl. imports, J root pass, layers, overlap sampling)", "cpu_s": 57.64, "utc": "2026-12-18T03:50:16.803251+00:00", "rc": 0, "wall_s": 58.2, "child_maxrss_kb": 710596}
 {"label": "eval driver pid13986", "cpu_s": 0.187, "utc": "2026-12-18T03:50:16.805475+00:00"}
 {"label": "reporting: F_rows/F_results assembly + checks (pinned short python3 scripts, estimated)", "cpu_s": 2.0, "utc": "2026-12-18T03:51:38Z", "estimated": true}
+{"label": "reporting: F_results caveat edits (estimated)", "cpu_s": 0.5, "utc": "2026-12-18T03:53:00Z", "estimated": true}
