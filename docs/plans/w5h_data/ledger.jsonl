@@ -3,3 +3,13 @@
 {"label": "debug_practice_0106", "cpu_s": 32.19}
 {"label": "tests_v1", "cpu_s": 0.359}
 {"label": "tests_v2", "cpu_s": 0.4}
+{"label": "dev_startup", "cpu_s": 0.074}
+{"label": "dev_run", "cpu_s": 31.763, "parent": "practice_0075"}
+{"label": "dev_run", "cpu_s": 44.837, "parent": "practice_0158"}
+{"label": "dev_run", "cpu_s": 29.351, "parent": "practice_0111"}
+{"label": "dev_run", "cpu_s": 20.53, "parent": "practice_0094"}
+{"label": "dev_run", "cpu_s": 22.563, "parent": "practice_0046"}
+{"label": "dev_run", "cpu_s": 22.321, "parent": "practice_0059"}
+{"label": "dev_run", "cpu_s": 6.409, "parent": "practice_0007"}
+{"label": "dev_run", "cpu_s": 40.125, "parent": "practice_0060"}
+{"label": "dev_run", "cpu_s": 38.041, "parent": "practice_0012"}
