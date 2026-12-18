@@ -103,3 +103,4 @@
 {"label": "eval pid7443: pair 14 practice_0127 s2: control value_lns.improve 30.0s", "cpu_s": 29.98, "lns_wall": 30.001}
 {"label": "eval pid7443: pair 14 practice_0127 s2: bookkeeping", "cpu_s": 0.001, "valid": true, "save_post": 0}
 {"label": "validation: independent check_program replay + sha of all saved programs, row/witness cross-check", "cpu_s": 0.555}
+{"label": "correction: unledgered work charged explicitly: report script x3 (timed 0.28 s each, 0.9), first 0038 test imports before ledger mark fix (0.7), allowance for ad-hoc inline python (manifest writer, inspections, summaries: 5.0)", "cpu_s": 6.6}

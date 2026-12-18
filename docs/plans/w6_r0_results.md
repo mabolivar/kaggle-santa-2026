@@ -67,19 +67,25 @@ The frozen rule says **ADVANCE to a larger proposal**:
 - R0 wins 4 of 5 parents post-LNS;
 - the parent-level post-LNS saving excluding the largest win (0135, +8.67) is +5.00 > 0.
 
+The frozen choice of parent-level "largest win" does not decide the outcome. Every reading stays positive post-LNS:
+- parent-level: +5.00;
+- dropping the single largest pair: +31;
+- dropping all three 0135 pairs: 41 − 26 = +15.
+
 No submission and no change to solver defaults were made.
 
 ## Magnitude relative to the objective (no projection)
 - Post-LNS, R0 saves +13.67 instructions summed over seed means of 5 parents, or +5.00 without 0135.
-- These parents' incumbents total 1,014 instructions, so the effect is about 1.3% of their length (about 0.5% without the largest win).
+- These parents' incumbents total 1,014 instructions, so the effect is about 1.3% of their length. Without 0135, it is +5.00 on 701 instructions, about 0.7%.
 - The objective needs 15,195 of 151,941, a 10% reduction on average.
 - At this size, R0 cannot plausibly deliver the objective alone. At most it could be a minor component of it.
 - This is a statement of relative size only. It is not a portfolio estimate.
+- The saving is measured against matched builder restarts plus the same LNS, on five dev parents. It is not measured against the pipeline that produced the 151,941 portfolio, so no gain over the portfolio is shown.
 
 ## Observations and caveats
-- **0155:** R0 wins pre-LNS (+0.67) but loses all three post-LNS pairs (−3.00 mean). The control's j=0 incumbent-shaped program improves more under LNS. On this parent, construction gains did not survive local search.
+- **0155:** R0 wins pre-LNS (+0.67) but loses all three post-LNS pairs (−3.00 mean). On this parent, construction gains did not survive local search. The control's start was the j=0 incumbent in pairs 1 and 6, but j=6 in pair 11, which is the largest loss at −5. No single cause is claimed.
 - **Where the effect comes from:** it is concentrated in 0135 (+8.67) and 0188 (+5.67). 0023 and 0127 are +1.33 and +1.00 (pair W/T/L 2/1/0 each).
-- **Pre-LNS lengths:** R0 is deterministic, so its pre-LNS length is identical across seeds; only LNS varies. Control prefixes also vary little: the best eligible restart was j=0 in 8 of 15 pairs.
+- **Pre-LNS lengths:** R0 is deterministic, so its pre-LNS length is identical across seeds; only LNS varies. Control prefixes also vary little: the best eligible restart was j=0 in 7 of 15 pairs (pairs 0, 1, 2, 3, 5, 6, 10).
 - **Timing:** `value_lns.improve` limits by wall clock. Measured process CPU was within 0.23 s of 30 s, and within 0.75% of wall, in all 30 calls. There were no mismatch flags. Seeded, wall-limited LNS is not bit-reproducible, so the saved witnesses are the evidence.
 - **Control-first pairs:** these ran restarts to the full 120 s timed log, then kept only the matched prefix. The unused restarts are charged; control CPU for these pairs was 875.7 s, against 622.9 s for R0-first pairs.
 - **Profiling and tests:** these used only fit parents 0038 and 0046 (ledgered), before the freeze.
@@ -94,6 +100,18 @@ No submission and no change to solver defaults were made.
 | ... control restarts (all runs incl. unused/overshoot) | 1,499.0 |
 | ... value_lns (30 calls) | 898.1 |
 | validation replay | ~0.5 |
-| **ledger total** | **2,909.9 of 5,400** (launch limit 4,800 never approached) |
+| correction line (report runs, pre-fix import shortfall, inline-call allowance) | 6.6 |
+| **ledger total** | **2,916.5 of 5,400** (launch limit 4,800 never approached) |
 
 Charged vs actual: each comparison is matched against R0's full measured construction time (49.7–102.4 s per parent). The R0 construction CPU actually spent was 336.5 s, because the deterministic output was computed once per parent and cached.
+
+## Disclosures
+- **Ledger corrections.** The ledger first under-counted a few seconds: the first 0038 test ran before the ledger counted interpreter start and imports, report runs were not charged, and ad-hoc inline Python calls were not charged. One explicit correction line of 6.6 s was added.
+- **No `/usr/bin/time`.** The binary is missing on this machine, and the failed call spent no CPU.
+- **Data file.** `data/practice_puzzles.csv` is read whole and filtered to the needed IDs immediately, as in G3. No sealed file was opened.
+- **Open rules frozen at `dfcc27b`.** Each was fixed before any evaluation outcome:
+  - strict matched prefix in both arm orders, with G3's overshoot-inclusive rule and equal-count control dropped;
+  - control seed stream: `1000*s+j`;
+  - parent-level governing sum;
+  - LNS following arm order;
+  - R0 cached per parent, with each pair charged its full measured cost.
