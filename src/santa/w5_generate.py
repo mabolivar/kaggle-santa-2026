@@ -59,6 +59,29 @@ def _cost(pool, v):
     return 0 if v == 0 else pool.cost(v)
 
 
+def _yard_price(state, plan, yard):
+    """(sum of builder prices of the yard targets after ``plan`` is applied, {t: drop vs now}). The plan may be
+    longer than 6 writes: this is a hypothetical, never offered whole."""
+    succ = W.apply(state, plan)
+    pool = W.builder_pool(succ, W.BUILDER_K)
+    pool0 = W.builder_pool(state, W.BUILDER_K)
+    for pl in (pool, pool0):
+        if pl.dirty:
+            pl.build()
+    tot, drops = 0, {}
+    for t in yard:
+        if t in succ.values:
+            drops[t] = 0
+            continue
+        c, st = plan_target(pool, t, width=2, depth=10, nprod=3)
+        c = c if st is not None else 30
+        c0, st0 = plan_target(pool0, t, width=2, depth=10, nprod=3)
+        c0 = c0 if st0 is not None else 30
+        tot += c
+        drops[t] = c0 - c
+    return tot, drops
+
+
 def _e_of(st):
     return st[1] if st[0] == "s" else st[1] * st[2]
 
@@ -91,7 +114,9 @@ def _hit_targets(pool, e, rem, price):
 class GroupGenerator:
     name = NAME
 
-    def __init__(self, n_cheap: int = 6, n_far: int = 2, max_group: int = 4, memo_cap: int = 4000):
+    def __init__(self, n_cheap: int = 6, n_far: int = 2, max_group: int = 4, memo_cap: int = 4000,
+                 recipe_reprice: int = 4):
+        self.recipe_reprice = recipe_reprice      # cap on hypothetical-recipe re-pricings per state
         self.n_cheap, self.n_far, self.max_group, self.memo_cap = n_cheap, n_far, max_group, memo_cap
         self._memo: dict = {}
         self.stats = {"calls": 0, "hits": 0, "nonbaseline_states": 0}
@@ -262,6 +287,46 @@ class GroupGenerator:
             if len(merged) >= 2:
                 offer(merged, "joint", (), {"group": [a, b], "relation": "interleave",
                                            "est_indep": price[a] + price[b]})
+        # ---- individually costlier, jointly cheaper: a non-cheapest recipe for target a, selected by re-pricing the
+        # other near-term targets (yard) after the hypothetical recipe (capped at self.recipe_reprice re-pricings)
+        if self.recipe_reprice and len(feas) >= 2:
+            yard = [t for c, t, s_ in feas][:8]
+            a = feas[0][1]
+            others = [t for t in yard if t != a]
+            nat_total = price[a] + _yard_price(state, W.make_plan(_run(pool, natural(a)) or [], "stress", NAME), others)[0] \
+                if _run(pool, natural(a)) else None
+            seen_first = {_first_key(steps_of[a])}
+            n_rep = 0
+            for dc, rr, st in expand(pool, a, 2, 6, 7.0)[:12]:
+                if n_rep >= self.recipe_reprice or nat_total is None:
+                    break
+                if rr == 0 or rr >= a:
+                    continue
+                try:
+                    stp = _steps_for(pool, a, _e_of(st), st)
+                except _Fail:
+                    continue
+                k = _first_key(stp)
+                if k in seen_first:
+                    continue
+                seen_first.add(k)
+                w = _run(pool, lambda pl, new, stp=stp: _mat_steps(pl, stp, new))
+                if not w or len(w) < 2:
+                    continue
+                try:
+                    full = W.make_plan(w, "stress", NAME)
+                    W.check_plan(state, full)
+                except W.ContractError:
+                    continue
+                n_rep += 1
+                after, drops = _yard_price(state, full, others)
+                total = len(w) + after
+                if total < nat_total and len(w) > price[a]:        # costlier alone, cheaper together
+                    off = w[:MAX_W]
+                    offer(off, "joint", (a,) if len(w) <= MAX_W else (),
+                          {"group": [a] + [t for t, d in drops.items() if d > 0], "relation": "recipe_joint",
+                           "recipe_len": len(w), "natural_len": price[a], "est_total": total, "nat_total": nat_total,
+                           "price_drops": {str(t): d for t, d in drops.items() if d > 0}})
         # ---- independent single-target plans (builder pricing), cheapest first
         n_ind = 0
         for c, t, s in feas:
@@ -283,7 +348,7 @@ class GroupGenerator:
 
         def category(p):
             r = meta_of(p).get("relation", "")
-            if r.startswith("chain") or r in cat:
+            if r.startswith("chain") or r in cat or r == "recipe_joint":
                 return 0
             if r.startswith("bundle"):
                 return 1
