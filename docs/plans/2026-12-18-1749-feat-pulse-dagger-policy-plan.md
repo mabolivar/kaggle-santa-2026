@@ -11,8 +11,6 @@ origin: docs/plans/fwd_pulse/dagger_research.md (sections a-e), docs/plans/fwd_p
 
 # Santa 2026 | DAgger policy with a Pulse expert on the relaxed graph - Plan
 
-> **Stale copy.** The live copy of this plan is on branch `feat/pulse-dagger`, owned by the DAgger session.
-
 ## Goal Capsule
 
 - **Objective.** On held-out practice puzzles that are too large for exact Pulse, a learned constructor produces shorter verified programs than beam search at the same CPU.
@@ -33,7 +31,7 @@ origin: docs/plans/fwd_pulse/dagger_research.md (sections a-e), docs/plans/fwd_p
 
 - **Start here:** `docs/plans/pulse_dagger/HANDOFF.md`.
 - **Built:** nothing yet for this plan. The engine it relies on is built and tested on `feat/fwd-pulse` (57 tests). Gate 1 has passed on correctness.
-- **Measured for this plan (gate 1):** exact labels cost under 0.3 s for h ≤ 2, a median of 45 s for h = 3, and are mostly unavailable within 300 s for h = 4. See the Problem Frame and `docs/plans/fwd_pulse/gate1_analysis.md`.
+- **Measured for this plan (gate 1):** exact labels cost under 0.3 s for h ≤ 2, 14–238 s for 9 of 12 states with h = 3, and are mostly unavailable within 300 s for h = 4 (2 of 10 proved). See the Problem Frame and `docs/plans/fwd_pulse/gate1_analysis.md`.
 - **First work, code only, no approval needed:**
   - U1 (relaxed environment);
   - move-order U2–U4 (labeller, features, ranker);
@@ -64,8 +62,8 @@ States are value sets with no register slots. Programs are fitted to 48 register
   - **A write that produces a missing target is always optimal.** BFS confirmed this on 16,694 checks. The learner only has to choose helper values.
 - **Label cost (gate 1, measured; `docs/plans/fwd_pulse/gate1_analysis.md`).** By h, the number of helper values the optimal program still needs:
   - h ≤ 2: 44 of 44 proved, all under 0.3 s;
-  - h = 3: 12 of 12 proved, median 45 s, max 238 s;
-  - h = 4: about 2 in 13 proved within 300 s.
+  - h = 3: 12 of 12 proved; 3 under 0.1 s, the other 9 in 14–238 s (median 54 s);
+  - h = 4: 2 of 10 proved within 300 s (1.6 s and 113 s).
   - **Caveat:** these are suffix states with 1–5 missing targets. Whole-puzzle states are unmeasured.
 - **What the cost means for the design.**
   - Exact labels are cheap only where `decide` already solves the state at inference (h ≤ 2), so a policy adds nothing there.
@@ -88,7 +86,7 @@ States are value sets with no register slots. Programs are fitted to 48 register
   - Labelled states are sampled uniformly over time steps, k per trajectory, as in AggreVaTe Alg. 1 and SaIL.
   - Labelling never stops at the first mistake.
 - **R4. Labels come from the shared labeller** (move-order plan, U2, KTD2).
-  - Each state gets one positive (the next helper write of the best program from it), plus the proven negatives.
+  - Each state gets one positive (the next helper write of the best program from it). Exact negatives exist only where the all-optima mode is cheap (proved in under 1 s); elsewhere the loss is listwise and tied-optimal moves are acknowledged noise.
   - The full set of optimal moves is computed only where the state proves in under 1 s.
   - A capped call yields its best move as a down-weighted positive plus its gap. There are no abstentions.
 - **R5. Expert warm start.** From a learner state, the expert starts with an incumbent taken from the expert's earlier plan for that instance, so labels improve with Pulse time and are never worse than that plan.
@@ -132,7 +130,7 @@ States are value sets with no register slots. Programs are fitted to 48 register
 ### Outstanding Questions
 
 - **Blocking before U3:** forward Pulse gate 2 must be run and reported (exact session, exact Pulse PR).
-- **Answered (gate 1):** the exact-label regime ends at about h = 3, at a median 45 s per label; h = 4 is mostly anytime. U3 therefore trains on h ≤ 3 (h = 3 at a cap of about 60 s, exact on roughly half, anytime otherwise) and tests transfer to h = 4–5 at matched CPU.
+- **Answered (gate 1):** the exact-label regime ends at about h = 3 (9 of 12 took 14–238 s); h = 4 is mostly anytime. U3 therefore trains on h ≤ 3 (h = 3 at a cap of about 60 s: exact on 7 of 12 in gate 1, anytime otherwise) and tests transfer to h = 4–5 at matched CPU.
 - **Blocking before U3:** the label cost on whole-puzzle (non-suffix) states. Measure it on a few training instances, with approval, before fixing the U3 budget.
 - **Blocking before U4:** the total CPU cap, iteration count and label budget. These are set from gate 2's CPU profile and U3's label costs, then approved on the DAgger PR as one run.
 - **Blocking before U5:** whether the E-split eval parents may be reused for evaluation. Lane D already evaluated on them once. Asked on PR #9 (comment 7848951201); unanswered. Re-ask on the DAgger PR.
@@ -157,7 +155,7 @@ States are value sets with no register slots. Programs are fitted to 48 register
 - **KTD3. Label sampling.**
   - Per learner trajectory, sample k states uniformly over time steps.
   - The expert from each sampled state gets a per-label cap. Exact labels are expected near the end of a trajectory, anytime labels earlier.
-  - Per-label cap: 1 s for h ≤ 2 (exact), about 60 s for h = 3 (exact on roughly half), and a fixed anytime cap beyond that. Revise from U3's measured costs.
+  - Per-label cap: 1 s for h ≤ 2 (exact), about 60 s for h = 3 (exact on 7 of 12 in gate 1), and a fixed anytime cap beyond that. Revise from U3's measured costs.
 - **KTD4. Aggregation and return.**
   - Fit on the union of all iterations' labels (follow-the-leader).
   - Return the iterate with the best development excess, not the last iterate (Ross et al., Alg. 3.1).
@@ -261,7 +259,7 @@ U1 and U2 can be built before gate 2: they are code only, with no compute beyond
   - the "27 vs 27" argument dropped.
 - **Third round (split, 2026-12-18):**
   - Label cost by h filled in from gate 1.
-  - The label form changed to one positive plus proven negatives.
+  - The label form changed to one positive per state, with exact negatives only in cheap states.
   - The engine made the exact session's file, used through the interface.
   - The policy's second use (first incumbent and ordering) added.
 - **ce-doc-review:** skipped under the owner's standing "no reviewer agents" rule.

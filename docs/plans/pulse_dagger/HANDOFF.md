@@ -18,7 +18,7 @@ You are the DAgger session. Read this file first, then:
 
 ## Your work, in order (code and unit tests need no approval)
 1. DAgger U1: `src/santa/relaxed_env.py`.
-2. Move-order U2–U4: `move_labels.py` (one positive plus proven negatives), `move_features.py`, `move_rank.py`.
+2. Move-order U2–U4: `move_labels.py` (one positive per state; exact negatives only in cheap states), `move_features.py`, `move_rank.py`.
 3. DAgger U2: the expert wrapper and label store (`dagger_pulse.py`).
 4. **Ask for approval:** measure the label cost on a few whole-puzzle training states, then plan U3. U3 needs forward gate 2 (exact session) and its own approval.
 5. U4 and U5 come later, each with its own approval and budget.
@@ -73,5 +73,5 @@ You are the DAgger session. Read this file first, then:
   - `data/` is gitignored. `data/practice_puzzles.csv` must have sha256 `a87e4e0ad263f31af1a9e51459117212b03404339c5940be3aa6afd1596ff6d9`; the harness checks it.
   - It comes with the competition data (see the root `HANDOFF.md`, section 2). If it is missing, ask the user for it; never fetch it with credentials pasted in chat.
 - **Run long jobs from a frozen export:** `git archive <sha> | tar -x -C <dir>`, then copy `data/practice_puzzles.csv` in and write output back to the repo. Editing the working tree during a run broke 2 jobs of the first rerun.
-- **Memory.** The machine has about 15 GB. The harness caps each worker at 80% of RAM divided by the number of workers, clamped to any outer `ulimit`. The engine stops at `max_queue` = 3,000,000 states, about 1.2 GB.
+- **Memory.** The machine has about 15 GB. The harness caps each worker at 80% of RAM divided by the number of workers, clamped to any outer `ulimit`. The engine stops at `max_queue` = 3,000,000 states, estimated at about 1.2 GB from a synthetic case (0.38 KB per state). It is unmeasured on certificates.
 - **CPU ledger.** The harness writes `ledger.jsonl` next to each run's results. Report the total CPU with every verdict.

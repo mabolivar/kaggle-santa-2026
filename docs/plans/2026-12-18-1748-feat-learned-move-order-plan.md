@@ -47,8 +47,8 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
   - **Unverified.** A larger `decide` node limit at the root might find the same program without any learned order. Forward U9 measures that baseline before the oracle test, and this plan's U5 waits on that verdict.
 - **Proof cost by helpers needed** (h = certified − missing targets):
   - h ≤ 2: under 0.3 s, 44 of 44 proved;
-  - h = 3: 12 of 12 proved, median 45 s, max 238 s;
-  - h = 4: about 2 in 13 proved within 300 s.
+  - h = 3: 12 of 12 proved; 3 under 0.1 s, the other 9 in 14–238 s (median 54 s);
+  - h = 4: 2 of 10 proved within 300 s (1.6 s and 113 s).
 - **What the literature says** (`docs/plans/fwd_pulse/dagger_research.md`, section f).
   - He et al. 2014 gained mostly from learned pruning, and their learned node selection added little.
   - Khalil et al. 2016 cut branch-and-bound nodes by 16–36% with an on-the-fly ranking learned from an expensive expert.
@@ -64,9 +64,10 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
   - The path continues only if the oracle improves the replayed U at 30 s or 300 s, or the CPU to proof, on a clear majority of development puzzles.
 - **R4.** Labels are partial (as in Khalil et al. 2016).
   - Each labelled state gets one positive: the next helper write of the best program from that state. It is exact when the program is proved, else flagged with its gap.
-  - It also gets the negatives that are proven: children whose `decide` call excluded every budget that keeps the optimum.
-  - Unproven children are left unlabelled, never counted as negatives.
-  - The full positive set (all optimal moves) is computed only where it is cheap: states that prove in under 1 s, in practice h ≤ 2. There it is used for parity tests and as denser training data.
+  - **Exact negatives only where cheap.** In states that prove in under 1 s (in practice h ≤ 2), the all-optima mode gives the full positive set, and every other child is an exact negative.
+  - **Elsewhere:** the state has one positive and no labelled negatives. The ranker uses a listwise loss that puts the positive above the other children. Some of those children may be tied-optimal (Q* − V* ∈ {0, 1}), so this is acknowledged label noise, as in behaviour cloning of a single expert move.
+  - **Why not "proven negatives" from the same call:** `_lb_full` excludes budgets only up to U − 1 − g − n. A complete exclusion proves a child cannot beat the incumbent, not that it is worse than optimal, so a tied-optimal move would be labelled negative. `Result` also does not expose the LB table.
+  - **A sound proven negative** needs an exclusion one budget deeper and an LB-table export from the engine. Request both from the exact session (forward U10) only if the noise above proves to hurt.
 - **R5.** Writes that produce a missing target are always positive and are not learned.
   - BFS confirmed this on 16,694 tiny-case checks with 0 counterexamples. In the relaxed model, moving such a write to the front of any optimal plan keeps its length.
 - **R6.** Training uses only synthetic instances and allowed practice-train parents. The 12 gate-2 parents and all sealed splits are excluded.
@@ -112,9 +113,9 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
   - Default: the heap key becomes (ψ, −score, −g, id), and the dive order becomes (ψ, −score, …).
   - L stays the minimum ψ of the heap head, so R2 holds by construction.
   - Variant, only if U1 shows that within-ψ ties are rare: score as the primary key, with a separate min-ψ structure (a second heap or a ψ histogram) for L.
-- **KTD2. Labeller = one capped Pulse call per state, plus cheap negatives.**
+- **KTD2. Labeller = one capped Pulse call per state; exact negatives only in cheap states (R4).**
   - Call `fwd_pulse.search` from S with a per-label cap. The positive is the first helper write of the returned program, after the forced target writes.
-  - **Negatives** are the children of S whose `decide` exclusions, recorded by the same call (LB table), prove V*(child) ≥ V*(S).
+  - **Negatives** are exact only in states the all-optima mode covers (KTD3). Elsewhere the other children are unlabelled, and the loss is listwise (R4).
   - **The `initial_U` trap:** until forward U10 lands, a seeded call that returns no program with L == `initial_U` counts as proved, and its label comes from the seed plan.
   - **Why not one call per child:** that costs one `decide` call per child, 150–2,750 calls on gate 1's hard states, most of them interrupted.
 - **KTD3. All-optima mode, only where cheap.**
@@ -130,7 +131,7 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
     - number of remaining targets newly made one-step reachable;
     - ψ of the child;
     - depth.
-  - Fitting: deterministic numpy, pairwise logistic loss, one weight vector, query-normalised features as in Khalil et al.
+  - Fitting: deterministic numpy, one weight vector, query-normalised features as in Khalil et al. Pairwise logistic loss on exact positive and negative pairs (cheap states); listwise softmax loss on single-positive states (R4).
   - No torch, and no write to `dagger_weights.json`.
 - **KTD5. Data.**
   - Synthetic instances from the w4 synthetic split contract (`w4_contract.synthetic_split`).
@@ -143,7 +144,7 @@ Forward Pulse already proves optimality on small instances. On larger ones it re
 flowchart LR
   A[forward U9: oracle order vs<br/>decide-budget baseline] --> H{headroom?}
   H -- no --> STOP[drop U5; keep U2-U4 for DAgger]
-  H -- yes --> L[U2 labeller: one positive +<br/>proven negatives]
+  H -- yes --> L[U2 labeller: one positive;<br/>exact negatives where cheap]
   L --> F[U3 features]
   F --> M[U4 pairwise ranker]
   M --> P[U5 Pulse with score tie-break<br/>L = min psi unchanged]
@@ -187,12 +188,11 @@ U2–U4 build the shared components, with no dependency on the exact session. U5
 - **Files:** `src/santa/move_labels.py`, `tests/test_move_labels.py`.
 - **Approach:**
   1. Run one capped forward Pulse call from S. The positive is its program's first helper write; the label is exact if proved, else flagged with the gap.
-  2. Take proven negatives from that call's complete `decide` exclusions.
-  3. Run the all-optima mode only when the state proved in under 1 s.
+  2. If the state proved in under 1 s, run the all-optima mode; every child outside the positive set is an exact negative.
   4. Target writes are never labelled: they are forced (R5).
   5. A capped call is never an abstention.
 - **Test scenarios:**
-  - On all 5,430 tiny cases, the all-optima positive set equals the BFS set {v : V*(S ∪ {v}) = V*(S) − 1}. The single positive is in that set, and every proven negative is outside it.
+  - On all 5,430 tiny cases, the all-optima positive set equals the BFS set {v : V*(S ∪ {v}) = V*(S) − 1}. The single positive is in that set, and every exact negative is outside it.
   - A seeded call whose seed is optimal returns tag proved (KTD2 trap).
   - A capped call returns a flagged label with a positive gap.
 - **Verification:** BFS parity holds on all tiny cases.
@@ -249,7 +249,7 @@ U2–U4 build the shared components, with no dependency on the exact session. U5
   - censored label-cost figures withdrawn.
 - **Third round (split, 2026-12-18):**
   - KTD1 and U1 moved to forward U9, because the order that matters is that of the `decide` calls.
-  - Labels changed to one positive plus proven negatives.
+  - Labels changed to one positive per state, with exact negatives only where the all-optima mode is cheap (advisor: incumbent-relative exclusions are not proofs of non-optimality).
   - Headroom marked unverified until it beats the decide-budget baseline.
 - **ce-doc-review:** skipped under the owner's standing "no reviewer agents" rule.
 
