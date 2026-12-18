@@ -1,0 +1,19 @@
+{
+ "owner": "7841592672",
+ "d_freeze": "1acecb8 (/home/user/wt3/fD docs/plans/frontier/D_manifest.json), inspected read-only",
+ "d_load": "D_main ingest event 2026-12-18T13:19:13Z (fD docs/plans/frontier/D_run/events.jsonl). D reads EFR=/home/user/wt3/fE/docs/plans/frontier: E_split.json, E_certified.jsonl, E_transitions.jsonl (counts only), E_inc",
+ "d_recorded_digest": "none. D logged counts but no file hashes: certs_seen 66, train_verified 44, dropped_overlapping 8, train_writes_from_certs 148, e_transitions_counts train 148 eval 47, train_by_cohort W 10 R 34",
+ "e_files_at_d_load": {
+  "E_certified.jsonl": {"sha256": "9274df170c7d65e99f49c832b23ca9472400ae7d5d4ce3ac9d06e58a34719762", "last_write_utc": "12:28:44", "lines": 66, "note": "unchanged from before D's load through the seal"},
+  "E_split.json": {"sha256": "89bbb887674656bf787fba0a4b6b1bca29bf20ad60da7dabb8bda58936f64736", "last_write_utc": "11:31:49 (freeze)"},
+  "E_transitions.jsonl": {"sha256": "78a23fb8b728080a3321219d37b5ad28a43ca711005d2340bed4bb94839782a2", "note": "at D's load the file held the output of the ~12:40 accept run (commit 717f3e2, sha 78a23fb8). The final accept at 13:20:15 rewrote it with identical bytes (seal commit 52a1d1c, same sha)"}
+ },
+ "match": {
+  "transitions_sha_equals_seal": true,
+  "certified_sha_equals_seal": true,
+  "split_sha_equals_freeze": true,
+  "counts_d_vs_e": {"certs": [66, 66], "train_transitions": [148, 148], "eval_transitions": [47, 47], "train_W_parents": [10, 10], "train_R_instances": [34, 34]}
+ },
+ "verdict": "MATCH. The input files' hashes did not change across the window of D's load, and D's logged counts agree. No claims quarantined.",
+ "limitation": "Because D did not hash its inputs at load, this match rests on E-side hashes and mtimes plus D's logged counts."
+}
