@@ -908,6 +908,23 @@ def pid_alive(pid):
         return False
 
 
+def inflight_remaining(man, now):
+    """Sum over active attempts of (reserved cap - wall seconds since claim), floored at 0."""
+    res, rres = results_map(), retry_map()
+    tot = 0.0
+    for ent in man["queue"]:
+        iid = ent["id"]
+        for lk, done in ((lock_path(iid), iid in res), (retry_lock(iid), iid in rres)):
+            if lk.exists() and not done:
+                try:
+                    info = json.loads(lk.read_text())
+                    t0 = dt.datetime.fromisoformat(info["utc"])
+                    tot += max(0.0, float(info.get("cap", ent["cap"])) - (now - t0).total_seconds())
+                except Exception:  # noqa: BLE001
+                    tot += float(ent["cap"])
+    return tot
+
+
 def next_job(man, hard, now):
     """Merged ascending-difficulty queue: unclaimed first-pass entries and eligible one-time retries.
     First-pass coverage (120 s per unclaimed first-pass case) is reserved before any extension or retry."""
@@ -916,6 +933,7 @@ def next_job(man, hard, now):
     live = live_children()
     used, inflight, unclaimed = reserve_state(man)
     left_wall = 4 * max(0.0, (ADMIT_UNTIL - now).total_seconds())
+    inflight_rem = inflight_remaining(man, now)
     end_cap = (JOB_END_BY - now).total_seconds() / 1.1
     deferred = []
     for ent in man["queue"]:
@@ -923,16 +941,18 @@ def next_job(man, hard, now):
         target = HARD_CAP if iid in hard else REG_CAP
         if not lock_path(iid).exists():
             others = BASE_CAP * (unclaimed - 1)
-            slack = min(SEARCH_CAP_TOTAL - used - inflight - others, left_wall - others - 0.5 * inflight, end_cap)
+            slack = min(SEARCH_CAP_TOTAL - used - inflight - others, left_wall - others - inflight_rem, end_cap)
             cap = float(int(max(BASE_CAP, min(target, slack))))
             if used + inflight + cap > SEARCH_CAP_TOTAL:
                 return None, deferred
             tr = None if cap >= target else dict(target=target, actual=cap, slack=round(slack))
             return dict(id=iid, attempt=1, cap=cap, target=target, truncated=tr), deferred
         if rs.get(iid, ("",))[0] == "eligible" and not retry_lock(iid).exists() and lock_path(iid).exists() \
-                and iid not in live and (FR / "E_runs" / f"{iid}.finalized").exists():
+                and iid not in live and (FR / "E_runs" / f"{iid}.jsonl").exists():
+            # durable: the original run file exists and its E_results row is written (status eligible needs it);
+            # pre-amendment rows were collected by the old workers without a .finalized marker
             others = BASE_CAP * unclaimed
-            slack = min(SEARCH_CAP_TOTAL - used - inflight - others, left_wall - others - 0.5 * inflight, end_cap)
+            slack = min(SEARCH_CAP_TOTAL - used - inflight - others, left_wall - others - inflight_rem, end_cap)
             if slack >= target:
                 return dict(id=iid, attempt=2, cap=target, target=target, truncated=None), deferred
             deferred.append(iid)           # not enough slack for the full fresh budget now; may run later

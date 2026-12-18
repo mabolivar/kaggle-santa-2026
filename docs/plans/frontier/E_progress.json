@@ -1,15 +1,15 @@
 {
- "unclaimed": 209,
+ "unclaimed": 196,
  "running": 4,
  "running_ids": [
-  "practice_0030@125.retry",
-  "practice_0119@231",
-  "practice_0195@238",
-  "practice_0199@261"
+  "practice_0078@239",
+  "practice_0036@118",
+  "practice_0127@172",
+  "practice_0156@88"
  ],
  "awaiting_collection": 0,
  "awaiting_ids": [],
- "claimed_first_pass": 91,
+ "claimed_first_pass": 104,
  "adopted": [
   {
    "id": "practice_0067@158",
@@ -41,10 +41,10 @@
   }
  ],
  "snapshot_started": 88,
- "started_after_snapshot": 3,
- "utc": "2026-12-18T12:03:18+00:00",
+ "started_after_snapshot": 16,
+ "utc": "2026-12-18T12:19:53+00:00",
  "active_workers": 4,
- "done": 88,
+ "done": 100,
  "total": 300,
  "whole": {
   "done": 14,
@@ -77,45 +77,45 @@
   }
  },
  "residual": {
-  "done": 74,
+  "done": 86,
   "of": 166,
   "proofs": 51,
   "newly_shorter": 0,
   "detail": {
    "of": 166,
-   "done": 74,
+   "done": 86,
    "proofs": 51,
    "newly_shorter": 0,
    "shorter_feasible_unproved": 0,
-   "timeouts_unresolved": 23,
+   "timeouts_unresolved": 35,
    "retry": {
     "eligible": 24,
     "pending_in_flight": 0,
     "restarted": 7,
     "resumed": 0,
     "newly_proved": 4,
-    "unresolved": 2,
-    "in_flight": 1,
+    "unresolved": 3,
+    "in_flight": 0,
     "deferred": 17,
     "excluded": {
      "excluded:proved": 47,
      "excluded:had_full_new_budget": 3,
      "excluded:invalid": 0
     },
-    "retry_cpu": 1315.0
+    "retry_cpu": 1615.1
    }
   }
  },
- "timeouts": 23,
+ "timeouts": 35,
  "unresolved_no_physical_match": 0,
  "failures": 0,
  "proofs_beyond_120": 5,
  "proofs_beyond_300": 0,
- "search_cpu_used": 6645.8,
- "inflight_reserved": 1200.0,
- "cpu_remaining": 40874.2,
- "unclaimed_first_pass": 209,
- "eta_utc": "2026-12-18T14:53:36+00:00",
+ "search_cpu_used": 10846.9,
+ "inflight_reserved": 1500.0,
+ "cpu_remaining": 36673.1,
+ "unclaimed_first_pass": 196,
+ "eta_utc": "2026-12-18T14:52:41+00:00",
  "caps": {
   "regular": 300.0,
   "hard": 600.0,
