@@ -12,3 +12,5 @@
 {"item": "G3 practice_0180: R0 + matched and equal-count restarts", "cpu_s": 90.68, "basis": "process CPU"}
 {"item": "G3 practice_0091: R0 + matched and equal-count restarts", "cpu_s": 176.15, "basis": "process CPU"}
 {"item":"G3 program replays (6)","cpu_s":1,"basis":"estimate"}
+{"item":"L final merge: full test suite (system python, 174 s wall) + venv tests (62 s wall)","cpu_s":236,"basis":"pytest wall"}
+{"item":"L diag recount, T rewind recount, R/H worktree setup (no runs)","cpu_s":3,"basis":"estimate"}

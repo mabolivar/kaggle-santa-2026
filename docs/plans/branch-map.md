@@ -64,3 +64,15 @@ R-wave status: R6 phase 1 is done. R1–R5 pilots are running. Results will be p
 | `wave4/joint` | `6fa2828` | joint repair −7 of 4,271 train writes; repeat ceiling 0; redesign or stop |
 | `wave4/learning` | `5b8c167` | join fixed; fixtures saturated; practice S/D/R gated, unrun (coverage) |
 | `wave4/integration` | merges of the three above | `docs/plans/wave4_consolidated-report.md` |
+
+## Wave 5
+
+| Branch | Final head | Result |
+|---|---|---|
+| `wave5/integration` (freeze) | `7e53d3d` | contract v1, loop, stubs, frozen manifest and brief |
+| `wave5/generate` | `727d459` | group menus; choosers no signal; hindsight headroom on 0058 only |
+| `wave5/teacher` | `61b1ad1` | exact labels 18% (mostly singleton-conditional); redesign |
+| `wave5/learn` | `4f3a30d` | collector and arms; diagnostic: arms indistinguishable, 8–11 worse than builder on 0058; stop |
+| `wave5/integration` | merges of the above + G1 + G3 | `docs/plans/wave5_consolidated-report.md` |
+| `parallel/w5-rollout` | (running) | R2.1 lane, from 46f1a47 |
+| `parallel/w5-sharing` | (running) | H lane, from 46f1a47 |
