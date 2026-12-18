@@ -1,0 +1,15 @@
+practice_0175 arm1 found L 4 U 4 proved True cpu 0.1
+practice_0174 arm1 infeasible L 2 U 2 proved True cpu 0.1
+practice_0050 arm1 infeasible L 3 U 3 proved True cpu 0.1
+practice_0072 arm1 infeasible L 5 U 5 proved True cpu 0.1
+practice_0172 arm1 infeasible L 2 U 2 proved True cpu 0.1
+practice_0039 arm1 infeasible L 6 U 6 proved True cpu 0.1
+practice_0020@104 arm1 infeasible L 3 U 3 proved True cpu 0.1
+practice_0086@141 arm1 infeasible L 4 U 4 proved True cpu 0.1
+practice_0042@168 arm1 infeasible L 3 U 3 proved True cpu 0.1
+practice_0183@250 arm1 interrupted L 4 U 5 proved False cpu 295.0
+practice_0044@200 arm1 infeasible L 2 U 2 proved True cpu 0.1
+practice_0032@121 arm1 infeasible L 5 U 5 proved True cpu 162.8
+practice_0104@203 arm1 infeasible L 2 U 2 proved True cpu 0.1
+practice_0040@177 arm1 interrupted L 4 U 5 proved False cpu 295.0
+done arm1 None

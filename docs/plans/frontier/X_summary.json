@@ -1,0 +1,2226 @@
+{
+ "primary_unresolved": {
+  "arm1": {
+   "cases": 6,
+   "supported": 2,
+   "gained_proof": []
+  },
+  "arm2": {
+   "cases": 6,
+   "supported": 0,
+   "gained_proof": []
+  },
+  "arm3": {
+   "cases": 6,
+   "supported": 6,
+   "gained_proof": []
+  }
+ },
+ "solved_lost": {
+  "arm1": [],
+  "arm2": [],
+  "arm3": []
+ },
+ "rows": [
+  {
+   "id": "practice_0175",
+   "parent": "practice_0175",
+   "band": "1-2",
+   "n": 3,
+   "U": 5,
+   "cohort": "W",
+   "retry_selected": false,
+   "bound_active": true,
+   "E": {
+    "proved": true,
+    "L": 4,
+    "cpu_s": 0.11,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "found",
+    "replay": {
+     "total": 4,
+     "prefix": 0,
+     "suffix_writes": 4,
+     "ok": true
+    },
+    "stats": {
+     "calls": 2,
+     "prefix_cuts": 1,
+     "joins": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 4,
+    "U": 4,
+    "cpu_s": 0.14,
+    "cpu_to_L_s": 0.057732877,
+    "kind": "newly_shorter_proven",
+    "setup_cpu_s": 0.058,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "found",
+    "replay": {
+     "total": 4,
+     "prefix": 0,
+     "suffix_writes": 4,
+     "ok": true
+    },
+    "stats": {
+     "probes": 186,
+     "forward_labels": 5,
+     "expanded": 1,
+     "reverse_labels": 30,
+     "u2_queries": 3,
+     "u2_certified_misses": 2,
+     "u2_hits": 1,
+     "bridge_meets": 1,
+     "improvements": 1,
+     "first_feasible_us": 180,
+     "F": 1,
+     "B": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 4,
+    "U": 4,
+    "cpu_s": 0.113,
+    "cpu_to_L_s": null,
+    "kind": "newly_shorter_proven",
+    "setup_cpu_s": 0.052,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "found",
+    "replay": {
+     "total": 4,
+     "prefix": 0,
+     "suffix_writes": 4,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 1,
+     "closures": 1,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 4,
+    "U": 4,
+    "cpu_s": 0.176,
+    "cpu_to_L_s": 0.077944201,
+    "kind": "newly_shorter_proven",
+    "setup_cpu_s": 0.078,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.078,
+      "nodes": 0
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0174",
+   "parent": "practice_0174",
+   "band": "1-2",
+   "n": 1,
+   "U": 2,
+   "cohort": "W",
+   "retry_selected": false,
+   "bound_active": false,
+   "E": {
+    "proved": true,
+    "L": 2,
+    "cpu_s": 0.06,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 2,
+     "prefix": 0,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "calls": 1,
+     "prefix_cuts": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.073,
+    "cpu_to_L_s": 0.059102716,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.055,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 2,
+     "prefix": 0,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "probes": 1,
+     "u2_queries": 1,
+     "u2_hits": 1,
+     "bridge_meets": 1,
+     "improvements": 1,
+     "first_feasible_us": 81,
+     "F": 0,
+     "B": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.059,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.048,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 2,
+     "prefix": 0,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 0,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.086,
+    "cpu_to_L_s": 0.06696904,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.067,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.067,
+      "nodes": 0
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0050",
+   "parent": "practice_0050",
+   "band": "1-2",
+   "n": 2,
+   "U": 3,
+   "cohort": "W",
+   "retry_selected": false,
+   "bound_active": true,
+   "E": {
+    "proved": true,
+    "L": 3,
+    "cpu_s": 0.06,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 3,
+     "prefix": 0,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "calls": 1,
+     "prefix_cuts": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.076,
+    "cpu_to_L_s": 0.059828422,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.06,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 3,
+     "prefix": 0,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "probes": 1,
+     "u2_queries": 1,
+     "u2_certified_misses": 1,
+     "F": 0,
+     "B": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.057,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.048,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 3,
+     "prefix": 0,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 0,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.098,
+    "cpu_to_L_s": 0.078814283,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.075,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.079,
+      "nodes": 0
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0072",
+   "parent": "practice_0072",
+   "band": "1-2",
+   "n": 4,
+   "U": 5,
+   "cohort": "W",
+   "retry_selected": false,
+   "bound_active": true,
+   "E": {
+    "proved": true,
+    "L": 5,
+    "cpu_s": 0.06,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 5,
+     "prefix": 0,
+     "suffix_writes": 5,
+     "ok": true
+    },
+    "stats": {
+     "calls": 1,
+     "prefix_cuts": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 5,
+    "U": 5,
+    "cpu_s": 0.067,
+    "cpu_to_L_s": 0.053557261,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.054,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 5,
+     "prefix": 0,
+     "suffix_writes": 5,
+     "ok": true
+    },
+    "stats": {
+     "probes": 114,
+     "forward_labels": 5,
+     "expanded": 1,
+     "reverse_labels": 18,
+     "u2_queries": 4,
+     "u2_certified_misses": 4,
+     "F": 1,
+     "B": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 5,
+    "U": 5,
+    "cpu_s": 0.066,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.053,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 5,
+     "prefix": 0,
+     "suffix_writes": 5,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 0,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 5,
+    "U": 5,
+    "cpu_s": 0.097,
+    "cpu_to_L_s": 0.074091346,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.074,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.074,
+      "nodes": 0
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0172",
+   "parent": "practice_0172",
+   "band": "1-2",
+   "n": 1,
+   "U": 2,
+   "cohort": "W",
+   "retry_selected": false,
+   "bound_active": false,
+   "E": {
+    "proved": true,
+    "L": 2,
+    "cpu_s": 0.06,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 2,
+     "prefix": 0,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "calls": 1,
+     "prefix_cuts": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.068,
+    "cpu_to_L_s": 0.052410522,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.052,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 2,
+     "prefix": 0,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "probes": 1,
+     "u2_queries": 1,
+     "u2_hits": 1,
+     "bridge_meets": 1,
+     "improvements": 1,
+     "first_feasible_us": 83,
+     "F": 0,
+     "B": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.062,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.049,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 2,
+     "prefix": 0,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 0,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.097,
+    "cpu_to_L_s": 0.076882783,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.073,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.077,
+      "nodes": 0
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0039",
+   "parent": "practice_0039",
+   "band": "1-2",
+   "n": 4,
+   "U": 6,
+   "cohort": "W",
+   "retry_selected": false,
+   "bound_active": true,
+   "E": {
+    "proved": true,
+    "L": 6,
+    "cpu_s": 0.07,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 6,
+     "prefix": 0,
+     "suffix_writes": 6,
+     "ok": true
+    },
+    "stats": {
+     "calls": 56,
+     "prefix_cuts": 19,
+     "expanded": 1,
+     "memo_hits": 2
+    },
+    "stop": null,
+    "proved": true,
+    "L": 6,
+    "U": 6,
+    "cpu_s": 0.089,
+    "cpu_to_L_s": 0.06670241,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.067,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 6,
+     "prefix": 0,
+     "suffix_writes": 6,
+     "ok": true
+    },
+    "stats": {
+     "probes": 368,
+     "forward_labels": 7,
+     "expanded": 1,
+     "reverse_labels": 45,
+     "u2_queries": 9,
+     "u2_certified_misses": 9,
+     "F": 2,
+     "B": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 6,
+    "U": 6,
+    "cpu_s": 0.063,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.051,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 6,
+     "prefix": 0,
+     "suffix_writes": 6,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 1,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 1,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 6,
+    "U": 6,
+    "cpu_s": 0.097,
+    "cpu_to_L_s": 0.072910498,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.073,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.073,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.073,
+      "nodes": 1
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0020@104",
+   "parent": "practice_0020",
+   "band": "1-2",
+   "n": 1,
+   "U": 3,
+   "cohort": "R",
+   "retry_selected": false,
+   "bound_active": false,
+   "E": {
+    "proved": true,
+    "L": 3,
+    "cpu_s": 0.06,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 107,
+     "prefix": 104,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "calls": 2,
+     "prefix_cuts": 2
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.092,
+    "cpu_to_L_s": 0.070767932,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.063,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 107,
+     "prefix": 104,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "probes": 1,
+     "u2_queries": 1,
+     "u2_certified_misses": 1,
+     "F": 0,
+     "B": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.132,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.096,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 107,
+     "prefix": 104,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 1,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.097,
+    "cpu_to_L_s": 0.077382924,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.073,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.073,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.077,
+      "nodes": 1
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0086@141",
+   "parent": "practice_0086",
+   "band": "3-4",
+   "n": 1,
+   "U": 4,
+   "cohort": "R",
+   "retry_selected": false,
+   "bound_active": false,
+   "E": {
+    "proved": true,
+    "L": 4,
+    "cpu_s": 0.12,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 145,
+     "prefix": 141,
+     "suffix_writes": 4,
+     "ok": true
+    },
+    "stats": {
+     "calls": 3,
+     "prefix_cuts": 3
+    },
+    "stop": null,
+    "proved": true,
+    "L": 4,
+    "U": 4,
+    "cpu_s": 0.146,
+    "cpu_to_L_s": 0.131142786,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.067,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 145,
+     "prefix": 141,
+     "suffix_writes": 4,
+     "ok": true
+    },
+    "stats": {
+     "probes": 1581,
+     "u2_queries": 1581,
+     "u2_certified_misses": 1581,
+     "forward_labels": 1580,
+     "F": 1,
+     "B": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 4,
+    "U": 4,
+    "cpu_s": 2.028,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.052,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 145,
+     "prefix": 141,
+     "suffix_writes": 4,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 2,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 1580,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 4,
+    "U": 4,
+    "cpu_s": 0.181,
+    "cpu_to_L_s": 0.15806814,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.07,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.07,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.078,
+      "nodes": 1
+     },
+     {
+      "budget": 2,
+      "cpu_s": 0.158,
+      "nodes": 2
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0055@308",
+   "parent": "practice_0055",
+   "band": "5-6",
+   "n": 1,
+   "U": 6,
+   "cohort": "R",
+   "retry_selected": true,
+   "bound_active": false,
+   "E": {
+    "proved": false,
+    "L": 4,
+    "cpu_s": 300.09,
+    "attempt": 2
+   },
+   "arm1": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 6,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 6,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "interrupted",
+    "replay": null,
+    "stats": {},
+    "stop": "cpu_timeout",
+    "proved": false,
+    "L": 4,
+    "U": 6,
+    "cpu_s": 295.018,
+    "cpu_to_L_s": 0.205969972,
+    "kind": null,
+    "setup_cpu_s": 0.07,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.07,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.078,
+      "nodes": 1
+     },
+     {
+      "budget": 2,
+      "cpu_s": 0.206,
+      "nodes": 2
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.001,
+      "L": 4,
+      "L_cpu_s": 0.205969972
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.002,
+      "L": 4,
+      "L_cpu_s": 0.205969972
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.003,
+      "L": 4,
+      "L_cpu_s": 0.205969972
+     }
+    ],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0042@168",
+   "parent": "practice_0042",
+   "band": "1-2",
+   "n": 1,
+   "U": 3,
+   "cohort": "R",
+   "retry_selected": false,
+   "bound_active": false,
+   "E": {
+    "proved": true,
+    "L": 3,
+    "cpu_s": 0.07,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 171,
+     "prefix": 168,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "calls": 2,
+     "prefix_cuts": 2
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.074,
+    "cpu_to_L_s": 0.058639896,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.051,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 171,
+     "prefix": 168,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "probes": 1,
+     "u2_queries": 1,
+     "u2_certified_misses": 1,
+     "F": 0,
+     "B": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.076,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.056,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 171,
+     "prefix": 168,
+     "suffix_writes": 3,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 1,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 3,
+    "U": 3,
+    "cpu_s": 0.074,
+    "cpu_to_L_s": 0.060563458,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.053,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.057,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.061,
+      "nodes": 1
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0183@250",
+   "parent": "practice_0183",
+   "band": "3-4",
+   "n": 1,
+   "U": 5,
+   "cohort": "R",
+   "retry_selected": true,
+   "bound_active": false,
+   "E": {
+    "proved": false,
+    "L": 4,
+    "cpu_s": 300.08,
+    "attempt": 2
+   },
+   "arm1": {
+    "status": "interrupted",
+    "replay": null,
+    "stats": {},
+    "stop": "cpu_timeout",
+    "proved": false,
+    "L": 4,
+    "U": 5,
+    "cpu_s": 295.019,
+    "cpu_to_L_s": 0.194952608,
+    "kind": null,
+    "setup_cpu_s": 0.051,
+    "depths": null,
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.003,
+      "L": 4,
+      "L_cpu_s": 0.194952608
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.0,
+      "L": 4,
+      "L_cpu_s": 0.194952608
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.0,
+      "L": 4,
+      "L_cpu_s": 0.194952608
+     }
+    ],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 5,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "interrupted",
+    "replay": null,
+    "stats": {},
+    "stop": "cpu_timeout",
+    "proved": false,
+    "L": 4,
+    "U": 5,
+    "cpu_s": 295.019,
+    "cpu_to_L_s": 0.187479905,
+    "kind": null,
+    "setup_cpu_s": 0.052,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.052,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.06,
+      "nodes": 1
+     },
+     {
+      "budget": 2,
+      "cpu_s": 0.187,
+      "nodes": 2
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.004,
+      "L": 4,
+      "L_cpu_s": 0.187479905
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.004,
+      "L": 4,
+      "L_cpu_s": 0.187479905
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.003,
+      "L": 4,
+      "L_cpu_s": 0.187479905
+     }
+    ],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0176@283",
+   "parent": "practice_0176",
+   "band": "5-6",
+   "n": 1,
+   "U": 6,
+   "cohort": "R",
+   "retry_selected": true,
+   "bound_active": false,
+   "E": {
+    "proved": false,
+    "L": 4,
+    "cpu_s": 300.1,
+    "attempt": 2
+   },
+   "arm1": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 6,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 6,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "interrupted",
+    "replay": null,
+    "stats": {},
+    "stop": "cpu_timeout",
+    "proved": false,
+    "L": 4,
+    "U": 6,
+    "cpu_s": 295.018,
+    "cpu_to_L_s": 0.195749441,
+    "kind": null,
+    "setup_cpu_s": 0.052,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.052,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.06,
+      "nodes": 1
+     },
+     {
+      "budget": 2,
+      "cpu_s": 0.196,
+      "nodes": 2
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.001,
+      "L": 4,
+      "L_cpu_s": 0.195749441
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.001,
+      "L": 4,
+      "L_cpu_s": 0.195749441
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.004,
+      "L": 4,
+      "L_cpu_s": 0.195749441
+     }
+    ],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0044@200",
+   "parent": "practice_0044",
+   "band": "1-2",
+   "n": 1,
+   "U": 2,
+   "cohort": "R",
+   "retry_selected": false,
+   "bound_active": false,
+   "E": {
+    "proved": true,
+    "L": 2,
+    "cpu_s": 0.06,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 202,
+     "prefix": 200,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "calls": 1,
+     "prefix_cuts": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.062,
+    "cpu_to_L_s": 0.049811759,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.05,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 202,
+     "prefix": 200,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "probes": 1,
+     "u2_queries": 1,
+     "u2_hits": 1,
+     "bridge_meets": 1,
+     "improvements": 1,
+     "first_feasible_us": 6344,
+     "F": 0,
+     "B": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.075,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.052,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 202,
+     "prefix": 200,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 0,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.067,
+    "cpu_to_L_s": 0.053746521,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.054,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.054,
+      "nodes": 0
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0032@121",
+   "parent": "practice_0032",
+   "band": "3-4",
+   "n": 1,
+   "U": 5,
+   "cohort": "R",
+   "retry_selected": true,
+   "bound_active": false,
+   "E": {
+    "proved": true,
+    "L": 5,
+    "cpu_s": 166.07,
+    "attempt": 2
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 126,
+     "prefix": 121,
+     "suffix_writes": 5,
+     "ok": true
+    },
+    "stats": {
+     "calls": 4,
+     "prefix_cuts": 4
+    },
+    "stop": null,
+    "proved": true,
+    "L": 5,
+    "U": 5,
+    "cpu_s": 162.752,
+    "cpu_to_L_s": 162.738193181,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.046,
+    "depths": null,
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.003,
+      "L": 4,
+      "L_cpu_s": 0.129138683
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.004,
+      "L": 4,
+      "L_cpu_s": 0.129138683
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.003,
+      "L": 4,
+      "L_cpu_s": 0.129138683
+     }
+    ],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 5,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 126,
+     "prefix": 121,
+     "suffix_writes": 5,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 1943,
+     "closures": 1940,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 3943933,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 5,
+    "U": 5,
+    "cpu_s": 170.234,
+    "cpu_to_L_s": 170.207566398,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.053,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.053,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.061,
+      "nodes": 1
+     },
+     {
+      "budget": 2,
+      "cpu_s": 0.156,
+      "nodes": 2
+     },
+     {
+      "budget": 3,
+      "cpu_s": 170.208,
+      "nodes": 1943
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.003,
+      "L": 4,
+      "L_cpu_s": 0.156117619
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.003,
+      "L": 4,
+      "L_cpu_s": 0.156117619
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.002,
+      "L": 4,
+      "L_cpu_s": 0.156117619
+     }
+    ],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0171@250",
+   "parent": "practice_0171",
+   "band": "5-6",
+   "n": 1,
+   "U": 6,
+   "cohort": "R",
+   "retry_selected": true,
+   "bound_active": false,
+   "E": {
+    "proved": false,
+    "L": 4,
+    "cpu_s": 300.07,
+    "attempt": 2
+   },
+   "arm1": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 6,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 6,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "interrupted",
+    "replay": null,
+    "stats": {},
+    "stop": "cpu_timeout",
+    "proved": false,
+    "L": 4,
+    "U": 6,
+    "cpu_s": 295.03,
+    "cpu_to_L_s": 0.286223358,
+    "kind": null,
+    "setup_cpu_s": 0.082,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.082,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.09,
+      "nodes": 1
+     },
+     {
+      "budget": 2,
+      "cpu_s": 0.286,
+      "nodes": 2
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.002,
+      "L": 4,
+      "L_cpu_s": 0.286223358
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.001,
+      "L": 4,
+      "L_cpu_s": 0.286223358
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.003,
+      "L": 4,
+      "L_cpu_s": 0.286223358
+     }
+    ],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0104@203",
+   "parent": "practice_0104",
+   "band": "1-2",
+   "n": 1,
+   "U": 2,
+   "cohort": "R",
+   "retry_selected": false,
+   "bound_active": false,
+   "E": {
+    "proved": true,
+    "L": 2,
+    "cpu_s": 0.06,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "infeasible",
+    "replay": {
+     "total": 205,
+     "prefix": 203,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "calls": 1,
+     "prefix_cuts": 1
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.057,
+    "cpu_to_L_s": 0.047317763,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.047,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "infeasible",
+    "replay": {
+     "total": 205,
+     "prefix": 203,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "probes": 1,
+     "u2_queries": 1,
+     "u2_hits": 1,
+     "bridge_meets": 1,
+     "improvements": 1,
+     "first_feasible_us": 6600,
+     "F": 0,
+     "B": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.075,
+    "cpu_to_L_s": null,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.053,
+    "depths": null,
+    "checkpoints": [],
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "infeasible",
+    "replay": {
+     "total": 205,
+     "prefix": 203,
+     "suffix_writes": 2,
+     "ok": true
+    },
+    "stats": {
+     "nodes": 0,
+     "closures": 0,
+     "cache_hits": 0,
+     "bound_cuts": 0,
+     "level2_pairs": 0,
+     "cross_checks": 0
+    },
+    "stop": null,
+    "proved": true,
+    "L": 2,
+    "U": 2,
+    "cpu_s": 0.109,
+    "cpu_to_L_s": 0.085954136,
+    "kind": "certified_existing_incumbent",
+    "setup_cpu_s": 0.086,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.086,
+      "nodes": 0
+     }
+    ],
+    "checkpoints": [],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0040@177",
+   "parent": "practice_0040",
+   "band": "3-4",
+   "n": 1,
+   "U": 5,
+   "cohort": "R",
+   "retry_selected": true,
+   "bound_active": false,
+   "E": {
+    "proved": false,
+    "L": 4,
+    "cpu_s": 300.1,
+    "attempt": 2
+   },
+   "arm1": {
+    "status": "interrupted",
+    "replay": null,
+    "stats": {},
+    "stop": "cpu_timeout",
+    "proved": false,
+    "L": 4,
+    "U": 5,
+    "cpu_s": 295.016,
+    "cpu_to_L_s": 0.165115418,
+    "kind": null,
+    "setup_cpu_s": 0.044,
+    "depths": null,
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.002,
+      "L": 4,
+      "L_cpu_s": 0.165115418
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.003,
+      "L": 4,
+      "L_cpu_s": 0.165115418
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.003,
+      "L": 4,
+      "L_cpu_s": 0.165115418
+     }
+    ],
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 5,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "interrupted",
+    "replay": null,
+    "stats": {},
+    "stop": "cpu_timeout",
+    "proved": false,
+    "L": 4,
+    "U": 5,
+    "cpu_s": 295.021,
+    "cpu_to_L_s": 0.273572026,
+    "kind": null,
+    "setup_cpu_s": 0.086,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.086,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.098,
+      "nodes": 1
+     },
+     {
+      "budget": 2,
+      "cpu_s": 0.274,
+      "nodes": 2
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.001,
+      "L": 4,
+      "L_cpu_s": 0.273572026
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.002,
+      "L": 4,
+      "L_cpu_s": 0.273572026
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.0,
+      "L": 4,
+      "L_cpu_s": 0.273572026
+     }
+    ],
+    "discrepancy": null
+   }
+  },
+  {
+   "id": "practice_0024@24",
+   "parent": "practice_0024",
+   "band": "5-6",
+   "n": 4,
+   "U": 10,
+   "cohort": "R",
+   "retry_selected": false,
+   "bound_active": true,
+   "E": {
+    "proved": false,
+    "L": 9,
+    "cpu_s": 300.1,
+    "attempt": 1
+   },
+   "arm1": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 10,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm2": {
+    "status": "unsupported",
+    "replay": null,
+    "stats": null,
+    "stop": "unsupported (feasibility barrier)",
+    "proved": false,
+    "L": null,
+    "U": 10,
+    "cpu_s": 0.0,
+    "cpu_to_L_s": null,
+    "kind": null,
+    "setup_cpu_s": null,
+    "depths": null,
+    "checkpoints": null,
+    "discrepancy": null
+   },
+   "arm3": {
+    "status": "interrupted",
+    "replay": null,
+    "stats": {},
+    "stop": "cpu_timeout",
+    "proved": false,
+    "L": 9,
+    "U": 10,
+    "cpu_s": 295.234,
+    "cpu_to_L_s": 152.909358734,
+    "kind": null,
+    "setup_cpu_s": 0.056,
+    "depths": [
+     {
+      "budget": 0,
+      "cpu_s": 0.056,
+      "nodes": 0
+     },
+     {
+      "budget": 1,
+      "cpu_s": 0.056,
+      "nodes": 1
+     },
+     {
+      "budget": 2,
+      "cpu_s": 0.06,
+      "nodes": 2
+     },
+     {
+      "budget": 3,
+      "cpu_s": 1.403,
+      "nodes": 166
+     },
+     {
+      "budget": 4,
+      "cpu_s": 152.909,
+      "nodes": 31553
+     }
+    ],
+    "checkpoints": [
+     {
+      "checkpoint_s": 3.0,
+      "cpu_s": 3.313,
+      "L": 8,
+      "L_cpu_s": 1.403160375
+     },
+     {
+      "checkpoint_s": 30.0,
+      "cpu_s": 30.133,
+      "L": 8,
+      "L_cpu_s": 1.403160375
+     },
+     {
+      "checkpoint_s": 120.0,
+      "cpu_s": 120.007,
+      "L": 8,
+      "L_cpu_s": 1.403160375
+     }
+    ],
+    "discrepancy": null
+   }
+  }
+ ],
+ "pairs": {
+  "arm1_vs_arm2": {
+   "matched": 11,
+   "both_proved": 11,
+   "a_only": [],
+   "b_only": [],
+   "cpu_both_proved": {
+    "practice_0175": [
+     0.14,
+     0.113
+    ],
+    "practice_0174": [
+     0.073,
+     0.059
+    ],
+    "practice_0050": [
+     0.076,
+     0.057
+    ],
+    "practice_0072": [
+     0.067,
+     0.066
+    ],
+    "practice_0172": [
+     0.068,
+     0.062
+    ],
+    "practice_0039": [
+     0.089,
+     0.063
+    ],
+    "practice_0020@104": [
+     0.092,
+     0.132
+    ],
+    "practice_0086@141": [
+     0.146,
+     2.028
+    ],
+    "practice_0042@168": [
+     0.074,
+     0.076
+    ],
+    "practice_0044@200": [
+     0.062,
+     0.075
+    ],
+    "practice_0104@203": [
+     0.057,
+     0.075
+    ]
+   }
+  },
+  "arm1_vs_arm3": {
+   "matched": 14,
+   "both_proved": 12,
+   "a_only": [],
+   "b_only": [],
+   "cpu_both_proved": {
+    "practice_0175": [
+     0.14,
+     0.176
+    ],
+    "practice_0174": [
+     0.073,
+     0.086
+    ],
+    "practice_0050": [
+     0.076,
+     0.098
+    ],
+    "practice_0072": [
+     0.067,
+     0.097
+    ],
+    "practice_0172": [
+     0.068,
+     0.097
+    ],
+    "practice_0039": [
+     0.089,
+     0.097
+    ],
+    "practice_0020@104": [
+     0.092,
+     0.097
+    ],
+    "practice_0086@141": [
+     0.146,
+     0.181
+    ],
+    "practice_0042@168": [
+     0.074,
+     0.074
+    ],
+    "practice_0044@200": [
+     0.062,
+     0.067
+    ],
+    "practice_0032@121": [
+     162.752,
+     170.234
+    ],
+    "practice_0104@203": [
+     0.057,
+     0.109
+    ]
+   }
+  },
+  "arm2_vs_arm3": {
+   "matched": 11,
+   "both_proved": 11,
+   "a_only": [],
+   "b_only": [],
+   "cpu_both_proved": {
+    "practice_0175": [
+     0.113,
+     0.176
+    ],
+    "practice_0174": [
+     0.059,
+     0.086
+    ],
+    "practice_0050": [
+     0.057,
+     0.098
+    ],
+    "practice_0072": [
+     0.066,
+     0.097
+    ],
+    "practice_0172": [
+     0.062,
+     0.097
+    ],
+    "practice_0039": [
+     0.063,
+     0.097
+    ],
+    "practice_0020@104": [
+     0.132,
+     0.097
+    ],
+    "practice_0086@141": [
+     2.028,
+     0.181
+    ],
+    "practice_0042@168": [
+     0.076,
+     0.074
+    ],
+    "practice_0044@200": [
+     0.075,
+     0.067
+    ],
+    "practice_0104@203": [
+     0.075,
+     0.109
+    ]
+   }
+  },
+  "common_intersection": {
+   "ids": [
+    "practice_0175",
+    "practice_0174",
+    "practice_0050",
+    "practice_0072",
+    "practice_0172",
+    "practice_0039",
+    "practice_0020@104",
+    "practice_0086@141",
+    "practice_0042@168",
+    "practice_0044@200",
+    "practice_0104@203"
+   ],
+   "proved": {
+    "arm1": 11,
+    "arm2": 11,
+    "arm3": 11
+   },
+   "cpu_s": {
+    "arm1": 0.9,
+    "arm2": 2.8,
+    "arm3": 1.2
+   }
+  }
+ },
+ "totals": {
+  "arm1": {
+   "proved": 12,
+   "unsupported": [
+    "practice_0055@308",
+    "practice_0176@283",
+    "practice_0171@250",
+    "practice_0024@24"
+   ],
+   "interrupted": [
+    "practice_0183@250",
+    "practice_0040@177"
+   ],
+   "not_run": [],
+   "cpu_s": 753.7,
+   "shorter": [
+    "practice_0175"
+   ],
+   "discrepancies": []
+  },
+  "arm2": {
+   "proved": 11,
+   "unsupported": [
+    "practice_0055@308",
+    "practice_0183@250",
+    "practice_0176@283",
+    "practice_0032@121",
+    "practice_0171@250",
+    "practice_0040@177",
+    "practice_0024@24"
+   ],
+   "interrupted": [],
+   "not_run": [],
+   "cpu_s": 2.8,
+   "shorter": [
+    "practice_0175"
+   ],
+   "discrepancies": []
+  },
+  "arm3": {
+   "proved": 12,
+   "unsupported": [],
+   "interrupted": [
+    "practice_0055@308",
+    "practice_0183@250",
+    "practice_0176@283",
+    "practice_0171@250",
+    "practice_0040@177",
+    "practice_0024@24"
+   ],
+   "not_run": [],
+   "cpu_s": 1941.8,
+   "shorter": [
+    "practice_0175"
+   ],
+   "discrepancies": []
+  }
+ },
+ "ledger": {
+  "E_cpu_s": 25801.2,
+  "X_cpu_s": 2698.5,
+  "remaining": 19020.3
+ }
+}

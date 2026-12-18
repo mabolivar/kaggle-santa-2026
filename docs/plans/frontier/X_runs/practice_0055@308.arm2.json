@@ -1,0 +1,1 @@
+{"id": "practice_0055@308", "arm": "arm2", "status": "unsupported", "stop": "unsupported (feasibility barrier)", "estimate": {"first_layer_recipes": 559398942608048284, "max_per_value": 559398942608048284}, "L": null, "U": 6, "proved": false, "cpu_s": 0.0, "utc": "2026-12-18T13:19:46+00:00"}
