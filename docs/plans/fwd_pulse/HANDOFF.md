@@ -16,6 +16,7 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
   - `gate1_u8/`: the 5 unfinished, on the U8 engine.
   - Read `gate1_analysis.md` for the findings.
 - **Scripts:** the verification and run scripts used so far are in `docs/plans/fwd_pulse/tools/`, with a README.
+- **How to run each algorithm and the size of each instance set:** `docs/plans/fwd_pulse/RUNNING.md`.
 
 ## Your work, in order
 1. **Gate 1 rerun on the U8 engine.** Ask for approval first on the exact Pulse PR (#10): the 5,430 tiny cases (about 1 CPU-min) plus the 66 certificates, ceiling 5.5 CPU-h, expected under 1.5 CPU-h. It puts all of gate 1 on one engine.
