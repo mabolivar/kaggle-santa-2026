@@ -6,3 +6,5 @@
 {"item":"merge tests T+L (w5 tests, 2 runs)","cpu_s":6,"basis":"pytest wall"}
 {"item":"G1 run seed 0 (0058): no nonbaseline student decision; reproduces incumbent sha","cpu_s":27.15,"basis":"runner process CPU"}
 {"item":"G1 run seed 1 (0058): full chain, proof + rollout labels","cpu_s":369.8,"basis":"runner process CPU"}
+{"item":"merge test runs (G, L, T merges: 4 runs of w5 tests)","cpu_s":15,"basis":"pytest wall"}
+{"item":"verification: L label recount, G program replays (8), T exchange recount, step-0 238 regeneration","cpu_s":20,"basis":"regen printed 15.3; rest estimate"}
