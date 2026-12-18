@@ -495,6 +495,19 @@ These calls are stable. Change them only with a note on both PRs.
     - totals excluding P's largest paired gain;
     - L and the proof count per arm.
 
+## Review Record (split, 2026-12-18)
+
+- **Advisor review of the split; its corrections are applied:**
+  - the h = 4 count corrected (2 of 10 proved, not 2 in 13), and the h = 3 medians corrected (41 s over all 12, 63 s over the 9 slow ones);
+  - U9 scoped to the 19 slow certificates, with a 9.5 CPU-h ceiling;
+  - ordering headroom marked unverified until it beats a larger `decide` budget (U9, baseline first);
+  - the U8 gate 1 rerun request includes the tiny cases, so one engine covers all of gate 1;
+  - the queue memory figure marked as an estimate;
+  - the handoff checked from a clean export without `data/`;
+  - the superseded rerun verdict marked in `gate1_rerun/README.md`.
+- **Label design (recorded in the DAgger plans on #11):** "proven negatives" from `_lb_full` exclusions were dropped as unsound, because those exclusions are relative to the incumbent.
+- **ce-doc-review:** skipped under the owner's standing "no reviewer agents" rule.
+
 ## Definition of Done
 
 - U1–U7 merged on the PR branch, their tests green, existing Pulse suites green.
