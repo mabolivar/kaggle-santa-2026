@@ -1,0 +1,18 @@
+{"parent": "practice_0075", "event": "start", "utc": "2026-12-18T04:19:37.493005+00:00", "pool": ["17933ddc8b1e40cf9f2004f53b4209373717cd3f73d1eadee9bc61ba5e2048a7", "c2b265c9891d0499cb938aaf6e30e194862fba83f21c94433e524993d8dea230", "f1ecf0be221159b89424573506f3eeb3524a37afc2e1c20da6c8007dbd386766"], "issues": []}
+{"parent": "practice_0075", "event": "end", "utc": "2026-12-18T04:24:07.674667+00:00", "valid": true}
+{"parent": "practice_0158", "event": "start", "utc": "2026-12-18T04:24:07.678138+00:00", "pool": ["103fa86034fa315d85b3c3549c2df07fac58e1380c42f970f275a4800e4e7ec6", "60ad8b5006612a7b7cbe56149db3bef950289bb9932b02bae6482a9723d05fa4"], "issues": []}
+{"parent": "practice_0158", "event": "end", "utc": "2026-12-18T04:28:37.740586+00:00", "valid": true}
+{"parent": "practice_0111", "event": "start", "utc": "2026-12-18T04:28:37.744137+00:00", "pool": ["c14add5f60853ccea38842253d24a58cdb43ebbbf668594883a62058fc5563e2", "dceb94f92c2038e8cc47971c498561b0b5bad4a1614594793e9279b0ac36c925"], "issues": []}
+{"parent": "practice_0111", "event": "end", "utc": "2026-12-18T04:31:37.899632+00:00", "valid": true}
+{"parent": "practice_0094", "event": "start", "utc": "2026-12-18T04:31:37.902734+00:00", "pool": ["fdd920bf5924f1ca5a7139bfa77ffb4ec61908f658fd233ecb9d5999fb9406ad"], "issues": []}
+{"parent": "practice_0094", "event": "end", "utc": "2026-12-18T04:33:07.911291+00:00", "valid": true}
+{"parent": "practice_0046", "event": "start", "utc": "2026-12-18T04:33:07.914734+00:00", "pool": ["31df6704fafb93f79e4be637221da98550229751314c402e826c2abe868033ae"], "issues": []}
+{"parent": "practice_0046", "event": "end", "utc": "2026-12-18T04:34:37.923478+00:00", "valid": true}
+{"parent": "practice_0059", "event": "start", "utc": "2026-12-18T04:34:37.926604+00:00", "pool": ["1a713d670a6622b93b6e33fa33f0044507eacad10906d606e43897a59d2072af", "367ed3c02f2897b0e9cbd409cd21ba35f7927411764626a1931f05f21f653e8e", "caecb894157f5034ff98ea8bc2a0e35cee0b81075ecc70fd976fd7bf64b5ca50"], "issues": []}
+{"parent": "practice_0059", "event": "end", "utc": "2026-12-18T04:37:38.049274+00:00", "valid": true}
+{"parent": "practice_0007", "event": "start", "utc": "2026-12-18T04:37:38.052325+00:00", "pool": ["2acd80b6ac0ee67c51bafdbe4d3fa9dd62fc195db4e899f2afdf09af7e8fc9a5", "d96bcf084044757e7b1d95e591968bdf4a9fee5e31571bc243ea372640b965b0", "e701de6f747900427c977ce849613d200da7466af6206e8c3f36c5cb6864fe7a"], "issues": []}
+{"parent": "practice_0007", "event": "end", "utc": "2026-12-18T04:42:08.152616+00:00", "valid": true}
+{"parent": "practice_0060", "event": "start", "utc": "2026-12-18T04:42:08.156070+00:00", "pool": ["5d782ad227e1268dea1f12b60d6c62a513b33df4dad5183205e0ba6937a245ca"], "issues": []}
+{"parent": "practice_0060", "event": "end", "utc": "2026-12-18T04:43:38.164181+00:00", "valid": true}
+{"parent": "practice_0012", "event": "start", "utc": "2026-12-18T04:43:38.167615+00:00", "pool": ["281c2d5c5fd01e703af92fa60033a2a7671088fbb9b16f5e61e31a4e4e61ab61", "837ae3521f8f8a445e2fbdc4b1f3d13632f67e5175f8a370a79607d37947ff49"], "issues": []}
+{"parent": "practice_0012", "event": "end", "utc": "2026-12-18T04:48:08.286681+00:00", "valid": true}

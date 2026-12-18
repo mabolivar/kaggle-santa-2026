@@ -15,3 +15,126 @@
 {"label": "test pid15962: test pool2 bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:19:11.449249+00:00"}
 {"label": "test pid15962: practice_0038 s2: a 30s", "cpu_s": 3.967, "utc": "2026-12-18T04:19:15.452251+00:00", "lns_cpu": 3.966, "lns_wall": 4.003}
 {"label": "test pid15962: test pool1 bookkeeping", "cpu_s": 0.0, "utc": "2026-12-18T04:19:15.452746+00:00"}
+{"label": "eval pid16041: setup: imports + toy restarts + value_lns 2 s warm-up on practice_0038", "cpu_s": 2.421, "utc": "2026-12-18T04:19:37.488425+00:00"}
+{"label": "eval pid16041: freeze hash verification", "cpu_s": 0.001, "utc": "2026-12-18T04:19:37.489320+00:00"}
+{"label": "eval pid16041: practice_0075: pool load + replay", "cpu_s": 0.004, "utc": "2026-12-18T04:19:37.493193+00:00"}
+{"label": "eval pid16041: practice_0075 s2: a 30s", "cpu_s": 29.898, "utc": "2026-12-18T04:20:07.494460+00:00", "lns_cpu": 29.897, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0075 s2: b 30s", "cpu_s": 29.961, "utc": "2026-12-18T04:20:37.496805+00:00", "lns_cpu": 29.96, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0075 s2: c probe 17933ddc8b1e", "cpu_s": 2.993, "utc": "2026-12-18T04:20:40.498128+00:00", "lns_cpu": 2.992, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0075 s2: c probe c2b265c9891d", "cpu_s": 2.991, "utc": "2026-12-18T04:20:43.499596+00:00", "lns_cpu": 2.99, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0075 s2: c probe f1ecf0be2211", "cpu_s": 2.999, "utc": "2026-12-18T04:20:46.501630+00:00", "lns_cpu": 2.999, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0075 s2: c continuation 21.019s", "cpu_s": 20.868, "utc": "2026-12-18T04:21:07.522372+00:00", "lns_cpu": 20.867, "lns_wall": 21.02}
+{"label": "eval pid16041: practice_0075 s3: a 30s", "cpu_s": 29.777, "utc": "2026-12-18T04:21:37.524938+00:00", "lns_cpu": 29.776, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0075 s3: b 30s", "cpu_s": 29.815, "utc": "2026-12-18T04:22:07.526920+00:00", "lns_cpu": 29.815, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0075 s3: c probe 17933ddc8b1e", "cpu_s": 2.989, "utc": "2026-12-18T04:22:10.529165+00:00", "lns_cpu": 2.989, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0075 s3: c probe c2b265c9891d", "cpu_s": 2.999, "utc": "2026-12-18T04:22:13.531356+00:00", "lns_cpu": 2.998, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0075 s3: c probe f1ecf0be2211", "cpu_s": 2.936, "utc": "2026-12-18T04:22:16.536585+00:00", "lns_cpu": 2.932, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0075 s3: c continuation 21.081s", "cpu_s": 20.877, "utc": "2026-12-18T04:22:37.619484+00:00", "lns_cpu": 20.876, "lns_wall": 21.082}
+{"label": "eval pid16041: practice_0075 s4: a 30s", "cpu_s": 29.886, "utc": "2026-12-18T04:23:07.622047+00:00", "lns_cpu": 29.885, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0075 s4: b 30s", "cpu_s": 29.865, "utc": "2026-12-18T04:23:37.624912+00:00", "lns_cpu": 29.864, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0075 s4: c probe 17933ddc8b1e", "cpu_s": 2.991, "utc": "2026-12-18T04:23:40.631319+00:00", "lns_cpu": 2.991, "lns_wall": 3.006}
+{"label": "eval pid16041: practice_0075 s4: c probe c2b265c9891d", "cpu_s": 2.981, "utc": "2026-12-18T04:23:43.633881+00:00", "lns_cpu": 2.98, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0075 s4: c probe f1ecf0be2211", "cpu_s": 2.998, "utc": "2026-12-18T04:23:46.635612+00:00", "lns_cpu": 2.998, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0075 s4: c continuation 21.031s", "cpu_s": 20.989, "utc": "2026-12-18T04:24:07.673314+00:00", "lns_cpu": 20.988, "lns_wall": 21.037}
+{"label": "eval pid16041: practice_0075: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:24:07.674721+00:00"}
+{"label": "eval pid16041: practice_0158: pool load + replay", "cpu_s": 0.003, "utc": "2026-12-18T04:24:07.678276+00:00"}
+{"label": "eval pid16041: practice_0158 s2: a 30s", "cpu_s": 29.941, "utc": "2026-12-18T04:24:37.682020+00:00", "lns_cpu": 29.94, "lns_wall": 30.003}
+{"label": "eval pid16041: practice_0158 s2: b 30s", "cpu_s": 29.825, "utc": "2026-12-18T04:25:07.684852+00:00", "lns_cpu": 29.824, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0158 s2: c probe 103fa86034fa", "cpu_s": 2.998, "utc": "2026-12-18T04:25:10.687009+00:00", "lns_cpu": 2.998, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0158 s2: c probe 60ad8b500661", "cpu_s": 3.003, "utc": "2026-12-18T04:25:13.690664+00:00", "lns_cpu": 3.003, "lns_wall": 3.003}
+{"label": "eval pid16041: practice_0158 s2: c continuation 23.999s", "cpu_s": 23.973, "utc": "2026-12-18T04:25:37.691361+00:00", "lns_cpu": 23.972, "lns_wall": 24.0}
+{"label": "eval pid16041: practice_0158 s3: a 30s", "cpu_s": 29.964, "utc": "2026-12-18T04:26:07.694918+00:00", "lns_cpu": 29.963, "lns_wall": 30.003}
+{"label": "eval pid16041: practice_0158 s3: b 30s", "cpu_s": 29.966, "utc": "2026-12-18T04:26:37.698349+00:00", "lns_cpu": 29.966, "lns_wall": 30.003}
+{"label": "eval pid16041: practice_0158 s3: c probe 103fa86034fa", "cpu_s": 3.001, "utc": "2026-12-18T04:26:40.701379+00:00", "lns_cpu": 3.0, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0158 s3: c probe 60ad8b500661", "cpu_s": 3.001, "utc": "2026-12-18T04:26:43.705473+00:00", "lns_cpu": 3.001, "lns_wall": 3.004}
+{"label": "eval pid16041: practice_0158 s3: c continuation 23.999s", "cpu_s": 23.936, "utc": "2026-12-18T04:27:07.706854+00:00", "lns_cpu": 23.935, "lns_wall": 24.001}
+{"label": "eval pid16041: practice_0158 s4: a 30s", "cpu_s": 29.95, "utc": "2026-12-18T04:27:37.709096+00:00", "lns_cpu": 29.949, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0158 s4: b 30s", "cpu_s": 29.855, "utc": "2026-12-18T04:28:07.711536+00:00", "lns_cpu": 29.854, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0158 s4: c probe 103fa86034fa", "cpu_s": 2.991, "utc": "2026-12-18T04:28:10.713543+00:00", "lns_cpu": 2.991, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0158 s4: c probe 60ad8b500661", "cpu_s": 2.989, "utc": "2026-12-18T04:28:13.715332+00:00", "lns_cpu": 2.989, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0158 s4: c continuation 24.020s", "cpu_s": 23.97, "utc": "2026-12-18T04:28:37.738631+00:00", "lns_cpu": 23.969, "lns_wall": 24.023}
+{"label": "eval pid16041: practice_0158: bookkeeping", "cpu_s": 0.002, "utc": "2026-12-18T04:28:37.740705+00:00"}
+{"label": "eval pid16041: practice_0111: pool load + replay", "cpu_s": 0.004, "utc": "2026-12-18T04:28:37.744265+00:00"}
+{"label": "eval pid16041: practice_0111 s2: a 30s", "cpu_s": 29.939, "utc": "2026-12-18T04:29:07.746446+00:00", "lns_cpu": 29.939, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0111 s2: c probe c14add5f6085", "cpu_s": 2.97, "utc": "2026-12-18T04:29:10.747760+00:00", "lns_cpu": 2.97, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0111 s2: c probe dceb94f92c20", "cpu_s": 2.97, "utc": "2026-12-18T04:29:13.748895+00:00", "lns_cpu": 2.969, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0111 s2: c continuation 24.061s", "cpu_s": 24.05, "utc": "2026-12-18T04:29:37.811072+00:00", "lns_cpu": 24.05, "lns_wall": 24.062}
+{"label": "eval pid16041: practice_0111 s3: a 30s", "cpu_s": 29.984, "utc": "2026-12-18T04:30:07.812744+00:00", "lns_cpu": 29.983, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0111 s3: c probe c14add5f6085", "cpu_s": 2.987, "utc": "2026-12-18T04:30:10.814478+00:00", "lns_cpu": 2.987, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0111 s3: c probe dceb94f92c20", "cpu_s": 2.982, "utc": "2026-12-18T04:30:13.817616+00:00", "lns_cpu": 2.982, "lns_wall": 3.003}
+{"label": "eval pid16041: practice_0111 s3: c continuation 24.031s", "cpu_s": 24.021, "utc": "2026-12-18T04:30:37.855657+00:00", "lns_cpu": 24.02, "lns_wall": 24.038}
+{"label": "eval pid16041: practice_0111 s4: a 30s", "cpu_s": 29.964, "utc": "2026-12-18T04:31:07.857359+00:00", "lns_cpu": 29.963, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0111 s4: c probe c14add5f6085", "cpu_s": 2.987, "utc": "2026-12-18T04:31:10.859811+00:00", "lns_cpu": 2.986, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0111 s4: c probe dceb94f92c20", "cpu_s": 2.98, "utc": "2026-12-18T04:31:13.862018+00:00", "lns_cpu": 2.979, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0111 s4: c continuation 24.035s", "cpu_s": 23.987, "utc": "2026-12-18T04:31:37.898557+00:00", "lns_cpu": 23.986, "lns_wall": 24.036}
+{"label": "eval pid16041: practice_0111: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:31:37.899676+00:00"}
+{"label": "eval pid16041: practice_0094: pool load + replay", "cpu_s": 0.003, "utc": "2026-12-18T04:31:37.902817+00:00"}
+{"label": "eval pid16041: practice_0094 s2: a 30s", "cpu_s": 29.923, "utc": "2026-12-18T04:32:07.907029+00:00", "lns_cpu": 29.922, "lns_wall": 30.004}
+{"label": "eval pid16041: practice_0094 s3: a 30s", "cpu_s": 29.949, "utc": "2026-12-18T04:32:37.908130+00:00", "lns_cpu": 29.949, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0094 s4: a 30s", "cpu_s": 29.997, "utc": "2026-12-18T04:33:07.910391+00:00", "lns_cpu": 29.997, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0094: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:33:07.911337+00:00"}
+{"label": "eval pid16041: practice_0046: pool load + replay", "cpu_s": 0.004, "utc": "2026-12-18T04:33:07.914842+00:00"}
+{"label": "eval pid16041: practice_0046 s2: a 30s", "cpu_s": 29.932, "utc": "2026-12-18T04:33:37.917395+00:00", "lns_cpu": 29.932, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0046 s3: a 30s", "cpu_s": 29.908, "utc": "2026-12-18T04:34:07.919796+00:00", "lns_cpu": 29.907, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0046 s4: a 30s", "cpu_s": 29.91, "utc": "2026-12-18T04:34:37.922515+00:00", "lns_cpu": 29.909, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0046: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:34:37.923523+00:00"}
+{"label": "eval pid16041: practice_0059: pool load + replay", "cpu_s": 0.003, "utc": "2026-12-18T04:34:37.926691+00:00"}
+{"label": "eval pid16041: practice_0059 s2: a 30s", "cpu_s": 29.94, "utc": "2026-12-18T04:35:07.927656+00:00", "lns_cpu": 29.939, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0059 s2: c probe 1a713d670a66", "cpu_s": 2.993, "utc": "2026-12-18T04:35:10.928938+00:00", "lns_cpu": 2.992, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0059 s2: c probe 367ed3c02f28", "cpu_s": 2.983, "utc": "2026-12-18T04:35:13.930716+00:00", "lns_cpu": 2.983, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0059 s2: c probe caecb894157f", "cpu_s": 2.98, "utc": "2026-12-18T04:35:16.932098+00:00", "lns_cpu": 2.98, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0059 s2: c continuation 21.045s", "cpu_s": 20.961, "utc": "2026-12-18T04:35:37.986160+00:00", "lns_cpu": 20.961, "lns_wall": 21.054}
+{"label": "eval pid16041: practice_0059 s3: a 30s", "cpu_s": 29.91, "utc": "2026-12-18T04:36:07.988691+00:00", "lns_cpu": 29.909, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0059 s3: c probe 1a713d670a66", "cpu_s": 2.994, "utc": "2026-12-18T04:36:10.990046+00:00", "lns_cpu": 2.993, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0059 s3: c probe 367ed3c02f28", "cpu_s": 2.98, "utc": "2026-12-18T04:36:13.991277+00:00", "lns_cpu": 2.98, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0059 s3: c probe caecb894157f", "cpu_s": 2.995, "utc": "2026-12-18T04:36:16.993076+00:00", "lns_cpu": 2.995, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0059 s3: c continuation 21.032s", "cpu_s": 20.969, "utc": "2026-12-18T04:36:38.026394+00:00", "lns_cpu": 20.968, "lns_wall": 21.033}
+{"label": "eval pid16041: practice_0059 s4: a 30s", "cpu_s": 29.908, "utc": "2026-12-18T04:37:08.027884+00:00", "lns_cpu": 29.908, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0059 s4: c probe 1a713d670a66", "cpu_s": 2.998, "utc": "2026-12-18T04:37:11.029447+00:00", "lns_cpu": 2.998, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0059 s4: c probe 367ed3c02f28", "cpu_s": 2.995, "utc": "2026-12-18T04:37:14.034083+00:00", "lns_cpu": 2.995, "lns_wall": 3.004}
+{"label": "eval pid16041: practice_0059 s4: c probe caecb894157f", "cpu_s": 2.997, "utc": "2026-12-18T04:37:17.035437+00:00", "lns_cpu": 2.997, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0059 s4: c continuation 21.010s", "cpu_s": 21.009, "utc": "2026-12-18T04:37:38.047828+00:00", "lns_cpu": 21.008, "lns_wall": 21.012}
+{"label": "eval pid16041: practice_0059: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:37:38.049318+00:00"}
+{"label": "eval pid16041: practice_0007: pool load + replay", "cpu_s": 0.003, "utc": "2026-12-18T04:37:38.052428+00:00"}
+{"label": "eval pid16041: practice_0007 s2: a 30s", "cpu_s": 29.968, "utc": "2026-12-18T04:38:08.053609+00:00", "lns_cpu": 29.968, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0007 s2: b 30s", "cpu_s": 29.941, "utc": "2026-12-18T04:38:38.054588+00:00", "lns_cpu": 29.94, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0007 s2: c probe 2acd80b6ac0e", "cpu_s": 3.002, "utc": "2026-12-18T04:38:41.056924+00:00", "lns_cpu": 3.001, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0007 s2: c probe d96bcf084044", "cpu_s": 2.976, "utc": "2026-12-18T04:38:44.057830+00:00", "lns_cpu": 2.975, "lns_wall": 3.0}
+{"label": "eval pid16041: practice_0007 s2: c probe e701de6f7479", "cpu_s": 2.991, "utc": "2026-12-18T04:38:47.059989+00:00", "lns_cpu": 2.991, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0007 s2: c continuation 21.033s", "cpu_s": 20.947, "utc": "2026-12-18T04:39:08.094057+00:00", "lns_cpu": 20.946, "lns_wall": 21.034}
+{"label": "eval pid16041: practice_0007 s3: a 30s", "cpu_s": 29.883, "utc": "2026-12-18T04:39:38.095461+00:00", "lns_cpu": 29.882, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0007 s3: b 30s", "cpu_s": 29.878, "utc": "2026-12-18T04:40:08.100017+00:00", "lns_cpu": 29.878, "lns_wall": 30.004}
+{"label": "eval pid16041: practice_0007 s3: c probe 2acd80b6ac0e", "cpu_s": 3.005, "utc": "2026-12-18T04:40:11.106737+00:00", "lns_cpu": 3.004, "lns_wall": 3.006}
+{"label": "eval pid16041: practice_0007 s3: c probe d96bcf084044", "cpu_s": 2.999, "utc": "2026-12-18T04:40:14.107764+00:00", "lns_cpu": 2.999, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0007 s3: c probe e701de6f7479", "cpu_s": 2.998, "utc": "2026-12-18T04:40:17.108772+00:00", "lns_cpu": 2.997, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0007 s3: c continuation 21.000s", "cpu_s": 20.933, "utc": "2026-12-18T04:40:38.113154+00:00", "lns_cpu": 20.933, "lns_wall": 21.004}
+{"label": "eval pid16041: practice_0007 s4: a 30s", "cpu_s": 29.935, "utc": "2026-12-18T04:41:08.114699+00:00", "lns_cpu": 29.935, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0007 s4: b 30s", "cpu_s": 29.911, "utc": "2026-12-18T04:41:38.121721+00:00", "lns_cpu": 29.911, "lns_wall": 30.007}
+{"label": "eval pid16041: practice_0007 s4: c probe 2acd80b6ac0e", "cpu_s": 2.989, "utc": "2026-12-18T04:41:41.122653+00:00", "lns_cpu": 2.988, "lns_wall": 3.0}
+{"label": "eval pid16041: practice_0007 s4: c probe d96bcf084044", "cpu_s": 2.997, "utc": "2026-12-18T04:41:44.125867+00:00", "lns_cpu": 2.996, "lns_wall": 3.003}
+{"label": "eval pid16041: practice_0007 s4: c probe e701de6f7479", "cpu_s": 3.001, "utc": "2026-12-18T04:41:47.129030+00:00", "lns_cpu": 3.0, "lns_wall": 3.003}
+{"label": "eval pid16041: practice_0007 s4: c continuation 21.016s", "cpu_s": 20.972, "utc": "2026-12-18T04:42:08.151096+00:00", "lns_cpu": 20.971, "lns_wall": 21.022}
+{"label": "eval pid16041: practice_0007: bookkeeping", "cpu_s": 0.002, "utc": "2026-12-18T04:42:08.152662+00:00"}
+{"label": "eval pid16041: practice_0060: pool load + replay", "cpu_s": 0.003, "utc": "2026-12-18T04:42:08.156178+00:00"}
+{"label": "eval pid16041: practice_0060 s2: a 30s", "cpu_s": 29.928, "utc": "2026-12-18T04:42:38.157413+00:00", "lns_cpu": 29.928, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0060 s3: a 30s", "cpu_s": 29.95, "utc": "2026-12-18T04:43:08.159013+00:00", "lns_cpu": 29.949, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0060 s4: a 30s", "cpu_s": 29.951, "utc": "2026-12-18T04:43:38.163058+00:00", "lns_cpu": 29.95, "lns_wall": 30.003}
+{"label": "eval pid16041: practice_0060: bookkeeping", "cpu_s": 0.001, "utc": "2026-12-18T04:43:38.164246+00:00"}
+{"label": "eval pid16041: practice_0012: pool load + replay", "cpu_s": 0.003, "utc": "2026-12-18T04:43:38.167743+00:00"}
+{"label": "eval pid16041: practice_0012 s2: a 30s", "cpu_s": 29.882, "utc": "2026-12-18T04:44:08.169893+00:00", "lns_cpu": 29.882, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0012 s2: b 30s", "cpu_s": 29.895, "utc": "2026-12-18T04:44:38.174530+00:00", "lns_cpu": 29.894, "lns_wall": 30.004}
+{"label": "eval pid16041: practice_0012 s2: c probe 281c2d5c5fd0", "cpu_s": 2.972, "utc": "2026-12-18T04:44:41.177935+00:00", "lns_cpu": 2.971, "lns_wall": 3.003}
+{"label": "eval pid16041: practice_0012 s2: c probe 837ae3521f8f", "cpu_s": 2.96, "utc": "2026-12-18T04:44:44.181125+00:00", "lns_cpu": 2.959, "lns_wall": 3.003}
+{"label": "eval pid16041: practice_0012 s2: c continuation 24.070s", "cpu_s": 23.924, "utc": "2026-12-18T04:45:08.258132+00:00", "lns_cpu": 23.924, "lns_wall": 24.076}
+{"label": "eval pid16041: practice_0012 s3: a 30s", "cpu_s": 29.802, "utc": "2026-12-18T04:45:38.261144+00:00", "lns_cpu": 29.801, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0012 s3: b 30s", "cpu_s": 29.944, "utc": "2026-12-18T04:46:08.267813+00:00", "lns_cpu": 29.943, "lns_wall": 30.006}
+{"label": "eval pid16041: practice_0012 s3: c probe 281c2d5c5fd0", "cpu_s": 3.0, "utc": "2026-12-18T04:46:11.269743+00:00", "lns_cpu": 3.0, "lns_wall": 3.001}
+{"label": "eval pid16041: practice_0012 s3: c probe 837ae3521f8f", "cpu_s": 3.002, "utc": "2026-12-18T04:46:14.273821+00:00", "lns_cpu": 3.001, "lns_wall": 3.004}
+{"label": "eval pid16041: practice_0012 s3: c continuation 23.999s", "cpu_s": 23.937, "utc": "2026-12-18T04:46:38.275100+00:00", "lns_cpu": 23.936, "lns_wall": 24.001}
+{"label": "eval pid16041: practice_0012 s4: a 30s", "cpu_s": 29.875, "utc": "2026-12-18T04:47:08.277786+00:00", "lns_cpu": 29.874, "lns_wall": 30.002}
+{"label": "eval pid16041: practice_0012 s4: b 30s", "cpu_s": 29.944, "utc": "2026-12-18T04:47:38.279495+00:00", "lns_cpu": 29.944, "lns_wall": 30.001}
+{"label": "eval pid16041: practice_0012 s4: c probe 281c2d5c5fd0", "cpu_s": 3.002, "utc": "2026-12-18T04:47:41.282535+00:00", "lns_cpu": 3.001, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0012 s4: c probe 837ae3521f8f", "cpu_s": 3.001, "utc": "2026-12-18T04:47:44.284667+00:00", "lns_cpu": 3.001, "lns_wall": 3.002}
+{"label": "eval pid16041: practice_0012 s4: c continuation 23.998s", "cpu_s": 23.942, "utc": "2026-12-18T04:48:08.284941+00:00", "lns_cpu": 23.941, "lns_wall": 24.0}
+{"label": "eval pid16041: practice_0012: bookkeeping", "cpu_s": 0.002, "utc": "2026-12-18T04:48:08.286729+00:00"}
+{"label": "report: scripts/dec18_s_report.py (replay of all 120 saved programs + tables), run twice; this charge measures the second run, first run assumed equal", "cpu_s": 0.135, "utc": "2026-12-18T04:50:17.108954+00:00"}
