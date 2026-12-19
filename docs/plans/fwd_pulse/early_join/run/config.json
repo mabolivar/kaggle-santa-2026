@@ -1,0 +1,45 @@
+{
+ "n_jobs": 24,
+ "ids": [
+  "practice_0006",
+  "practice_0024",
+  "practice_0114",
+  "practice_0116",
+  "practice_0118",
+  "practice_0136",
+  "practice_0146",
+  "practice_0159",
+  "practice_0166",
+  "practice_0170",
+  "practice_0186",
+  "practice_0198"
+ ],
+ "arms": [
+  "beam",
+  "beam_join"
+ ],
+ "cap_s": 30.0,
+ "checkpoints": [
+  1.0,
+  2.0,
+  30.0
+ ],
+ "constructor": {
+  "theta": 4,
+  "cap": 40,
+  "look": 2,
+  "K": 3,
+  "join": 0,
+  "width": 6
+ },
+ "join": {
+  "max_D": 1024,
+  "probe_cpu_s": 0.012,
+  "allowance_cpu_s": 3.0,
+  "keep": 4,
+  "max_helpers": 2
+ },
+ "dry_run": false,
+ "workers": 4,
+ "manifest_sha256": "9d91d30b519be5726af4d53137288dca31d7aa53dc3338071daf390d6f73bf7c"
+}
