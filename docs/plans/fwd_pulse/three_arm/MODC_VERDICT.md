@@ -68,3 +68,11 @@ Before launch, an 8 s dry run of `practice_0006`, a panel ID, went 26 → 21. It
 - modC vs modA: +2. The other comparisons are also unchanged, because all four arms reached 21 on 0006.
 - Unique incremental savings stay at 0.
 - The conclusion is the same: not recommended.
+
+## Closed
+
+The owner closed the screen in comment 7868374193:
+- The screen gate failed.
+- No confirmation and no production change.
+- The archived results are kept and workers stay stopped.
+- No reruns, expansion or scored work.
