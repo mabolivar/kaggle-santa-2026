@@ -61,3 +61,13 @@ The generator, not the master.
 - The mask DP also caps recovery at about n ≤ 12–20.
 
 A future design would need a generator that proposes long-range hub replacements. Here the decisive change is the hub 26896, reused by three consumers across the program. That generator would also need LP- or IP-based recovery for large obligation sets. Neither was built or tested here.
+
+## Addendum: owner comment 7874930235 (posted 21:22 UTC, delivered to this session at 22:03)
+
+**Dense DP.** No sweep window exceeded 12 obligations, so the dense DP never ran past 4,096 states in the sweep. The 2^31 out-of-memory came only from the witness-assisted check. The binary set-cover fallback for large windows was not implemented, because no generated block in a large window existed to recover.
+
+**Boundary limits and generator limits are separate causes:**
+- **Boundary limit, for the reference saving.** The sweep windows are 2–32 writes, so none can contain [7,113), the 106-write interval that expresses the reference rewrite. The sweep could not have rediscovered that saving at any oracle depth.
+- **Generator limit, for any saving inside a sweep window.** All 57 windows had valid boundaries, but 90% (0.25 s) and 80% (2 s) of oracle calls stayed unknown, and blocks needing more than 3 helpers are out of scope. A different one-write saving inside one tile or window is therefore **not ruled out**. Its status is unknown.
+
+**Process disclosure.** The comment said "Keep the existing sweep and deadline, no restart or extra workers." I had not seen it when I started the deepening pass at 21:39, after the first pass had finished. That pass deepened unresolved searches on the same 57 windows, as 7874889145 asked. It used 2 s calls on the same four cores, with no more than four workers at once, and finished at 22:02, before the 22:12 stop. It was still a second launch of the four workers, which goes against the later instruction.
