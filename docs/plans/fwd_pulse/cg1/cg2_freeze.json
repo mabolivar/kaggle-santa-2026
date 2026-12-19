@@ -1,0 +1,27 @@
+{
+ "id": "practice_0030",
+ "control_sha": "d69261b20872ced71877e3ab4eb9a6dc093d61fe198989bac904d9632f515cd5",
+ "control_len": 113,
+ "archive": {
+  "path": "docs/plans/fwd_pulse/confirm/run/results.jsonl",
+  "commit": "59b8e28",
+  "blob": "2cd5d1677ea5afad57b81e997e6d09051280e68a"
+ },
+ "reference": {
+  "path": "docs/plans/fwd_pulse/cg1/screen_run/results.jsonl",
+  "use": "stage A only"
+ },
+ "seed": 1,
+ "batch": 150,
+ "master_s": 60.0,
+ "hub_helpers": 2,
+ "hub_call_s": 0.05,
+ "stop_at": 111,
+ "caps": {
+  "A": 600.0,
+  "B": 1200.0,
+  "C": 1200.0
+ },
+ "tie_breaks": "hubs: consumers desc then value asc (fixed); LP dual sum desc then value asc (adaptive)",
+ "cpsat": "1 worker, random_seed 1, hinted with the incumbent"
+}
