@@ -19,6 +19,10 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
 - **How to run each algorithm and the size of each instance set:** `docs/plans/fwd_pulse/RUNNING.md`.
 
 ## Your work, in order
+0. **Owner's next experiment (2026-12-19), design only, no run authorized:** comment 7857388132 on PR #1, saved in `owner_comments/7857388132.md`. Do A2 first, then A1:
+   - **A2:** a matched backward DFS against beam inside `target_pulse`.
+   - **A1:** a forward DFS with `decide` off, comparing helper ranking by targets unlocked against numerical order.
+   - It takes precedence over the order below. Every run needs a separately authorized window.
 1. **Gate 1 rerun on the U8 engine.** Ask for approval first on the exact Pulse PR (#10): the 5,430 tiny cases (about 1 CPU-min) plus the 66 certificates, ceiling 5.5 CPU-h, expected under 1.5 CPU-h. It puts all of gate 1 on one engine.
 2. **U9.**
    - Implement the ordering hook (code and unit tests, no approval needed).
