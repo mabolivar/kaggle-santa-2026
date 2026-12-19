@@ -75,3 +75,7 @@ Fixed does not win robustly either, so the rule says stop.
 - **Oracle reach.** About 40% of fixed-arm oracle calls and 27% of adaptive-arm calls ended unknown at the 0.05 s limit. Blocks needing more than 2 helpers are out of scope. A longer call limit or more helpers is untested here; testing it would need a new authorization.
 - **Conservative block isolation.** A register read in the window counts as protected even when it is dead after the window, and the old values of slot registers are not inputs. This can hide savings that clobber dead inputs.
 - **Small panel.** The panel is 11 controls of 79–171 writes. The longest parents (the U17 reservation) are untested.
+
+## Process note (owner comment 7874453568)
+
+The five-minute progress edits were missed between 20:36 and 20:56 UTC, during implementation and fixtures. Edits resumed at 20:56 (launch), 21:00 and 21:04 (finish).
