@@ -19,7 +19,12 @@ You are the exact Pulse session. Read this file first, then the plan: `docs/plan
 - **How to run each algorithm and the size of each instance set:** `docs/plans/fwd_pulse/RUNNING.md`.
 
 ## Your work, in order
-0. **Owner's next experiment (2026-12-19), design only, no run authorized:** comment 7857388132 on PR #1, saved in `owner_comments/7857388132.md`. Do A2 first, then A1:
+0. **Owner's A2/A1 experiment: DONE 2026-12-19** (user-approved, 5 CPU-min per puzzle per experiment). Verdict in `a1a2/VERDICT.md`, posted on #10 (comment 7858621013):
+   - **A2:** ranked DFS lost to beam on all 12 parents (592 against 538 writes), so A2 stops. The g+h ranking beat recipe order inside DFS by 12 writes.
+   - **A1:** both orders returned the seed on all 12 parents (12 ties); the one-write unlock ranking was inert.
+   - No portfolio change and no DAgger label change. The rest of the original item follows for reference.
+
+   Original item: **Owner's next experiment (2026-12-19), design only, no run authorized:** comment 7857388132 on PR #1, saved in `owner_comments/7857388132.md`. Do A2 first, then A1:
    - **A2:** a matched backward DFS against beam inside `target_pulse`.
    - **A1:** a forward DFS with `decide` off, comparing helper ranking by targets unlocked against numerical order.
    - It takes precedence over the order below. Every run needs a separately authorized window.
