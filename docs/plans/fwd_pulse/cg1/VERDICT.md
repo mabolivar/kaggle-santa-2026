@@ -79,3 +79,9 @@ Fixed does not win robustly either, so the rule says stop.
 ## Process note (owner comment 7874453568)
 
 The five-minute progress edits were missed between 20:36 and 20:56 UTC, during implementation and fixtures. Edits resumed at 20:56 (launch), 21:00 and 21:04 (finish).
+
+## Closed (owner comment 7874705942)
+
+- Neither variant advances. The run is closed and its records and exclusions are preserved.
+- No retry, expansion, confirmation or scored work.
+- A future design must first show that its generator can recover a shorter, physically legal replacement on a known improvable window.
