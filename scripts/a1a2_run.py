@@ -83,6 +83,7 @@ def main(argv=None):
     ap.add_argument("--exp", default="A2,A1")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--mem-gb", type=float)
+    ap.add_argument("--skip", type=Path, help="results.jsonl of an interrupted run: skip its completed jobs")
     a = ap.parse_args(argv)
     man = gate.load_manifest()
     gate.check_inputs(man, 2)
@@ -103,8 +104,12 @@ def main(argv=None):
             jobs += [("A2", i, arm, caps["A2"], P[i]) for arm in A2_ARMS]
         if "A1" in exps:
             jobs += [("A1", i, arm, caps["A1"], P[i]) for arm in A1_ARMS]
+    if a.skip:
+        done = {(r["exp"], r["id"], r["arm"]) for r in map(json.loads, open(a.skip))
+                if not r.get("incomplete")}
+        jobs = [j for j in jobs if (j[0], j[1], j[2]) not in done]
     a.out.mkdir(parents=True, exist_ok=True)
-    cfg = dict(ids=ids, exps=exps, caps=caps, a2_arms=A2_ARMS, a1_arms=A1_ARMS,
+    cfg = dict(skip=str(a.skip) if a.skip else None, n_jobs=len(jobs), ids=ids, exps=exps, caps=caps, a2_arms=A2_ARMS, a1_arms=A1_ARMS,
                a2_constructor=dict(theta=4, cap=40, look=2, K=3, join=0, width=6, alpha=1.0),
                a1=dict(decide=False, dive=None, completion_share=0.2, forced=True,
                        dedupe="set seen once", bound="g + n >= U"),
