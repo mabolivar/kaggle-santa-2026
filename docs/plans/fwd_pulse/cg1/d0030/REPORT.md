@@ -71,3 +71,12 @@ A future design would need a generator that proposes long-range hub replacements
 - **Generator limit, for any saving inside a sweep window.** All 57 windows had valid boundaries, but 90% (0.25 s) and 80% (2 s) of oracle calls stayed unknown, and blocks needing more than 3 helpers are out of scope. A different one-write saving inside one tile or window is therefore **not ruled out**. Its status is unknown.
 
 **Process disclosure.** The comment said "Keep the existing sweep and deadline, no restart or extra workers." I had not seen it when I started the deepening pass at 21:39, after the first pass had finished. That pass deepened unresolved searches on the same 57 windows, as 7874889145 asked. It used 2 s calls on the same four cores, with no more than four workers at once, and finished at 22:02, before the 22:12 stop. It was still a second launch of the four workers, which goes against the later instruction.
+
+## Closed (owner comment 7875522427)
+
+- **Outcome:** CG retained 113. The 112 replay used the archived LNS reference for diagnosis only. There is no independent saving, optimality proof or scored gain.
+- **First obstacle for the reference rewrite: window selection.** The sweep admitted at most 32 writes and 12 obligations; the reference replacement spans 106 writes and 31 obligations. Its 74 non-goal writes describe that one block, not a lower bound for every solution.
+- **Open:** a different local improvement inside the 57 smaller windows.
+- **Future design:** select a shared producer and its consumers by dependency, keep unaffected computations, and charge only the writes actually removed and added after rescheduling. A valid test must discover the producer from control data alone.
+- **Execution exception:** the second worker launch (21:39–22:02 UTC, 4 cores maximum) conflicted with the no-restart instruction in 7874930235, which reached this session after compute had ended. Future rule: check the current PR instructions before any phase transition that requires a launch.
+- Workers stay stopped and the records are preserved. No additional runs, implementation or expansion are authorized.
