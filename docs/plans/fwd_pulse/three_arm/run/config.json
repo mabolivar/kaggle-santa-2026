@@ -1,0 +1,212 @@
+{
+ "n_jobs": 36,
+ "ids": [
+  "practice_0006",
+  "practice_0024",
+  "practice_0114",
+  "practice_0116",
+  "practice_0118",
+  "practice_0136",
+  "practice_0146",
+  "practice_0159",
+  "practice_0166",
+  "practice_0170",
+  "practice_0186",
+  "practice_0198"
+ ],
+ "arms": [
+  "A",
+  "B",
+  "C"
+ ],
+ "order": [
+  [
+   "practice_0006",
+   "A"
+  ],
+  [
+   "practice_0006",
+   "B"
+  ],
+  [
+   "practice_0006",
+   "C"
+  ],
+  [
+   "practice_0024",
+   "B"
+  ],
+  [
+   "practice_0024",
+   "C"
+  ],
+  [
+   "practice_0024",
+   "A"
+  ],
+  [
+   "practice_0114",
+   "C"
+  ],
+  [
+   "practice_0114",
+   "A"
+  ],
+  [
+   "practice_0114",
+   "B"
+  ],
+  [
+   "practice_0116",
+   "A"
+  ],
+  [
+   "practice_0116",
+   "B"
+  ],
+  [
+   "practice_0116",
+   "C"
+  ],
+  [
+   "practice_0118",
+   "B"
+  ],
+  [
+   "practice_0118",
+   "C"
+  ],
+  [
+   "practice_0118",
+   "A"
+  ],
+  [
+   "practice_0136",
+   "C"
+  ],
+  [
+   "practice_0136",
+   "A"
+  ],
+  [
+   "practice_0136",
+   "B"
+  ],
+  [
+   "practice_0146",
+   "A"
+  ],
+  [
+   "practice_0146",
+   "B"
+  ],
+  [
+   "practice_0146",
+   "C"
+  ],
+  [
+   "practice_0159",
+   "B"
+  ],
+  [
+   "practice_0159",
+   "C"
+  ],
+  [
+   "practice_0159",
+   "A"
+  ],
+  [
+   "practice_0166",
+   "C"
+  ],
+  [
+   "practice_0166",
+   "A"
+  ],
+  [
+   "practice_0166",
+   "B"
+  ],
+  [
+   "practice_0170",
+   "A"
+  ],
+  [
+   "practice_0170",
+   "B"
+  ],
+  [
+   "practice_0170",
+   "C"
+  ],
+  [
+   "practice_0186",
+   "B"
+  ],
+  [
+   "practice_0186",
+   "C"
+  ],
+  [
+   "practice_0186",
+   "A"
+  ],
+  [
+   "practice_0198",
+   "C"
+  ],
+  [
+   "practice_0198",
+   "A"
+  ],
+  [
+   "practice_0198",
+   "B"
+  ]
+ ],
+ "cap_s": 30.0,
+ "headroom_s": 1.0,
+ "search_stop_s": 29.0,
+ "checkpoints": [
+  1.0,
+  2.0,
+  5.0,
+  15.0,
+  30.0
+ ],
+ "budget": "worker rusage CPU <= cap, no tolerance; stop the wave on breach",
+ "constructor": {
+  "theta": 4,
+  "cap": 40,
+  "look": 2,
+  "K": 3,
+  "join": 0,
+  "width": 6,
+  "randomness": null
+ },
+ "join": {
+  "max_D": 1024,
+  "probe_cpu_s": 0.012,
+  "allowance_cpu_s": 3.0,
+  "keep": 4,
+  "max_helpers": 2
+ },
+ "input_sha": {
+  "practice_0006": "e020e93f53d512b0",
+  "practice_0024": "b15349df398ec70e",
+  "practice_0114": "331dc6c0a4759bd6",
+  "practice_0116": "23d5cd9a4ff55f60",
+  "practice_0118": "c93a5301d3a575ee",
+  "practice_0136": "ca2ee2e5778dc861",
+  "practice_0146": "48b7feb09ccb5156",
+  "practice_0159": "423f1368b77c5a9e",
+  "practice_0166": "cf8339310917ac9f",
+  "practice_0170": "31b8554a0fcc0fcf",
+  "practice_0186": "5187b59a055277af",
+  "practice_0198": "3d0e33f8cd579780"
+ },
+ "workers": 4,
+ "dry_run": false,
+ "manifest_sha256": "9d91d30b519be5726af4d53137288dca31d7aa53dc3338071daf390d6f73bf7c"
+}
