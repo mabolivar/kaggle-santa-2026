@@ -6,7 +6,7 @@
 
 The owner marks the early join as the priority test. The narrow opening stays a proposal only.
 
-**Status.** Design reading only. No code, no compute. Every run needs a separately approved window.
+**Status.** The owner answered the questions in 7859234326; see `APPROVAL.md`. The user authorized building and one run in chat. Implementation: `src/santa/early_join.py`, `tests/test_early_join.py`, `scripts/early_join_run.py`. Where the answers differ from the reading below, the answers govern. In particular, the join budget is a fixed 3 CPU-s per arm, not 10% of elapsed CPU.
 
 ## Test as proposed
 | Item | Value |
