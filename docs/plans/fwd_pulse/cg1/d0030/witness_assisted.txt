@@ -1,0 +1,16 @@
+WITNESS-ASSISTED (diagnostic only, not discovery)
+window [7,113): H 106 obligations 31 (hits only) P 11 X 37
+witness tail writes into protected input registers: [0, 1, 3, 4, 5, 6, 7, 8, 9]
+re-allocated inside X: True len 105
+isolation simulation: True
+incumbent full-mask cone cost 106
+cover LP value 105.0 sum pi 105.0
+reduced cost of witness block 0.0
+Traceback (most recent call last):
+  File "<stdin>", line 34, in <module>
+  File "/home/user/wt3/fwd-impl/src/santa/cg1_cover.py", line 323, in cover_dp
+    best = [INF] * (full + 1)
+           ~~~~~~^~~~~~~~~~~~
+MemoryError
+mask DP over 2^31 masks: MemoryError (exhaustive recovery does not scale to n=31; the LP above selects the block directly)
+physical replay of control[:7] + re-allocated witness block: 112
