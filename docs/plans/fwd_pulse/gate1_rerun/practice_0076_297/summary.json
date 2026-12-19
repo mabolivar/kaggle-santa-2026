@@ -1,0 +1,10 @@
+{
+ "gate": 1,
+ "dry_run": false,
+ "n": 1,
+ "failures": 0,
+ "total_cpu_s": 286.163,
+ "cap_s": 300.0,
+ "manifest_sha256": "9d91d30b519be5726af4d53137288dca31d7aa53dc3338071daf390d6f73bf7c",
+ "e_certified_sha256": "9274df170c7d65e99f49c832b23ca9472400ae7d5d4ce3ac9d06e58a34719762"
+}

@@ -1,0 +1,32 @@
+# Three-arm practice comparison: approval and design record
+
+- **Approval.** Owner comment 7859550127 on #1 (2026-12-19) approves the run, saved in `../owner_comments/`. The user also said in chat: "New plan", following "We can use our machines however we want. So go ahead". This is one run with no reruns.
+- **Arms.**
+  - **A:** the unchanged A2 matched beam.
+  - **B:** A plus two backward recipes in the generator, used during calibration and search (`src/santa/recipes_b.py`):
+    - square: floor and ceiling root q, v = q·q ± correction;
+    - closest sum of two smaller outstanding original targets ± correction.
+  - **C:** B plus the fixed early join (`src/santa/early_join.py`, unchanged).
+- **Recipe B details.**
+  - Exact duplicates of existing steps are skipped.
+  - Doubling is not generated: the target pair needs a < b.
+  - Fresh operands and corrections are charged once; shared demands are credited.
+  - Value limit enforced, plus the existing register-room check.
+  - Same score, ranking and top-3 cap. No new pruning.
+- **Inputs.**
+  - The 12 gate 2 practice parents, with input hashes in `run/config.json`.
+  - No randomness in any arm.
+  - The same calibration procedure in all arms. A's seed differs from B's and C's by design; B's and C's must be identical.
+- **Budget.**
+  - 30 process CPU-s per arm per parent: 36 jobs, 1,080 CPU-s.
+  - At most 4 workers, arm order rotated per parent, each job in its own forked worker.
+  - The search stops at 29 s.
+  - Each worker's rusage CPU, covering setup, calibration, search, cleanup and replays, must be ≤ 30 s with no tolerance.
+- **The wave stops on:** a budget breach, a join allowance > 3 s, an invalid replay, an input mismatch, or a B/C seed mismatch.
+- **Report:**
+  - replayed initial writes and initialization CPU;
+  - paired writes at 1, 2, 5, 15 and 30 s;
+  - wins, ties and losses, plus largest-win sensitivity;
+  - join attribution.
+- **Qualifying rule:** beats A at 30 s with zero regressions and positive savings after excluding its biggest win. Prefer B unless C also passes the same rule against B.
+- **Not done:** no LNS run, scored access, default change, DAgger change or submission.

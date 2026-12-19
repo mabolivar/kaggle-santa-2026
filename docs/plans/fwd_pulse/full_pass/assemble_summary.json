@@ -1,0 +1,13 @@
+{
+ "path": "/home/user/wt3/fullpass/out/submission.csv",
+ "sha256": "944c3c9bd3d27966bb8c66c3b600f07b068fe16baf01af151248591bd9b4e59c",
+ "verified_total": 150854,
+ "baseline": 151941,
+ "saved": 1087,
+ "gap_to_target": 14108,
+ "statuses": {
+  "unchanged": 599,
+  "improved": 401
+ },
+ "header_ok": true
+}

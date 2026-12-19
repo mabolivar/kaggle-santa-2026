@@ -1,0 +1,185 @@
+{
+ "n_jobs": 36,
+ "ids": [
+  "practice_0006",
+  "practice_0024",
+  "practice_0114",
+  "practice_0116",
+  "practice_0118",
+  "practice_0136",
+  "practice_0146",
+  "practice_0159",
+  "practice_0166",
+  "practice_0170",
+  "practice_0186",
+  "practice_0198"
+ ],
+ "arms": {
+  "ctrl": [
+   "A",
+   "value_lns"
+  ],
+  "C": [
+   "C",
+   "value_lns"
+  ],
+  "modA": [
+   "A",
+   "value_lns_sq"
+  ]
+ },
+ "cap_s": 270.0,
+ "headroom_s": 6.0,
+ "seed": 1,
+ "inputs": "docs/plans/fwd_pulse/three_arm/run/results.jsonl",
+ "order": [
+  [
+   "practice_0006",
+   "ctrl"
+  ],
+  [
+   "practice_0006",
+   "C"
+  ],
+  [
+   "practice_0006",
+   "modA"
+  ],
+  [
+   "practice_0024",
+   "C"
+  ],
+  [
+   "practice_0024",
+   "modA"
+  ],
+  [
+   "practice_0024",
+   "ctrl"
+  ],
+  [
+   "practice_0114",
+   "modA"
+  ],
+  [
+   "practice_0114",
+   "ctrl"
+  ],
+  [
+   "practice_0114",
+   "C"
+  ],
+  [
+   "practice_0116",
+   "ctrl"
+  ],
+  [
+   "practice_0116",
+   "C"
+  ],
+  [
+   "practice_0116",
+   "modA"
+  ],
+  [
+   "practice_0118",
+   "C"
+  ],
+  [
+   "practice_0118",
+   "modA"
+  ],
+  [
+   "practice_0118",
+   "ctrl"
+  ],
+  [
+   "practice_0136",
+   "modA"
+  ],
+  [
+   "practice_0136",
+   "ctrl"
+  ],
+  [
+   "practice_0136",
+   "C"
+  ],
+  [
+   "practice_0146",
+   "ctrl"
+  ],
+  [
+   "practice_0146",
+   "C"
+  ],
+  [
+   "practice_0146",
+   "modA"
+  ],
+  [
+   "practice_0159",
+   "C"
+  ],
+  [
+   "practice_0159",
+   "modA"
+  ],
+  [
+   "practice_0159",
+   "ctrl"
+  ],
+  [
+   "practice_0166",
+   "modA"
+  ],
+  [
+   "practice_0166",
+   "ctrl"
+  ],
+  [
+   "practice_0166",
+   "C"
+  ],
+  [
+   "practice_0170",
+   "ctrl"
+  ],
+  [
+   "practice_0170",
+   "C"
+  ],
+  [
+   "practice_0170",
+   "modA"
+  ],
+  [
+   "practice_0186",
+   "C"
+  ],
+  [
+   "practice_0186",
+   "modA"
+  ],
+  [
+   "practice_0186",
+   "ctrl"
+  ],
+  [
+   "practice_0198",
+   "modA"
+  ],
+  [
+   "practice_0198",
+   "ctrl"
+  ],
+  [
+   "practice_0198",
+   "C"
+  ]
+ ],
+ "budget": "worker rusage CPU <= cap, no tolerance; numba compile in parent before fork",
+ "lns_params": "value_lns.DEFAULTS unchanged in every arm",
+ "workers": 4,
+ "dry_run": false
+}

@@ -1,0 +1,11 @@
+practice_0010@124 exit=0
+practice_0200@122 exit=0
+practice_0103 exit=0
+practice_0118@33 exit=0
+practice_0076@297 exit=0
+practice_0090@145 exit=1
+practice_0187@188 exit=1
+practice_0032@121 exit=1
+practice_0030@127 exit=1
+practice_0002@230 exit=1
+done
