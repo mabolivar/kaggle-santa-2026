@@ -48,6 +48,9 @@ execution: code
   - P against beam: 0 wins and 12 losses. 0 proofs.
   - Every `decide` call was interrupted; every incumbent came from greedy completion.
   - Cold Pulse is not a whole-puzzle solver. Priority moves to U10 (warm start from a B+L program) and to Pulse on short suffixes.
+- **Owner's A2/A1 (comment 7857388132 on #1): run 2026-12-19 on the user's approval; both are negative** (`docs/plans/fwd_pulse/a1a2/VERDICT.md`).
+  - Totals at cap over the same 12 parents: production beam 538, matched beam 539, ranked DFS 592, recipe DFS 604, forward DFS (both orders) 612, the seed.
+  - Beam stays the backward constructor. Forward DFS needs multi-step lookahead. Everything is far behind B+L (457).
 - **What gate 1 taught:**
   - On every slow or capped certificate, the forward queue contributed nothing. Programs came from the first greedy completion or from one feasible `decide` call among hundreds of interrupted ones.
   - Proof cost rises sharply with h, the number of helper values needed: under 0.3 s for h ≤ 2; 14–238 s for 9 of 12 at h = 3; 2 of 10 proved within 300 s at h = 4.

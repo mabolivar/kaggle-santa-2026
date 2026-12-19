@@ -1,0 +1,59 @@
+{
+ "ids": [
+  "practice_0006",
+  "practice_0024",
+  "practice_0114",
+  "practice_0116",
+  "practice_0118",
+  "practice_0136",
+  "practice_0146",
+  "practice_0159",
+  "practice_0166",
+  "practice_0170",
+  "practice_0186",
+  "practice_0198"
+ ],
+ "exps": [
+  "A2",
+  "A1"
+ ],
+ "caps": {
+  "A2": 75.0,
+  "A1": 150.0
+ },
+ "a2_arms": [
+  "prod_beam",
+  "beam",
+  "dfs",
+  "dfs_recipe"
+ ],
+ "a1_arms": [
+  "numeric",
+  "ranked"
+ ],
+ "a2_constructor": {
+  "theta": 4,
+  "cap": 40,
+  "look": 2,
+  "K": 3,
+  "join": 0,
+  "width": 6,
+  "alpha": 1.0
+ },
+ "a1": {
+  "decide": false,
+  "dive": null,
+  "completion_share": 0.2,
+  "forced": true,
+  "dedupe": "set seen once",
+  "bound": "g + n >= U"
+ },
+ "checkpoints": [
+  1.0,
+  30.0,
+  "cap"
+ ],
+ "dry_run": false,
+ "workers": 3,
+ "manifest_sha256": "9d91d30b519be5726af4d53137288dca31d7aa53dc3338071daf390d6f73bf7c"
+}
