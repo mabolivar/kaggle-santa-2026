@@ -1,0 +1,133 @@
+{
+ "ids": [
+  "practice_0027",
+  "practice_0026",
+  "practice_0010",
+  "practice_0022",
+  "practice_0032",
+  "practice_0014",
+  "practice_0030",
+  "practice_0004",
+  "practice_0011",
+  "practice_0020",
+  "practice_0007"
+ ],
+ "arms": [
+  "lns",
+  "fixed",
+  "adaptive"
+ ],
+ "cap_s": 120.0,
+ "headroom_s": 6.0,
+ "seed": 1,
+ "archive": {
+  "path": "docs/plans/fwd_pulse/confirm/run/results.jsonl",
+  "commit": "59b8e28",
+  "blob": "2cd5d1677ea5afad57b81e997e6d09051280e68a"
+ },
+ "inputs": [
+  {
+   "id": "practice_0027",
+   "writes": 171,
+   "sha256": "8277923fe6da0ae912760fea0bd5b41d22fc5dc7bb14946e951d068c3ba810ae",
+   "windows": 11,
+   "reach_writes": 171,
+   "obligations": 106
+  },
+  {
+   "id": "practice_0026",
+   "writes": 125,
+   "sha256": "f6e7ab75b7d6ccd770e452cb43a85d7d4b58a5f4055bd34628c180ca2d8f41dd",
+   "windows": 9,
+   "reach_writes": 121,
+   "obligations": 90
+  },
+  {
+   "id": "practice_0010",
+   "writes": 117,
+   "sha256": "8c1d5b716031b6918d2c41146615ab78396f141e0aa7c5540afd6e4332ec5b6f",
+   "windows": 9,
+   "reach_writes": 115,
+   "obligations": 89
+  },
+  {
+   "id": "practice_0022",
+   "writes": 116,
+   "sha256": "74e8efb7af9b6e8c6c3cb255559497df7a80b4626e2cb38884627e14cdb00121",
+   "windows": 9,
+   "reach_writes": 116,
+   "obligations": 87
+  },
+  {
+   "id": "practice_0032",
+   "writes": 115,
+   "sha256": "1275c87525128f2efc80d62e3cd3c7b72f8e075fe7901c89fa7aea4aa1ad3398",
+   "windows": 10,
+   "reach_writes": 115,
+   "obligations": 93
+  },
+  {
+   "id": "practice_0014",
+   "writes": 113,
+   "sha256": "d08fd639bc8bbda6c29e91fc7b5d32998e39a2ad3a0c72cf11abdb09e0fe369e",
+   "windows": 9,
+   "reach_writes": 112,
+   "obligations": 87
+  },
+  {
+   "id": "practice_0030",
+   "writes": 113,
+   "sha256": "d69261b20872ced71877e3ab4eb9a6dc093d61fe198989bac904d9632f515cd5",
+   "windows": 8,
+   "reach_writes": 113,
+   "obligations": 78
+  },
+  {
+   "id": "practice_0004",
+   "writes": 106,
+   "sha256": "2b99e64fa2e3d1a72908210eb79bd5e6a203f580050fc6fbf5c0ef3e017ad35c",
+   "windows": 9,
+   "reach_writes": 106,
+   "obligations": 86
+  },
+  {
+   "id": "practice_0011",
+   "writes": 97,
+   "sha256": "c56d9a7c7c252e04524aa7f9d4cbc47b5d13834d9400d9b0084beade3e40d3da",
+   "windows": 8,
+   "reach_writes": 95,
+   "obligations": 80
+  },
+  {
+   "id": "practice_0020",
+   "writes": 89,
+   "sha256": "abd63d8166d58a958c57875f1b36af60ce7be31c2adbd7ebf4aa44e07ec39695",
+   "windows": 8,
+   "reach_writes": 89,
+   "obligations": 75
+  },
+  {
+   "id": "practice_0007",
+   "writes": 79,
+   "sha256": "b559134a18693127c47f661355573c8865b7b43f0bb6d4b0e1df6e520136aad1",
+   "windows": 7,
+   "reach_writes": 79,
+   "obligations": 67
+  }
+ ],
+ "total_writes": 1241,
+ "reach": 0.9927,
+ "reach_min": 0.03,
+ "cg1": {
+  "MIN_OBL": 4,
+  "MAX_OBL": 10,
+  "MIN_LEN": 4,
+  "MAX_LEN": 20,
+  "BUDGET": 40,
+  "K_HELPERS": 2,
+  "CALL_S": 0.05,
+  "N_PROPOSALS": 8
+ },
+ "budget": "worker rusage CPU <= cap, no tolerance; numba compiled in parent",
+ "workers": 4
+}
