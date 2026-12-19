@@ -8,7 +8,7 @@
   - Ceiling: 12 parents × 2 experiments × 300 s = 2.0 CPU-h.
 - **Parents:** the 12 gate 2 practice parents, as exploratory cases.
 - **Checkpoints:** 1 s, 30 s and the cap. No 300 s arm.
-- **Code:** frozen export of this commit. Command: `scripts/a1a2_run.py --workers 3`.
+- **Code:** frozen export of e305c51. Command: `scripts/a1a2_run.py --workers 3`.
 - **Implementation notes:**
   - A2 arms live in `src/santa/a2_search.py`. A2 `dfs_recipe` keeps the generator's own child order (`_children`, by generator score).
   - A1 arms live in `src/santa/fwd_dfs.py`. A1 "reuse" counts the (t, a, form) decompositions that use the helper.
