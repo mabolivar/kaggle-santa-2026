@@ -32,6 +32,7 @@ CAP = 270.0
 HEADROOM = 6.0
 SEED = 1
 ARMS = {"ctrl": ("A", "value_lns"), "C": ("C", "value_lns"), "modA": ("A", "value_lns_sq")}
+EXTRA_ARMS = {"modC": ("C", "value_lns_sq")}      # owner comment 7867903563: run alone with --arms modC
 INPUTS = ROOT / "docs/plans/fwd_pulse/three_arm/run/results.jsonl"
 
 
@@ -76,7 +77,10 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--arms", help="comma list; default ctrl,C,modA")
     a = ap.parse_args(argv)
+    if a.arms:
+        ARMS.update(EXTRA_ARMS)
     rows = [json.loads(line) for line in open(INPUTS)]
     progs = {(r["id"], r["arm"]): r["program"] for r in rows}
     man = gate.load_manifest()
@@ -92,14 +96,14 @@ def main(argv=None):
     for i in ids:                                    # compile / load kernels before forking
         for m in (value_lns, value_lns_sq):
             m.warmup(P[i], [tuple(x) for x in progs[(i, "A")]])
-    names = list(ARMS)
+    names = a.arms.split(",") if a.arms else ["ctrl", "C", "modA"]
     jobs = []
     for k, i in enumerate(ids):
         order = names[k % 3:] + names[:k % 3]
         jobs += [("LNS", i, arm, cap, P[i], progs[(i, ARMS[arm][0])]) for arm in order]
     want = {(i, arm): _sha([tuple(x) for x in progs[(i, ARMS[arm][0])]]) for i in ids for arm in names}
     a.out.mkdir(parents=True, exist_ok=True)
-    cfg = dict(n_jobs=len(jobs), ids=ids, arms=ARMS, cap_s=cap, headroom_s=HEADROOM, seed=SEED,
+    cfg = dict(n_jobs=len(jobs), ids=ids, arms={k: ARMS[k] for k in names}, cap_s=cap, headroom_s=HEADROOM, seed=SEED,
                inputs=str(INPUTS.relative_to(ROOT)), order=[j[1:3] for j in jobs],
                budget="worker rusage CPU <= cap, no tolerance; numba compile in parent before fork",
                lns_params="value_lns.DEFAULTS unchanged in every arm", workers=a.workers,
