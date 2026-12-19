@@ -13,3 +13,5 @@
   - A2 arms live in `src/santa/a2_search.py`. A2 `dfs_recipe` keeps the generator's own child order (`_children`, by generator score).
   - A1 arms live in `src/santa/fwd_dfs.py`. A1 "reuse" counts the (t, a, form) decompositions that use the helper.
   - Peak memory is the worker's `ru_maxrss`, which includes pages inherited from the parent process.
+
+- **Container restart (2026-12-19):** the first run stopped after 17 of 72 jobs. Those rows are kept in `results.jsonl`. The other 55 were resumed with `--skip` from a frozen export of 8c1cff2 (algorithm code identical to e305c51; only the runner gained `--skip`), writing to `part2/`.
