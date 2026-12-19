@@ -1,0 +1,40 @@
+jobs 36 worker CPU total 1045.41 max 29.169 breaches 0 replay bad 0 B/C seed mismatch 0
+
+initial (replayed) writes and init CPU
+A 612 [32, 32, 56, 81, 40, 55, 43, 29, 49, 31, 125, 39] init cpu max 0.0242
+B 611 [27, 32, 58, 76, 40, 55, 43, 29, 48, 31, 131, 41] init cpu max 0.0287
+C 611 [27, 32, 58, 76, 40, 55, 43, 29, 48, 31, 131, 41] init cpu max 0.0289
+
+totals by checkpoint
+A [559, 553, 551, 548, 545]
+B [561, 557, 547, 544, 541]
+C [544, 543, 540, 538, 534]
+  B-A @1.0: W/T/L 4/4/4 sum 2 excl largest win 3 diffs [-1, 0, 3, 1, 0, 1, -1, 0, -1, 0, 1, -1]
+  B-A @2.0: W/T/L 3/4/5 sum 4 excl largest win 5 diffs [-1, 0, 0, 1, 1, 0, -1, 0, 1, 1, 3, -1]
+  B-A @5.0: W/T/L 5/5/2 sum -4 excl largest win -2 diffs [-1, -1, 0, 0, 1, 0, -1, 0, 1, 0, -1, -2]
+  B-A @15.0: W/T/L 4/7/1 sum -4 excl largest win -2 diffs [-1, -1, 0, 0, 0, 0, 1, 0, 0, 0, -1, -2]
+  B-A @30.0: W/T/L 4/8/0 sum -4 excl largest win -3 diffs [-1, -1, 0, 0, 0, 0, 0, 0, -1, 0, 0, -1]
+  C-A @1.0: W/T/L 10/2/0 sum -15 excl largest win -12 diffs [-2, -1, -1, -1, -2, -1, -1, 0, -2, 0, -3, -1]
+  C-A @2.0: W/T/L 10/1/1 sum -10 excl largest win -8 diffs [-2, -1, -1, -1, -1, -1, -1, -1, 0, 1, -1, -1]
+  C-A @5.0: W/T/L 8/4/0 sum -11 excl largest win -8 diffs [-2, 0, -1, -1, 0, -1, -1, -1, 0, 0, -1, -3]
+  C-A @15.0: W/T/L 8/3/1 sum -10 excl largest win -7 diffs [-2, -1, -1, -1, 0, 0, 1, -1, -1, 0, -1, -3]
+  C-A @30.0: W/T/L 8/4/0 sum -11 excl largest win -9 diffs [-2, -1, -1, -2, 0, 0, 0, -1, -1, 0, -1, -2]
+  C-B @1.0: W/T/L 8/4/0 sum -17 excl largest win -13 diffs [-1, -1, -4, -2, -2, -2, 0, 0, -1, 0, -4, 0]
+  C-B @2.0: W/T/L 9/3/0 sum -14 excl largest win -10 diffs [-1, -1, -1, -2, -2, -1, 0, -1, -1, 0, -4, 0]
+  C-B @5.0: W/T/L 8/3/1 sum -7 excl largest win -6 diffs [-1, 1, -1, -1, -1, -1, 0, -1, -1, 0, 0, -1]
+  C-B @15.0: W/T/L 6/6/0 sum -6 excl largest win -5 diffs [-1, 0, -1, -1, 0, 0, 0, -1, -1, 0, 0, -1]
+  C-B @30.0: W/T/L 6/6/0 sum -7 excl largest win -5 diffs [-1, 0, -1, -2, 0, 0, 0, -1, 0, 0, -1, -1]
+
+per parent 30 s (A, B, C) and join
+practice_0006 [28, 27, 26] seed [32, 27, 27] probes 97 join improvements 1 join cpu 0.0878 final from join True recipesB {'square': 490122, 'tsum': 40949, 'dup_skips': 50586}
+practice_0024 [30, 29, 29] seed [32, 32, 32] probes 67 join improvements 1 join cpu 0.0533 final from join False recipesB {'square': 456793, 'tsum': 133966, 'dup_skips': 33659}
+practice_0114 [48, 48, 47] seed [56, 58, 58] probes 152 join improvements 3 join cpu 0.2096 final from join True recipesB {'square': 367757, 'tsum': 75159, 'dup_skips': 14991}
+practice_0116 [66, 66, 64] seed [81, 76, 76] probes 142 join improvements 5 join cpu 0.5053 final from join True recipesB {'square': 335345, 'tsum': 37138, 'dup_skips': 11977}
+practice_0118 [35, 35, 35] seed [40, 40, 40] probes 130 join improvements 2 join cpu 0.148 final from join True recipesB {'square': 460095, 'tsum': 20819, 'dup_skips': 41805}
+practice_0136 [48, 48, 48] seed [55, 55, 55] probes 127 join improvements 3 join cpu 0.2771 final from join True recipesB {'square': 398677, 'tsum': 68427, 'dup_skips': 25971}
+practice_0146 [37, 37, 37] seed [43, 43, 43] probes 128 join improvements 2 join cpu 0.1431 final from join False recipesB {'square': 442192, 'tsum': 25932, 'dup_skips': 27546}
+practice_0159 [28, 28, 27] seed [29, 29, 29] probes 115 join improvements 2 join cpu 0.1285 final from join True recipesB {'square': 500671, 'tsum': 8102, 'dup_skips': 79025}
+practice_0166 [42, 41, 41] seed [49, 48, 48] probes 143 join improvements 4 join cpu 0.263 final from join True recipesB {'square': 429808, 'tsum': 60366, 'dup_skips': 34036}
+practice_0170 [28, 28, 28] seed [31, 31, 31] probes 133 join improvements 2 join cpu 0.1455 final from join False recipesB {'square': 502474, 'tsum': 101891, 'dup_skips': 58488}
+practice_0186 [117, 117, 116] seed [125, 131, 131] probes 155 join improvements 3 join cpu 0.4674 final from join True recipesB {'square': 246697, 'tsum': 27713, 'dup_skips': 6643}
+practice_0198 [38, 37, 36] seed [39, 41, 41] probes 128 join improvements 2 join cpu 0.1812 final from join True recipesB {'square': 435051, 'tsum': 110377, 'dup_skips': 38063}

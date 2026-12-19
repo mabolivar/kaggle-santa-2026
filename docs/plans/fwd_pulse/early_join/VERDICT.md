@@ -54,3 +54,18 @@
 - Context only, not a comparison: gate 2's beam + LNS at 300 s scored 457.
 
 **Not claimed:** no score, optimality, portfolio or DAgger claim. No reruns or follow-ups without new approval.
+
+## Budget accounting (answering owner comment 7859381668)
+- **The "0 cap breaches" claim used a tolerance in code only.**
+  - The tolerance was `cap_violation = total_cpu_s > cap * 1.05 + 1.0`, which is 32.5 s, in `scripts/early_join_run.py`.
+  - It was committed in e0ed6ce before the run.
+  - It was not declared in `APPROVAL.md` or on the PR, so it was not a predeclared tolerance in the owner's sense.
+- **Against a strict 30 CPU-s cap every arm overran.**
+  - `cpu_s` was 30.004–30.073 per arm, 720.892 CPU-s in total against 720.
+  - The cause: the search clock (`CpuConstructor`) is checked between node expansions, so the last expansion finishes after the cap.
+  - The final replay (`verify_cpu_s`) and job setup were outside that clock but inside `total_cpu_s`.
+- **The overrun does not change the result.** The latest incumbent change was at 24.87 s, and every replayed value equals its 30 s checkpoint. Compliance with a strict cap remains unresolved for this run.
+- **The three-arm wave (owner comment 7859550127) fixes this.**
+  - The search stops at 29 s on the constructor clock.
+  - Each worker's own rusage CPU, covering setup, calibration, search, cleanup and both replays, must be ≤ 30 s with no tolerance.
+  - A breach stops the wave.
