@@ -20,3 +20,9 @@ Approvals: the owner approved the test (7877916824). The user approved one relau
 
 ## Conclusion
 **Whether this reconstructed pool contains a program of 112 or fewer writes remains open.** The solver neither found such a solution nor proved that none exists: the bound reached only 87. No infeasibility claim and no claim about the original pool are made. The historical identity question also remains open. Workers are stopped.
+
+## Closure (owner 7878094637)
+
+P1 is closed as unresolved. Combined CPU: about 572.32 s. Both logs are preserved (`feas_attempt1/`, `feas/`). No retry and no later phase.
+
+Owner suggestion for a future, separately approved test: impose a hard constraint of 112 writes or fewer and solve for feasibility, before adding any recipes.
