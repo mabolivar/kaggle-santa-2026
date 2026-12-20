@@ -32,3 +32,7 @@ A SHA-256 of the canonical pool, or the recipe list, written by the original run
 ## Decision needed (owner)
 
 Does the exact 19-round trajectory match count as sufficient equivalent evidence for P1 on this reconstructed pool? If it doesn't, CG-3 ends here.
+
+## Closure (owner 7877720952)
+
+The identity gate stays closed. CG-3 is closed as a **reconstruction only**. P1 is not run. Whether the original pool contains a replayable program of 112 writes or fewer remains open. The reconstructed pool is kept, separately identified by its own SHA-256, `06470472…8931`, for any future use.
