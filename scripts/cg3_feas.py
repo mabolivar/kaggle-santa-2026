@@ -6,7 +6,7 @@ control hint are unchanged. Stops at the first valid 48-register replay <=112, p
 infeasibility, or cap. Usage: cg3_feas.py OUT_DIR"""
 import hashlib, json, resource, sys, time
 sys.path[:0] = ["src", "scripts"]
-CAP = 600
+CAP = 599  # 600 approved, minus ~0.8 s used by aborted attempt 1
 resource.setrlimit(resource.RLIMIT_CPU, (CAP - 3, CAP))
 from ortools.sat.python import cp_model
 import cg2_run as r
