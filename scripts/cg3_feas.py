@@ -79,7 +79,7 @@ for k, r_ in enumerate(rec):
 _cap = {}
 _orig_solve = cp_model.CpSolver.Solve
 def _grab(self, model, *a, **k):
-    _cap["proto"] = model.Proto().SerializeToString(deterministic=True)
+    _cap["proto"] = str(model.Proto())
     raise RuntimeError("intercepted")
 cp_model.CpSolver.Solve = _grab
 try:
@@ -87,7 +87,7 @@ try:
 except RuntimeError:
     pass
 cp_model.CpSolver.Solve = _orig_solve
-same = _cap.get("proto") == m.Proto().SerializeToString(deterministic=True)
+same = _cap.get("proto") == str(m.Proto())
 log(dict(model_identical_to_solve_master=same))
 if not same:
     log(dict(end="model_mismatch")); sys.exit(1)
