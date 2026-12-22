@@ -78,6 +78,23 @@ Long puzzles from the public programs, 1,500 s: scored_0034 161 (record 156), sc
 
 Decision: no long slow-cooling run from our own starts.
 
+### Slow cooling from the 22 Nov public programs, 600 s, 2 seeds
+Same 8 puzzles. These starts share 0-6% of their helpers with the current public programs.
+
+| Puzzle | Start | Cooled | Public best |
+|---|---:|---|---:|
+| scored_0154 | 163 | 155, 156 | 140 |
+| scored_0158 | 151 | 143, 144 | 136 |
+| scored_0294 | 156 | 146, 153 | 135 |
+| scored_0415 | 155 | 148, 150 | 140 |
+| **scored_0644** | 141 | **129**, 134 | 131 |
+| scored_0666 | 147 | 141, 143 | 136 |
+| scored_0782 | 149 | 143, 147 | 137 |
+| scored_0843 | 145 | 133, 138 | 132 |
+
+**First record: scored_0644, 131 to 129**, checked against the public files refreshed on 22 Dec (124,132). That is 1 win in 16 runs,
+2 writes for 2.7 core-hours. One event is too few to give a rate. Engine: fleongg; start: the 22 Nov public file from goodpjw2008.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
