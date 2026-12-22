@@ -95,6 +95,11 @@ Same 8 puzzles. These starts share 0-6% of their helpers with the current public
 **First record: scored_0644, 131 to 129**, checked against the public files refreshed on 22 Dec (124,132). That is 1 win in 16 runs,
 2 writes for 2.7 core-hours. One event is too few to give a rate. Engine: fleongg; start: the 22 Nov public file from goodpjw2008.
 
+**Longer runs, 1,650 s, 1 seed, same starts:** 158, 140, 149, 147, **128**, 138, 146, 135 in table order. scored_0644 improves again, 131 to 128.
+Total 1,141, against 1,138 for the best of two 600 s runs, so longer is not clearly better than more runs.
+Two of the three seeds on scored_0644 beat the record, so it is a soft record, not a lucky seed. Next: one 600 s run on each of 22 new
+puzzles (`screen22` in `subsets/frontier_soft.json`) to measure how common soft records are.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
