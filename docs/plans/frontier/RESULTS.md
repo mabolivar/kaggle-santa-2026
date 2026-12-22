@@ -59,8 +59,27 @@ No run beat a record. The 16-run batch gave 9 ties.
 
 Only 3 of the 12 subset puzzles are in the 3.9 to 5 range, so `subsets/frontier_soft.json` adds 8 random ones from it.
 
+### Slow cooling where records still fall (`subsets/frontier_soft.json`), 600 s
+| Puzzle | Our start | Cooled from ours (2 seeds) | Cooled from public (1 seed) | Public helpers kept | Public best |
+|---|---:|---|---:|---:|---:|
+| scored_0154 | 184 | 162, 163 | 142 | 43% | 140 |
+| scored_0158 | 160 | 144, 148 | 139 | 68% | 136 |
+| scored_0294 | 174 | 150, 152 | 136 | 83% | 135 |
+| scored_0415 | 171 | 151, 152 | 140 | 97% | 140 |
+| scored_0644 | 153 | 134, 137 | 132 | 25% | 131 |
+| scored_0666 | 161 | 138, 143 | not run | | 136 |
+| scored_0782 | 165 | 146, 146 | not run | | 137 |
+| scored_0843 | 153 | 136, 136 | not run | | 132 |
+
+No run beat a record. Cooling from ours kept 5-23% of our helpers and shared 0-9% with the public programs, so it built new
+structures, but longer ones. The start decides the result here.
+
+Long puzzles from the public programs, 1,500 s: scored_0034 161 (record 156), scored_0273 169 (record 166).
+
+Decision: no long slow-cooling run from our own starts.
+
 ## 4. Closed
-The three searches in section 1, our triwalk copy, and short polishing of public programs.
+The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
 ## How to run
 `scripts/pub_merge.py`, `scripts/fr_triwalk.py` and `scripts/fr_cool.py` describe their arguments. Engine sources and binaries are kept outside
