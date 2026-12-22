@@ -25,10 +25,9 @@ static const int UN = 1 << 16;
 
 // derive slot s from the other two members of t. op: 0 + 1 - 2 * 3 / ; value(s) = o1 op o2
 static inline bool roleOps(const Tr& t, int s, int& o1, int& o2, int& op){
-  if (s == t.c){ o1 = t.a; o2 = t.b; op = t.type ? 2 : 0; return true; }
-  if (t.a == t.b) return false;
-  if (s == t.a){ o1 = t.c; o2 = t.b; } else { o1 = t.c; o2 = t.a; }
-  op = t.type ? 3 : 1; return true;
+  if (s == t.c){ o1 = t.a; o2 = t.b; op = t.type ? 2 : 0; }
+  else { if (t.a == t.b) return false; if (s == t.a){ o1 = t.c; o2 = t.b; } else { o1 = t.c; o2 = t.a; } op = t.type ? 3 : 1; }
+  return o1 != s && o2 != s;      // degenerate triple y*1=y never derives y from itself
 }
 
 struct State {
@@ -87,7 +86,7 @@ struct State {
       if (lo > 1){ i128 m = (i128)x * yv; if (m <= LIMIT) touch((ll)m, d);
         if (hi % lo == 0 && hi / lo != lo) touch(hi / lo, d); }
     }
-    touch(x + x, d);
+    touch(x + x, d); if (x > 1) touch(1, d);
     if (x > 1){ i128 m = (i128)x * x; if (m <= LIMIT) touch((ll)m, d); }
     if (x % 2 == 0) touch(x / 2, d * UN);
     if (x > 1){ ll q = (ll)sqrtl((long double)x); for (ll t = max(2LL, q - 1); t <= q + 1; t++) if (t * t == x) touch(t, d * UN); }
@@ -96,14 +95,16 @@ struct State {
   void addTriple(int a, int b, int c, int type){
     int id; if (!freeT.empty()){ id = freeT.back(); freeT.pop_back(); } else { id = TR.size(); TR.push_back({}); }
     TR[id] = {a, b, c, (uint8_t)type, true};
-    trip[a].push_back(id); if (b != a) trip[b].push_back(id); trip[c].push_back(id);
+    trip[a].push_back(id); if (b != a) trip[b].push_back(id); if (c != a && c != b) trip[c].push_back(id);
   }
   static void vrem(vector<int>& v, int id){ for (size_t i = 0; i < v.size(); i++) if (v[i] == id){ v[i] = v.back(); v.pop_back(); return; } }
-  void delTriple(int id){ Tr& t = TR[id]; vrem(trip[t.a], id); if (t.b != t.a) vrem(trip[t.b], id); vrem(trip[t.c], id); t.alive = false; freeT.push_back(id); }
+  void delTriple(int id){ Tr& t = TR[id]; vrem(trip[t.a], id); if (t.b != t.a) vrem(trip[t.b], id); if (t.c != t.a && t.c != t.b) vrem(trip[t.c], id); t.alive = false; freeT.push_back(id); }
   void addTriplesFor(int w){
     ll wv = val[w];
     for (int y = 0; y < n; y++) if (alive[y] && y != w){
       ll yv = val[y]; int p; ll r;
+      if (wv == 1) addTriple(y, w, y, 1);          // value 1 = y / y (degenerate triple y*1=y; only derives the 1)
+      else if (yv == 1) addTriple(w, y, w, 1);
       r = wv + yv; if (r <= LIMIT && (p = find(r)) >= 0) addTriple(w, y, p, 0);                      // A
       if (wv > yv){ r = wv - yv; p = find(r); if (p >= 0 && yv <= r) addTriple(y, p, w, 0); }        // B (p==y allowed)
       if (yv == 2 * wv) addTriple(w, w, y, 0);                                                          // C special
@@ -185,11 +186,12 @@ struct State {
   }
 };
 
+static void checkState(struct State& S);
 // ---------------- scheduler ----------------
 struct Rec { int op, a, b; };
 static bool scheduleState(State& S, vector<int>& order, Rec* RC, int tries){
   int n = S.n; static int cnt[MAXS], rem0[MAXS], dep0[MAXS], rem[MAXS], dep[MAXS], cons[MAXS][64], ncons[MAXS], V[MAXS];
-  static double ep[MAXS]; vector<int> rank; S.buildSupports(&rank);
+  static double ep[MAXS]; vector<int> rank; if (!S.buildSupports(&rank)){ fprintf(stderr, "schedule: state not closed\n"); if (DEBUG) checkState(S); return false; }
   int nv = 0; for (int s = NS; s < n; s++) if (S.alive[s]) V[nv++] = s;
   for (int t = 0; t < tries; t++){
     // recipes: t==0 current supports, else random acyclic (rank) choice
