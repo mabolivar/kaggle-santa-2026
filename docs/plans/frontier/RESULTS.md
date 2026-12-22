@@ -100,6 +100,12 @@ Total 1,141, against 1,138 for the best of two 600 s runs, so longer is not clea
 Two of the three seeds on scored_0644 beat the record, so it is a soft record, not a lucky seed. Next: one 600 s run on each of 22 new
 puzzles (`screen22` in `subsets/frontier_soft.json`) to measure how common soft records are.
 
+**Screen result (22 new puzzles, 600 s, 1 seed, 22 Nov starts):** 0 below the public best, 5 ties, 17 above. Start 2,972, cooled 2,882,
+public 2,790. Over all 30 puzzles tried from these starts, 1 record fell (scored_0644). Decision: no long screen.
+
+### In progress: union starts (`scripts/fr_union.py`)
+Load the values of two different good programs at once (the current public one and our best cooled one) and let cooling choose between them.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
