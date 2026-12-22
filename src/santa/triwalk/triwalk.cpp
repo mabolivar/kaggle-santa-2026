@@ -12,8 +12,8 @@ using namespace std;
 typedef long long ll; typedef unsigned long long ull; typedef __int128 i128;
 
 static const int MAXS = 640, HB = 11, HS = 1 << HB, PB = 20, PM = (1 << PB) - 1;
-static int NS, NT, NREG; static ll LIMIT; static double TEMP; static int DEBUG;
-static vector<ll> TG;
+static double REBSHARE = 0.3; static int REBMASK = 3; static int NS, NT, NREG; static ll LIMIT; static double TEMP; static int DEBUG;
+static vector<ll> TG; static unordered_map<ll,double> POSOF;
 struct Rng { ull s; ull next(){ s ^= s << 13; s ^= s >> 7; s ^= s << 17; return s; }
   int below(int n){ return (int)(next() % (ull)n); } double uni(){ return (next() >> 11) * (1.0 / 9007199254740992.0); } } rng;
 static inline int hfn(ll k){ return (int)(((ull)k * 0x9E3779B97F4A7C15ULL) >> (64 - HB)); }
@@ -264,6 +264,82 @@ static void checkState(State& S){
   delete F;
 }
 
+
+// ---------------- rebuild move ----------------
+// x = y op z solved for y; f: 0: y=x-z  1: y=x+z  2: y=z-x  3: y=x/z  4: y=x*z  5: y=z/x
+static inline ll reqOf(ll x, ll z, int f){
+  switch (f){
+    case 0: return x > z ? x - z : -1;
+    case 1: return (x + z <= LIMIT) ? x + z : -1;
+    case 2: return z > x ? z - x : -1;
+    case 3: return (x % z == 0) ? x / z : -1;
+    case 4: { i128 p = (i128)x * z; return p <= LIMIT ? (ll)p : -1; }
+    default: return (z % x == 0) ? z / x : -1;
+  }
+}
+struct RebStats { ll tries = 0, nofree = 0, found0 = 0, found1 = 0, found2 = 0, fail = 0, gain = 0, equal = 0; } RS;
+static void readd(State& S, ll v){ int s = S.allocSlot(v); S.addTriplesFor(s); S.nonstart++; S.pairUpdate(s, 1); S.reeval(v); auto it = POSOF.find(v); S.pos[s] = it == POSOF.end() ? -1 : it->second; }
+// returns cost gain (>=0) if a new structure was applied, -1 if the state was restored
+static int rebuildMove(State& S){
+  static int xs[MAXS]; int nx = 0; for (int s = NS; s < S.n; s++) if (S.alive[s]) xs[nx++] = s;
+  if (nx < 3) return -1;
+  RS.tries++;
+  int x = -1;
+  for (int tr = 0; tr < 30 && x < 0; tr++){ int c = xs[rng.below(nx)]; int o1, o2, op; roleOps(S.TR[S.sup[c]], c, o1, o2, op);
+    if ((o1 >= NS && !S.tgt[o1] && S.kids[o1].size() == 1) || (o2 >= NS && !S.tgt[o2] && S.kids[o2].size() == 1)) x = c; }
+  if (x < 0) return -1;
+  ll xv = S.val[x]; bool wasTgt = S.tgt[x]; int cost0 = S.cost();
+  static bool inD[MAXS]; for (int s = 0; s < S.n; s++) inD[s] = false;
+  { static int q[MAXS]; int nq = 0; q[nq++] = x; inD[x] = true; for (int i = 0; i < nq; i++) for (int c : S.kids[q[i]]) if (!inD[c]){ inD[c] = true; q[nq++] = c; } }
+  S.unsup(x); S.tgt[x] = true;
+  vector<ll> R; bool ch = true;
+  while (ch){ ch = false; for (int s = NS; s < S.n; s++) if (S.alive[s] && !S.tgt[s] && S.kids[s].empty()){ R.push_back(S.val[s]); S.removeSlot(s); ch = true; } }
+  int f = R.size();
+  auto restore = [&](){ for (ll v : R) readd(S, v); S.tgt[x] = wasTgt; if (!S.buildSupports()){ fprintf(stderr, "restore failed\n"); abort(); } };
+  if (f == 0){ RS.nofree++; restore(); return -1; }
+  static int B[MAXS]; static bool inB[MAXS]; int nb = 0;
+  for (int s = 0; s < S.n; s++){ inB[s] = false; if (S.alive[s] && !inD[s]){ inB[s] = true; B[nb++] = s; } }
+  // y (not in V) is one operation away from two members of B
+  auto derivable = [&](ll y){
+    for (int i = 0; i < nb; i++){ ll p = S.val[B[i]]; int q;
+      if (y > p && (q = S.find(y - p)) >= 0 && inB[q]) return true;                                  // y = p + q
+      if (p > y && (q = S.find(p - y)) >= 0 && inB[q]) return true;                                  // y = p - q
+      if (p > 1 && y % p == 0 && y / p > 1 && (q = S.find(y / p)) >= 0 && inB[q]) return true;       // y = p * q
+      if (p > 1 && y > 1){ i128 m = (i128)y * p; if (m <= LIMIT && (q = S.find((ll)m)) >= 0 && inB[q]) return true; }   // y = q / p
+    }
+    return false; };
+  auto inR = [&](ll y){ for (ll r : R) if (r == y) return true; return false; };
+  auto ptok = [&](ll y){ int e = S.pfind(y); return e >= 0 && (S.PT[e].cnt & (UN - 1)) >= 1; };
+  vector<ll> news; bool found = false;
+  for (int tid : S.trip[x]){ int o1, o2, op; if (!roleOps(S.TR[tid], x, o1, o2, op)) continue; if (inB[o1] && inB[o2]){ found = true; RS.found0++; break; } }
+  if (!found){
+    int off = rng.below(nb), foff = rng.below(6);
+    for (int ii = 0; ii < nb && !found; ii++){ ll z = S.val[B[(ii + off) % nb]];
+      for (int ff = 0; ff < 6; ff++){ int fo = (ff + foff) % 6; ll y = reqOf(xv, z, fo);
+        if (y <= 0 || y > LIMIT || y == xv || S.find(y) >= 0 || inR(y) || !ptok(y)) continue;
+        if (derivable(y)){ news.push_back(y); found = true; RS.found1++; break; } } }
+    if (!found && xv % 2 == 0){ ll h = xv / 2; if (S.find(h) < 0 && !inR(h) && ptok(h) && derivable(h)){ news.push_back(h); found = true; RS.found1++; } }
+  }
+  if (!found && f >= 2){
+    static ll Y1[6 * MAXS]; int ny = 0;
+    for (int i = 0; i < nb; i++){ ll z = S.val[B[i]]; for (int fo = 0; fo < 6; fo++){ ll y = reqOf(xv, z, fo); if (y > 0 && y <= LIMIT && y != xv && S.find(y) < 0 && ny < 6 * MAXS) Y1[ny++] = y; } }
+    for (int smp = 0; smp < 400 && ny && !found; smp++){ ll y1 = Y1[rng.below(ny)]; ll z2 = S.val[B[rng.below(nb)]]; ll y2 = reqOf(y1, z2, rng.below(6));
+      if (y2 <= 0 || y2 > LIMIT || y2 == y1 || y2 == xv || S.find(y2) >= 0 || (inR(y2) && inR(y1)) || !ptok(y2)) continue;
+      if (derivable(y2)){ news.push_back(y2); news.push_back(y1); found = true; RS.found2++; } }
+    for (int smp = 0; smp < 2500 && !found; smp++){ int i = rng.next() & PM; if (!S.PT[i].cnt || (S.PT[i].cnt & (UN - 1)) < 1) continue; ll y1 = S.PT[i].key; if (S.find(y1) >= 0 || y1 == xv) continue;
+      for (int fo = 0; fo < 6; fo++){ ll y2 = reqOf(xv, y1, fo); if (y2 <= 0 || y2 > LIMIT || y2 == y1 || S.find(y2) >= 0 || !ptok(y2)) continue;
+        if (derivable(y1) && derivable(y2)){ news.push_back(y1); news.push_back(y2); found = true; RS.found2++; break; } } }
+  }
+  if (!found){ RS.fail++; restore(); return -1; }
+  for (ll v : news) readd(S, v);
+  S.tgt[x] = wasTgt;
+  if (!S.buildSupports()){ fprintf(stderr, "rebuild: buildSupports failed after adding\n"); abort(); }
+  S.pruneLeaves();
+  int gain = cost0 - S.cost();
+  if (gain > 0) RS.gain++; else RS.equal++;
+  return gain < 0 ? 0 : gain;
+}
+
 struct Stats { ll props = 0, noop = 0, swaps = 0, down = 0, uphill = 0, uphillTry = 0, nremOK = 0, schedFail = 0, resets = 0, bests = 0, filt = 0; } ST;
 
 int main(int argc, char** argv){
@@ -275,7 +351,7 @@ int main(int argc, char** argv){
   scanf("%lld", &m); vector<ll> init(m); for (auto& x : init) scanf("%lld", &x);
   rng.s = seed * 2654435761ULL + 88172645463325252ULL; for (int i = 0; i < 10; i++) rng.next();
   TG = tg; sort(TG.begin(), TG.end());
-  unordered_map<ll,double> posOf; for (int i = 0; i < (int)init.size(); i++) posOf[init[i]] = i;
+  unordered_map<ll,double>& posOf = POSOF; for (int i = 0; i < (int)init.size(); i++) posOf[init[i]] = i;
   auto loadValues = [&](State& S, const vector<ll>& vals){
     for (ll v : starts) S.addStart(v);
     for (ll v : vals){ int s = S.allocSlot(v); S.addTriplesFor(s); S.nonstart++; S.pairUpdate(s, 1); S.reeval(v); auto it = posOf.find(v); S.pos[s] = it == posOf.end() ? -1 : it->second; }
@@ -286,7 +362,7 @@ int main(int argc, char** argv){
   if (!loadValues(*cur, init)){ fprintf(stderr, "init invalid\n"); return 2; }
   for (ll t : TG) if (cur->find(t) < 0){ fprintf(stderr, "init misses target\n"); return 2; }
   int origLen = m, bestLen = cur->cost(); vector<ll> bestVals = valuesOf(*cur);
-  const char* outp = argv[1]; static Rec RC[MAXS]; vector<int> order;
+  const char* outp = argv[1]; if (argc > 2) REBSHARE = atof(argv[2]); static Rec RC[MAXS]; vector<int> order;
   auto writeBest = [&](State& S, const vector<int>& ord){
     string tmp = string(outp) + ".tmp"; FILE* f = fopen(tmp.c_str(), "w");
     for (int s : ord){ const Rec& r = RC[s]; fprintf(f, "%lld %c %lld %lld\n", S.val[s], "+-*/"[r.op], S.val[r.a], S.val[r.b]); }
@@ -296,13 +372,20 @@ int main(int argc, char** argv){
     if (ok){ writeBest(*cur, order); haveOut = true; } else { fprintf(stderr, "init unschedulable (continuing, no output yet)\n"); bestLen = 1 << 30; } }
   timespec t0; clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t0);
   auto now = [&](){ timespec t; clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t); return (t.tv_sec - t0.tv_sec) + (t.tv_nsec - t0.tv_nsec) * 1e-9; };
-  double lastReset = 0, firstBest = -1; ll iter = 0; double expUp = exp(-1.0 / TEMP);
+  double lastReset = 0, rebTime = 0; ll iter = 0; double expUp = exp(-1.0 / TEMP);
   vector<int> U; static int Ust[MAXS]; int ust = 0;
   while (true){
     if ((iter & 127) == 0){ double el = now(); if (el > tl) break;
       if (el - lastReset > 5.0){ delete cur; cur = new State(); loadValues(*cur, bestVals); lastReset = el; ST.resets++; } }
     iter++; State& S = *cur;
     if (DEBUG && iter % DEBUG == 0) checkState(S);
+    if (REBSHARE > 0 && (iter & REBMASK) == 0 && rebTime < REBSHARE * now()){
+      double tb = now(); int g = rebuildMove(S); rebTime += now() - tb;
+      if (g >= 0 && S.cost() < bestLen){
+        bool ok = scheduleState(S, order, RC, 25);
+        if (ok){ bestLen = S.cost(); bestVals = valuesOf(S); writeBest(S, order); lastReset = now(); ST.bests++; fprintf(stderr, "best %d at %.1fs iter %lld (rebuild)\n", bestLen, now(), iter); }
+        else ST.schedFail++; }
+      continue; }
     if (S.cand.empty()) { ST.noop++; continue; }
     ST.props++;
     ll w = S.cand[rng.below(S.cand.size())];
@@ -347,7 +430,7 @@ int main(int argc, char** argv){
   }
   if (DEBUG) checkState(*cur);
   double cpu = now();
-  printf("{\"orig\":%d,\"best\":%d,\"cpu\":%.1f,\"props\":%lld,\"props_per_s\":%.0f,\"noop\":%lld,\"swaps\":%lld,\"swaps_per_s\":%.0f,\"down\":%lld,\"uphill_try\":%lld,\"uphill\":%lld,\"sched_fail\":%lld,\"resets\":%lld,\"bests\":%lld,\"have_out\":%d}\n",
-    origLen, bestLen, cpu, ST.props, ST.props / max(cpu, 1e-9), ST.noop, ST.swaps, ST.swaps / max(cpu, 1e-9), ST.down, ST.uphillTry, ST.uphill, ST.schedFail, ST.resets, ST.bests, (int)haveOut);
+  printf("{\"orig\":%d,\"best\":%d,\"cpu\":%.1f,\"props\":%lld,\"props_per_s\":%.0f,\"noop\":%lld,\"swaps\":%lld,\"swaps_per_s\":%.0f,\"down\":%lld,\"uphill_try\":%lld,\"uphill\":%lld,\"sched_fail\":%lld,\"resets\":%lld,\"bests\":%lld,\"have_out\":%d,\"reb\":{\"tries\":%lld,\"nofree\":%lld,\"f0\":%lld,\"f1\":%lld,\"f2\":%lld,\"fail\":%lld,\"gain\":%lld,\"equal\":%lld,\"time\":%.1f}}\n",
+    origLen, bestLen, cpu, ST.props, ST.props / max(cpu, 1e-9), ST.noop, ST.swaps, ST.swaps / max(cpu, 1e-9), ST.down, ST.uphillTry, ST.uphill, ST.schedFail, ST.resets, ST.bests, (int)haveOut, RS.tries, RS.nofree, RS.found0, RS.found1, RS.found2, RS.fail, RS.gain, RS.equal, rebTime);
   return 0;
 }

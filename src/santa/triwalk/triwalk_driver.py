@@ -21,7 +21,7 @@ def run_one(puzzle, prog, seconds, temp, seed, binp=BIN, debug=0):
     inp = f"{len(starts)} {len(tg)} {puzzle.registers} {puzzle.value_limit} {seed} {seconds} {temp} {debug}\n"
     inp += " ".join(map(str, starts)) + "\n" + " ".join(map(str, tg)) + "\n" + f"{len(vals)} " + " ".join(map(str, vals)) + "\n"
     out = tempfile.mktemp(prefix="triwalk_", dir="/tmp/claude-0/s/919499637705/scratchpad")
-    r = subprocess.run([binp, out], input=inp, capture_output=True, text=True)
+    r = subprocess.run([binp, out] + ([os.environ["TW_REB"]] if os.environ.get("TW_REB") else []), input=inp, capture_output=True, text=True)
     stats = {}
     try:
         stats = json.loads(r.stdout.strip().splitlines()[-1])
