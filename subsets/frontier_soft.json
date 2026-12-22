@@ -1,0 +1,13 @@
+{
+ "rule": "3.9<=public writes/target<5, 70<=length<150, not sealed/holdout/subset; random.sample 8 of eligible, seed 2026",
+ "ids": [
+  "scored_0154",
+  "scored_0158",
+  "scored_0294",
+  "scored_0415",
+  "scored_0644",
+  "scored_0666",
+  "scored_0782",
+  "scored_0843"
+ ]
+}

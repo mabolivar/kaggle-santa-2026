@@ -39,6 +39,26 @@ Triwalk gained on 6 of 7 related-target puzzles and on 0 of 5 "independent" ones
 From public starts at 150 s, short puzzles end at about the same length as from ours. Long puzzles (156+) keep much of
 their start's structure, so ours stay 10-37 behind after 600 s.
 
+### Extra seeds, 600 s each, from our own programs
+| Puzzle | Public writes per target | Results | Public best |
+|---|---:|---|---:|
+| scored_0216 | 3.63 | 109, 109, 109, 110, 124 | 109 |
+| scored_0667 | 3.74 | 117, 117, 117, 117, 149 | 116 |
+| scored_0909 | 3.96 | 111 x 7 | 111 |
+| scored_0714 | 4.22 | 135, 135, 135, 135, 136 | 135 |
+| scored_0276 | 4.64 | 69, 69, 70 | 65 |
+
+No run beat a record. The 16-run batch gave 9 ties.
+
+### Where records still fall (15 to 22 Dec, public files)
+| Writes per target | Puzzles | Improved that week | Writes saved |
+|---|---:|---:|---:|
+| under 3.9 (tiny excluded) | 498 | 36 | 39 |
+| 3.9 to 5 | 134 | 74 | 222 |
+| 5 and over | 352 | 229 | 430 |
+
+Only 3 of the 12 subset puzzles are in the 3.9 to 5 range, so `subsets/frontier_soft.json` adds 8 random ones from it.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, and short polishing of public programs.
 
