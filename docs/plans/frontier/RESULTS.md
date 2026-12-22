@@ -5,6 +5,10 @@ Puzzles: `subsets/frontier.json` → `subset` (12 ids). The `holdout` has not be
 
 **Baseline.** Verified merge of open-licensed public files: 124,142. Our own best file: 150,854. Our contribution to the merge: 0.
 
+**Submission rule (user, 2026-12-22): "Only our work".** Submit only programs built from our own starts. The public merge, scored_0644
+and everything cooled from public or union starts are excluded. Cooling our own programs with fleongg's public engine is included;
+its use must be credited. Own-work file `own_v21.csv`: 150,379 (kept outside git).
+
 ## 1. Starting from the public programs: nothing gained
 Start: the 15 Dec public file (1,647 writes on the subset), 60 CPU-s per puzzle unless noted.
 
@@ -119,7 +123,7 @@ Load the values of two different programs at once, A (current public) and B (our
 
 No new record. Best of two totals 1,093, against 1,138 from the 22 Nov starts and 1,084 for the best known. Half the puzzles mostly
 kept program A, so part of this is just staying near a good start; there is no two-seed run from A alone on all 8 to separate the two.
-scored_0843 ties the record with a largely new program. Next: a second round that merges the record with these results.
+scored_0843 ties the record with a largely new program. A second round was stopped unfinished: it uses public programs.
 
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
