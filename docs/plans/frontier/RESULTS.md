@@ -127,7 +127,9 @@ scored_0843 ties the record with a largely new program. A second round was stopp
 
 ### Own-work pass (22 Dec)
 Slow cooling on 710 of our own programs (20 to 200 writes), 14 s each, 1 seed, about 40 minutes on 4 cores: 86,322 to 79,105.
-Own-work file `own_v22.csv`: **143,162**, from 150,379. SHA-256 starts b5ff63f3b95f058c. The 250 programs over 200 writes follow at 35 s each.
+Own-work file `own_v22.csv`: **143,162**, from 150,379. SHA-256 starts b5ff63f3b95f058c.
+Then the 250 programs over 200 writes, 35 s each: 61,663 to 60,444 (166 improved). Own-work file `own_v23.csv`: **141,943**, SHA-256 starts
+4161631f8dcac550. On 233 of the 250 the engine also found value sets that its scheduler could not fit into 48 registers.
 
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
