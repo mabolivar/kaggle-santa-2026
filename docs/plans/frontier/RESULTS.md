@@ -125,6 +125,10 @@ No new record. Best of two totals 1,093, against 1,138 from the 22 Nov starts an
 kept program A, so part of this is just staying near a good start; there is no two-seed run from A alone on all 8 to separate the two.
 scored_0843 ties the record with a largely new program. A second round was stopped unfinished: it uses public programs.
 
+### Own-work pass (22 Dec)
+Slow cooling on 710 of our own programs (20 to 200 writes), 14 s each, 1 seed, about 40 minutes on 4 cores: 86,322 to 79,105.
+Own-work file `own_v22.csv`: **143,162**, from 150,379. SHA-256 starts b5ff63f3b95f058c. The 250 programs over 200 writes follow at 35 s each.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
