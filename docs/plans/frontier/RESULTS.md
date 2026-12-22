@@ -1,0 +1,48 @@
+# Frontier phase: results (2026-12-22)
+
+Direction from the user (chat, 2026-12-22): start from public solutions, use a small subset, iterate fast.
+Puzzles: `subsets/frontier.json` → `subset` (12 ids). The `holdout` has not been searched. No program data is committed.
+
+**Baseline.** Verified merge of open-licensed public files: 124,142. Our own best file: 150,854. Our contribution to the merge: 0.
+
+## 1. Starting from the public programs: nothing gained
+Start: the 15 Dec public file (1,647 writes on the subset), 60 CPU-s per puzzle unless noted.
+
+| Method | Branch | Saved |
+|---|---|---:|
+| value_lns (existing) | feat/fwd-pulse | 0 |
+| C++ value-set annealer | frontier/anneal | 0 |
+| Joint destroy, exact repair (k <= 4 solved) | frontier/joint | 0 |
+| CP-SAT recombination with our 7 lineages (agent report, no output file to re-check) | frontier/recomb | 0 |
+| value_lns, 2 x 40 min, and annealer, 40 min, on scored_0276 only | - | 0 |
+
+From the live merge (1,635): public triwalk, 180 s: 0. Public slow cooling, 150 s: 0.
+
+## 2. Engine comparison from 20 Nov public programs (1,773), 60 s per puzzle
+| Engine | Saved |
+|---|---:|
+| value_lns (46-60 CPU-s per puzzle; the machine was busy) | 19 |
+| our triple-closure walk (frontier/triple; agent report) | 18 |
+| public triwalk (goodpjw2008, Apache 2.0) | 42 |
+| other teams, 20 to 22 Nov (compute unknown) | 50 |
+
+Triwalk gained on 6 of 7 related-target puzzles and on 0 of 5 "independent" ones.
+
+## 3. Slow cooling (public engine by fleongg, Apache 2.0) from our own programs
+| Stage | Total | Ties with public best | Below public best |
+|---|---:|---:|---:|
+| start (our 150,854 file) | 2,049 | 0 | 0 |
+| 150 s, 1 seed | 1,786 | 2 | 0 |
+| 600 s, 1 seed | 1,738 | 5 | 0 |
+| public best | 1,635 | | |
+
+From public starts at 150 s, short puzzles end at about the same length as from ours. Long puzzles (156+) keep much of
+their start's structure, so ours stay 10-37 behind after 600 s.
+
+## 4. Closed
+The three searches in section 1, our triwalk copy, and short polishing of public programs.
+
+## How to run
+`scripts/pub_merge.py`, `scripts/fr_triwalk.py` and `scripts/fr_cool.py` describe their arguments. Engine sources and binaries are kept outside
+git; download them from the datasets `goodpjw2008/santa-2026-dag-lns-programs` and `fleongg/santa-2026-slow-cooling-engine-and-programs`,
+read them, and run them with `unshare -rn`. Every result is replayed with `santa.verify.check_program`.
