@@ -103,8 +103,23 @@ puzzles (`screen22` in `subsets/frontier_soft.json`) to measure how common soft 
 **Screen result (22 new puzzles, 600 s, 1 seed, 22 Nov starts):** 0 below the public best, 5 ties, 17 above. Start 2,972, cooled 2,882,
 public 2,790. Over all 30 puzzles tried from these starts, 1 record fell (scored_0644). Decision: no long screen.
 
-### In progress: union starts (`scripts/fr_union.py`)
-Load the values of two different good programs at once (the current public one and our best cooled one) and let cooling choose between them.
+### Union starts (`scripts/fr_union.py`), 600 s, 2 seeds
+Load the values of two different programs at once, A (current public) and B (our best cooled one), and let cooling choose.
+
+| Puzzle | A | B | Cooled | Helpers from A / B | Best known |
+|---|---:|---:|---|---|---:|
+| scored_0154 | 140 | 155 | 141, 143 | 78% / 8% | 140 |
+| scored_0158 | 136 | 140 | 137, 140 | 71% / 0% | 136 |
+| scored_0294 | 135 | 146 | 135, 136 | 89% / 6% | 135 |
+| scored_0415 | 140 | 147 | 141, 143 | 68% / 4% | 140 |
+| scored_0644 | 131 | 128 | 128, 134 | 11% / 21% | 128 (ours) |
+| scored_0666 | 136 | 138 | 138, 138 | 3% / 83% | 136 |
+| scored_0782 | 137 | 143 | 141, 143 | 7% / 28% | 137 |
+| scored_0843 | 132 | 133 | 132, 132 | 7% / 6% | 132 |
+
+No new record. Best of two totals 1,093, against 1,138 from the 22 Nov starts and 1,084 for the best known. Half the puzzles mostly
+kept program A, so part of this is just staying near a good start; there is no two-seed run from A alone on all 8 to separate the two.
+scored_0843 ties the record with a largely new program. Next: a second round that merges the record with these results.
 
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
