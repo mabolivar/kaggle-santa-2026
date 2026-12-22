@@ -131,6 +131,10 @@ Own-work file `own_v22.csv`: **143,162**, from 150,379. SHA-256 starts b5ff63f3b
 Then the 250 programs over 200 writes, 35 s each: 61,663 to 60,444 (166 improved). Own-work file `own_v23.csv`: **141,943**, SHA-256 starts
 4161631f8dcac550. On 233 of the 250 the engine also found value sets that its scheduler could not fit into 48 registers.
 
+**Scheduling time test:** 16 random programs over 200 writes, 90 s cooling, same seed. With 10 s for register repair: 4,096 to 4,052;
+with 120 s: 4,048. The longer setting made 6 of 15 unfit sets fit but cost about 70 s per puzzle, so it is not worth it. The two runs together
+give `own_v24.csv`: 141,878. A long run uses `scripts/own_run.py` (batches, verified, resumable) with 20 s.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
