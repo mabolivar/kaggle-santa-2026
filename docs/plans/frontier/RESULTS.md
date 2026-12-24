@@ -173,6 +173,11 @@ Share of the best public program's helper values that ours also has: 32% at 60-1
 At 190+ we use 213 helper values on average, public 176. Reading: cooling polishes a structure but does not replace it, so long puzzles need better and
 more varied starts. Next: a hotter cooling test on the same 20 puzzles (`FR_CFG`, shi=5), then racing many own starts, then a new builder.
 
+### Hotter cooling, same 20 puzzles (24 Dec)
+shi=5 against shi=1, 600 s, same seed, value-set sizes before register fitting: under 190 writes (12) 1,914 against 1,934, 5 better and 5 worse;
+190+ (8) 1,892 against 1,894. No clear average difference. One puzzle (scored_0925) went 130 to 113 only with the hot start, so repeated
+varied attempts look more useful than one longer attempt.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 

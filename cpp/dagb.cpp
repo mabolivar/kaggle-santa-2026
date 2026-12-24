@@ -16,6 +16,7 @@
 #include <sstream>
 #include <string>
 #include <thread>
+#include <unordered_map>
 #include <vector>
 using namespace std; typedef uint64_t u64; typedef unsigned __int128 u128;
 static inline double fl2(double d) {   // log2 for d >= 1, error < 1e-3
@@ -45,10 +46,11 @@ struct State { vector<u64> S; HSet inS, inP; vector<u64> SP; vector<u64> pend; v
 struct Builder {
     const Puz& P; const Weights& W; State s; double lbase = 1, logS = 0; u64 rs;
     double noise = 0; bool err = false; long nodes = 0; int picks = 0, maxPicks = -1;   // maxPicks: stop before starting this many new targets
-    vector<u64> mk; vector<float> mv; vector<uint32_t> mg; uint32_t gen = 1; int bud = 0;
+    vector<u64> mk; vector<float> mv; vector<uint32_t> mg; vector<Cand> mc; unordered_map<u64, Cand> plan;   // plan: best known construction of open values, so re-planning never loses it
+    uint32_t gen = 1; int bud = 0;
     Builder(const Builder& o) = default;
     Builder(const Puz& p, const Weights& w, u64 seed) : P(p), W(w), rs(seed * 7919 + 12345) {
-        s.inS.init(10); s.inP.init(13); mk.assign(1 << 14, 0); mv.assign(1 << 14, 0); mg.assign(1 << 14, 0);
+        s.inS.init(10); s.inP.init(13); mk.assign(1 << 14, 0); mv.assign(1 << 14, 0); mg.assign(1 << 14, 0); mc.resize(1 << 14);
         for (u64 v : p.st) if (!s.inS.has(v)) addVal(v, Rec{'s', 0, 0}, false);
         for (u64 t : p.tg) if (!s.inS.has(t)) s.rem.push_back(t);
         sort(s.rem.begin(), s.rem.end()); s.rem.erase(unique(s.rem.begin(), s.rem.end()), s.rem.end());
@@ -84,8 +86,8 @@ struct Builder {
         C.push_back(Cand{q, op, a, x, y, op2, fam, n, 0}); }
     double hq2(u64 m) const { double lm = fl2((double)m + 1), rel = lm * ilb; auto it = lower_bound(s.S.begin(), s.S.end(), m); u64 d = m; if (it != s.S.end()) d = min(d, *it - m); if (it != s.S.begin()) d = min(d, m - it[-1]); return hx(rel, fl2((double)d + 1) / max(1.0, lm), 0); }
     // every construction of n that is considered; deep = also the scans over one-step values
-    void gen_(u64 n, vector<Cand>& C, bool deep) {
-        C.clear(); hp.clear(); thr = 1e18; hcap = deep ? W.topC * 2 : max(10, W.beam * 4); const u64 L = P.L; const bool wd = W.wide;
+    void gen_(u64 n, vector<Cand>& C, bool deep, bool narrow = false) {
+        C.clear(); hp.clear(); thr = 1e18; hcap = deep ? W.topC * 2 : max(10, W.beam * 4); const u64 L = P.L; const bool wd = W.wide && !narrow;
         for (u64 a : s.S) {
             if (a < n) {
                 u64 d = n - a; if (wd || d <= n / 2 || cls(d) < 2) push(C, '+', a, d, 0, 0, ADD);
@@ -123,12 +125,18 @@ struct Builder {
     }
     float* memo(u64 n) { u64 i = mix(n) & (mk.size() - 1); for (int k = 0; k < 16; k++, i = (i + 1) & (mk.size() - 1)) { if (mg[i] != gen) { mg[i] = gen; mk[i] = n; mv[i] = -1; return &mv[i]; } if (mk[i] == n) return &mv[i]; } return nullptr; }
     double ccost(const Cand& c, int depth) { double v = c.nops + search(c.a, depth + 1); if (c.x != c.a) v += search(c.x, depth + 1); if (c.y && c.y != c.x && c.y != c.a) v += search(c.y, depth + 1); return v; }
+    static bool same(const Cand& a, const Cand& b) { return a.op == b.op && a.a == b.a && a.x == b.x && a.y == b.y && a.op2 == b.op2; }
+    void withPlan(u64 n, vector<Cand>& C) { auto it = plan.find(n); if (it == plan.end()) return; for (Cand& c : C) if (same(c, it->second)) return; Cand c = it->second; c.base = cbase(c, true); c.sc = c.base; C.push_back(c); }
     double search(u64 n, int depth) {
         int q = cls(n); if (q < 2) return q; float* m = memo(n); if (m && *m >= 0) return *m;
-        if (depth > 60 || bud <= 0) { double e = hq(n, true); return e; }
-        bud--; nodes++; vector<Cand> C; gen_(n, C, false); shortlist(n, C, W.beam); if (m) *m = 1e6f; double best = 1e9;   // 1e6 marks "in progress": no cycles
-        for (Cand& c : C) best = min(best, ccost(c, depth)); if (m && mk[mix(n) & (mk.size() - 1)] != 0) { float* m2 = memo(n); if (m2) *m2 = (float)best; } return best;
+        const bool greedy = bud <= 0 || depth > 25;      // out of budget: follow one shrinking plan to the end, so every cost is one that can be realised
+        if (depth > 120) return 1e5;
+        bud--; nodes++; vector<Cand> C; auto it = greedy ? plan.find(n) : plan.end(); if (it != plan.end()) C.push_back(it->second); else { gen_(n, C, false, greedy); shortlist(n, C, greedy ? 1 : W.beam); if (!greedy) withPlan(n, C); }
+        if (m) *m = 1e5f; double best = 1e9; int bi = -1;   // 1e5 marks "in progress": no cycles
+        for (size_t i = 0; i < C.size(); i++) { double c = ccost(C[i], depth); if (c < best) best = c, bi = i; }
+        if (float* m2 = memo(n)) { *m2 = (float)best; if (bi >= 0) mc[m2 - mv.data()] = C[bi]; } return best;
     }
+    void keep(u64 v, int depth = 0) { if (depth > 130 || cls(v) < 2) return; u64 i = mix(v) & (mk.size() - 1); for (int k = 0; k < 16; k++, i = (i + 1) & (mk.size() - 1)) { if (mg[i] != gen) return; if (mk[i] != v) continue; if (mv[i] < 0 || mv[i] >= 1e5f) return; Cand c = mc[i]; plan[v] = c; keep(c.a, depth + 1); keep(c.x, depth + 1); if (c.y) keep(c.y, depth + 1); return; } }
     Rec direct(u64 n) const { for (u64 a : s.S) { if (a < n && has(n - a)) return {'+', n - a, a}; if (n + a <= P.L && has(n + a)) return {'-', n + a, a}; if (n % a == 0 && has(n / a)) return {'*', n / a, a}; if (a >= 1 && (u128)n * a <= P.L && has(n * a) && a > 1) return {'/', n * a, a}; if (n == 1) return {'/', a, a}; } return {'?', 0, 0}; }
     static u64 app(char o, u64 a, u64 b) { return o == '+' ? a + b : o == '-' ? a - b : o == '*' ? a * b : a / b; }
     struct Dec { u64 n; vector<Cand> C; vector<double> v; int pick; };
@@ -145,7 +153,7 @@ struct Builder {
             if (s.inP.has(it.v)) { Rec r = direct(it.v); if (r.op == '?') { err = true; return false; } addVal(it.v, r); s.stk.pop_back(); continue; }
             if (it.set) { s.stk.back().set = false; }
             if (s.stk.size() > 400 || s.S.size() > 900) { err = true; return false; }
-            D.n = it.v; gen_(it.v, D.C, true); vector<Cand> C2; for (Cand& c : D.C) { bool cyc = false; for (Item& z : s.stk) if (z.v == c.a || z.v == c.x || (c.y && z.v == c.y)) cyc = true; if (!cyc) C2.push_back(c); } D.C.swap(C2); shortlist(it.v, D.C, nA);
+            D.n = it.v; gen_(it.v, D.C, true); vector<Cand> C2; for (Cand& c : D.C) { bool cyc = false; for (Item& z : s.stk) if (z.v == c.a || z.v == c.x || (c.y && z.v == c.y)) cyc = true; if (!cyc) C2.push_back(c); } D.C.swap(C2); shortlist(it.v, D.C, nA); withPlan(it.v, D.C);
             if (D.C.empty()) { err = true; return false; }
             D.v.clear(); double b = 1e18; D.pick = 0; bool z = wz();
             for (size_t i = 0; i < D.C.size(); i++) { bud = W.budget; double c = ccost(D.C[i], 0) + (z ? 0 : wphi(it.v, D.C[i])) + 1e-4 * i; if (noise > 0) c -= noise * -log(-log(rnd() * 0.999998 + 1e-6)); D.v.push_back(c); if (c < b) b = c, D.pick = i; }
@@ -153,7 +161,7 @@ struct Builder {
         }
     }
     void apply(const Dec& D, int k) {
-        const Cand& c = D.C[k]; Item& top = s.stk.back(); vector<u64> ch;
+        const Cand& c = D.C[k]; Item& top = s.stk.back(); vector<u64> ch; if (plan.size() > 3000) plan.clear(); keep(c.a); keep(c.x); if (c.y) keep(c.y);
         if (c.y) { u64 p = app(c.op, c.a, c.x); top.set = true; top.r = {c.op2, p, c.y}; bool ph = has(p); if (!ph) { ch.push_back(c.y); s.stk.push_back({c.y, false, {}}); s.stk.push_back({p, true, {c.op, c.a, c.x}}); } else { s.stk.push_back({c.y, false, {}}); return; } }
         else { top.set = true; top.r = {c.op, c.a, c.x}; }
         double ha = hq(c.a, true), hb = hq(c.x, true); if (ha > hb) { if (hb) s.stk.push_back({c.x, false, {}}); if (ha) s.stk.push_back({c.a, false, {}}); } else { if (ha) s.stk.push_back({c.a, false, {}}); if (hb && c.x != c.a) s.stk.push_back({c.x, false, {}}); }
