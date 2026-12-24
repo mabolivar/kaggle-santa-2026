@@ -238,6 +238,30 @@ Production queue: `scripts/dag_prod.sh`. Own-work total after merging the test: 
 **Can the final choice be learned?** 15,779 labelled states, 5-fold split by puzzle: gradient boosting (regression and LambdaRank) changes the
 cost per decision by -0.003 +- 0.006 and +0.002 +- 0.008 against the search cost alone. No signal with these features.
 
+### Learning from cooled programs (24 Dec)
+Plan: `docs/plans/2026-12-24-feat-learn-from-cooling-plan.md`; papers: `docs/plans/frontier/LITERATURE.md`.
+
+**Value survival can be predicted on unseen puzzles.** 198 production runs, 154 puzzles, 41,417 values, 48% survive cooling. AUC within a run, five folds by puzzle:
+logistic 0.786, boosted trees 0.821, graph network 0.861 (network minus trees +0.041 +- 0.002).
+
+**Bonuses for predicted survivors do not steer the builder.** Two builds of a puzzle share only about 19% of their non-target values. With bonuses the expected number
+of survivors on 48 validation puzzles is 3,968 against 3,960. Stronger bonuses (12 puzzles) only make builds longer. Dropped before cooling.
+
+**Ceiling: does the start matter?** 24 training puzzles, 5 builds, 2 cooling seeds, 40 s. Start effect = covariance between the two seeds.
+
+| Puzzles | Cooled sd within a puzzle | Start effect sd (90% interval) | Share | Perfect choice of 5 saves |
+|---|---:|---:|---:|---:|
+| 12 shorter | 3.03 | 0.70 (0.00-1.46) | 5% | 0.82 |
+| 12 longer | 3.13 | 2.64 (2.17-3.10) | 71% | 3.07 |
+| All | 3.08 | 1.93 (1.43-2.39) | 39% | 2.25 |
+
+**Choosing the build to cool,** same data, saving per puzzle against a random build: shortest build 1.44 +- 0.41; lowest waste expected by the network
+0.50 +- 0.46. Correlation with cooled length: build length +0.54, network waste +0.23. **The simple rule beats the network.**
+
+Correction: from production pairs (one 135 s cooling per build) we first read that build length hardly predicts cooled length (correlation 0.18 on 110 puzzles). That
+number is diluted by cooling luck and by shorter puzzles; at 190+ it was 0.28 with slope 0.55. Build length does matter on long programs. The ceiling test
+used 40 s, and the effect may be smaller after longer cooling.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 

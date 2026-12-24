@@ -39,7 +39,7 @@ learning with tree search. It works on small targets; nothing we found learns pr
 ## 3. What follows for us
 
 The loop itself was sound. The three real departures are: **the wrong target** (length before cooling), **too little information** (26 numbers), and
-**no use of the improved programs**. The first is the most important, because with a weak target neither a network nor more data can help.
+**no use of the improved programs**. The first is the most important, because with a weak target neither a network nor more data can help. (Later the same day: the target is weak on shorter puzzles but not on long ones, see `RESULTS.md`, "Learning from cooled programs".)
 
 Order of work, cheapest and most decisive first:
 1. **Is there anything to learn?** Cool the same start several times. If different starts for one puzzle do not differ by more than cooling luck, no start predictor can help.
