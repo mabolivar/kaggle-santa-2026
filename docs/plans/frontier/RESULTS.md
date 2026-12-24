@@ -282,6 +282,16 @@ Correction: from production pairs (one 135 s cooling per build) we first read th
 number is diluted by cooling luck and by shorter puzzles; at 190+ it was 0.28 with slope 0.55. Build length does matter on long programs. The ceiling test
 used 40 s, and the effect may be smaller after longer cooling.
 
+**More building, less cooling, at equal CPU** (56 long training and validation puzzles, none sealed, about 144 s per puzzle in each arm, value sets before the register fit):
+
+| Arm | Build, s | Cool, s | Raw build | After cooling | Per puzzle against A | Better / worse |
+|---|---:|---:|---:|---:|---:|---:|
+| A: one search of 8 states (production) | 9 | 135 | 13,842 | 13,442 | | |
+| B: shortest of 6 such searches | 56 | 88 | 13,695 | 13,389 | -0.95 +- 0.53 | 28 / 20 |
+| C: shortest of 4 searches of 24 states | 102 | 41 | 13,587 | 13,344 | -1.75 +- 0.44 | 33 / 15 |
+
+C is adopted for long programs in production. C is also the arm with the most building, so the best split may lie further out; not tested. One cooling seed per puzzle. Shorter puzzles were not tested.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
