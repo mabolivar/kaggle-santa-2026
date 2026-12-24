@@ -12,6 +12,7 @@
 #include <cstring>
 #include <fstream>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <sstream>
 #include <string>
@@ -179,6 +180,17 @@ int main(int argc, char** argv) {
     double noise = argc > 5 ? atof(argv[5]) : 0; int seed = argc > 6 ? atoi(argv[6]) : 1, reps = argc > 7 ? atoi(argv[7]) : 1;
     if (mode == "build") { auto work = [&] { for (int j; (j = nx++) < (int)Ps.size() * reps;) { const Puz& p = Ps[j / reps]; int sd = seed + j % reps; auto t0 = chrono::steady_clock::now(); Builder b(p, W, sd); b.noise = noise; bool ok = b.run(); double dt = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
             lock_guard<mutex> g(mu); if (!ok) { printf("%s %d FAIL %zu %.2f\n", p.id.c_str(), sd, b.s.rem.size(), dt); continue; } printf("%s %d %zu %.2f |", p.id.c_str(), sd, b.s.prog.size(), dt); for (auto& e : b.s.prog) printf(" %c %llu %llu %llu", e.second.op, (unsigned long long)e.second.a, (unsigned long long)e.second.b, (unsigned long long)e.first); puts(""); } };
+        for (int i = 0; i < T; i++) th.emplace_back(work); for (auto& t : th) t.join(); return 0; }
+    if (mode == "beam") {      // argv: noise seed B K kappa : B partial programs, each extended K ways by one target, ranked by size + kappa * estimated rest
+        int Bm = reps, K = argc > 8 ? atoi(argv[8]) : 4; double kap = argc > 9 ? atof(argv[9]) : 1; auto work = [&] { for (int j; (j = nx++) < (int)Ps.size();) { const Puz& p = Ps[j]; auto t0 = chrono::steady_clock::now();
+            struct Nd { Builder b; double sc; u64 h; }; vector<unique_ptr<Nd>> A; A.push_back(make_unique<Nd>(Nd{Builder(p, W, seed), 0, 0})); unique_ptr<Nd> best; u64 sd = seed * 1000 + 1;
+            while (!A.empty()) { vector<unique_ptr<Nd>> N; vector<u64> seen; int kk = A.size() == 1 ? Bm : K;
+                for (auto& a : A) for (int k = 0; k < kk; k++) { auto n = make_unique<Nd>(*a); n->b.rs = mix(++sd * 7919 + 13) | 1; n->b.noise = k ? noise : 0; if (!n->b.runH(1)) continue;
+                    u64 h = 0; for (u64 v : n->b.s.S) h += mix(mix(v) + 77); if (find(seen.begin(), seen.end(), h) != seen.end()) continue; seen.push_back(h); n->h = h; n->sc = n->b.s.prog.size() + kap * n->b.togo();
+                    if (n->b.s.rem.empty()) { if (!best || n->b.s.prog.size() < best->b.s.prog.size()) best = move(n); } else N.push_back(move(n)); }
+                // compare only states with equally many targets left would strand free targets; the estimate covers the difference
+                sort(N.begin(), N.end(), [](auto& x, auto& y) { return x->sc < y->sc; }); if ((int)N.size() > Bm) N.resize(Bm); A.swap(N); }
+            double dt = chrono::duration<double>(chrono::steady_clock::now() - t0).count(); lock_guard<mutex> g(mu); if (!best) { printf("%s %d FAIL 0 %.2f\n", p.id.c_str(), seed, dt); continue; } printf("%s %d %zu %.2f |", p.id.c_str(), seed, best->b.s.prog.size(), dt); for (auto& e : best->b.s.prog) printf(" %c %llu %llu %llu", e.second.op, (unsigned long long)e.second.a, (unsigned long long)e.second.b, (unsigned long long)e.first); puts(""); fflush(stdout); } };
         for (int i = 0; i < T; i++) th.emplace_back(work); for (auto& t : th) t.join(); return 0; }
     if (mode == "collect") {   // argv: noise seed statesPerPuzzle topA H
         int per = reps, topA = argc > 8 ? atoi(argv[8]) : 8, H = argc > 9 ? atoi(argv[9]) : -1; auto work = [&] { for (int j; (j = nx++) < (int)Ps.size();) { const Puz& p = Ps[j];

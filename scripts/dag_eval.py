@@ -38,10 +38,13 @@ for n, _ in arms:            # one engine run per arm: its output does not name 
     a = f"{pre}_{n}"
     with open(a + ".jobs", "w") as f:
         for i in ids: q = to_regs(P[i], X[n][i]); f.write(f"J {i} {secs} {seed} {len(q)}\n"); f.writelines(f"{o} {x} {y} {d}\n" for o, x, y, d in q)
-    if os.path.exists(a + ".out"): os.remove(a + ".out")
-    with open(a + ".log", "w") as lg:
+    reuse = os.path.exists(a + ".done") and open(a + ".done").read() == open(a + ".jobs").read()      # same jobs already cooled
+    if not reuse and os.path.exists(a + ".out"): os.remove(a + ".out")
+    if not reuse:
+      with open(a + ".log", "w") as lg:
         subprocess.run(["unshare", "-rn", E + "/anneal_union", "--puzzles", PUZ, "--best", "/home/user/wt3/own/own_v26.csv", "--jobs", a + ".jobs", "--threads", thr, "--secs", secs, "--cyc", secs,
                         "--rb", "0.5", "--repair", "10", "--cfg", E + "/engine/anneal.cfg", "--out", a + ".out"], stdout=lg, stderr=subprocess.STDOUT, check=True)
+      open(a + ".done", "w").write(open(a + ".jobs").read())
     cur = None; pid = None
     for l in open(a + ".out"):
         w = l.split()
