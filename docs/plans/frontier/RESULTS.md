@@ -330,6 +330,19 @@ Better choices close about a fifth of the gap at most; the rest is moves the bui
 reached in two or more ways; that pool of about 1,440 values is where the cooling engine draws its new helpers, uniformly. On unseen puzzles the 100 best of a tree model hold 5.1 useful values, against 1.3 for random picks.
 A simple additive model, fast enough for the engine, would draw useful values 1.56 times as often. Offline numbers from the start of the cooling only; the equal-time cooling test is `scripts/prior_test.py`.
 
+**Learned helper choice in cooling (gate H1): not passed.** 19 long puzzles not used for fitting, same builds, 40 s, seeds 41 and 42, value sets before the register fit:
+
+| Helper choice | Sum of 38 runs | Per puzzle against uniform | Better / worse |
+|---|---:|---:|---:|
+| Uniform (the engine's rule) | 9,152 | | |
+| Best of 4 draws by the model | 9,175 | +0.61 +- 0.59 | 6 / 8 |
+| Best of 16 draws by the model | 9,189 | +0.97 +- 0.40 | 5 / 12 |
+
+Guiding the draw makes programs longer, more so with stronger guidance. The offline number (useful helpers drawn 1.56 times as often) did not carry over. Not examined why; the labels come from the start of the
+cooling only, and the time cost of scoring was not measured separately. H2 (repeating with labels from guided cooling) is not started, and the learning line is closed as planned.
+
+**Production, long programs:** 136,873 to 136,772 by merging the equal-time test, then 136,576 after the last 131 long programs with four wide builds each.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 

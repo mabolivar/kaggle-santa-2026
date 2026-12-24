@@ -77,5 +77,6 @@ make it, and divisors, and draw in proportion to the score (`scripts/helper_pool
 
 - **Gate H1.** `scripts/prior_test.py`: 19 long puzzles that were not used for fitting, same builds, 40 s, two seeds, best of 4 or 16 draws against uniform. Pass: shorter by more than two standard errors.
   Because two versions are tried, a pass is confirmed with new seeds before production.
+  **Result: not passed** (4 draws +0.61 +- 0.59, 16 draws +0.97 +- 0.40 values per puzzle, longer). H2 is not started; the learning line is closed.
 - **Gate H2.** If H1 passes, repeat DAgger's way: collect labels from states during guided cooling, refit on all labels, test again. Stop when a round does not help.
 - **If H1 fails:** the learning line is closed, and the machine goes to production with the best known methods.
