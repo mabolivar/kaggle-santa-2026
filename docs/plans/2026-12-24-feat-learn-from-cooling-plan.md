@@ -55,3 +55,15 @@ execution: code
 
 ## Definition of Done
 - Each gate's result with sample sizes in `docs/plans/frontier/RESULTS.md`, whichever way it goes; code pushed; production resumed.
+
+## Subtasks of long programs (owner's idea, 24 Dec, running)
+
+Any slice of a program is a puzzle of its own: starts = everything made before the slice, targets = the values of the slice that are targets or are used later. The solver can redo a short
+slice much better than a whole long program, so slices could (1) shorten long programs directly and (2) give better training examples for long puzzles, at any distance from the targets.
+
+- **Gate S1, solver.** `scripts/win_cool.py`, 19 long programs from our best, 120 s of CPU per puzzle in each arm: whole program, half slices (4 x 30 s), quarter slices (8 x 15 s).
+  Pass: slices end shorter than the whole program by more than two standard errors. Then slices go into production.
+- **Gate S2, builder.** Give the builder the same subtasks and compare with the solver, by distance from the targets. A gap that is large on short slices is something a learner can be taught;
+  if the gap only appears on whole programs, the subtasks teach nothing the small puzzles did not.
+- **Gate S3, learning.** Only if S2 shows a gap: train the choice on subtasks of training puzzles (labels from `dagb expert`), test on unseen long puzzles, first per decision, then complete builds.
+  The earlier limit still applies: the builder cannot propose values whose two parts are both missing.
