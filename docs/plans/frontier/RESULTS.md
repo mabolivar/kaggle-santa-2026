@@ -195,6 +195,16 @@ best-choice softmax 9,538, expected cost 9,726. The expected-cost loss I had pre
 
 Under 190 writes cooling removes nearly all of the difference between starts; at 190+ a good part stays. A 1% longer start costs about 0.18% after cooling overall.
 
+**Direct weight search (CMA-ES, no teacher, same weights plus the 7 cost-model weights):** 9,422 to 8,969 in 27 minutes, best of 15 checks on the
+validation puzzles. This, not DAgger, brought the builder below pi7 (9,290). **Group search** (8 partial programs, 3 extensions each, about 3 s of CPU per puzzle
+with the tuned weights): 8,700.
+
+**Cooled again, 45 puzzles, 40 s, value-set sizes, new seed for every arm:** our own starts 7,197; group search 7,163 (-0.76 +- 1.03 per puzzle, 17 better, 21 worse);
+tuned builder alone 7,232. Best of two runs: own + own 7,143, own + group search 7,087 (-1.24 +- 0.90 per puzzle). Not significant, and half of the 56 writes
+is one puzzle: scored_0805 went 137 to 109. At 190+ writes only 7 of 13 group-search results fitted 48 registers (own starts: 10 of 13).
+
+Own-work total after merging these tests and the hot-cooling test: 137,773 to 137,630.
+
 **Can the final choice be learned?** 15,779 labelled states, 5-fold split by puzzle: gradient boosting (regression and LambdaRank) changes the
 cost per decision by -0.003 +- 0.006 and +0.002 +- 0.008 against the search cost alone. No signal with these features.
 
