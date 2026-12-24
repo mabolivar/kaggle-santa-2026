@@ -292,6 +292,16 @@ used 40 s, and the effect may be smaller after longer cooling.
 
 C is adopted for long programs in production. C is also the arm with the most building, so the best split may lie further out; not tested. One cooling seed per puzzle. Shorter puzzles were not tested.
 
+**Slices of long programs (gate S1): not passed.** 19 long programs, start = our best (4,562 values), 120 s of CPU per puzzle in each arm, value sets before the register fit (`scripts/win_cool.py`):
+
+| Arm | Values after | Saved per puzzle | Against whole program | Better / worse |
+|---|---:|---:|---:|---:|
+| Whole program, 1 x 120 s | 4,513 | 2.58 | | |
+| Half slices, 4 x 30 s | 4,540 | 1.16 | +1.42 +- 0.55 | 1 / 10 |
+| Quarter slices, 8 x 15 s | 4,555 | 0.37 | +2.21 +- 0.57 | 0 / 12 |
+
+A quarter of one of our programs can hardly be improved while the rest is fixed: what is left to gain needs changes across the whole program. Slices are not used in production.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
