@@ -203,6 +203,20 @@ with the tuned weights): 8,700.
 tuned builder alone 7,232. Best of two runs: own + own 7,143, own + group search 7,087 (-1.24 +- 0.90 per puzzle). Not significant, and half of the 56 writes
 is one puzzle: scored_0805 went 137 to 109. At 190+ writes only 7 of 13 group-search results fitted 48 registers (own starts: 10 of 13).
 
+**Ten minutes per puzzle, 20 puzzles (19 of them in the pool used to tune the weights), checked programs, start = `own_v25`:**
+
+| Length | Puzzles | Start | Continue 600 s | Continue hot 600 s | One new build, 150 s | Four new builds, 600 s |
+|---|---:|---:|---:|---:|---:|---:|
+| 130-189 | 12 | 1,980 | 1,934 | 1,914 | 1,972 | 1,952 |
+| 190 and over | 8 | 1,952 | 1,935 | 1,933 | 1,911 | 1,900 |
+| All | 20 | 3,932 | 3,869 | 3,847 | 3,883 | 3,852 |
+
+New builds are better on long programs, continuing is better on medium ones. The long gain comes from 3 of the 8 puzzles.
+
+**Register fitter (`cpp/fit48.cpp`, our own).** On 5 of the 8 long puzzles most or all new results did not fit 48 registers. The engine only accepts an exact fit;
+the fitter may drop a value and recompute it later for one more write. It returns all six of our known long programs at their own length, and gives checked
+programs for all five puzzles: scored_1000 255 to 245, scored_0932 259 to 250 (the engine alone had already found 244 there), none shorter on the other three.
+
 Own-work total after merging these tests and the hot-cooling test: 137,773 to 137,630.
 
 **Can the final choice be learned?** 15,779 labelled states, 5-fold split by puzzle: gradient boosting (regression and LambdaRank) changes the
