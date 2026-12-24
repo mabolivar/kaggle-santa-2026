@@ -78,3 +78,13 @@ In: builder, training loop, validation, and applying the result to all puzzles i
 ## Definition of Done
 
 - Results with sample sizes, wins and losses in `docs/plans/frontier/RESULTS.md`, whichever way they go; code and plan pushed; best own-work file sent to the user.
+
+## U5 as run (written before the test, 24 Dec 07:30 UTC)
+
+The 48 test puzzles, once. Both arms get 300 seconds of CPU per puzzle on top of our best file `own_v27`; score = checked program length, never worse than `own_v27`.
+
+- **Continue:** cool our best program for 300 s (normal settings, new seed).
+- **New builds:** two group-search builds (weights `w_es1`, noise 0.2, seeds 1 and 2), 135 s each, then `fit48` for 15 s on each result that does not fit 48 registers.
+
+Expected from the 20-puzzle comparison: new builds win at 190+ writes; continuing wins at 130-189. Under 130 no expectation.
+Decision: the production run uses new builds in every band where they save more writes than continuing, and continues our own programs elsewhere.
