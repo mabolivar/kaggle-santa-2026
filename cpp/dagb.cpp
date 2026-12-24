@@ -136,7 +136,7 @@ struct Builder {
         for (size_t i = 0; i < C.size(); i++) { double c = ccost(C[i], depth); if (c < best) best = c, bi = i; }
         if (float* m2 = memo(n)) { *m2 = (float)best; if (bi >= 0) mc[m2 - mv.data()] = C[bi]; } return best;
     }
-    void keep(u64 v, int depth = 0) { if (depth > 130 || cls(v) < 2) return; u64 i = mix(v) & (mk.size() - 1); for (int k = 0; k < 16; k++, i = (i + 1) & (mk.size() - 1)) { if (mg[i] != gen) return; if (mk[i] != v) continue; if (mv[i] < 0 || mv[i] >= 1e5f) return; Cand c = mc[i]; plan[v] = c; keep(c.a, depth + 1); keep(c.x, depth + 1); if (c.y) keep(c.y, depth + 1); return; } }
+    void keep(u64 v, int depth = 0) { if (depth > 130 || cls(v) < 2) return; u64 i = mix(v) & (mk.size() - 1); for (int k = 0; k < 16; k++, i = (i + 1) & (mk.size() - 1)) { if (mg[i] != gen) return; if (mk[i] != v) continue; if (mv[i] < 0 || mv[i] >= 1e5f) return; Cand c = mc[i]; auto f = plan.find(v); if (f != plan.end() && same(f->second, c)) return; plan[v] = c; keep(c.a, depth + 1); keep(c.x, depth + 1); if (c.y) keep(c.y, depth + 1); return; } }
     Rec direct(u64 n) const { for (u64 a : s.S) { if (a < n && has(n - a)) return {'+', n - a, a}; if (n + a <= P.L && has(n + a)) return {'-', n + a, a}; if (n % a == 0 && has(n / a)) return {'*', n / a, a}; if (a >= 1 && (u128)n * a <= P.L && has(n * a) && a > 1) return {'/', n * a, a}; if (n == 1) return {'/', a, a}; } return {'?', 0, 0}; }
     static u64 app(char o, u64 a, u64 b) { return o == '+' ? a + b : o == '-' ? a - b : o == '*' ? a * b : a / b; }
     struct Dec { u64 n; vector<Cand> C; vector<double> v; int pick; };
