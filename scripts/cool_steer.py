@@ -5,7 +5,7 @@ import pickle, sys
 import numpy as np
 sys.path[:0] = ["src", "scripts"]
 import cool_data as C, cool_gnn as G
-out, beta, model = sys.argv[2], float(sys.argv[3]), pickle.load(open(sys.argv[4], "rb")); src = [C.read_src(f) for f in sys.argv[5:]]; ids = [l.split()[0] for l in open(sys.argv[1])]; R = []
+out, beta, cap, model = sys.argv[2], float(sys.argv[3]), max(1.5, float(sys.argv[3])), pickle.load(open(sys.argv[4], "rb")); src = [C.read_src(f) for f in sys.argv[5:]]; ids = [l.split()[0] for l in open(sys.argv[1])]; R = []
 for i in ids:
     for k, s in enumerate(src):
         if i in s: X, E, t = C.features(C.P[i], s[i]); R.append(dict(id=i, k=k, X=X, E=E, target=t, vals=[x[3] for x in s[i]]))
@@ -20,5 +20,5 @@ for i in ids:
             if not t: net[v] = net.get(v, 0) + q / m; cnt[v] = cnt.get(v, 0) + 1 / m
     if best is None: continue
     k = sum(cnt.values()) / max(1e-9, sum(net.values()))
-    for f, d, a in ((fn, net, k), (ff, cnt, 1)): f.write(i + " " + " ".join(f"{v} {min(1.5, beta * a * q):.3f}" for v, q in d.items()) + "\n")
+    for f, d, a in ((fn, net, k), (ff, cnt, 1)): f.write(i + " " + " ".join(f"{v} {min(cap, beta * a * q):.3f}" for v, q in d.items()) + "\n")
     fp.write(lines[best[1]][i])
