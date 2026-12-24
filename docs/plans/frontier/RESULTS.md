@@ -258,6 +258,26 @@ of survivors on 48 validation puzzles is 3,968 against 3,960. Stronger bonuses (
 **Choosing the build to cool,** same data, saving per puzzle against a random build: shortest build 1.44 +- 0.41; lowest waste expected by the network
 0.50 +- 0.46. Correlation with cooled length: build length +0.54, network waste +0.23. **The simple rule beats the network.**
 
+**Teach on small and medium puzzles, use on long ones (owner's idea).** Teacher: our cooled programs. For any state S of the builder, S plus the values V of a cooled program
+always completes the puzzle, so each option has a cost: the values it adds outside V (`dagb expert`, `scripts/exp_sets.py`, `scripts/exp_fit.py`). 676 training and validation puzzles, 1,287 programs.
+
+- **Ceiling.** Always taking the teacher's best option among 8 gives raw builds of 2,531 / 2,405 / 4,016 writes (validation, under 130 / 130-189 / 190+) against 2,550 / 2,399 / 4,020 without
+  a teacher. Even a perfect student of this teacher would not build shorter programs. With 48 or 400 options it is little better (6 puzzles per band).
+- **Why.** On six small puzzles, in 104 of 250 decisions the cooled program makes the value from parts that are both missing, at least one of them several steps away; in 52 more the value
+  is not in the cooled program at all. The builder works back from a target with one part already owned, so it cannot propose those moves.
+- **Transfer.** Change in wasted values per decision against today's choice (negative is better), model trained on 474 small and medium puzzles:
+
+| Model | Unseen small (19) | Unseen medium (13) | Unseen long (76) |
+|---|---:|---:|---:|
+| Linear, 26 old numbers | -0.046 +- 0.034 | -0.068 +- 0.063 | +0.029 +- 0.016 |
+| Linear, plus 14 about open targets | -0.049 +- 0.031 | -0.063 +- 0.060 | +0.011 +- 0.017 |
+| Boosted trees, 40 numbers | -0.121 +- 0.025 | -0.122 +- 0.073 | +0.007 +- 0.018 |
+| Boosted trees, trained on 94 long puzzles | -0.066 +- 0.024 | -0.043 +- 0.051 | +0.016 +- 0.012 |
+
+  What is learned on small puzzles helps on small puzzles and not on long ones. Training on long puzzles does not help there either. Raw builds with the linear weights
+  trained on small and medium: 2,560 / 2,386 / 4,069, so slightly worse on long.
+- **Verdict:** closed for this builder. It could only be reopened with a builder that adds helper values forwards, which has thousands of options per step.
+
 Correction: from production pairs (one 135 s cooling per build) we first read that build length hardly predicts cooled length (correlation 0.18 on 110 puzzles). That
 number is diluted by cooling luck and by shorter puzzles; at 190+ it was 0.28 with slope 0.55. Build length does matter on long programs. The ceiling test
 used 40 s, and the effect may be smaller after longer cooling.
