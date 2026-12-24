@@ -79,7 +79,7 @@ In: builder, training loop, validation, and applying the result to all puzzles i
 
 - Results with sample sizes, wins and losses in `docs/plans/frontier/RESULTS.md`, whichever way they go; code and plan pushed; best own-work file sent to the user.
 
-## U5 as run (written before the test, 24 Dec 07:30 UTC)
+## U5 as run (written before the test, 24 Dec 07:05 UTC)
 
 The 48 test puzzles, once. Both arms get 300 seconds of CPU per puzzle on top of our best file `own_v27`; score = checked program length, never worse than `own_v27`.
 
