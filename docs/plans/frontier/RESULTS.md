@@ -178,6 +178,26 @@ shi=5 against shi=1, 600 s, same seed, value-set sizes before register fitting: 
 190+ (8) 1,892 against 1,894. No clear average difference. One puzzle (scored_0925) went 130 to 113 only with the hot start, so repeated
 varied attempts look more useful than one longer attempt.
 
+### DAgger with a wide action space (24 Dec, in progress)
+Plan: `docs/plans/2026-12-24-feat-dagger-wide-builder-plan.md`. 48 validation puzzles, 16 per length band; none sealed.
+
+**Builds before cooling (48 puzzles):** old trained builder pi7 9,290; new builder untrained 9,944; after round 0 training 9,501; after the first
+DAgger round 9,422; rounds 2 and 3 no better (9,431, 9,485). Loop stopped by the plan's rule. Three losses compared on the same labels: pairwise 9,501,
+best-choice softmax 9,538, expected cost 9,726. The expected-cost loss I had preferred was the worst.
+
+**Do starts matter after cooling?** 45 puzzles, 40 s each, value-set sizes. The last two arms ran partly while other jobs loaded the machine.
+
+| Length | Puzzles | Our uncooled programs | pi7 | New, untrained | New, round 0 |
+|---|---:|---:|---:|---:|---:|
+| under 130 | 16 | 1,754 to 1,575 | 2,086 to 1,602 | 2,105 to 1,589 | 2,118 to 1,580 |
+| 130-189 | 16 | 2,804 to 2,583 | 2,976 to 2,582 | 3,179 to 2,676 | 3,087 to 2,603 |
+| 190 and over | 13 | 3,180 to 3,063 | 3,366 to 3,138 | 3,689 to 3,372 | 3,439 to 3,197 |
+
+Under 190 writes cooling removes nearly all of the difference between starts; at 190+ a good part stays. A 1% longer start costs about 0.18% after cooling overall.
+
+**Can the final choice be learned?** 15,779 labelled states, 5-fold split by puzzle: gradient boosting (regression and LambdaRank) changes the
+cost per decision by -0.003 +- 0.006 and +0.002 +- 0.008 against the search cost alone. No signal with these features.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
