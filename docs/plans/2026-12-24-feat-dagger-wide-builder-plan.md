@@ -88,3 +88,9 @@ The 48 test puzzles, once. Both arms get 300 seconds of CPU per puzzle on top of
 
 Expected from the 20-puzzle comparison: new builds win at 190+ writes; continuing wins at 130-189. Under 130 no expectation.
 Decision: the production run uses new builds in every band where they save more writes than continuing, and continues our own programs elsewhere.
+
+**Outcome (24 Dec 09:09 UTC):** new builds saved 134 writes, continuing 82. New builds won at 190+ (65 against 24) and under 130 (23 against 11); 130-189 was a tie (46 against 47), so it keeps continuing. Table and limits in `docs/plans/frontier/RESULTS.md`.
+
+## U6 as run
+
+`scripts/dag_prod.sh`, start `own_v30` (137,369), 4 threads: 190+ writes with two new builds (seeds 3 and 4), then 130-189 continued for 300 s, then 60-129 with two new builds. About 18 hours in total; every batch is replayed and merged, so it can stop at any point.

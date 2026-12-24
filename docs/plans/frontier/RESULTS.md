@@ -219,6 +219,22 @@ programs for all five puzzles: scored_1000 255 to 245, scored_0932 259 to 250 (t
 
 Own-work total after merging these tests and the hot-cooling test: 137,773 to 137,630.
 
+**Final test (U5), 48 test puzzles, used once, 300 s of CPU per puzzle for each arm, checked programs, start = `own_v27`, never worse than the start:**
+
+| Length | Puzzles | Start | Continue 300 s | Two new builds | Two new builds + fitter | New minus continue, per puzzle | Better / worse | Best of all |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| under 130 | 16 | 1,540 | 1,529 | 1,517 | 1,517 | -0.75 +- 0.90 | 3 / 3 | 1,513 |
+| 130-189 | 16 | 2,600 | 2,553 | 2,554 | 2,554 | +0.06 +- 0.61 | 4 / 7 | 2,540 |
+| 190 and over | 16 | 4,017 | 3,993 | 3,994 | 3,952 | -2.56 +- 1.54 | 7 / 2 | 3,941 |
+| All | 48 | 8,157 | 8,075 | 8,065 | 8,023 | -1.08 +- 0.63 | 14 / 12 | 7,994 |
+
+New builds save 134 writes, continuing saves 82. The direction at 190+ was predicted in the plan; no band is significant on its own (1.7 standard errors at 190+).
+Without the fitter, new builds only equal continuing at 190+ (3,994 against 3,993). The planned test gave the fitter only to the new builds, so afterwards
+we ran it (15 s) on the continued results that did not fit as well: continue 3,981 at 190+ (36 saved, new builds 65; -1.81 +- 1.25 per puzzle), 8,063 overall
+(94 saved, new builds 134; -0.83 +- 0.55). So builder and fitter both contribute, and the lead is smaller than the planned test shows.
+By the rule written before the test, production uses new builds at 190+ and under 130, and continued cooling at 130-189 (47 against 46 writes saved: a tie).
+Production queue: `scripts/dag_prod.sh`. Own-work total after merging the test: 137,584 to 137,421. A 5-second smoke test of the production script on the 27 programs of 290+ writes saved 52 more: 137,369 (`own_v30`), the start of the production run.
+
 **Can the final choice be learned?** 15,779 labelled states, 5-fold split by puzzle: gradient boosting (regression and LambdaRank) changes the
 cost per decision by -0.003 +- 0.006 and +0.002 +- 0.008 against the search cost alone. No signal with these features.
 
