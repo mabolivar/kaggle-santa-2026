@@ -68,3 +68,14 @@ slice much better than a whole long program, so slices could (1) shorten long pr
   if the gap only appears on whole programs, the subtasks teach nothing the small puzzles did not.
 - **Gate S3, learning.** Only if S2 shows a gap: train the choice on subtasks of training puzzles (labels from `dagb expert`), test on unseen long puzzles, first per decision, then complete builds.
   The earlier limit still applies: the builder cannot propose values whose two parts are both missing.
+  **Result of S2:** there is a gap, but a perfect teacher choosing among the builder's options closes only about a fifth of it. S3 is not started for this builder.
+
+## Learned helper choice inside cooling (after S2)
+
+The missing moves are new helper values. The cooling engine does add such values, but draws them uniformly from its pool. So the learning moves there: score a helper by size, number of ways to
+make it, and divisors, and draw in proportion to the score (`scripts/helper_pool.py` fits it; the change is in our copy of fleongg's engine, Apache 2.0, kept outside git like the original).
+
+- **Gate H1.** `scripts/prior_test.py`: 19 long puzzles that were not used for fitting, same builds, 40 s, two seeds, best of 4 or 16 draws against uniform. Pass: shorter by more than two standard errors.
+  Because two versions are tried, a pass is confirmed with new seeds before production.
+- **Gate H2.** If H1 passes, repeat DAgger's way: collect labels from states during guided cooling, refit on all labels, test again. Stop when a round does not help.
+- **If H1 fails:** the learning line is closed, and the machine goes to production with the best known methods.

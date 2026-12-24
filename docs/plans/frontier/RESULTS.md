@@ -302,6 +302,34 @@ C is adopted for long programs in production. C is also the arm with the most bu
 
 A quarter of one of our programs can hardly be improved while the rest is fixed: what is left to gain needs changes across the whole program. Slices are not used in production.
 
+**Builder against solver from part-built states (gate S2), 19 long puzzles** (`scripts/tail_test.py`; mean number of values; solver = 20 s of cooling, builder = shortest of 4 group searches):
+
+| State taken from | Left to build | Original | Solver | Builder | Builder - solver |
+|---|---:|---:|---:|---:|---:|
+| Our best programs | 1/4 | 59.9 | 59.8 | 68.3 | 8.5 +- 0.9 |
+| | 1/2 | 119.9 | 119.3 | 131.2 | 11.9 +- 1.9 |
+| | 3/4 | 180.2 | 179.3 | 190.5 | 11.2 +- 2.4 |
+| | all | 240.1 | 238.1 | 244.3 | 6.2 +- 1.4 |
+| The builder's own builds | 1/4 | 61.7 | 59.7 | 60.9 | 1.2 +- 0.4 |
+| | 1/2 | 123.4 | 120.3 | 122.0 | 1.7 +- 0.7 |
+| | 3/4 | 184.8 | 180.7 | 183.1 | 2.4 +- 0.8 |
+| | all | 246.5 | 241.6 | 244.3 | 2.7 +- 0.8 |
+
+**Is it the choice or the list of moves?** Same subtasks from our best programs, one build without search, own choice against a perfect teacher (the solver's finish):
+
+| Left to build | Solver | Own choice | Teacher, 8 options | Teacher, 48 options |
+|---|---:|---:|---:|---:|
+| 1/4 | 59.8 | 70.9 | 68.9 | 68.2 |
+| 1/2 | 119.3 | 136.5 | 135.2 | 132.7 |
+| 3/4 | 179.3 | 196.7 | 196.5 | 193.5 |
+| all | 238.1 | 253.1 | 252.8 | 251.4 |
+
+Better choices close about a fifth of the gap at most; the rest is moves the builder never proposes. Training the builder's choice on subtasks (gate S3) is therefore not started.
+
+**Useful helpers can be recognised, a little** (`scripts/helper_pool.py`). A cooled long program holds about 94 values that were not in its build (56 puzzles, 112 runs). 47% are one step from the build, 19% can be
+reached in two or more ways; that pool of about 1,440 values is where the cooling engine draws its new helpers, uniformly. On unseen puzzles the 100 best of a tree model hold 5.1 useful values, against 1.3 for random picks.
+A simple additive model, fast enough for the engine, would draw useful values 1.56 times as often. Offline numbers from the start of the cooling only; the equal-time cooling test is `scripts/prior_test.py`.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
