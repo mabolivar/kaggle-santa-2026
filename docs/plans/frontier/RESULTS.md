@@ -135,6 +135,21 @@ Then the 250 programs over 200 writes, 35 s each: 61,663 to 60,444 (166 improved
 with 120 s: 4,048. The longer setting made 6 of 15 unfit sets fit but cost about 70 s per puzzle, so it is not worth it. The two runs together
 give `own_v24.csv`: 141,878. A long run uses `scripts/own_run.py` (batches, verified, resumable) with 20 s.
 
+### Own-work long run (23-24 Dec)
+`scripts/own_run.py`, 864 own programs of 60 writes or more, 150 s each, seed 31, 9.5 hours on 4 cores: 141,878 to **137,836**, 689 improved.
+File `own_v25.csv`, SHA-256 starts 83e0b2baffd655c9. The forecast of 131,000 to 135,000 was wrong: it applied the uncooled gain to programs
+that the 14 s pass had already shortened. The public column below (22 Dec merge) is for comparison only.
+
+| Length before cooling | Puzzles | Before | After short passes | After long run | Public | Gap | Ties |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| under 60 | 136 | 3,626 | 3,538 | 3,538 | 3,499 | 39 | 113 |
+| 60-99 | 93 | 8,067 | 7,698 | 7,542 | 7,417 | 125 | 30 |
+| 100-139 | 231 | 27,846 | 25,165 | 24,069 | 23,355 | 714 | 65 |
+| 140-199 | 284 | 48,410 | 44,001 | 41,995 | 38,139 | 3,856 | 25 |
+| 200 and over | 256 | 62,905 | 61,476 | 60,692 | 51,722 | 8,970 | 1 |
+
+94% of the remaining gap is in the 540 programs that began at 140 writes or more.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
