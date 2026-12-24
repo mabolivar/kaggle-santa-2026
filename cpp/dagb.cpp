@@ -32,7 +32,7 @@ struct HSet {                       // open addressing, 0 = empty
     bool add(u64 v) { if (n * 2 > t.size()) grow(); for (u64 i = mix(v) & mask;; i = (i + 1) & mask) { if (t[i] == v) return false; if (!t[i]) { t[i] = v; n++; return true; } } }
     void grow() { vector<u64> o; o.swap(t); t.assign(o.size() * 2, 0); mask = t.size() - 1; n = 0; for (u64 v : o) if (v) add(v); }
 };
-struct Puz { string id; vector<u64> st, tg; u64 L; };
+struct Puz { string id; vector<u64> st, tg; u64 L; unordered_map<u64, float> hint; };   // hint: bonus for building this value (HINTS file)
 struct Rec { char op; u64 a, b; };
 enum Fam { ADD, SUBX, SUBA, MUL, DIV, MULR, MULS, NEAR, PADD, PMUL, DBL, INC, NFAM };
 struct Cand { double base; char op; u64 a, x; u64 y; char op2; int fam; int nops; double sc; };   // n = (a op x) op2 y ; y=0: none ; a,x,y may need building
@@ -68,6 +68,8 @@ struct Builder {
     }
     void sortSP() { if (s.pend.empty()) return; sort(s.pend.begin(), s.pend.end()); size_t m = s.SP.size(); s.SP.insert(s.SP.end(), s.pend.begin(), s.pend.end()); inplace_merge(s.SP.begin(), s.SP.begin() + m, s.SP.end()); s.pend.clear(); }
     bool has(u64 v) const { return s.inS.has(v); }
+    double bon(u64 v) const { if (P.hint.empty()) return 0; auto it = P.hint.find(v); return it == P.hint.end() ? 0 : it->second; }
+    double adj(u64 v, double c) const { return P.hint.empty() || c <= 0 ? c : max(0.1, c - bon(v)); }
     int cls(u64 v) const { return has(v) ? 0 : s.inP.has(v) ? 1 : 2; }
     void feats(u64 m, double& rel, double& nr, double& dv, bool full) const {
         double lm = lg(m); rel = lm / lbase; auto it = lower_bound(s.S.begin(), s.S.end(), m); size_t k = it - s.S.begin();
@@ -75,14 +77,15 @@ struct Builder {
         nr = lg(d) / max(1.0, lm); dv = 0; if (full) for (size_t j = k, c = 0; j-- > 0 && c < 48; c++) if (s.S[j] >= 2 && m % s.S[j] == 0) { dv = log2((double)s.S[j]) / lm; break; }
     }
     double hx(double rel, double nr, double dv) const { const double* h = W.h; return max(2.0, h[0] + h[1] * rel + h[2] * rel * rel + h[3] * nr + h[4] * dv + h[5] * logS + h[6] * lbase / 64.0); }
-    double hq(u64 m, bool full) const { int c = cls(m); if (c < 2) return c; double r, n, d; feats(m, r, n, d, full); return hx(r, n, d); }
+    double hq(u64 m, bool full) const { int c = cls(m); if (c < 2) return adj(m, c); double r, n, d; feats(m, r, n, d, full); return adj(m, hx(r, n, d)); }
     double cbase(const Cand& c, bool full) const { double b = c.nops + hq(c.a, full); if (c.x != c.a) b += hq(c.x, full); if (c.y && c.y != c.x && c.y != c.a) b += hq(c.y, full); return b; }
     double thr = 1e18; vector<double> hp; size_t hcap = 48;      // hp: max-heap of the best bases seen for this value
     double ilb = 1;
     void push(vector<Cand>& C, char op, u64 a, u64 x, u64 y, char op2, int fam) {
         if (!a || !x) return; int n = y ? 2 : 1; int ca = cls(a), cx = x == a ? 0 : cls(x), cy = y && y != x && y != a ? cls(y) : 0;
-        double q = n + min(ca, 2) + min(cx, 2) + min(cy, 2); if (q >= thr) return;
-        if (ca == 2 || cx == 2 || cy == 2) { q = n + (ca == 2 ? hq2(a) : ca) + (cx == 2 ? hq2(x) : cx) + (cy == 2 ? hq2(y) : cy); if (q >= thr) return; }
+        double bo = P.hint.empty() ? 0 : (ca ? bon(a) : 0) + (cx ? bon(x) : 0) + (cy ? bon(y) : 0);
+        double q = n + min(ca, 2) + min(cx, 2) + min(cy, 2) - bo; if (q >= thr) return;
+        if (ca == 2 || cx == 2 || cy == 2) { q = n + (ca == 2 ? hq2(a) : ca) + (cx == 2 ? hq2(x) : cx) + (cy == 2 ? hq2(y) : cy) - bo; if (q >= thr) return; }
         hp.push_back(q); push_heap(hp.begin(), hp.end()); if (hp.size() > hcap) { pop_heap(hp.begin(), hp.end()); hp.pop_back(); } if (hp.size() == hcap) thr = hp[0];
         C.push_back(Cand{q, op, a, x, y, op2, fam, n, 0}); }
     double hq2(u64 m) const { double lm = fl2((double)m + 1), rel = lm * ilb; auto it = lower_bound(s.S.begin(), s.S.end(), m); u64 d = m; if (it != s.S.end()) d = min(d, *it - m); if (it != s.S.begin()) d = min(d, m - it[-1]); return hx(rel, fl2((double)d + 1) / max(1.0, lm), 0); }
@@ -129,12 +132,13 @@ struct Builder {
     static bool same(const Cand& a, const Cand& b) { return a.op == b.op && a.a == b.a && a.x == b.x && a.y == b.y && a.op2 == b.op2; }
     void withPlan(u64 n, vector<Cand>& C) { auto it = plan.find(n); if (it == plan.end()) return; for (Cand& c : C) if (same(c, it->second)) return; Cand c = it->second; c.base = cbase(c, true); c.sc = c.base; C.push_back(c); }
     double search(u64 n, int depth) {
-        int q = cls(n); if (q < 2) return q; float* m = memo(n); if (m && *m >= 0) return *m;
+        int q = cls(n); if (q < 2) return adj(n, q); float* m = memo(n); if (m && *m >= 0) return *m;
         const bool greedy = bud <= 0 || depth > 25;      // out of budget: follow one shrinking plan to the end, so every cost is one that can be realised
         if (depth > 120) return 1e5;
         bud--; nodes++; vector<Cand> C; auto it = greedy ? plan.find(n) : plan.end(); if (it != plan.end()) C.push_back(it->second); else { gen_(n, C, false, greedy); shortlist(n, C, greedy ? 1 : W.beam); if (!greedy) withPlan(n, C); }
         if (m) *m = 1e5f; double best = 1e9; int bi = -1;   // 1e5 marks "in progress": no cycles
         for (size_t i = 0; i < C.size(); i++) { double c = ccost(C[i], depth); if (c < best) best = c, bi = i; }
+        if (best < 1e4) best = adj(n, best);
         if (float* m2 = memo(n)) { *m2 = (float)best; if (bi >= 0) mc[m2 - mv.data()] = C[bi]; } return best;
     }
     void keep(u64 v, int depth = 0) { if (depth > 130 || cls(v) < 2) return; u64 i = mix(v) & (mk.size() - 1); for (int k = 0; k < 16; k++, i = (i + 1) & (mk.size() - 1)) { if (mg[i] != gen) return; if (mk[i] != v) continue; if (mv[i] < 0 || mv[i] >= 1e5f) return; Cand c = mc[i]; auto f = plan.find(v); if (f != plan.end() && same(f->second, c)) return; plan[v] = c; keep(c.a, depth + 1); keep(c.x, depth + 1); if (c.y) keep(c.y, depth + 1); return; } }
@@ -174,7 +178,9 @@ struct Builder {
     double togo() { double v = 0; for (Item& i : s.stk) if (!has(i.v)) v += i.set ? 1 : hq(i.v, true); for (u64 t : s.rem) { bool on = false; for (Item& i : s.stk) if (i.v == t) on = true; if (!on) v += hq(t, true); } return v; }
 };
 static vector<Puz> loadP(const string& path) {       // plain text: id limit nstart starts ntargets targets
-    vector<Puz> R; ifstream f(path); string l; while (getline(f, l)) { istringstream is(l); Puz p; size_t n; is >> p.id >> p.L >> n; p.st.resize(n); for (u64& v : p.st) is >> v; is >> n; p.tg.resize(n); for (u64& v : p.tg) is >> v; R.push_back(p); } return R; }
+    vector<Puz> R; ifstream f(path); string l; while (getline(f, l)) { istringstream is(l); Puz p; size_t n; is >> p.id >> p.L >> n; p.st.resize(n); for (u64& v : p.st) is >> v; is >> n; p.tg.resize(n); for (u64& v : p.tg) is >> v; R.push_back(p); }
+    if (const char* h = getenv("HINTS")) { unordered_map<string, size_t> ix; for (size_t i = 0; i < R.size(); i++) ix[R[i].id] = i; ifstream g(h); while (getline(g, l)) { istringstream is(l); string id; u64 v; float b; is >> id; auto it = ix.find(id); if (it != ix.end()) while (is >> v >> b) R[it->second].hint[v] = b; } }
+    return R; }
 int main(int argc, char** argv) {
     string mode = argv[1]; auto Ps = loadP(argv[2]); Weights W; if (string(argv[3]) != "-") W.load(argv[3]); int T = atoi(argv[4]); mutex mu; atomic<int> nx{0}; vector<thread> th;
     double noise = argc > 5 ? atof(argv[5]) : 0; int seed = argc > 6 ? atoi(argv[6]) : 1, reps = argc > 7 ? atoi(argv[7]) : 1;
