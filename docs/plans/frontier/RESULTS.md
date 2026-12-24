@@ -163,7 +163,15 @@ On 6 of the 8 longest nothing valid and shorter came back. On 5 of those 6 the e
 shorter than our program: 0612 286 to 276, 0932 259 to 247, 1000 255 to 236, 0815 240 to 235.
 Peak registers in use: 47 or 48 in 99.6% of our programs of 190+ writes, against 31% at 130-189 and none under 130. Public programs of the same
 puzzles (190+ group) reach 47 in 86% and still are much shorter, so the limit does not rule out short programs. The engine checks the register fit
-only after choosing values. Next idea, ours: count register use during the cooling.
+only after choosing values. 
+
+**Correction (24 Dec): the register limit is probably not the main obstacle.** A public notebook reports that dropping the limit would shorten the best
+public total by only 2, and that 222 of the 255 best public programs using all 48 registers can be reordered to need fewer.
+
+### Why long programs lag (24 Dec)
+Share of the best public program's helper values that ours also has: 32% at 60-129 writes, 7% at 130-189, 2% at 190+. Excess over public: 3%, 12%, 18%.
+At 190+ we use 213 helper values on average, public 176. Reading: cooling polishes a structure but does not replace it, so long puzzles need better and
+more varied starts. Next: a hotter cooling test on the same 20 puzzles (`FR_CFG`, shi=5), then racing many own starts, then a new builder.
 
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.

@@ -15,7 +15,7 @@ with open(pre + ".jobs", "w") as f:
 if os.path.exists(pre + ".out"): os.remove(pre + ".out")
 with open(pre + ".log", "w") as lg:
     subprocess.run(["unshare", "-rn", E + "/anneal", "--puzzles", PUZ, "--best", REF, "--jobs", pre + ".jobs", "--threads", thr, "--secs", secs, "--cyc", secs,
-                    "--rb", "0.5", *os.environ.get("FR_EXTRA", "").split(), "--cfg", E + "/engine/anneal.cfg", "--out", pre + ".out"], stdout=lg, stderr=subprocess.STDOUT, check=True)
+                    "--rb", "0.5", *os.environ.get("FR_EXTRA", "").split(), "--cfg", os.environ.get("FR_CFG", E + "/engine/anneal.cfg"), "--out", pre + ".out"], stdout=lg, stderr=subprocess.STDOUT, check=True)
 R, cur = {i: [] for i in ids}, None
 for l in open(pre + ".out"):
     w = l.split()
