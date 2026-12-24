@@ -1,5 +1,5 @@
-"""Fit the learned term of the C++ builder's final choice. dag_train.py OUT_WEIGHTS BASE_WEIGHTS LOSS(cost|pair|best) LAMBDA TAU LABELS...
-Score of candidate k = search cost + w.phi, lowest wins. cost: expected cost under softmax(-score/tau), linear in the noisy cost.
+"""Fit the learned term of the C++ builder's final choice. dag_train.py OUT_WEIGHTS BASE_WEIGHTS LOSS(cost|clip|pair|best) LAMBDA TAU LABELS...
+Score of candidate k = search cost + w.phi, lowest wins. cost: expected cost under softmax(-score/tau), linear in the noisy cost. clip: the same with costs capped at +-3 around the median.
 pair: logistic on all pairs, weighted by the cost gap. best: cross-entropy to the best candidates (ties share). Prints held-out results by puzzle split."""
 import sys, zlib
 import numpy as np
@@ -24,13 +24,15 @@ def pack(D):
     return L, C, F, M
 
 def loss(w, D, kind, lam, tau, sd):
-    L, C, F, M = D; n = len(L); z = -(C + F @ (w / sd)) / tau; z = np.where(M, z, -1e9)
+    L, C, F, M = D; n = len(L)
+    if kind == "clip": L = np.where(M, np.clip(L - np.nanmedian(np.where(M, L, np.nan), axis=1, keepdims=True), -3, 3), 0)
+    z = -(C + F @ (w / sd)) / tau; z = np.where(M, z, -1e9)
     if kind == "pair":
         d = z[:, :, None] - z[:, None, :]; g = L[:, None, :] - L[:, :, None]; W = np.where((g > 0) & M[:, :, None] & M[:, None, :], np.minimum(g, 6), 0) / M.sum(1)[:, None, None]
         s = 1 / (1 + np.exp(np.clip(d, -50, 50))); f = (W * np.logaddexp(0, -d)).sum() / n; A = W * s; dz = -(A.sum(2) - A.sum(1)) / n
     else:
         q = np.exp(z - z.max(1, keepdims=True)); q /= q.sum(1, keepdims=True)
-        if kind == "cost": e = (q * L).sum(1, keepdims=True); f = e.mean(); dz = q * (L - e) / n
+        if kind in ("cost", "clip"): e = (q * L).sum(1, keepdims=True); f = e.mean(); dz = q * (L - e) / n
         else: b = np.where(M, L, 1e9); t = (b <= b.min(1, keepdims=True) + 1e-6).astype(float); t /= t.sum(1, keepdims=True); f = -(t * np.log(q + 1e-12)).sum(1).mean(); dz = (q - t) / n
     return f + lam * (w @ w), np.einsum("nk,nkf->f", dz, F) * (-1 / tau) / sd + 2 * lam * w
 
