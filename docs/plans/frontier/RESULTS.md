@@ -150,6 +150,21 @@ that the 14 s pass had already shortened. The public column below (22 Dec merge)
 
 94% of the remaining gap is in the 540 programs that began at 140 writes or more.
 
+### 10-minute test and the register limit (24 Dec)
+20 random own programs from `own_v25.csv` (sealed and holdout IDs excluded), 600 s, 1 seed:
+
+| Length | Puzzles | Before | After | Public | Improved |
+|---|---:|---:|---:|---:|---:|
+| 130-189 | 12 | 1,980 | 1,934 (2.3%) | 1,798 | 10 |
+| 190 and over | 8 | 1,952 | 1,935 (0.9%) | 1,598 | 2 |
+
+Best of both: `own_v26.csv`, 137,773. Applied to all 242 programs of 130-189 writes (38,659), 2.3% is about 900 writes for about 10 hours.
+On 6 of the 8 longest nothing valid and shorter came back. On 5 of those 6 the engine had value sets that did not fit 48 registers; four were
+shorter than our program: 0612 286 to 276, 0932 259 to 247, 1000 255 to 236, 0815 240 to 235.
+Peak registers in use: 47 or 48 in 99.6% of our programs of 190+ writes, against 31% at 130-189 and none under 130. Public programs of the same
+puzzles (190+ group) reach 47 in 86% and still are much shorter, so the limit does not rule out short programs. The engine checks the register fit
+only after choosing values. Next idea, ours: count register use during the cooling.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
