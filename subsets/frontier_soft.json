@@ -1,0 +1,38 @@
+{
+ "rule": "3.9<=public writes/target<5, 70<=length<150, not sealed/holdout/subset; random.sample 8 of eligible, seed 2026",
+ "ids": [
+  "scored_0154",
+  "scored_0158",
+  "scored_0294",
+  "scored_0415",
+  "scored_0644",
+  "scored_0666",
+  "scored_0782",
+  "scored_0843"
+ ],
+ "screen22": [
+  "scored_0016",
+  "scored_0079",
+  "scored_0080",
+  "scored_0102",
+  "scored_0157",
+  "scored_0274",
+  "scored_0288",
+  "scored_0380",
+  "scored_0408",
+  "scored_0413",
+  "scored_0426",
+  "scored_0458",
+  "scored_0477",
+  "scored_0480",
+  "scored_0553",
+  "scored_0629",
+  "scored_0779",
+  "scored_0860",
+  "scored_0896",
+  "scored_0898",
+  "scored_0903",
+  "scored_0920"
+ ],
+ "screen22_rule": "same rule, excluding ids; random.sample 22 of the remaining, seed 2027"
+}

@@ -1,0 +1,6 @@
+{"pool_verified": true, "recipes": 1074, "sha": "06470472334c00db67f21473e631db0de428802ae5e4e65f07bed50d8f568931", "cpu_total": 0.69, "utc": "01:03:57"}
+{"control_len": 113, "hint_recipes": 113, "hint_missing_from_pool": 0, "cpu_total": 0.71, "utc": "01:03:57"}
+{"model_identical_to_solve_master": true, "cpu_total": 0.77, "utc": "01:03:57"}
+{"solve_start": true, "vars": 1405, "time_limit": 573.2, "cpu_total": 0.77, "utc": "01:03:57"}
+{"incumbent": 1, "model": 113, "bound": 68, "cpu_total": 0.92, "utc": "01:03:57"}
+{"summary": {"status": "FEASIBLE", "objective": 113, "bound": 87}, "cpu_total": 571.52, "utc": "01:13:30"}

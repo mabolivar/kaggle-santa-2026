@@ -1,0 +1,20 @@
+jobs 36 worker CPU total 9450.8 max 263.585 breaches 0
+ctrl before 545 after 461
+C before 534 after 460
+modA before 545 after 458
+C vs ctrl: W/T/L 3/5/4 net saving 1 excl largest win -2 qualifies=False diffs [0, 0, 0, 1, -1, 1, -1, 1, 0, 0, -3, 1]
+modA vs ctrl: W/T/L 4/7/1 net saving 3 excl largest win 2 qualifies=False diffs [0, 0, -1, 1, -1, -1, -1, 0, 0, 0, 0, 0]
+
+per parent: id | ctrl before->after | C before->after | modA before->after | modA square/tsum
+practice_0006 | 28 -> 21 | 26 -> 21 | 28 -> 21 | 1534131 101
+practice_0024 | 30 -> 25 | 29 -> 25 | 30 -> 25 | 1318310 55
+practice_0114 | 48 -> 38 | 47 -> 38 | 48 -> 37 | 54362 891
+practice_0116 | 66 -> 57 | 64 -> 58 | 66 -> 58 | 100927 0
+practice_0118 | 35 -> 32 | 35 -> 31 | 35 -> 31 | 409152 45
+practice_0136 | 48 -> 39 | 48 -> 40 | 48 -> 38 | 124880 7432
+practice_0146 | 37 -> 34 | 37 -> 33 | 37 -> 33 | 342412 4
+practice_0159 | 28 -> 24 | 27 -> 25 | 28 -> 24 | 178775 1646
+practice_0166 | 42 -> 31 | 41 -> 31 | 42 -> 31 | 784927 139
+practice_0170 | 28 -> 23 | 28 -> 23 | 28 -> 23 | 67535 26947
+practice_0186 | 117 -> 107 | 116 -> 104 | 117 -> 107 | 36827 0
+practice_0198 | 38 -> 30 | 36 -> 31 | 38 -> 30 | 11478 278

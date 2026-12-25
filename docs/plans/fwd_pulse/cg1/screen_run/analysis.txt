@@ -1,0 +1,29 @@
+| ID | control | lns | fixed | adaptive |
+|---|---|---|---|---|
+| 0027 | 171 | 171 | 171 | 171 |
+| 0026 | 125 | 125 | 125 | 125 |
+| 0010 | 117 | 117 | 117 | 117 |
+| 0022 | 116 | 116 | 116 | 116 |
+| 0032 | 115 | 115 | 115 | 115 |
+| 0014 | 113 | 113 | 113 | 113 |
+| 0030 | 113 | 112 | 113 | 113 |
+| 0004 | 106 | 106 | 106 | 106 |
+| 0011 | 97 | 97 | 97 | 97 |
+| 0020 | 89 | 89 | 89 | 89 |
+| 0007 | 79 | 79 | 79 | 79 |
+| **Total** | 1241 | 1240 | 1241 | 1241 |
+
+| Comparison | Saved by first | W/T/L | Excluding strongest win | Largest regression |
+|---|---|---|---|---|
+| adaptive vs lns | -1 | 0/10/1 | -1 | 1 |
+| adaptive vs fixed | 0 | 0/11/0 | 0 | 0 |
+| fixed vs lns | -1 | 0/10/1 | -1 | 1 |
+
+adaptive saves -1 vs lns (-0.08% of lns total 1240); gates: >=3% False, >=3 wins False, beats fixed False, positive excl strongest win vs lns False vs fixed False
+
+lns: CPU total 1245.2 s, max 113.5 s, breaches 0
+fixed: CPU total 95.2 s, max 16.7 s, breaches 0
+adaptive: CPU total 123.6 s, max 17.0 s, breaches 0
+fixed {'windows': 97, 'windows_attempted': 97, 'windows_improved': 0, 'writes_saved': 0, 'oracle_calls': 2868, 'masks_evaluated': 2868, 'feasible_masks': 25096, 'feasible_oracle': 796, 'alloc_or_sim_fail': 0, 'proposals': 116, 'lp_solves': 0, 'priced_out': 36}
+adaptive {'windows': 97, 'windows_attempted': 97, 'windows_improved': 0, 'writes_saved': 0, 'oracle_calls': 3871, 'masks_evaluated': 3871, 'feasible_masks': 25113, 'feasible_oracle': 858, 'alloc_or_sim_fail': 0, 'proposals': 116, 'lp_solves': 2818, 'priced_out': 1}
+total CPU 1464.0 rows 33 incomplete 0

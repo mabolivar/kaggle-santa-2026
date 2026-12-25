@@ -1,0 +1,8 @@
+{
+ "n": 1000,
+ "baseline_total": 151941,
+ "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+ "template_sha256": "5b9d3ba58b58c6b3c158ba2e7cc98ae66994a0f21168c95e65297214e274ab5d",
+ "baseline_sha256": "ca8363a45fbe69546cd3328105a83258acb0065789d700a9eb94e2dd68c0df66",
+ "template_order_sorted": true
+}

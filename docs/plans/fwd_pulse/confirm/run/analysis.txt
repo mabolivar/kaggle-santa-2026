@@ -1,0 +1,7 @@
+rows 72 A 24 pairs 24
+CPU total 13297.8 max A 29.0666 max LNS 263.067 breaches 0
+A before 5156; ctrl after 4468; modA after 4509
+modA vs ctrl: W/T/L 9/2/13; net saving -41; excluding largest win -45; largest regression 13
+  batch 1: net -15 W/T/L 5/0/7
+  batch 2: net -26 W/T/L 4/2/6
+diffs [-9, 2, -1, -3, 4, -3, 1, 1, 3, -4, -5, -1, -7, 1, 2, -1, -2, 0, -13, -4, 0, -6, 3, 1]

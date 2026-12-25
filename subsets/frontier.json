@@ -1,0 +1,29 @@
+{
+ "rule": "dev80 minus sealed, stratified by public length, seed 2026",
+ "subset": [
+  "scored_0034",
+  "scored_0057",
+  "scored_0125",
+  "scored_0198",
+  "scored_0216",
+  "scored_0273",
+  "scored_0276",
+  "scored_0593",
+  "scored_0667",
+  "scored_0714",
+  "scored_0909",
+  "scored_0930"
+ ],
+ "holdout": [
+  "scored_0008",
+  "scored_0082",
+  "scored_0192",
+  "scored_0214",
+  "scored_0255",
+  "scored_0440",
+  "scored_0508",
+  "scored_0789",
+  "scored_0853",
+  "scored_0992"
+ ]
+}

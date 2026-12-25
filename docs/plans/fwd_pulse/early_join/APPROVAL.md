@@ -1,0 +1,21 @@
+# Early join: approval record
+
+- **Owner, comment 7859234326 on #1 (2026-12-19):** answered design questions 1–5 and asked to hold build and run until separately authorized.
+- **User, in chat (2026-12-19), after those answers:** "Answers in the PR. We can use our machines however we want. So go ahead." The user's chat instruction takes precedence. It authorizes building the treatment and running the proposed comparison once.
+- **Run:**
+  - 12 gate 2 practice parents × {beam, beam_join} × 30 process CPU-s, 720 CPU-s in total;
+  - checkpoints at 1, 2 and 30 s;
+  - from a frozen `git archive` export;
+  - no reruns or follow-ups without new approval.
+- **Design, as answered in 7859234326:**
+  - first width discard only, never scanning down;
+  - closure by one legal `pair_results` move;
+  - any legal helper up to the limit;
+  - max(D) ≤ 1,024, frozen;
+  - fixed 3 CPU-s join allowance per arm, inside its clock;
+  - each probe capped at min(12 ms, remaining allowance, remaining arm time);
+  - join verification charged to the allowance.
+- **Stop rules:**
+  - stop on a replay, seed or budget mismatch;
+  - advance only with zero regressions at 30 s and positive savings after removing the largest win;
+  - if no probe fires, record the mechanism as untested.

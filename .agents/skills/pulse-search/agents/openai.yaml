@@ -1,0 +1,7 @@
+interface:
+  display_name: "Pulse Search"
+  short_description: "Design constrained searches and verify pruning rules"
+  default_prompt: "Use $pulse-search to model this problem, justify safe pruning rules, and design an independent correctness check."
+
+policy:
+  allow_implicit_invocation: true

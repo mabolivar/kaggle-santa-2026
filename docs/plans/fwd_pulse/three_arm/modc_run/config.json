@@ -1,0 +1,81 @@
+{
+ "n_jobs": 12,
+ "ids": [
+  "practice_0006",
+  "practice_0024",
+  "practice_0114",
+  "practice_0116",
+  "practice_0118",
+  "practice_0136",
+  "practice_0146",
+  "practice_0159",
+  "practice_0166",
+  "practice_0170",
+  "practice_0186",
+  "practice_0198"
+ ],
+ "arms": {
+  "modC": [
+   "C",
+   "value_lns_sq"
+  ]
+ },
+ "cap_s": 270.0,
+ "headroom_s": 6.0,
+ "seed": 1,
+ "inputs": "docs/plans/fwd_pulse/three_arm/run/results.jsonl",
+ "order": [
+  [
+   "practice_0006",
+   "modC"
+  ],
+  [
+   "practice_0024",
+   "modC"
+  ],
+  [
+   "practice_0114",
+   "modC"
+  ],
+  [
+   "practice_0116",
+   "modC"
+  ],
+  [
+   "practice_0118",
+   "modC"
+  ],
+  [
+   "practice_0136",
+   "modC"
+  ],
+  [
+   "practice_0146",
+   "modC"
+  ],
+  [
+   "practice_0159",
+   "modC"
+  ],
+  [
+   "practice_0166",
+   "modC"
+  ],
+  [
+   "practice_0170",
+   "modC"
+  ],
+  [
+   "practice_0186",
+   "modC"
+  ],
+  [
+   "practice_0198",
+   "modC"
+  ]
+ ],
+ "budget": "worker rusage CPU <= cap, no tolerance; numba compile in parent before fork",
+ "lns_params": "value_lns.DEFAULTS unchanged in every arm",
+ "workers": 4,
+ "dry_run": false
+}

@@ -1,0 +1,1 @@
+{"stage": "A", "pool": 147, "control_pieces": 113, "reference_pieces": 112, "status": "OPTIMAL", "model": [112, 112], "cpu": 0.66, "physical": 112, "schedule_fail": false, "from_reference": 27, "from_control": 7, "shared": 78, "sha": "66952963b6baea1d328ec8ee5a739c8356d46d020c204a696948c9c610bd6e8e", "t_utc": "22:29:44"}

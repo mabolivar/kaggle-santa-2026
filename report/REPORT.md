@@ -154,3 +154,7 @@ From 2026-12-17, new approaches are evaluated on **dev80** (`subsets/dev80.csv`,
 weights; `scripts/eval_dev.py`), which estimates full-set totals within 0.5%. See `report/dev_subset.md` for
 the protocol and the results log. Full 1000-puzzle runs are reserved for methods that win on dev80 and for
 submissions.
+
+**Pending (not submitted): v19 candidate = 151,994** — v18 + the verified dev80 programs of the split_beam
+portfolio and of split_beam `ctg="h"` (each + 30 s LNS); 16 puzzles changed. On hold (2026-12-17); full runs
+not done (dev80 estimates −0.49% and −0.52%). File: `artifacts/v19_candidate.csv.xz`.
