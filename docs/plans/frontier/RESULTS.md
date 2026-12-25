@@ -343,6 +343,17 @@ cooling only, and the time cost of scoring was not measured separately. H2 (repe
 
 **Production, long programs:** 136,873 to 136,772 by merging the equal-time test, then 136,576 after the last 131 long programs with four wide builds each.
 
+**Production queue finished, 25 Dec 11:49 UTC: 136,576 to 135,204** (`scripts/dag_prod.sh`; 1,000 programs replayed with `check_program`, 346 shorter, 0 longer):
+
+| Stage | Programs | Total after | Writes saved |
+|---|---:|---:|---:|
+| 130-189 writes, continued cooling, 300 s | 244 | 135,884 | 692 |
+| 60-129 writes, new builds, seed 3 | 405 | 135,589 | 295 |
+| 60-129 writes, new builds, seed 4 | 405 | 135,421 | 168 |
+| 190+ writes, four wide builds, seed 5 | 226 | 135,204 | 217 |
+
+At the owner's request no further methods are tried after this run. Not tested: a larger share of building than 102 s of 143 s on long programs, and wide builds on programs under 190 writes.
+
 ## 4. Closed
 The three searches in section 1, our triwalk copy, short polishing of public programs, and slow cooling from our own starts.
 
